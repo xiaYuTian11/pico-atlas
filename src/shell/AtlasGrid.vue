@@ -8,34 +8,110 @@
  *
  * 点格子 → 进入 Stage，且 currentList = 该分区全部卡片，索引精确对位。
  */
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, Lane, SectionDef } from '@/content/types';
-import { populatedSections, cardsOfSection, getSection } from '@/content';
-import { state } from '@/state/store';
+import { populatedSections, cardsOfSection, cardsOfScene, getSection } from '@/content';
+import { HOME_SCENES } from '@/content/sections';
+import { getSavedPage, saveGridState, state } from '@/state/store';
 import { playSfx, speak, newSession } from '@/audio/engine';
-import { sectionImage, audioSection } from '@/content/media';
+import { sectionImage, audioSection, shadowImage } from '@/content/media';
 import CardImage from '@/cards/parts/CardImage.vue';
 import PaIcon from '@/ui/PaIcon.vue';
 
-const props = defineProps<{ lane: Lane; initialSection?: string }>();
+const props = defineProps<{ lane: Lane; initialSection?: string; focusCardId?: string }>();
 const emit = defineEmits<{ openCard: [sectionId: string, cardId: string]; back: [] }>();
+
+const isLook = computed(() => props.lane === 'look');
+const viewMode = computed<'section' | 'scene'>(() =>
+  isLook.value ? (state.nav.gridViewMode ?? 'section') : 'section',
+);
+const activeSceneId = ref<string>(state.nav.activeScene || HOME_SCENES[0].id);
 
 const sections = computed(() => populatedSections(props.lane));
 const activeSectionId = ref<string>(props.initialSection ?? sections.value[0]?.id ?? '');
 const page = ref(0);
+const tabsRef = ref<HTMLElement | null>(null);
 
 const activeSection = computed<SectionDef | undefined>(() => getSection(activeSectionId.value));
-const cards = computed<Card[]>(() => cardsOfSection(activeSectionId.value));
+const activeScene = computed(() => HOME_SCENES.find((s) => s.id === activeSceneId.value) ?? HOME_SCENES[0]);
+const activeTabKey = computed(() =>
+  viewMode.value === 'scene' ? `scene:${activeSceneId.value}` : activeSectionId.value,
+);
+
+const cards = computed<Card[]>(() => {
+  if (viewMode.value === 'scene') {
+    return cardsOfScene(activeSceneId.value);
+  }
+  const list = cardsOfSection(activeSectionId.value);
+  // 故事分区按「整本绘本封面」聚合：只展示每本故事第 1 页，不把同一故事打碎成 4 格
+  if (activeSectionId.value === 'stories') {
+    const seenStory = new Set<string>();
+    return list.filter((c) => {
+      if (c.type !== 'story' || !c.storyId) return true;
+      if (seenStory.has(c.storyId)) return false;
+      seenStory.add(c.storyId);
+      return true;
+    });
+  }
+  return list;
+});
 
 /** 每屏格子数：竖屏 6（2×3），横屏 9（3×3） */
 const perPage = ref(6);
-function recomputePerPage(): void {
+function detectPerPage(): number {
   const landscape = window.matchMedia('(orientation: landscape) and (min-width: 640px)').matches;
-  perPage.value = landscape ? 9 : 6;
-  page.value = 0;
+  return landscape ? 9 : 6;
 }
-recomputePerPage();
-window.addEventListener('resize', recomputePerPage);
+perPage.value = detectPerPage();
+
+function clampPage(raw: number, total: number, size: number): number {
+  const maxPage = Math.max(0, Math.ceil(total / size) - 1);
+  return Math.max(0, Math.min(raw, maxPage));
+}
+
+function listForKey(key: string): Card[] {
+  if (key.startsWith('scene:')) return cardsOfScene(key.slice(6));
+  const rawList = cardsOfSection(key);
+  return key === 'stories'
+    ? rawList.filter((c, i, arr) => !c.storyId || arr.findIndex((x) => x.storyId === c.storyId) === i)
+    : rawList;
+}
+
+function restorePage(key: string, cardId?: string): void {
+  const list = listForKey(key);
+  if (cardId) {
+    const targetStoryId = list.find((c) => c.id === cardId)?.storyId;
+    const idx = list.findIndex((c) => c.id === cardId || (targetStoryId && c.storyId === targetStoryId));
+    if (idx >= 0) {
+      page.value = Math.floor(idx / perPage.value);
+      return;
+    }
+  }
+  page.value = clampPage(getSavedPage(key), list.length, perPage.value);
+}
+
+restorePage(activeTabKey.value, props.focusCardId);
+
+function recomputePerPage(): void {
+  const next = detectPerPage();
+  if (next === perPage.value) return;
+  const firstIdx = page.value * perPage.value;
+  perPage.value = next;
+  page.value = clampPage(Math.floor(firstIdx / next), cards.value.length, next);
+  saveGridState(props.lane, activeTabKey.value, page.value);
+}
+
+function scrollActiveTabIntoView(): void {
+  void nextTick(() => {
+    const el = tabsRef.value?.querySelector('.pa-grid__tab.is-active') as HTMLElement | null;
+    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+}
+
+onMounted(() => {
+  window.addEventListener('resize', recomputePerPage);
+  scrollActiveTabIntoView();
+});
 onUnmounted(() => window.removeEventListener('resize', recomputePerPage));
 
 const totalPages = computed(() => Math.max(1, Math.ceil(cards.value.length / perPage.value)));
@@ -43,12 +119,50 @@ const visibleCards = computed(() =>
   cards.value.slice(page.value * perPage.value, (page.value + 1) * perPage.value),
 );
 
-watch(activeSectionId, () => (page.value = 0));
+watch(
+  () => props.initialSection,
+  (sec) => {
+    if (sec && sec !== activeSectionId.value) {
+      activeSectionId.value = sec;
+      restorePage(activeTabKey.value, props.focusCardId);
+      scrollActiveTabIntoView();
+    }
+  },
+);
+
+watch(page, (p) => {
+  saveGridState(props.lane, activeTabKey.value, p);
+});
+
+function toggleViewMode(): void {
+  if (!isLook.value) return;
+  playSfx('pop');
+  state.nav.gridViewMode = viewMode.value === 'section' ? 'scene' : 'section';
+  restorePage(activeTabKey.value);
+  scrollActiveTabIntoView();
+}
+
+function pickScene(id: string): void {
+  if (id === activeSceneId.value) return;
+  activeSceneId.value = id;
+  state.nav.activeScene = id;
+  restorePage(`scene:${id}`);
+  saveGridState(props.lane, `scene:${id}`, page.value);
+  scrollActiveTabIntoView();
+  playSfx('pop');
+  const sc = HOME_SCENES.find((s) => s.id === id);
+  if (sc) {
+    const ticket = newSession();
+    void speak({ url: undefined, text: sc.zh, lang: 'zh', ticket, timeoutMs: 1600, rateKey: 'object' });
+  }
+}
 
 function pickSection(id: string): void {
   if (id === activeSectionId.value) return;
   activeSectionId.value = id;
-  page.value = 0;
+  restorePage(id);
+  saveGridState(props.lane, id, page.value);
+  scrollActiveTabIntoView();
   playSfx('pop');
   // 分区名语音报读（孩子不识字，靠听）
   const sec = getSection(id);
@@ -66,8 +180,9 @@ function pickSection(id: string): void {
 }
 
 function openCard(card: Card): void {
+  saveGridState(props.lane, activeTabKey.value, page.value);
   playSfx('pop');
-  emit('openCard', activeSectionId.value, card.id);
+  emit('openCard', viewMode.value === 'scene' ? `scene:${activeSceneId.value}` : activeSectionId.value, card.id);
 }
 
 function nextPage(d: number): void {
@@ -75,6 +190,37 @@ function nextPage(d: number): void {
   if (p < 0 || p >= totalPages.value) return;
   page.value = p;
   playSfx('soft');
+}
+
+function setPage(p: number): void {
+  page.value = clampPage(p, cards.value.length, perPage.value);
+  playSfx('soft');
+}
+
+function cellTitle(c: Card, idxInPage: number): string {
+  if (c.type === 'story' && c.title) {
+    return c.title;
+  }
+  if (c.type === 'quiz_sound') {
+    const payload = c.quizPayload as { soundLabel?: string } | undefined;
+    return payload?.soundLabel || c.zh;
+  }
+  if (c.type === 'quiz_shadow') {
+    const globalIdx = page.value * perPage.value + idxInPage + 1;
+    const payload = c.quizPayload as { options?: Array<{ zh: string; isCorrect?: boolean }> } | undefined;
+    const correct = payload?.options?.find((o) => o.isCorrect)?.zh;
+    return correct ? `猜猜是谁 · ${globalIdx}` : c.zh;
+  }
+  return c.zh;
+}
+
+function cellSub(c: Card): string | undefined {
+  if (c.type === 'story' && c.pageCount) return `绘本 · ${c.pageCount} 页`;
+  return c.en;
+}
+
+function cellShadowUrl(c: Card): string | undefined {
+  return c.type === 'quiz_shadow' ? shadowImage(c.id) : undefined;
 }
 
 function seenOf(id: string): boolean {
@@ -96,52 +242,87 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         <PaIcon name="home" />
       </button>
       <div class="pa-grid__title">
-        {{ activeSection?.zh ?? '' }}
+        {{ viewMode === 'scene' ? activeScene.zh : activeSection?.zh ?? '' }}
       </div>
-      <div class="pa-grid__count">{{ cards.length }} 张</div>
+      <button
+        v-if="isLook"
+        type="button"
+        class="pa-grid__mode-toggle"
+        :class="{ 'is-scene': viewMode === 'scene' }"
+        @click="toggleViewMode"
+      >
+        <PaIcon name="grid" class="pa-grid__mode-icon" />
+        <span>{{ viewMode === 'scene' ? '按分类' : '按房间' }}</span>
+      </button>
+      <div class="pa-grid__count">{{ cards.length }} {{ activeSectionId === 'stories' ? '本' : '张' }}</div>
     </header>
 
-    <!-- 分区胶囊条 -->
-    <div class="pa-grid__tabs" role="tablist">
-      <button
-        v-for="s in sections"
-        :key="s.id"
-        type="button"
-        role="tab"
-        class="pa-grid__tab"
-        :class="{ 'is-active': s.id === activeSectionId }"
-        :aria-selected="s.id === activeSectionId"
-        :aria-label="s.zh"
-        :data-section="s.id"
-        @click="pickSection(s.id)"
-      >
-        <span class="pa-grid__tab-icon">
-          <img v-if="sectionIcon(s.id, s.icon)" :src="sectionIcon(s.id, s.icon)" :alt="s.zh" />
-          <span v-else>{{ s.icon }}</span>
-        </span>
-        <span class="pa-grid__tab-zh">{{ s.zh }}</span>
-      </button>
+    <!-- 分区/场景胶囊条 -->
+    <div ref="tabsRef" class="pa-grid__tabs" role="tablist">
+      <template v-if="viewMode === 'scene'">
+        <button
+          v-for="sc in HOME_SCENES"
+          :key="sc.id"
+          type="button"
+          role="tab"
+          class="pa-grid__tab"
+          :class="{ 'is-active': sc.id === activeSceneId }"
+          :aria-selected="sc.id === activeSceneId"
+          :aria-label="sc.zh"
+          :data-scene="sc.id"
+          @click="pickScene(sc.id)"
+        >
+          <span class="pa-grid__tab-icon"><span>{{ sc.icon }}</span></span>
+          <span class="pa-grid__tab-zh">{{ sc.zh }}</span>
+        </button>
+      </template>
+      <template v-else>
+        <button
+          v-for="s in sections"
+          :key="s.id"
+          type="button"
+          role="tab"
+          class="pa-grid__tab"
+          :class="{ 'is-active': s.id === activeSectionId }"
+          :aria-selected="s.id === activeSectionId"
+          :aria-label="s.zh"
+          :data-section="s.id"
+          @click="pickSection(s.id)"
+        >
+          <span class="pa-grid__tab-icon">
+            <img v-if="sectionIcon(s.id, s.icon)" :src="sectionIcon(s.id, s.icon)" :alt="s.zh" />
+            <span v-else>{{ s.icon }}</span>
+          </span>
+          <span class="pa-grid__tab-zh">{{ s.zh }}</span>
+        </button>
+      </template>
     </div>
 
     <!-- 卡片网格 -->
     <div class="pa-grid__cells" :style="{ '--cols': perPage === 9 ? 3 : 2 }">
       <button
-        v-for="c in visibleCards"
+        v-for="(c, idx) in visibleCards"
         :key="c.id"
         type="button"
         class="pa-grid__cell"
         :class="{ 'is-seen': seenOf(c.id) }"
         :data-card="c.id"
         :style="{ background: c.palette ?? 'var(--pa-card)' }"
-        :aria-label="c.zh"
+        :aria-label="cellTitle(c, idx)"
         @click="openCard(c)"
       >
         <span class="pa-grid__cell-visual">
           <span v-if="c.type === 'number'" class="pa-grid__cell-num">{{ c.count }}</span>
+          <img
+            v-else-if="cellShadowUrl(c)"
+            :src="cellShadowUrl(c)"
+            :alt="cellTitle(c, idx)"
+            class="pa-grid__cell-shadow"
+          />
           <CardImage v-else :card-id="c.id" :emoji="c.emoji" :alt="c.zh" size="small" />
         </span>
-        <span class="pa-grid__cell-zh">{{ c.zh }}</span>
-        <span v-if="c.en" class="pa-grid__cell-en">{{ c.en }}</span>
+        <span class="pa-grid__cell-zh">{{ cellTitle(c, idx) }}</span>
+        <span v-if="cellSub(c)" class="pa-grid__cell-en">{{ cellSub(c) }}</span>
         <span v-if="seenOf(c.id)" class="pa-grid__cell-seen" aria-hidden="true">✓</span>
       </button>
     </div>
@@ -163,10 +344,10 @@ function sectionIcon(id: string, fallback: string): string | undefined {
           v-for="n in totalPages"
           :key="n"
           type="button"
-          class="pa-grid__dot"
+          class="pa-grid__dot pa-hit"
           :class="{ 'is-active': page === n - 1 }"
           :aria-label="`第 ${n} 页`"
-          @click="page = n - 1"
+          @click="setPage(n - 1)"
         />
       </div>
 
@@ -202,7 +383,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pa-surface-btn);
   color: var(--pa-ink-muted);
   box-shadow: var(--pa-shadow-sm);
   padding: 11px;
@@ -222,10 +403,33 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   flex: 0 0 auto;
   font-size: 12px;
   font-weight: 800;
-  color: var(--pa-ink-faint);
-  background: #f0e8dd;
+  color: var(--pa-ink-muted);
+  background: var(--pa-surface-pill);
   padding: 5px 10px;
   border-radius: var(--pa-r-sm);
+}
+
+.pa-grid__mode-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-surface-btn);
+  color: var(--pa-ink);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--pa-shadow-sm);
+}
+.pa-grid__mode-toggle.is-scene {
+  background: var(--pa-accent-soft);
+  color: var(--pa-accent-deep);
+}
+.pa-grid__mode-icon {
+  width: 15px;
+  height: 15px;
 }
 
 /* ---------- 分区胶囊条 ---------- */
@@ -251,7 +455,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   gap: 5px;
   padding: 8px 14px;
   border-radius: var(--pa-r-pill);
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--pa-surface-tab);
   box-shadow: var(--pa-shadow-sm);
   min-height: 48px;
   scroll-snap-align: start;
@@ -337,6 +541,13 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   justify-content: center;
 }
 
+.pa-grid__cell-shadow {
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  border-radius: var(--pa-r-md);
+}
+
 /* 数数卡在网格里直接显示阿拉伯数字，比一个苹果图标好认 */
 .pa-grid__cell-num {
   font-size: clamp(42px, 13vw, 64px);
@@ -347,7 +558,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 }
 
 .pa-grid__cell-zh {
-  font-size: clamp(15px, 4.2vw, 19px);
+  font-size: clamp(16px, 4.4vw, 20px);
   font-weight: 900;
   color: var(--pa-ink);
   letter-spacing: 0.5px;
@@ -356,7 +567,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 }
 
 .pa-grid__cell-en {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--pa-blue);
   line-height: 1.2;
@@ -366,14 +577,14 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   position: absolute;
   top: 6px;
   right: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   color: var(--pa-green);
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .pa-grid__cell.is-seen {
-  opacity: 0.94;
+  opacity: 0.96;
 }
 
 /* ---------- 分页 ---------- */
@@ -390,7 +601,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pa-surface-btn);
   color: var(--pa-ink-muted);
   box-shadow: var(--pa-shadow-sm);
   padding: 11px;
@@ -402,17 +613,25 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 
 .pa-grid__dots {
   display: flex;
-  gap: 7px;
+  align-items: center;
+  gap: 10px;
 }
 
 .pa-grid__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--pa-r-pill);
   background: var(--pa-line-strong);
-  transition: background var(--pa-dur-base);
+  transition:
+    width var(--pa-dur-base) var(--pa-ease-out),
+    background var(--pa-dur-base);
 }
 .pa-grid__dot.is-active {
+  width: 24px;
   background: var(--pa-accent);
+}
+.pa-grid__dots :deep(.pa-hit::before) {
+  width: 36px;
+  height: 44px;
 }
 </style>

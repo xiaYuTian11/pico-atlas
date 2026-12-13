@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <rect x="86" cy="128" y="118" width="128" height="92" rx="22" fill="#E87D55" stroke="#2E2A26" stroke-width="5"/>
+              <path d="M84 128 H216 C210 92 190 84 150 84 C110 84 90 92 84 128Z" fill="#6BA3BE" stroke="#2E2A26" stroke-width="5"/>
+              <circle cx="150" cy="76" r="11" fill="#FFFDF8" stroke="#2E2A26" stroke-width="4"/>
+              <path d="M68 142 H86 M214 142 H232" stroke="#2E2A26" stroke-width="6" stroke-linecap="round"/>
+  <title>汤锅</title>
+</svg>

@@ -7,10 +7,11 @@
  *
  * 3 岁喜欢重复，所以答对后**不自动翻页**，而是给"再玩一次"的机会。
  */
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, QuizShadowPayload, QuizOption } from '@/content/types';
-import { playSfx } from '@/audio/engine';
-import { shadowImage } from '@/content/media';
+import { newSession, playSfx, speak } from '@/audio/engine';
+import { cardImage, shadowImage } from '@/content/media';
+import HandGuide from '@/ui/HandGuide.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
 
@@ -19,9 +20,47 @@ const payload = computed(() => props.card.quizPayload as QuizShadowPayload);
 const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const correctId = ref<string | null>(null);
+const showGuide = ref(false);
+let guideTimer: ReturnType<typeof setTimeout> | null = null;
+
 const shadowUrl = computed(() => shadowImage(props.card.id));
+const correctOption = computed(() => payload.value.options.find((o) => o.isCorrect));
+const revealedUrl = computed(() => {
+  const c = correctOption.value;
+  if (!c) return undefined;
+  const rawId = payload.value.targetImageId ?? c.id.replace(/^opt-/, '');
+  return cardImage(rawId);
+});
+
+function optionImage(opt: QuizOption): string | undefined {
+  return cardImage(opt.id.replace(/^opt-/, ''));
+}
+
+function armGuide(): void {
+  if (guideTimer) clearTimeout(guideTimer);
+  showGuide.value = false;
+  guideTimer = setTimeout(() => {
+    if (!solved.value) showGuide.value = true;
+  }, 3400);
+}
+
+onMounted(armGuide);
+onUnmounted(() => {
+  if (guideTimer) clearTimeout(guideTimer);
+});
+
+watch(
+  () => props.card.id,
+  () => {
+    solved.value = false;
+    correctId.value = null;
+    wrongId.value = null;
+    armGuide();
+  },
+);
 
 function choose(opt: QuizOption): void {
+  showGuide.value = false;
   if (solved.value) return;
 
   if (opt.isCorrect) {
@@ -29,10 +68,20 @@ function choose(opt: QuizOption): void {
     correctId.value = opt.id;
     playSfx(opt.sound ?? 'chime');
     setTimeout(() => playSfx('sparkle'), 180);
+    const t = newSession();
+    void speak({ url: undefined, text: `对啦，是${opt.zh}！`, lang: 'zh', ticket: t, rateKey: 'number' });
   } else {
     wrongId.value = opt.id;
-    playSfx(opt.sound ?? 'pop');
+    playSfx('soft');
     setTimeout(() => (wrongId.value = null), 340);
+    const t = newSession();
+    void speak({
+      url: undefined,
+      text: `这个是${opt.zh}，再仔细看看影子轮廓哦`,
+      lang: 'zh',
+      ticket: t,
+      rateKey: 'number',
+    });
   }
 }
 
@@ -41,6 +90,7 @@ function replay(): void {
   correctId.value = null;
   wrongId.value = null;
   playSfx('soft');
+  armGuide();
 }
 </script>
 
@@ -48,7 +98,13 @@ function replay(): void {
   <div class="pa-quiz-shadow">
     <div class="pa-quiz-shadow__visual">
       <div class="pa-quiz-shadow__target" :class="{ 'is-solved': solved }">
-        <img v-if="shadowUrl" :src="shadowUrl" :alt="`${card.zh}的剪影`" class="pa-quiz-shadow__img" />
+        <img
+          v-if="solved && revealedUrl"
+          :src="revealedUrl"
+          :alt="`${correctOption?.zh ?? card.zh}`"
+          class="pa-quiz-shadow__img is-reveal"
+        />
+        <img v-else-if="shadowUrl" :src="shadowUrl" :alt="`${card.zh}的剪影`" class="pa-quiz-shadow__img" />
         <span v-else class="pa-quiz-shadow__glyph">{{ payload.targetEmoji }}</span>
       </div>
 
@@ -65,13 +121,23 @@ function replay(): void {
           :aria-label="opt.zh"
           @click.stop="choose(opt)"
         >
-          {{ opt.emoji }}
+          <img v-if="optionImage(opt)" :src="optionImage(opt)" :alt="opt.zh" class="pa-quiz-shadow__opt-img" />
+          <span v-else>{{ opt.emoji }}</span>
         </button>
       </div>
+
+      <HandGuide :visible="showGuide" mode="tap" label="点出影子是谁" />
     </div>
 
     <div class="pa-quiz-shadow__content">
-      <div class="pa-quiz-shadow__prompt">{{ card.zh }}</div>
+      <button
+        type="button"
+        class="pa-quiz-shadow__prompt pa-hit"
+        :class="{ 'is-speaking': highlight === 'zh' }"
+        data-part="zh"
+      >
+        {{ solved && correctOption ? `是${correctOption.zh}呀！` : card.zh }}
+      </button>
       <button v-if="solved" type="button" class="pa-quiz-shadow__replay pa-hit" @click.stop="replay">
         再玩一次
       </button>
@@ -97,6 +163,7 @@ function replay(): void {
   justify-content: center;
   gap: clamp(12px, 3vh, 24px);
   padding: 10px var(--pa-gutter);
+  position: relative;
 }
 
 /* ---------- 剪影框 ---------- */
@@ -130,6 +197,31 @@ function replay(): void {
   filter: none;
 }
 
+.pa-quiz-shadow__img.is-reveal {
+  animation: paWinReveal 0.45s var(--pa-ease-spring);
+}
+@keyframes paWinReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pa-quiz-shadow__opt-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  border-radius: var(--pa-r-sm);
+}
+
+.pa-quiz-shadow__prompt.is-speaking {
+  color: var(--pa-accent-deep);
+}
+
 /* 无剪影图时：用 emoji 压黑模拟 */
 .pa-quiz-shadow__glyph {
   font-size: clamp(56px, 17vw, 96px);
@@ -158,7 +250,7 @@ function replay(): void {
   width: clamp(64px, 20vw, 96px);
   height: clamp(64px, 20vw, 96px);
   border-radius: var(--pa-r-md);
-  background: #fff;
+  background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-md);
   font-size: clamp(30px, 9vw, 48px);
   line-height: 1;

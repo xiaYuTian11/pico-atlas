@@ -12,20 +12,26 @@ export const SECTIONS: SectionDef[] = [
   { id: 'vegetables', lane: 'look', zh: '蔬菜', icon: '🥕', order: 2, tint: 'var(--pa-pal-mint)' },
   { id: 'animals', lane: 'look', zh: '动物', icon: '🐱', order: 3, tint: 'var(--pa-pal-sand)' },
   { id: 'food', lane: 'look', zh: '好吃的', icon: '🍰', order: 4, tint: 'var(--pa-pal-cream)' },
-  { id: 'vehicle', lane: 'look', zh: '交通', icon: '🚗', order: 5, tint: 'var(--pa-pal-sky)' },
-  { id: 'daily', lane: 'look', zh: '家里', icon: '🪑', order: 6, tint: 'var(--pa-pal-stone)' },
-  { id: 'appliance', lane: 'look', zh: '电器', icon: '🔌', order: 7, tint: 'var(--pa-pal-sky)' },
-  { id: 'toys', lane: 'look', zh: '玩具', icon: '🧸', order: 8, tint: 'var(--pa-pal-rose)' },
-  { id: 'body', lane: 'look', zh: '身体', icon: '👀', order: 9, tint: 'var(--pa-pal-rose)' },
-  { id: 'nature', lane: 'look', zh: '大自然', icon: '🌳', order: 10, tint: 'var(--pa-pal-mint)' },
-  { id: 'clothing', lane: 'look', zh: '衣服', icon: '👕', order: 11, tint: 'var(--pa-pal-lilac)' },
-  { id: 'roles', lane: 'look', zh: '人们', icon: '👩‍⚕️', order: 12, tint: 'var(--pa-pal-cream)' },
-  { id: 'plants', lane: 'look', zh: '花草', icon: '🌻', order: 13, tint: 'var(--pa-pal-mint)' },
-  { id: 'places', lane: 'look', zh: '地方', icon: '🏠', order: 14, tint: 'var(--pa-pal-stone)' },
+  { id: 'kitchen', lane: 'look', zh: '厨房餐具', icon: '🍳', order: 5, tint: 'var(--pa-pal-warm)' },
+  { id: 'daily', lane: 'look', zh: '家里日常', icon: '🪑', order: 6, tint: 'var(--pa-pal-stone)' },
+  { id: 'furniture', lane: 'look', zh: '家具家纺', icon: '🛋️', order: 7, tint: 'var(--pa-pal-sand)' },
+  { id: 'bath', lane: 'look', zh: '洗漱卫浴', icon: '🚿', order: 8, tint: 'var(--pa-pal-sky)' },
+  { id: 'appliance', lane: 'look', zh: '家用电器', icon: '📺', order: 9, tint: 'var(--pa-pal-sky)' },
+  { id: 'tech_study', lane: 'look', zh: '数码办公', icon: '💻', order: 10, tint: 'var(--pa-pal-lilac)' },
+  { id: 'vehicle', lane: 'look', zh: '交通出行', icon: '🚗', order: 11, tint: 'var(--pa-pal-sky)' },
+  { id: 'clothing', lane: 'look', zh: '穿戴鞋帽', icon: '👕', order: 12, tint: 'var(--pa-pal-lilac)' },
+  { id: 'toys', lane: 'look', zh: '玩具', icon: '🧸', order: 13, tint: 'var(--pa-pal-rose)' },
+  { id: 'body', lane: 'look', zh: '身体', icon: '👀', order: 14, tint: 'var(--pa-pal-rose)' },
+  { id: 'emotion', lane: 'look', zh: '情绪礼貌', icon: '😊', order: 15, tint: 'var(--pa-pal-cream)' },
+  { id: 'nature', lane: 'look', zh: '大自然', icon: '🌳', order: 16, tint: 'var(--pa-pal-mint)' },
+  { id: 'roles', lane: 'look', zh: '职业工作', icon: '👩‍⚕️', order: 17, tint: 'var(--pa-pal-cream)' },
+  { id: 'plants', lane: 'look', zh: '花草', icon: '🌻', order: 18, tint: 'var(--pa-pal-mint)' },
+  { id: 'places', lane: 'look', zh: '地方', icon: '🏠', order: 19, tint: 'var(--pa-pal-stone)' },
 
   // ---------- 读一读 ----------
   { id: 'poems', lane: 'read', zh: '古诗', icon: '📜', order: 1, tint: 'var(--pa-pal-sky)' },
-  { id: 'stories', lane: 'read', zh: '故事', icon: '📖', order: 2, tint: 'var(--pa-pal-rose)' },
+  { id: 'rhymes', lane: 'read', zh: '童谣', icon: '🎵', order: 2, tint: 'var(--pa-pal-warm)' },
+  { id: 'stories', lane: 'read', zh: '故事', icon: '📖', order: 3, tint: 'var(--pa-pal-rose)' },
 
   // ---------- 玩一玩 ----------
   { id: 'numbers', lane: 'play', zh: '数数', icon: '🔢', order: 1, tint: 'var(--pa-pal-cream)' },
@@ -54,14 +60,14 @@ export const LANES = [
     id: 'look' as const,
     zh: '认东西',
     icon: '🍎',
-    desc: '水果 · 蔬菜 · 动物 · 交通',
+    desc: '水果 · 厨房 · 家里 · 数码 · 出行',
     tint: 'var(--pa-pal-warm)',
   },
   {
     id: 'read' as const,
     zh: '读一读',
     icon: '📖',
-    desc: '古诗诵读 · 温暖故事',
+    desc: '古诗 · 童谣 · 好习惯绘本',
     tint: 'var(--pa-pal-sky)',
   },
   {
@@ -71,4 +77,14 @@ export const LANES = [
     desc: '数数 · 图形 · 颜色 · 益智',
     tint: 'var(--pa-pal-mint)',
   },
+] as const;
+
+/** 「按家里场景」聚合维度 */
+export const HOME_SCENES = [
+  { id: 'kitchen', zh: '厨房餐厅', icon: '🍳' },
+  { id: 'living', zh: '温馨客厅', icon: '🛋️' },
+  { id: 'bedroom', zh: '温暖卧室', icon: '🛏️' },
+  { id: 'bath', zh: '洗漱浴室', icon: '🚿' },
+  { id: 'study', zh: '书房办公', icon: '💻' },
+  { id: 'outdoor', zh: '出门马路', icon: '🚗' },
 ] as const;

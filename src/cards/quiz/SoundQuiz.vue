@@ -3,9 +3,11 @@
  * 听声辨物 —— 中央大喇叭（带声波扩散），下方三选一。
  * 喇叭可反复点，每次都重播声音。
  */
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, QuizSoundPayload, QuizOption } from '@/content/types';
-import { playSfx } from '@/audio/engine';
+import { newSession, playSfx, speak } from '@/audio/engine';
+import { cardImage } from '@/content/media';
+import { state } from '@/state/store';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
 
@@ -14,13 +16,40 @@ const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const correctId = ref<string | null>(null);
 const pulsing = ref(false);
+let autoCueTimer: ReturnType<typeof setTimeout> | null = null;
+
+function optionImage(opt: QuizOption): string | undefined {
+  return cardImage(opt.id.replace(/^opt-/, ''));
+}
 
 function playCue(): void {
   pulsing.value = true;
   setTimeout(() => (pulsing.value = false), 900);
-  // 优先真实录音，缺则合成
   playSfx(payload.value.soundCue);
 }
+
+function scheduleAutoCue(): void {
+  if (autoCueTimer) clearTimeout(autoCueTimer);
+  if (state.prefs.playMode === 'quiet_mute') return;
+  autoCueTimer = setTimeout(() => {
+    playCue();
+  }, 1650);
+}
+
+onMounted(scheduleAutoCue);
+onUnmounted(() => {
+  if (autoCueTimer) clearTimeout(autoCueTimer);
+});
+
+watch(
+  () => props.card.id,
+  () => {
+    solved.value = false;
+    correctId.value = null;
+    wrongId.value = null;
+    scheduleAutoCue();
+  },
+);
 
 function choose(opt: QuizOption): void {
   if (solved.value) return;
@@ -29,10 +58,26 @@ function choose(opt: QuizOption): void {
     correctId.value = opt.id;
     playSfx('chime');
     setTimeout(() => playSfx('sparkle'), 180);
+    const t = newSession();
+    void speak({
+      url: undefined,
+      text: `对啦，这就是${opt.zh}的声音！`,
+      lang: 'zh',
+      ticket: t,
+      rateKey: 'number',
+    });
   } else {
     wrongId.value = opt.id;
-    playSfx('pop');
+    playSfx('soft');
     setTimeout(() => (wrongId.value = null), 340);
+    const t = newSession();
+    void speak({
+      url: undefined,
+      text: `不是${opt.zh}哦，再点一次喇叭听一听`,
+      lang: 'zh',
+      ticket: t,
+      rateKey: 'number',
+    });
   }
 }
 
@@ -41,6 +86,7 @@ function replay(): void {
   correctId.value = null;
   wrongId.value = null;
   playSfx('soft');
+  setTimeout(playCue, 240);
 }
 </script>
 
@@ -61,7 +107,7 @@ function replay(): void {
       <div v-if="payload.soundLabel" class="pa-quiz-sound__label">
         {{ payload.soundLabel }}
       </div>
-      <div class="pa-quiz-sound__hint">点上面的大啰叭，再听一次</div>
+      <div class="pa-quiz-sound__hint">点上面的大喇叭，再听一次</div>
 
       <div class="pa-quiz-sound__options">
         <button
@@ -73,13 +119,21 @@ function replay(): void {
           :aria-label="opt.zh"
           @click.stop="choose(opt)"
         >
-          {{ opt.emoji }}
+          <img v-if="optionImage(opt)" :src="optionImage(opt)" :alt="opt.zh" class="pa-quiz-sound__opt-img" />
+          <span v-else>{{ opt.emoji }}</span>
         </button>
       </div>
     </div>
 
     <div class="pa-quiz-sound__content">
-      <div class="pa-quiz-sound__prompt">{{ card.zh }}</div>
+      <button
+        type="button"
+        class="pa-quiz-sound__prompt pa-hit"
+        :class="{ 'is-speaking': highlight === 'zh' }"
+        data-part="zh"
+      >
+        {{ card.zh }}
+      </button>
       <button v-if="solved" type="button" class="pa-quiz-sound__replay pa-hit" @click.stop="replay">
         再玩一次
       </button>
@@ -161,8 +215,9 @@ function replay(): void {
 }
 
 .pa-quiz-sound__hint {
-  font-size: 13px;
-  color: var(--pa-ink-faint);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pa-ink-muted);
 }
 
 /* ---------- 三选一 ---------- */
@@ -177,7 +232,7 @@ function replay(): void {
   width: clamp(64px, 20vw, 96px);
   height: clamp(64px, 20vw, 96px);
   border-radius: var(--pa-r-md);
-  background: #fff;
+  background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-md);
   font-size: clamp(30px, 9vw, 48px);
   line-height: 1;
@@ -187,6 +242,17 @@ function replay(): void {
   transition:
     transform var(--pa-dur-fast) var(--pa-ease-spring),
     background var(--pa-dur-base);
+}
+
+.pa-quiz-sound__opt-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  border-radius: var(--pa-r-sm);
+}
+
+.pa-quiz-sound__prompt.is-speaking {
+  color: var(--pa-accent-deep);
 }
 
 .pa-quiz-sound__opt.is-wrong {

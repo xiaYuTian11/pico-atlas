@@ -1,0 +1,662 @@
+{
+  "yonge": {
+    "titleEndMs": 2489,
+    "lines": [
+      {
+        "startMs": 3201,
+        "endMs": 5402
+      },
+      {
+        "startMs": 5412,
+        "endMs": 7414
+      },
+      {
+        "startMs": 7424,
+        "endMs": 9045
+      },
+      {
+        "startMs": 9055,
+        "endMs": 10396
+      }
+    ],
+    "durationMs": 10396
+  },
+  "chunxiao": {
+    "titleEndMs": 2596,
+    "lines": [
+      {
+        "startMs": 3308,
+        "endMs": 4929
+      },
+      {
+        "startMs": 4939,
+        "endMs": 6972
+      },
+      {
+        "startMs": 6982,
+        "endMs": 8603
+      },
+      {
+        "startMs": 8613,
+        "endMs": 9909
+      }
+    ],
+    "durationMs": 9909
+  },
+  "minnong": {
+    "titleEndMs": 2215,
+    "lines": [
+      {
+        "startMs": 2896,
+        "endMs": 4548
+      },
+      {
+        "startMs": 4558,
+        "endMs": 6636
+      },
+      {
+        "startMs": 6646,
+        "endMs": 8405
+      },
+      {
+        "startMs": 8415,
+        "endMs": 9832
+      }
+    ],
+    "durationMs": 9832
+  },
+  "jingyesi": {
+    "titleEndMs": 2520,
+    "lines": [
+      {
+        "startMs": 3216,
+        "endMs": 4914
+      },
+      {
+        "startMs": 4924,
+        "endMs": 6941
+      },
+      {
+        "startMs": 6951,
+        "endMs": 8588
+      },
+      {
+        "startMs": 8598,
+        "endMs": 9878
+      }
+    ],
+    "durationMs": 9878
+  },
+  "dengguanquelou": {
+    "titleEndMs": 2992,
+    "lines": [
+      {
+        "startMs": 3704,
+        "endMs": 5264
+      },
+      {
+        "startMs": 5274,
+        "endMs": 7368
+      },
+      {
+        "startMs": 7378,
+        "endMs": 8923
+      },
+      {
+        "startMs": 8933,
+        "endMs": 10244
+      }
+    ],
+    "durationMs": 10244
+  },
+  "chishang": {
+    "titleEndMs": 2519,
+    "lines": [
+      {
+        "startMs": 3232,
+        "endMs": 4853
+      },
+      {
+        "startMs": 4863,
+        "endMs": 6926
+      },
+      {
+        "startMs": 6936,
+        "endMs": 8557
+      },
+      {
+        "startMs": 8567,
+        "endMs": 9848
+      }
+    ],
+    "durationMs": 9848
+  },
+  "xunyizhebuyu": {
+    "titleEndMs": 3007,
+    "lines": [
+      {
+        "startMs": 3704,
+        "endMs": 5371
+      },
+      {
+        "startMs": 5381,
+        "endMs": 7368
+      },
+      {
+        "startMs": 7378,
+        "endMs": 8969
+      },
+      {
+        "startMs": 8979,
+        "endMs": 10320
+      }
+    ],
+    "durationMs": 10320
+  },
+  "hua-tang-wangwei": {
+    "titleEndMs": 2077,
+    "lines": [
+      {
+        "startMs": 2774,
+        "endMs": 4441
+      },
+      {
+        "startMs": 4451,
+        "endMs": 6469
+      },
+      {
+        "startMs": 6479,
+        "endMs": 8100
+      },
+      {
+        "startMs": 8110,
+        "endMs": 9238
+      }
+    ],
+    "durationMs": 9238
+  },
+  "jiangxue": {
+    "titleEndMs": 2580,
+    "lines": [
+      {
+        "startMs": 3293,
+        "endMs": 5112
+      },
+      {
+        "startMs": 5122,
+        "endMs": 7078
+      },
+      {
+        "startMs": 7088,
+        "endMs": 8618
+      },
+      {
+        "startMs": 8628,
+        "endMs": 10015
+      }
+    ],
+    "durationMs": 10015
+  },
+  "fengxue": {
+    "titleEndMs": 3952,
+    "lines": [
+      {
+        "startMs": 4665,
+        "endMs": 6316
+      },
+      {
+        "startMs": 6326,
+        "endMs": 8466
+      },
+      {
+        "startMs": 8476,
+        "endMs": 10097
+      },
+      {
+        "startMs": 10107,
+        "endMs": 11509
+      }
+    ],
+    "durationMs": 11509
+  },
+  "shancun": {
+    "titleEndMs": 2870,
+    "lines": [
+      {
+        "startMs": 3567,
+        "endMs": 5081
+      },
+      {
+        "startMs": 5091,
+        "endMs": 7048
+      },
+      {
+        "startMs": 7058,
+        "endMs": 8679
+      },
+      {
+        "startMs": 8689,
+        "endMs": 9939
+      }
+    ],
+    "durationMs": 9939
+  },
+  "feng": {
+    "titleEndMs": 2108,
+    "lines": [
+      {
+        "startMs": 2805,
+        "endMs": 4441
+      },
+      {
+        "startMs": 4451,
+        "endMs": 6377
+      },
+      {
+        "startMs": 6387,
+        "endMs": 8054
+      },
+      {
+        "startMs": 8064,
+        "endMs": 9527
+      }
+    ],
+    "durationMs": 9527
+  },
+  "jueju-huangli": {
+    "titleEndMs": 2321,
+    "lines": [
+      {
+        "startMs": 3018,
+        "endMs": 5020
+      },
+      {
+        "startMs": 5030,
+        "endMs": 7475
+      },
+      {
+        "startMs": 7485,
+        "endMs": 9792
+      },
+      {
+        "startMs": 9802,
+        "endMs": 11555
+      }
+    ],
+    "durationMs": 11555
+  },
+  "yongliu": {
+    "titleEndMs": 2550,
+    "lines": [
+      {
+        "startMs": 3262,
+        "endMs": 5295
+      },
+      {
+        "startMs": 5305,
+        "endMs": 7902
+      },
+      {
+        "startMs": 7912,
+        "endMs": 10051
+      },
+      {
+        "startMs": 10061,
+        "endMs": 11921
+      }
+    ],
+    "durationMs": 11921
+  },
+  "suojian": {
+    "titleEndMs": 2413,
+    "lines": [
+      {
+        "startMs": 3110,
+        "endMs": 4700
+      },
+      {
+        "startMs": 4710,
+        "endMs": 6713
+      },
+      {
+        "startMs": 6723,
+        "endMs": 8237
+      },
+      {
+        "startMs": 8247,
+        "endMs": 9482
+      }
+    ],
+    "durationMs": 9482
+  },
+  "xiaochi": {
+    "titleEndMs": 2565,
+    "lines": [
+      {
+        "startMs": 3262,
+        "endMs": 5478
+      },
+      {
+        "startMs": 5488,
+        "endMs": 8039
+      },
+      {
+        "startMs": 8049,
+        "endMs": 10219
+      },
+      {
+        "startMs": 10229,
+        "endMs": 12043
+      }
+    ],
+    "durationMs": 12043
+  },
+  "niaminiao": {
+    "titleEndMs": 2535,
+    "lines": [
+      {
+        "startMs": 3232,
+        "endMs": 4914
+      },
+      {
+        "startMs": 4924,
+        "endMs": 7002
+      },
+      {
+        "startMs": 7012,
+        "endMs": 8618
+      },
+      {
+        "startMs": 8628,
+        "endMs": 10000
+      }
+    ],
+    "durationMs": 10000
+  },
+  "jiangshangyuzhe": {
+    "titleEndMs": 2977,
+    "lines": [
+      {
+        "startMs": 3674,
+        "endMs": 5280
+      },
+      {
+        "startMs": 5290,
+        "endMs": 7185
+      },
+      {
+        "startMs": 7195,
+        "endMs": 8755
+      },
+      {
+        "startMs": 8765,
+        "endMs": 10061
+      }
+    ],
+    "durationMs": 10061
+  },
+  "minnong-2": {
+    "titleEndMs": 3053,
+    "lines": [
+      {
+        "startMs": 3750,
+        "endMs": 5341
+      },
+      {
+        "startMs": 5351,
+        "endMs": 7383
+      },
+      {
+        "startMs": 7393,
+        "endMs": 9136
+      },
+      {
+        "startMs": 9146,
+        "endMs": 10457
+      }
+    ],
+    "durationMs": 10457
+  },
+  "youziyin": {
+    "titleEndMs": 2504,
+    "lines": [
+      {
+        "startMs": 3201,
+        "endMs": 4822
+      },
+      {
+        "startMs": 4832,
+        "endMs": 6865
+      },
+      {
+        "startMs": 6875,
+        "endMs": 8450
+      },
+      {
+        "startMs": 8460,
+        "endMs": 9771
+      }
+    ],
+    "durationMs": 9771
+  },
+  "rhyme-rabbit": {
+    "titleEndMs": 1452,
+    "lines": [
+      {
+        "startMs": 2165,
+        "endMs": 3710
+      },
+      {
+        "startMs": 3720,
+        "endMs": 5203
+      },
+      {
+        "startMs": 5213,
+        "endMs": 6865
+      },
+      {
+        "startMs": 6875,
+        "endMs": 7927
+      }
+    ],
+    "durationMs": 7927
+  },
+  "rhyme-five": {
+    "titleEndMs": 1483,
+    "lines": [
+      {
+        "startMs": 2180,
+        "endMs": 3725
+      },
+      {
+        "startMs": 3735,
+        "endMs": 5417
+      },
+      {
+        "startMs": 5427,
+        "endMs": 6865
+      },
+      {
+        "startMs": 6875,
+        "endMs": 8216
+      }
+    ],
+    "durationMs": 8216
+  },
+  "rhyme-wash": {
+    "titleEndMs": 1132,
+    "lines": [
+      {
+        "startMs": 1814,
+        "endMs": 4121
+      },
+      {
+        "startMs": 4131,
+        "endMs": 6270
+      },
+      {
+        "startMs": 6280,
+        "endMs": 8344
+      },
+      {
+        "startMs": 8354,
+        "endMs": 10122
+      }
+    ],
+    "durationMs": 10122
+  },
+  "rhyme-ducks": {
+    "titleEndMs": 1117,
+    "lines": [
+      {
+        "startMs": 1814,
+        "endMs": 3359
+      },
+      {
+        "startMs": 3369,
+        "endMs": 4761
+      },
+      {
+        "startMs": 4771,
+        "endMs": 6560
+      },
+      {
+        "startMs": 6570,
+        "endMs": 7790
+      }
+    ],
+    "durationMs": 7790
+  },
+  "rhyme-star": {
+    "titleEndMs": 1102,
+    "lines": [
+      {
+        "startMs": 1799,
+        "endMs": 3816
+      },
+      {
+        "startMs": 3826,
+        "endMs": 5905
+      },
+      {
+        "startMs": 5915,
+        "endMs": 7886
+      },
+      {
+        "startMs": 7896,
+        "endMs": 9543
+      }
+    ],
+    "durationMs": 9543
+  },
+  "rhyme-sit": {
+    "titleEndMs": 1773,
+    "lines": [
+      {
+        "startMs": 2470,
+        "endMs": 4700
+      },
+      {
+        "startMs": 4710,
+        "endMs": 6591
+      },
+      {
+        "startMs": 6601,
+        "endMs": 8344
+      },
+      {
+        "startMs": 8354,
+        "endMs": 9924
+      }
+    ],
+    "durationMs": 9924
+  },
+  "rhyme-tiger": {
+    "titleEndMs": 1330,
+    "lines": [
+      {
+        "startMs": 2012,
+        "endMs": 3801
+      },
+      {
+        "startMs": 3811,
+        "endMs": 5828
+      },
+      {
+        "startMs": 5838,
+        "endMs": 7353
+      },
+      {
+        "startMs": 7363,
+        "endMs": 8567
+      }
+    ],
+    "durationMs": 8567
+  },
+  "rhyme-turnip": {
+    "titleEndMs": 1026,
+    "lines": [
+      {
+        "startMs": 1723,
+        "endMs": 3969
+      },
+      {
+        "startMs": 3979,
+        "endMs": 5646
+      },
+      {
+        "startMs": 5656,
+        "endMs": 7322
+      },
+      {
+        "startMs": 7332,
+        "endMs": 8521
+      }
+    ],
+    "durationMs": 8521
+  },
+  "rhyme-friend": {
+    "titleEndMs": 1010,
+    "lines": [
+      {
+        "startMs": 1707,
+        "endMs": 3542
+      },
+      {
+        "startMs": 3552,
+        "endMs": 5295
+      },
+      {
+        "startMs": 5305,
+        "endMs": 7078
+      },
+      {
+        "startMs": 7088,
+        "endMs": 8460
+      }
+    ],
+    "durationMs": 8460
+  },
+  "rhyme-eyes": {
+    "titleEndMs": 1437,
+    "lines": [
+      {
+        "startMs": 2134,
+        "endMs": 4091
+      },
+      {
+        "startMs": 4101,
+        "endMs": 6316
+      },
+      {
+        "startMs": 6326,
+        "endMs": 8481
+      },
+      {
+        "startMs": 8491,
+        "endMs": 10137
+      }
+    ],
+    "durationMs": 10137
+  }
+}

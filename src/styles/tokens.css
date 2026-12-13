@@ -11,6 +11,19 @@
   --pa-card: #ffffff;
   --pa-line: #efe6dc;
   --pa-line-strong: #e2d5c7;
+  --pa-surface-btn: #ffffff;
+  --pa-surface-pill: #f0e8dd;
+  --pa-surface-muted: #f4ece4;
+  --pa-surface-glass: rgba(255, 255, 255, 0.92);
+  --pa-surface-tab: rgba(255, 255, 255, 0.85);
+  --pa-surface-fav: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+  --pa-surface-recent: linear-gradient(135deg, #f3f7ff 0%, #ffffff 100%);
+  --pa-border-fav: #ffa39e;
+  --pa-border-recent: #9fc0f0;
+  --pa-surface-danger: #fff1f0;
+  --pa-surface-empty-dot: rgba(46, 42, 38, 0.08);
+  --pa-shadow-ring-frame: rgba(255, 255, 255, 0.9);
+  --pa-paper: #fffdf8;
 
   /* ---------- 颜色：文字 ---------- */
   --pa-ink: #2e2a26;
@@ -85,8 +98,20 @@
   --pa-pal-sand: #fff7e6;
   --pa-pal-stone: #f3f1ee;
 
-  /* ---------- 插画纸底（水彩方案统一色值）---------- */
-  --pa-paper: #fffdf8;
+  /* ---------- 护眼柔暖调色板（默认柔和纸感） ---------- */
+  --pa-eyecare-veil: rgba(255, 232, 188, 0.14);
+}
+
+:root[data-eyecare='off'] {
+  --pa-eyecare-veil: transparent;
+}
+
+:root[data-eyecare='warm'] {
+  --pa-eyecare-veil: rgba(255, 224, 172, 0.16);
+}
+
+:root[data-eyecare='night'] {
+  --pa-eyecare-veil: rgba(255, 196, 118, 0.28);
 }
 
 /* ---------- 暗色（晚安仪式 / 系统深色）---------- */
@@ -97,13 +122,37 @@
     --pa-card: #23201b;
     --pa-line: #322d26;
     --pa-line-strong: #443d34;
+    --pa-surface-btn: #2c2721;
+    --pa-surface-pill: #2c2721;
+    --pa-surface-muted: #29241e;
+    --pa-surface-glass: rgba(35, 32, 27, 0.92);
+    --pa-surface-tab: rgba(42, 37, 31, 0.9);
+    --pa-surface-fav: linear-gradient(135deg, #352122 0%, #261e1d 100%);
+    --pa-surface-recent: linear-gradient(135deg, #1d2735 0%, #1d2129 100%);
+    --pa-border-fav: #854443;
+    --pa-border-recent: #415c82;
+    --pa-surface-danger: #3a2020;
+    --pa-surface-empty-dot: rgba(242, 236, 229, 0.14);
+    --pa-shadow-ring-frame: rgba(255, 255, 255, 0.08);
     --pa-ink: #f2ece5;
-    --pa-ink-muted: #b3a99d;
-    --pa-ink-faint: #8a8177;
+    --pa-ink-muted: #c2b8ac;
+    --pa-ink-faint: #9c9287;
+    --pa-blue: #6aa7f5;
+    --pa-green: #58ba7a;
+    --pa-red: #f26864;
     --pa-accent-soft: #3a2a1e;
+    --pa-accent-deep: #ffab6e;
     --pa-blue-soft: #1c2836;
-    --pa-green-soft: #1a2620;
+    --pa-green-soft: #1a2b22;
     --pa-paper: #f7f3ea;
+    --pa-pal-warm: #2e241d;
+    --pa-pal-cream: #2d291c;
+    --pa-pal-sky: #1c2630;
+    --pa-pal-mint: #1b2922;
+    --pa-pal-lilac: #282130;
+    --pa-pal-rose: #302026;
+    --pa-pal-sand: #2d261c;
+    --pa-pal-stone: #252320;
     --pa-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
     --pa-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
     --pa-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.6);

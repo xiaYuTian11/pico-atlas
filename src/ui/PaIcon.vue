@@ -16,9 +16,20 @@ defineProps<{
     | 'tap'
     | 'mute'
     | 'home'
+    | 'back'
     | 'lock'
     | 'close'
-    | 'bulb';
+    | 'bulb'
+    | 'eye'
+    | 'moon'
+    | 'sparkle'
+    | 'undo'
+    | 'mic'
+    | 'check'
+    | 'grid'
+    | 'book'
+    | 'hand'
+    | 'speaker';
 }>();
 </script>
 
@@ -112,6 +123,77 @@ defineProps<{
       <path d="M9 17.5h6" />
       <path d="M10 20h4" />
       <path d="M12 3.5a5.5 5.5 0 0 0-3 10.1V15h6v-1.4A5.5 5.5 0 0 0 12 3.5Z" />
+    </g>
+
+    <!-- 返回箭头 -->
+    <g v-else-if="name === 'back'" stroke-width="2.4">
+      <path d="M15 5L8 12L15 19" />
+      <path d="M8.5 12H19" />
+    </g>
+
+    <!-- 护眼小眼睛 -->
+    <g v-else-if="name === 'eye'" stroke-width="2">
+      <path d="M2.5 12S6 6.5 12 6.5S21.5 12 21.5 12S18 17.5 12 17.5S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </g>
+
+    <!-- 月亮（听书 / 夜间） -->
+    <path
+      v-else-if="name === 'moon'"
+      stroke-width="2"
+      d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"
+    />
+
+    <!-- 小星星 / 探索 -->
+    <path
+      v-else-if="name === 'sparkle'"
+      stroke-width="2"
+      d="M12 3.2L14.4 8.6L20 9.4L15.8 13.3L16.9 19L12 16.2L7.1 19L8.2 13.3L4 9.4L9.6 8.6Z"
+    />
+
+    <!-- 撤销 -->
+    <g v-else-if="name === 'undo'" stroke-width="2.2">
+      <polyline points="8,7 4,11 8,15" />
+      <path d="M4.5 11H14a5 5 0 0 1 0 10H11" />
+    </g>
+
+    <!-- 麦克风 / 跟读 -->
+    <g v-else-if="name === 'mic'" stroke-width="2">
+      <rect x="9" y="3.5" width="6" height="10" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+      <path d="M12 18v3" />
+      <path d="M9 21h6" />
+    </g>
+
+    <!-- 对勾确认 -->
+    <polyline v-else-if="name === 'check'" points="5.5,12.5 10,17 18.5,7.5" stroke-width="2.6" />
+
+    <!-- 网格 / 场景切换 -->
+    <g v-else-if="name === 'grid'" stroke-width="2">
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+    </g>
+
+    <!-- 绘本 -->
+    <g v-else-if="name === 'book'" stroke-width="2">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16.5h5.5A2.5 2.5 0 0 1 20 21V5.5Z" />
+    </g>
+
+    <!-- 示范小手 -->
+    <g v-else-if="name === 'hand'" stroke-width="2">
+      <path d="M10 12V5.5a1.5 1.5 0 0 1 3 0V12" />
+      <path d="M13 10.8a1.5 1.5 0 0 1 3 0V13a4.5 4.5 0 0 1-4.5 4.5h-1a4.2 4.2 0 0 1-3.6-2l-1.9-3a1.4 1.4 0 0 1 2.3-1.5l1.7 1.8" />
+    </g>
+
+    <!-- 小喇叭 -->
+    <g v-else-if="name === 'speaker'" stroke-width="2">
+      <path d="M4 9.5v5l4.5-1V10.5Z" fill="currentColor" stroke="none" />
+      <path d="M10 9.5L14.5 6v12L10 14.5Z" fill="currentColor" stroke="none" />
+      <path d="M17.2 8.8c1.4 1.4 1.4 5 0 6.4" />
+      <path d="M19.6 6.6c2.4 2.6 2.4 8.2 0 10.8" />
     </g>
   </svg>
 </template>

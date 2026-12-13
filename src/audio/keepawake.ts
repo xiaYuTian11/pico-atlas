@@ -8,7 +8,7 @@
  *     恢复可见时统一 release，保证幂等（服务停两次无害）
  *   - 浏览器环境：无插件，全部静默 no-op
  */
-import { registerPlugin } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 interface KeepAwakePlugin {
   start(options: { title?: string }): Promise<void>;
@@ -32,10 +32,11 @@ export function isListenEngaged(): boolean {
 export async function engageListen(title = '小图鉴 · 息屏听书中'): Promise<void> {
   if (engaged) return;
   engaged = true;
+  if (!Capacitor.isNativePlatform()) return;
   try {
     await KeepAwakeAudio.start({ title });
   } catch {
-    // 无插件（浏览器）或 ROM 限制：静默降级，播放退化为自然行为
+    // 无插件或 ROM 限制：静默降级，播放退化为自然行为
   }
 }
 
@@ -43,6 +44,7 @@ export async function engageListen(title = '小图鉴 · 息屏听书中'): Prom
 export async function releaseListen(): Promise<void> {
   if (!engaged) return;
   engaged = false;
+  if (!Capacitor.isNativePlatform()) return;
   try {
     await KeepAwakeAudio.stop();
   } catch {
@@ -51,10 +53,13 @@ export async function releaseListen(): Promise<void> {
 }
 
 /** 监听原生通知栏"停止"操作 */
-export function onStopRequested(callback: () => void): Promise<{ remove: () => void }> {
+export async function onStopRequested(callback: () => void): Promise<{ remove: () => void }> {
+  if (!Capacitor.isNativePlatform()) {
+    return { remove: () => {} };
+  }
   try {
-    return KeepAwakeAudio.addListener('stopRequested', () => callback());
+    return await KeepAwakeAudio.addListener('stopRequested', () => callback());
   } catch {
-    return Promise.resolve({ remove: () => {} });
+    return { remove: () => {} };
   }
 }

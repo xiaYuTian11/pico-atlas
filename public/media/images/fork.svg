@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <rect x="142" y="140" width="16" height="92" rx="8" fill="#A0AAB5" stroke="#2E2A26" stroke-width="4"/>
+              <path d="M126 70 V126 C126 142 174 142 174 126 V70 M142 70 V124 M158 70 V124" fill="none" stroke="#8C97A4" stroke-width="7" stroke-linecap="round"/>
+  <title>叉子</title>
+</svg>

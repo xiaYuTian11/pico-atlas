@@ -134,6 +134,17 @@ button {
   }
 }
 
+/* ---------- 护眼滤蓝光柔暖罩 ----------
+   不挡任何指针事件，仅在全局最上层覆一层极柔和的暖纸薄雾。 */
+.pa-eyecare-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9500;
+  background: var(--pa-eyecare-veil, transparent);
+  transition: background var(--pa-dur-slow) var(--pa-ease-out);
+}
+
 /* ---------- 无障碍：屏幕阅读器用 ---------- */
 .pa-sr-only {
   position: absolute;

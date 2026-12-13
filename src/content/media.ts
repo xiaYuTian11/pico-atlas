@@ -58,14 +58,16 @@ function pickAudio(candidates: string[]): string | undefined {
   return undefined;
 }
 
-/** 卡片主图：优先 webp，其次 png/jpg */
+/** 卡片主图：优先 webp/png/jpg，其次手绘风矢量 svg */
 export function cardImage(cardId: string): string | undefined {
-  return pickImage(['webp', 'png', 'jpg', 'jpeg'].map((ext) => `media/images/${cardId}.${ext}`));
+  return pickImage(['webp', 'png', 'jpg', 'jpeg', 'svg'].map((ext) => `media/images/${cardId}.${ext}`));
 }
 
 /** 分区图标图（有真图则用真图，否则组件用 section.icon emoji） */
 export function sectionImage(sectionId: string): string | undefined {
-  return pickImage(['webp', 'png', 'jpg', 'jpeg'].map((ext) => `media/images/section/${sectionId}.${ext}`));
+  return pickImage(
+    ['webp', 'png', 'jpg', 'jpeg', 'svg'].map((ext) => `media/images/section/${sectionId}.${ext}`),
+  );
 }
 
 /** 影子剪影图 */
@@ -152,8 +154,13 @@ export function audioCountTotal(n: number): string | undefined {
   return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/count/total_${n}.${ext}`));
 }
 
-/** 数数交互的提示语（提问 / 重数 / 答对） */
-export function audioCountUi(key: 'count_ask' | 'count_retry' | 'count_yes'): string | undefined {
+/** 数数交互的提示语（提问 / 重数 / 答对 / Give-N / 现实迁移） */
+export function audioCountUi(key: string): string | undefined {
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/ui/${key}.${ext}`));
+}
+
+/** 护眼与习惯提示音 */
+export function audioEyeUi(key: 'eye_rest_start' | 'eye_rest_done' | 'eye_soon' | 'eye_posture'): string | undefined {
   return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/ui/${key}.${ext}`));
 }
 

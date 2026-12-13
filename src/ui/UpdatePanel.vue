@@ -123,7 +123,7 @@ async function install(): Promise<void> {
 .pa-update__btn {
   padding: 9px 14px;
   border-radius: var(--pa-r-pill);
-  background: #f0e8dd;
+  background: var(--pa-surface-pill);
   color: var(--pa-ink);
   font-size: 13px;
   font-weight: 800;
@@ -143,7 +143,7 @@ async function install(): Promise<void> {
 }
 
 .pa-update__card {
-  background: #fff;
+  background: var(--pa-card);
   border-radius: var(--pa-r-md);
   padding: 12px 14px;
   display: flex;
@@ -194,7 +194,7 @@ async function install(): Promise<void> {
   flex: 1 1 auto;
   height: 8px;
   border-radius: 999px;
-  background: #efe6dc;
+  background: var(--pa-line);
   overflow: hidden;
 }
 .pa-update__bar span {

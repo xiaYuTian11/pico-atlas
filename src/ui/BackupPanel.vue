@@ -81,7 +81,7 @@ function doImport(): void {
 .pa-backup__btn {
   padding: 9px 14px;
   border-radius: var(--pa-r-pill);
-  background: #f0e8dd;
+  background: var(--pa-surface-pill);
   color: var(--pa-ink);
   font-size: 13px;
   font-weight: 800;
@@ -99,7 +99,7 @@ function doImport(): void {
   width: 100%;
   border-radius: var(--pa-r-md);
   border: 1px solid var(--pa-line-strong);
-  background: #fff;
+  background: var(--pa-card);
   padding: 10px;
   font-size: 11px;
   line-height: 1.45;

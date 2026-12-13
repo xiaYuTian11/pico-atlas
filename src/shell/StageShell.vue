@@ -14,10 +14,35 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, Lane } from '@/content/types';
 import { CARD_RENDERERS, GESTURE_LOCKED_TYPES } from '@/cards';
-import { state, toggleFavorite, markSeen, setLastId, isFavorite as isFav, type RateKey } from '@/state/store';
-import { playSfx, stopAll, unlockAudio, newSession, alive, sleep, speak } from '@/audio/engine';
+import {
+  state,
+  toggleFavorite,
+  markSeen,
+  markDailyDone,
+  setLastId,
+  saveSectionCard,
+  isFavorite as isFav,
+  type RateKey,
+} from '@/state/store';
+import {
+  playSfx,
+  stopAll,
+  unlockAudio,
+  newSession,
+  alive,
+  sleep,
+  speak,
+  preload,
+} from '@/audio/engine';
 import { engageListen, releaseListen, onStopRequested } from '@/audio/keepawake';
-import { reading, beginReading, endReading } from '@/state/runtime';
+import {
+  reading,
+  playerStatus,
+  followPromptActive,
+  beginReading,
+  endReading,
+  waitModeAnnounceIfAny,
+} from '@/state/runtime';
 import {
   readCard,
   readPart,
@@ -26,7 +51,7 @@ import {
   TIMING,
   type HighlightTarget,
 } from '@/audio/playback';
-import { audioGuide } from '@/content/media';
+import { audioGuide, audioPoemFull, audioStory, audioZh, audioEn } from '@/content/media';
 import { getSection } from '@/content';
 import BottomBar from '@/ui/BottomBar.vue';
 import PaIcon from '@/ui/PaIcon.vue';
@@ -38,9 +63,16 @@ const props = defineProps<{
   lane: 'look' | 'read' | 'play' | 'favorites' | 'recent';
   /** 从哪个分区进来（用于返回） */
   sectionId?: string;
+  /** true = 返回首页；false = 返回分类网格 */
+  returnToHome?: boolean;
 }>();
 
-const emit = defineEmits<{ back: []; toast: [msg: string] }>();
+const emit = defineEmits<{
+  back: [activeCardId?: string];
+  nextStory: [storyId?: string];
+  cardChange: [cardId: string];
+  toast: [msg: string];
+}>();
 
 const index = ref(props.startIndex);
 
@@ -52,8 +84,8 @@ const renderer = computed(() => (card.value ? CARD_RENDERERS[card.value.type] : 
 
 const highlight = ref<HighlightTarget>(null);
 const poemLineIndex = ref<number | null>(null);
-const isPlaying = ref(false);
 const drawerOpen = ref(false);
+const showNextHint = ref(false);
 
 const canPrev = computed(() => index.value > 0);
 const canNext = computed(() => index.value < props.cards.length - 1);
@@ -61,18 +93,32 @@ const favNow = computed(() => (card.value ? isFav(card.value.id) : false));
 const gestureLocked = computed(
   () => !!card.value && (card.value.gestureLock === true || GESTURE_LOCKED_TYPES.has(card.value.type)),
 );
+const isStoryFlow = computed(() => card.value?.type === 'story' && props.cards.every((c) => c.type === 'story'));
 
-/* ---------------- 朗读 ---------------- */
+/* ---------------- 预加载相邻卡音频（消灭切页切句断层） ---------------- */
 
-let cruiseTicket = 0;
+function preloadAdjacent(idx: number): void {
+  const urls: Array<string | undefined> = [];
+  const band = state.ageBand ?? 'L1';
+  for (const pos of [idx, idx + 1]) {
+    const c = props.cards[pos];
+    if (!c) continue;
+    if (c.type === 'poem') {
+      urls.push(audioPoemFull(c.id), audioZh(c.id));
+    } else if (c.type === 'story') {
+      urls.push(audioStory(c.id, band));
+    } else {
+      urls.push(audioZh(c.id), audioEn(c.id));
+    }
+  }
+  preload(urls);
+}
+
+/* ---------------- 单一播放状态机（无重入冲突、无裸定时器） ---------------- */
+
 let flipTimer: ReturnType<typeof setTimeout> | null = null;
-/**
- * 手动点读的序号。点读是异步的，旧的那次结束时也会清高亮——
- * 不认序号的话，快速点两处就会出现“第二处的高亮被上一次的收尾抹掉”。
- */
 let manualSeq = 0;
 
-/** 接管手动点读（新的点击 / 翻页 / 巡航时调用） */
 function takeOverManual(): void {
   manualSeq++;
 }
@@ -89,7 +135,6 @@ function clearHighlight(): void {
   poemLineIndex.value = null;
 }
 
-/** 引导语文案（与 tools/gen_audio.py 的 GUIDE_LINES 一致），音频缺失时用 TTS 兜底 */
 const GUIDE_TEXT: Record<RateKey, string> = {
   object: '先看看图，再听我说。',
   poem: '听我读一遍，你也可以跟着读。',
@@ -97,11 +142,6 @@ const GUIDE_TEXT: Record<RateKey, string> = {
   number: '点一点，数一数，一起数吧。',
 };
 
-/**
- * 每类内容第一次进入时播一句引导。
- * 孩子不识字，没有这句话就只会对着图乱点，家长又不可能一直在旁边。
- * 只播一次：反复播会变成噪音。
- */
 async function maybeGuide(c: Card, ticket: number): Promise<void> {
   const key = rateKeyOf(c);
   if (state.prefs.guidedTypes?.includes(key)) return;
@@ -113,119 +153,178 @@ async function maybeGuide(c: Card, ticket: number): Promise<void> {
     rateKey: key,
     timeoutMs: 6000,
   });
-  // 只在真的说完后记账：被翻页打断就留给下次，不能把这一类永久标成“已引导”
   if (done && alive(ticket) && !state.prefs.guidedTypes?.includes(key)) {
     state.prefs.guidedTypes = [...(state.prefs.guidedTypes ?? []), key];
   }
 }
 
-/** 翻页落定后的自动朗读（含 700ms 视觉认知窗口） */
+/** 原子停止所有播放并复位状态机 */
+function stopPlayback(): void {
+  if (flipTimer) {
+    clearTimeout(flipTimer);
+    flipTimer = null;
+  }
+  takeOverManual();
+  stopAll();
+  clearHighlight();
+  endReading();
+}
+
+/** 翻页落定后的自动播放编排 */
 function scheduleAutoRead(): void {
   if (flipTimer) clearTimeout(flipTimer);
-  const mode = state.prefs.playMode;
-  if (isPlaying.value) return;
+  if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
 
   flipTimer = setTimeout(() => {
-    if (!card.value) return;
-    const c = card.value;
-    const ticket = newSession();
+    void (async () => {
+      // 若正在播切换模式确认语，耐心等它说完再接管，不再自杀掐断！
+      await waitModeAnnounceIfAny();
+      if (!card.value) return;
+      const c = card.value;
+      const currentMode = state.prefs.playMode;
+      if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
 
-    if (!autoReadsOnFlip(mode)) {
-      // 不自动朗读的模式（点读/静音）也要给一次引导，否则孩子进来毫无方向
-      void maybeGuide(c, ticket);
-      return;
-    }
+      const ticket = newSession();
+      preloadAdjacent(index.value);
 
-    if (mode === 'single_loop') {
-      // 单卡循环也要引导：家长把默认模式锁成它的时候，这里是唯一入口
-      void (async () => {
-        await maybeGuide(c, ticket);
-        if (!alive(ticket)) return;
-        await runLoop(ticket);
-      })();
-    } else {
-      beginReading('auto');
-      void (async () => {
-        await maybeGuide(c, ticket);
-        if (!alive(ticket)) return;
-        await readCard(c, ticket, hooks);
-        // 被打断（翻页/暂停/切模式）时不回写状态：新的持有者已经在跑了
-        if (!alive(ticket)) return;
-        clearHighlight();
-        // 故事读完后给翻页提示（否则孩子会卡在同一页反复听）
-        if (card.value?.type === 'story' && canNext.value) {
-          showNextHint.value = true;
+      if (!autoReadsOnFlip(currentMode)) {
+        if (currentMode === 'tap_to_read') {
+          beginReading('auto');
+          await maybeGuide(c, ticket);
+          if (alive(ticket)) endReading();
         }
-        endReading();
-      })();
-    }
+        return;
+      }
+
+      if (currentMode === 'single_loop') {
+        await runLoop(ticket);
+        return;
+      }
+
+      // 整本故事：翻页即读模式下自动连播本故事后续页直到终章！
+      if (isStoryFlow.value) {
+        await runStoryBook(ticket);
+        return;
+      }
+
+      beginReading('auto');
+      await maybeGuide(c, ticket);
+      if (!alive(ticket)) return;
+      await readCard(c, ticket, hooks);
+      if (!alive(ticket)) return;
+      clearHighlight();
+      endReading();
+    })();
   }, TIMING.flipSettleMs);
 }
 
-/** 单卡循环 */
+/** 单卡循环：仅通过会话安全的 sleep 循环，无裸定时器 */
 async function runLoop(ticket: number): Promise<void> {
   beginReading('loop');
-  while (alive(ticket) && state.prefs.playMode === 'single_loop' && !isPlaying.value) {
-    if (!card.value) return;
+  if (card.value) {
+    await maybeGuide(card.value, ticket);
+    if (!alive(ticket)) return;
+  }
+  while (alive(ticket) && state.prefs.playMode === 'single_loop') {
+    if (!card.value) break;
     await readCard(card.value, ticket, hooks);
     clearHighlight();
-    if (!alive(ticket)) return;
-    await new Promise((r) => setTimeout(r, TIMING.loopGapMs));
+    if (!alive(ticket)) break;
+    if (!(await sleep(TIMING.loopGapMs, ticket))) break;
   }
-  endReading();
+  if (alive(ticket)) endReading();
 }
 
-/** 自动巡航 */
-async function toggleCruise(): Promise<void> {
-  unlockAudio();
-  stopLoop();
-  // 正在朗读（含翻页自动读）时，这个键就是"停"
-  if (isPlaying.value || reading.value) {
-    stopCruise();
-    return;
+/** 整本故事连续翻页朗读（到终章自然停住并提示互动问题） */
+async function runStoryBook(ticket: number): Promise<void> {
+  beginReading('story_auto');
+  if (card.value) {
+    await maybeGuide(card.value, ticket);
+    if (!alive(ticket)) return;
   }
+  while (alive(ticket) && card.value) {
+    const c = card.value;
+    const ok = await readCard(c, ticket, hooks);
+    clearHighlight();
+    if (!alive(ticket) || !ok) break;
 
-  if (!card.value) return;
-  isPlaying.value = true;
-  cruiseTicket = newSession();
-  const t = cruiseTicket;
-  beginReading('cruise');
-
-  const mode = state.prefs.playMode;
-  while (alive(t) && isPlaying.value) {
-    if (!card.value) break;
-
-    if (mode === 'quiet_mute') {
-      // 静音巡航：自动翻页但不发声（按钮永远有反馈，不是死键）
-      await new Promise((r) => setTimeout(r, TIMING.muteCruiseHoldMs));
-      if (!alive(t)) break;
-    } else {
-      await readCard(card.value, t, hooks);
-      clearHighlight();
-      if (!alive(t)) break;
-      await new Promise((r) => setTimeout(r, state.prefs.cruiseHoldMs));
-      if (!alive(t)) break;
-    }
-
-    if (index.value < props.cards.length - 1) {
+    if (canNext.value && state.prefs.playMode !== 'single_loop') {
+      if (!(await sleep(TIMING.storyPageGapMs, ticket))) break;
+      if (!alive(ticket)) break;
       goTo(index.value + 1, { silent: true });
+      preloadAdjacent(index.value);
     } else {
-      emit('toast', '播放完成啦 ⭐');
+      // 终章读完：轻声抛出亲子提问或收尾语，让孩子自然收尾
+      const prompt = c.parentGuide?.prompt;
+      if (prompt) {
+        if (await sleep(600, ticket)) {
+          await speak({ url: undefined, text: prompt, lang: 'zh', ticket, rateKey: 'story', timeoutMs: 8000 });
+        }
+      }
       break;
     }
   }
-
-  // 不管是因为读完、用户按停，还是被别处的新会话作废，
-  // 只要还是"播放中"就必须收拾干净；否则按钮会永远停在播放态。
-  if (isPlaying.value) stopCruise();
+  if (alive(ticket)) endReading();
 }
 
-function stopCruise(): void {
-  isPlaying.value = false;
-  stopAll();
-  clearHighlight();
-  takeOverManual();
-  endReading();
+/** 底栏中心主播放键：根据当前模式与运行态执行最直觉的动作 */
+async function togglePlayPrimary(): Promise<void> {
+  unlockAudio();
+  if (reading.value) {
+    stopPlayback();
+    return;
+  }
+  if (!card.value) return;
+
+  const mode = state.prefs.playMode;
+  const ticket = newSession();
+  preloadAdjacent(index.value);
+
+  // 点读模式下点主 ▶：只完整读一遍当前页（不把页面自动翻走）
+  if (mode === 'tap_to_read') {
+    beginReading('manual');
+    await readCard(card.value, ticket, hooks);
+    if (alive(ticket)) {
+      clearHighlight();
+      endReading();
+    }
+    return;
+  }
+
+  // 单页循环模式下点主 ▶：恢复循环朗读这一页
+  if (mode === 'single_loop') {
+    await runLoop(ticket);
+    return;
+  }
+
+  // 翻页即读下的故事卡：从当前页连读完本故事
+  if (isStoryFlow.value && mode !== 'quiet_mute') {
+    await runStoryBook(ticket);
+    return;
+  }
+
+  // 其他情况：自动巡航（或静音自动翻页看图）
+  beginReading('cruise');
+  while (alive(ticket) && playerStatus.value === 'cruising') {
+    if (!card.value) break;
+    if (mode === 'quiet_mute') {
+      if (!(await sleep(TIMING.muteCruiseHoldMs, ticket))) break;
+    } else {
+      const ok = await readCard(card.value, ticket, hooks);
+      clearHighlight();
+      if (!alive(ticket) || !ok) break;
+      if (!(await sleep(state.prefs.cruiseHoldMs, ticket))) break;
+    }
+    if (!alive(ticket)) break;
+    if (index.value < props.cards.length - 1) {
+      goTo(index.value + 1, { silent: true });
+      preloadAdjacent(index.value);
+    } else {
+      emit('toast', '这一组看完啦 ⭐');
+      break;
+    }
+  }
+  if (alive(ticket)) endReading();
 }
 
 /* ---------------- 导航 ---------------- */
@@ -236,20 +335,20 @@ interface GoOpts {
 
 function goTo(next: number, opts: GoOpts = {}): void {
   if (next < 0 || next >= props.cards.length) return;
-  stopLoop();
-  takeOverManual();
-  endReading();
   showNextHint.value = false;
   if (!opts.silent) {
-    stopCruise();
-    stopAll();
+    stopPlayback();
+  } else {
+    clearHighlight();
   }
-  clearHighlight();
   index.value = next;
   const c = props.cards[next];
   if (c) {
     markSeen(progressLane, c.id);
-    setLastId(props.lane, c.id);
+    markDailyDone(c.id);
+    setLastId(props.lane, c.id, next);
+    if (props.sectionId) saveSectionCard(props.sectionId, c.id);
+    emit('cardChange', c.id);
   }
   if (!opts.silent) scheduleAutoRead();
 }
@@ -261,10 +360,8 @@ function step(delta: number): void {
 }
 
 function back(): void {
-  stopLoop();
-  stopCruise();
-  stopAll();
-  emit('back');
+  stopPlayback();
+  emit('back', card.value?.id);
 }
 
 /* ---------------- 点击卡片 ---------------- */
@@ -299,26 +396,22 @@ function onCardTap(e: MouseEvent): void {
   }
 
   if (part) {
-    stopLoop();
+    stopPlayback();
     takeOverManual();
     const seq = manualSeq;
     if (part.startsWith('poemLine:')) {
       const i = Number(part.split(':')[1]);
       poemLineIndex.value = i;
       highlight.value = 'poemLine';
-      stopCruise();
-      stopAll();
       beginReading('manual');
       void readPart(card.value!, 'poemLine', i).then(() => {
-        if (seq !== manualSeq) return; // 已经被新的点击/翻页接管
+        if (seq !== manualSeq) return;
         clearHighlight();
         endReading();
       });
       return;
     }
     highlight.value = part as HighlightTarget;
-    stopCruise();
-    stopAll();
     beginReading('manual');
     void readPart(card.value!, part as HighlightTarget).then(() => {
       if (seq !== manualSeq) return;
@@ -329,10 +422,37 @@ function onCardTap(e: MouseEvent): void {
     return;
   }
 
-  // 点图：播拟声
+  // 点主图：若非 pop 拟声则先播拟声，并读中文词（古诗/故事点图则重读整首/本页正文）
   if (target.closest('.pa-card-visual') || target.closest('.pa-hero')) {
-    playSfx(card.value.sound ?? 'pop');
+    const c = card.value;
+    stopPlayback();
+    takeOverManual();
+    const seq = manualSeq;
+    const sfx = c.sound ?? 'pop';
+    playSfx(sfx);
     pulse(target);
+
+    if (c.type === 'poem' || c.type === 'story') {
+      const t = newSession();
+      beginReading('manual');
+      void readCard(c, t, hooks).then(() => {
+        if (seq !== manualSeq || !alive(t)) return;
+        clearHighlight();
+        endReading();
+      });
+    } else if (c.type === 'object') {
+      const delay = sfx !== 'pop' ? 420 : 80;
+      const t = newSession();
+      beginReading('manual');
+      void (async () => {
+        if (!(await sleep(delay, t))) return;
+        highlight.value = 'zh';
+        await speak({ url: audioZh(c.id), text: c.zh, lang: 'zh', ticket: t, rateKey: rateKeyOf(c) });
+        if (seq !== manualSeq || !alive(t)) return;
+        clearHighlight();
+        endReading();
+      })();
+    }
     return;
   }
 
@@ -417,8 +537,7 @@ function onTouchEnd(e: TouchEvent): void {
 
   if (isSwipe) {
     suppressClick = true;
-    stopCruise();
-    stopAll();
+    stopPlayback();
     playSfx('pop');
     if (dx < 0 && canNext.value) goTo(index.value + 1);
     else if (dx > 0 && canPrev.value) goTo(index.value - 1);
@@ -426,44 +545,6 @@ function onTouchEnd(e: TouchEvent): void {
   } else {
     dragX.value = 0;
   }
-}
-
-/* ---------------- 单卡循环（古诗词 / 故事） ---------------- */
-
-const looping = ref(false);
-/** 故事页读完后出现的"下一页"提示（孩子不知道要滑） */
-const showNextHint = ref(false);
-const canLoop = computed(() => card.value?.type === 'poem' || card.value?.type === 'story');
-
-function stopLoop(): void {
-  if (!looping.value) return;
-  looping.value = false;
-  stopAll();
-  clearHighlight();
-}
-
-/** 单曲循环：这张卡片读一遍、停一下、再读一遍，直到手动关掉 */
-async function toggleLoop(): Promise<void> {
-  unlockAudio();
-  if (looping.value) {
-    stopLoop();
-    playSfx('soft');
-    return;
-  }
-  if (!card.value) return;
-  playSfx('pop');
-  stopCruise();
-  const t = newSession();
-  looping.value = true;
-  beginReading('loop');
-  while (looping.value && alive(t) && card.value) {
-    await readCard(card.value, t, hooks);
-    clearHighlight();
-    if (!looping.value || !alive(t)) break;
-    if (!(await sleep(TIMING.loopGapMs, t))) break;
-  }
-  looping.value = false;
-  endReading();
 }
 
 /* ---------------- 收藏 ---------------- */
@@ -485,18 +566,13 @@ function onToggleFav(): void {
 
 function onVisibility(): void {
   if (document.hidden) {
-    // 息屏时正在读（翻页即读巡航 / 单页循环 / 手动朗读中）→ 进入听书态：
-    // 唤醒锁让 WebView 计时器与音频继续跑，不硬停。家长可从通知栏停止。
-    if (isPlaying.value || reading.value) {
+    // 息屏时正在读 → 进入听书态：唤醒锁让 WebView 计时器与音频继续跑
+    if (reading.value) {
       void engageListen();
       return;
     }
-    stopLoop();
-    stopCruise();
-    stopAll();
-    clearHighlight();
+    stopPlayback();
   } else {
-    // 回到前台：释放听书锁（幂等；若仍在读则由朗读结束钩子再处理）
     void releaseListen();
   }
 }
@@ -510,7 +586,7 @@ function onKey(e: KeyboardEvent): void {
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === ' ') {
     e.preventDefault();
-    void toggleCruise();
+    void togglePlayPrimary();
   }
   if (e.key === 'Escape') back();
 }
@@ -531,9 +607,9 @@ function onTwoFingerMove(e: TouchEvent): void {
 
 let stopSub: { remove: () => void } | null = null;
 
-// 息屏态下，如果播放完毕，自动释放前台服务和 WakeLock，不让通知栏一直挂着
-watch([isPlaying, reading], ([p, r]) => {
-  if (!p && !r && document.hidden) {
+// 息屏态下，如果播放完毕，自动释放前台服务和 WakeLock
+watch(reading, (r) => {
+  if (!r && document.hidden) {
     void releaseListen();
   }
 });
@@ -542,17 +618,18 @@ onMounted(() => {
   unlockAudio();
   if (card.value) {
     markSeen(progressLane, card.value.id);
-    setLastId(props.lane, card.value.id);
+    markDailyDone(card.value.id);
+    setLastId(props.lane, card.value.id, index.value);
+    if (props.sectionId) saveSectionCard(props.sectionId, card.value.id);
+    emit('cardChange', card.value.id);
   }
+  preloadAdjacent(index.value);
   scheduleAutoRead();
   document.addEventListener('visibilitychange', onVisibility);
   document.addEventListener('keydown', onKey);
 
   void onStopRequested(() => {
-    stopCruise();
-    stopLoop();
-    stopAll();
-    clearHighlight();
+    stopPlayback();
     void releaseListen();
   }).then((sub) => {
     stopSub = sub;
@@ -560,27 +637,39 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  stopCruise();
-  stopAll();
-  if (flipTimer) clearTimeout(flipTimer);
+  stopPlayback();
   document.removeEventListener('visibilitychange', onVisibility);
   document.removeEventListener('keydown', onKey);
   void stopSub?.remove();
 });
 
-watch(index, () => {
-  clearHighlight();
-  scheduleAutoRead();
-});
+watch(
+  () => props.cards,
+  (nextCards) => {
+    index.value = Math.min(Math.max(0, props.startIndex), Math.max(0, nextCards.length - 1));
+    stopPlayback();
+    if (card.value) {
+      markSeen(progressLane, card.value.id);
+      markDailyDone(card.value.id);
+      setLastId(props.lane, card.value.id, index.value);
+      if (props.sectionId) saveSectionCard(props.sectionId, card.value.id);
+      emit('cardChange', card.value.id);
+    }
+    preloadAdjacent(index.value);
+    scheduleAutoRead();
+  },
+);
 
-/* 模式切换后立即生效 */
+/* 模式切换后协调执行：先停止当前卡朗读，等模式确认音播完再启动新模式 */
 watch(
   () => state.prefs.playMode,
   (m) => {
-    if (isPlaying.value) stopCruise();
+    if (flipTimer) clearTimeout(flipTimer);
     if (m === 'quiet_mute') {
-      stopAll();
+      // 不调用 stopAll()，避免把刚触发的「安静看书，不出声音」掐断
       clearHighlight();
+      endReading();
+      return;
     }
     scheduleAutoRead();
   },
@@ -591,8 +680,14 @@ watch(
   <div class="pa-stage-screen pa-screen">
     <!-- 顶栏 -->
     <header class="pa-stage__top">
-      <button type="button" class="pa-stage__home pa-hit" aria-label="返回" data-back @click="back">
-        <PaIcon name="home" />
+      <button
+        type="button"
+        class="pa-stage__home pa-hit"
+        :aria-label="returnToHome ? '返回首页' : '返回列表'"
+        data-back
+        @click="back"
+      >
+        <PaIcon :name="returnToHome ? 'home' : 'back'" />
       </button>
 
       <div class="pa-stage__progress">
@@ -634,24 +729,19 @@ watch(
       >
         <!-- 卡片角标：故事卡自己带页码，这里不重复 -->
         <div v-if="card.type !== 'story'" class="pa-card-badge">
-          <span v-if="card.type === 'poem'">{{ card.dynasty }} · {{ card.author }}</span>
+          <span v-if="card.type === 'poem' && card.dynasty && card.author">{{ card.dynasty }} · {{ card.author }}</span>
+          <span v-else-if="card.type === 'poem'">童谣 · {{ card.zh }}</span>
           <span v-else-if="card.gestureLock" class="pa-card-badge-lock">✋ 手绘卡片</span>
           <span v-else-if="section?.zh">{{ section.zh }}</span>
         </div>
 
-        <!-- 单曲循环键：古诗/故事专用 -->
-        <button
-          v-if="canLoop"
-          type="button"
-          class="pa-stage__loop pa-hit"
-          :class="{ 'is-on': looping }"
-          :aria-label="looping ? '停止循环朗读' : '循环朗读这一页'"
-          :aria-pressed="looping"
-          @click.stop="toggleLoop"
-        >
-          <PaIcon name="loop" />
-          <span class="pa-stage__loop-text">{{ looping ? '循环中' : '再读' }}</span>
-        </button>
+        <!-- 跟读拍子提示（不遮挡） -->
+        <Transition name="pa-next-hint">
+          <div v-if="followPromptActive" class="pa-follow-chip" role="status">
+            <PaIcon name="mic" class="pa-follow-chip__icon" />
+            <span>轮到你读啦</span>
+          </div>
+        </Transition>
 
         <!-- 卡片本体：注册表渲染 -->
         <component
@@ -661,6 +751,8 @@ watch(
           :card="card"
           :highlight="highlight"
           :poem-line-index="poemLineIndex"
+          @replay-poem="() => scheduleAutoRead()"
+          @next-story="() => emit('nextStory', card?.storyId)"
           @jump-to-story-page="
             (p: number) => {
               const target = cards.findIndex((c) => c.storyId === card?.storyId && c.page === p);
@@ -681,13 +773,13 @@ watch(
     <BottomBar
       :can-prev="canPrev"
       :can-next="canNext"
-      :is-playing="isPlaying || reading"
+      :is-playing="reading"
       :is-favorite="favNow"
       :index="index"
       :total="cards.length"
       @prev="step(-1)"
       @next="step(1)"
-      @toggle-play="toggleCruise"
+      @toggle-play="togglePlayPrimary"
       @toggle-favorite="onToggleFav"
     />
 
@@ -716,7 +808,7 @@ watch(
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pa-surface-btn);
   color: var(--pa-ink-muted);
   box-shadow: var(--pa-shadow-sm);
   padding: 11px;
@@ -755,7 +847,7 @@ watch(
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--pa-surface-glass);
   color: var(--pa-accent);
   box-shadow: var(--pa-shadow-sm);
   padding: 11px;
@@ -842,49 +934,26 @@ watch(
   transform: translateX(-50%) translateY(10px);
 }
 
-.pa-stage__loop {
+.pa-follow-chip {
   position: absolute;
   top: 10px;
   right: 12px;
-  z-index: 4;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: var(--pa-r-pill);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--pa-ink-muted);
+  background: var(--pa-green);
+  color: #fff;
   font-size: 13px;
   font-weight: 800;
   box-shadow: var(--pa-shadow-sm);
-  transition:
-    background var(--pa-dur-base),
-    color var(--pa-dur-base),
-    transform var(--pa-dur-fast) var(--pa-ease-out);
+  pointer-events: none;
 }
-.pa-stage__loop:active {
-  transform: scale(0.94);
-}
-.pa-stage__loop svg {
-  width: 18px;
-  height: 18px;
-}
-.pa-stage__loop.is-on {
-  background: var(--pa-accent);
-  color: #fff;
-  box-shadow: var(--pa-shadow-accent);
-  animation: paLoopPulse 1.6s var(--pa-ease-in-out) infinite;
-}
-
-@keyframes paLoopPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+.pa-follow-chip__icon {
+  width: 16px;
+  height: 16px;
 }
 
 .pa-card-badge {
@@ -894,7 +963,7 @@ watch(
   font-size: 12px;
   font-weight: 700;
   color: var(--pa-ink-muted);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--pa-surface-glass);
   padding: 4px 10px;
   border-radius: var(--pa-r-pill);
   white-space: nowrap;
@@ -919,43 +988,64 @@ watch(
     flex-direction: row;
   }
 
-  /* 横屏时卡片内部由子组件各自处理，这里给统一的两列布局 */
+  /* 横屏时覆盖全部 14 种卡片类型 */
   .pa-stage__card > :deep(.pa-object),
   .pa-stage__card > :deep(.pa-poem),
   .pa-stage__card > :deep(.pa-story),
   .pa-stage__card > :deep(.pa-shape),
   .pa-stage__card > :deep(.pa-color),
   .pa-stage__card > :deep(.pa-opp),
-  .pa-stage__card > :deep(.pa-number) {
+  .pa-stage__card > :deep(.pa-number),
+  .pa-stage__card > :deep(.pa-quiz-shadow),
+  .pa-stage__card > :deep(.pa-quiz-sound),
+  .pa-stage__card > :deep(.pa-quiz-sort),
+  .pa-stage__card > :deep(.pa-tracing),
+  .pa-stage__card > :deep(.pa-peek),
+  .pa-stage__card > :deep(.pa-habit),
+  .pa-stage__card > :deep(.pa-draw) {
     flex-direction: row;
     align-items: center;
   }
 
-  .pa-stage__card > :deep(.pa-object__visual),
-  .pa-stage__card > :deep(.pa-poem__visual),
-  .pa-stage__card > :deep(.pa-story__visual),
-  .pa-stage__card > :deep(.pa-shape__visual),
-  .pa-stage__card > :deep(.pa-color__visual),
-  .pa-stage__card > :deep(.pa-opp__visual),
-  .pa-stage__card > :deep(.pa-number__visual) {
+  .pa-stage__card :deep(.pa-object__visual),
+  .pa-stage__card :deep(.pa-poem__visual),
+  .pa-stage__card :deep(.pa-story__visual),
+  .pa-stage__card :deep(.pa-shape__visual),
+  .pa-stage__card :deep(.pa-color__visual),
+  .pa-stage__card :deep(.pa-opp__visual),
+  .pa-stage__card :deep(.pa-number__visual),
+  .pa-stage__card :deep(.pa-quiz-shadow__visual),
+  .pa-stage__card :deep(.pa-quiz-sound__visual),
+  .pa-stage__card :deep(.pa-quiz-sort__pool),
+  .pa-stage__card :deep(.pa-tracing__visual),
+  .pa-stage__card :deep(.pa-peek__visual),
+  .pa-stage__card :deep(.pa-habit__visual),
+  .pa-stage__card :deep(.pa-draw__visual) {
     flex: 0 0 52%;
     height: 100%;
-    padding: 16px 8px;
+    padding: 16px 10px;
   }
 
-  .pa-stage__card > :deep(.pa-object__content),
-  .pa-stage__card > :deep(.pa-poem__content),
-  .pa-stage__card > :deep(.pa-story__content),
-  .pa-stage__card > :deep(.pa-shape__content),
-  .pa-stage__card > :deep(.pa-color__content),
-  .pa-stage__card > :deep(.pa-opp__content),
-  .pa-stage__card > :deep(.pa-number__content) {
+  .pa-stage__card :deep(.pa-object__content),
+  .pa-stage__card :deep(.pa-poem__content),
+  .pa-stage__card :deep(.pa-story__content),
+  .pa-stage__card :deep(.pa-shape__content),
+  .pa-stage__card :deep(.pa-color__content),
+  .pa-stage__card :deep(.pa-opp__content),
+  .pa-stage__card :deep(.pa-number__content),
+  .pa-stage__card :deep(.pa-quiz-shadow__content),
+  .pa-stage__card :deep(.pa-quiz-sound__content),
+  .pa-stage__card :deep(.pa-quiz-sort__content),
+  .pa-stage__card :deep(.pa-tracing__content),
+  .pa-stage__card :deep(.pa-peek__content),
+  .pa-stage__card :deep(.pa-habit__content),
+  .pa-stage__card :deep(.pa-draw__side) {
     flex: 1 1 48%;
     justify-content: center;
     padding: 16px 20px;
   }
 
-  .pa-stage__card > :deep(.pa-story__badge) {
+  .pa-stage__card :deep(.pa-story__badge) {
     left: 26%;
   }
 }

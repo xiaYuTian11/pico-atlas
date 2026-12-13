@@ -118,9 +118,10 @@ export interface CauseHabitPayload {
   tool: string;
   toolLabel: string;
   toolEmoji?: string;
+  interaction?: 'scrub' | 'pour' | 'drop';
   beforeState: { text: string; emoji?: string };
   afterState: { text: string; emoji?: string; sound?: string };
-  /** 需要擦拭/涂抹的次数才完成（默认 1） */
+  /** 需要擦拭/涂抹/投放的次数才完成（默认 1） */
   requiredPasses?: number;
 }
 
@@ -132,6 +133,9 @@ export type QuizPayload =
   | PartToWholePayload
   | CauseHabitPayload;
 
+/** 家里常见生活场景（用于认东西场景化聚合浏览） */
+export type HomeScene = 'living' | 'kitchen' | 'bedroom' | 'bath' | 'study' | 'outdoor';
+
 /* ---------------- 卡片本体 ---------------- */
 
 export interface Card {
@@ -141,6 +145,8 @@ export interface Card {
   type: CardType;
   /** 分区，必须在 sections.ts 中已注册 */
   section: string;
+  /** 居家生活场景标签 */
+  scene?: HomeScene;
 
   /** 主中文 */
   zh: string;

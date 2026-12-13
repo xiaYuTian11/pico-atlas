@@ -1,7 +1,7 @@
 {
   "_说明": "应用内升级的备用更新源。发布新版本时把这里改成最新版信息即可（GitHub Releases 能读到时会优先用 Releases）。",
-  "version": "0.2.5",
-  "url": "https://github.com/xiaYuTian11/pico-atlas/releases/download/v0.2.5/pico-atlas-0.2.5.apk",
-  "size": 43894051,
-  "notes": "数数卡补上「基数原则」：数一个报一个，数完说出总数并三选一确认，答错重数不惩罚；语速按内容分别调（识物/古诗/故事/数数益智）；家长端新增「今日推荐」每类三张，进卡首次播引导语"
+  "version": "0.3.0",
+  "url": "https://github.com/xiaYuTian11/pico-atlas/releases/download/v0.3.0/pico-atlas-0.3.0.apk",
+  "size": 57772837,
+  "notes": "状态保持与深色对比修复；统一语音状态机与古诗整首吟诵/逐句跟读/故事连播；数数CPA四阶段与益智引导优化；日常百科/绘本/童谣大扩容至546张卡（33分区+按房间浏览）；新增四层护眼滤镜、20-20-20远眺休息提醒与闭眼听书电台"
 }

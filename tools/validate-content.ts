@@ -15,7 +15,7 @@ import autoCards from '../src/content/cards-auto.json';
  */
 
 const MEDIA_ROOT = path.resolve(process.cwd(), 'public/media');
-const IMAGE_EXT = ['.webp', '.png', '.jpg', '.jpeg'];
+const IMAGE_EXT = ['.webp', '.png', '.jpg', '.jpeg', '.svg'];
 const AUDIO_EXT = ['.mp3', '.m4a', '.ogg'];
 
 function existsWithExt(base: string, exts: string[]): string | undefined {

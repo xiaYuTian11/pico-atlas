@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <path d="M84 166 V142 A66 66 0 0 1 216 142 V166" fill="none" stroke="#2E2A26" stroke-width="14" stroke-linecap="round"/>
+              <path d="M84 166 V142 A66 66 0 0 1 216 142 V166" fill="none" stroke="#7A68C4" stroke-width="8" stroke-linecap="round"/>
+              <rect x="66" y="148" width="32" height="58" rx="16" fill="#4B8CE8" stroke="#2E2A26" stroke-width="5"/>
+              <rect x="202" y="148" width="32" height="58" rx="16" fill="#4B8CE8" stroke="#2E2A26" stroke-width="5"/>
+  <title>耳机</title>
+</svg>

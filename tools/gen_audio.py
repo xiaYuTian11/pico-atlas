@@ -55,12 +55,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "src" / "content" / "cards.json"
 CARDS_AUTO = ROOT / "src" / "content" / "cards-auto.json"
 OUT = ROOT / "public" / "media" / "audio"
+POEM_TIMINGS = ROOT / "src" / "content" / "poem-timings.json"
 
 VOICE = {
     "zh_word": ("zh-CN-XiaoxiaoNeural", "-6%", "-1Hz"),
     "zh_sent": ("zh-CN-XiaoxiaoNeural", "-8%", "-1Hz"),
-    "zh_poem": ("zh-CN-XiaoxiaoNeural", "-22%", "-2Hz"),
-    "zh_story": ("zh-CN-XiaoxiaoNeural", "-12%", "-1Hz"),
+    "zh_poem": ("zh-CN-XiaoxiaoNeural", "-18%", "-2Hz"),
+    "zh_story": ("zh-CN-XiaoxiaoNeural", "-10%", "-1Hz"),
     "zh_quiz": ("zh-CN-XiaoxiaoNeural", "-6%", "-1Hz"),
     "en_word": ("en-US-JennyNeural", "-10%", "+0Hz"),
     "en_sent": ("en-US-JennyNeural", "-8%", "+0Hz"),
@@ -83,11 +84,22 @@ COUNT_TOTAL_LINES = {
     **{n: f"一共有{zh}个" for n, zh in CN_NUM.items() if n >= 3},
 }
 
-# 数数交互里的提示语
+# 数数交互与护眼提示语
 COUNT_UI_LINES = {
     "count_ask": "一共几个呀？",
     "count_retry": "我们再数一次。",
     "count_yes": "对啦，你真棒！",
+    "count_more": "还不够哦，再拿几个试试。",
+    "count_less": "多拿了一点点，放回几个再数一数。",
+    **{f"count_give_{n}": f"请帮小熊拿{CN_NUM[n]}个放进盘子里吧。" for n in range(1, 11)},
+    **{
+        f"count_real_{n}": f"对啦，一共有{CN_NUM[n]}个！快在家里找{CN_NUM[n]}个一样的东西数给家人听吧。"
+        for n in range(1, 11)
+    },
+    "eye_rest_start": "小眼睛累啦，我们看看窗外最远的地方，一起眨眨眼吧。",
+    "eye_rest_done": "休息好啦，记得坐端正哦。",
+    "eye_soon": "再看一小会儿，小动物就要去睡觉啦。",
+    "eye_posture": "坐端正，眼睛离屏幕远一点哦。",
 }
 
 # 进卡引导语：每类内容第一次进入时播一句，之后不再重复
@@ -134,11 +146,8 @@ def jobs_for(card: dict) -> list[tuple[Path, str, str]]:
         lines = card.get("lines") or []
         for i, line in enumerate(lines, 1):
             out.append((OUT / "poem" / f"{cid}_{i}.mp3", line, "zh_poem"))
-        if lines:
-            # 整首：先去掉每句末尾的标点再拼接，否则会出现"，，。，"这种双标点，
-            # TTS 会把停顿拉得很怪（这是之前语气不对的主因之一）
-            bare = [line.rstrip("，。！？、；：,.!?;: ") for line in lines]
-            out.append((OUT / "poem" / f"{cid}.mp3", "，".join(bare) + "。", "zh_poem"))
+        if card.get("zh"):
+            out.append((OUT / "zh" / f"{cid}.mp3", card["zh"], "zh_word"))
         return out
 
     if ctype == "story":
@@ -174,10 +183,143 @@ async def synth(text: str, voice_key: str, dst: Path) -> None:
 
     voice, rate, pitch = VOICE[voice_key]
     dst.parent.mkdir(parents=True, exist_ok=True)
-    # 句末补一个句号，让 TTS 收尾降调，不要"念一半"的感觉
-    speak_text = text if text.endswith(("。", "！", "？", ".", "!", "?")) else text + "。"
+    # 单句古诗若末尾原本是逗号，不再强塞句号，否则每句句尾都降调收尾
+    if voice_key == "zh_poem" and text.endswith(("，", ",", "、")):
+        speak_text = text
+    else:
+        speak_text = text if text.endswith(("。", "！", "？", ".", "!", "?")) else text + "。"
     comm = edge_tts.Communicate(speak_text, voice, rate=rate, pitch=pitch)
     await comm.save(str(dst))
+
+
+def _norm_chars(s: str) -> str:
+    return re.sub(r"[，。！？、；：·,.!?;:\s]", "", s)
+
+
+async def synth_poem_full_with_timing(card: dict) -> dict:
+    """生成「标题+作者+整首」单轨连贯音频并提取精准句级起止毫秒时间戳。"""
+    import edge_tts
+
+    cid = card["id"]
+    lines = card.get("lines") or []
+    clean_title = card["zh"].replace("·", "，")
+    if card.get("dynasty") and card.get("author"):
+        prefix = f"{clean_title}，{card['dynasty']}，{card['author']}。"
+    else:
+        prefix = f"{clean_title}。"
+    full_text = prefix + "".join(lines)
+    dst = OUT / "poem" / f"{cid}.mp3"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+
+    voice, rate, pitch = VOICE["zh_poem"]
+    comm = edge_tts.Communicate(full_text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+
+    audio_chunks: list[bytes] = []
+    words: list[tuple[int, int, str]] = []
+    async for ch in comm.stream():
+        if ch["type"] == "audio":
+            audio_chunks.append(ch["data"])
+        elif ch["type"] == "WordBoundary":
+            s_ms = round(ch["offset"] / 10000)
+            e_ms = round((ch["offset"] + ch["duration"]) / 10000)
+            words.append((s_ms, e_ms, _norm_chars(ch.get("text", ""))))
+
+    dst.write_bytes(b"".join(audio_chunks))
+
+    # 把 WordBoundary 偏移按去标点累计字符索引对齐到标题和 4 句
+    prefix_len = len(_norm_chars(prefix))
+    line_ranges: list[tuple[int, int]] = []
+    cursor = prefix_len
+    for line in lines:
+        nlen = len(_norm_chars(line))
+        line_ranges.append((cursor, cursor + nlen))
+        cursor += nlen
+
+    title_end_ms = 0
+    line_timings = [{"startMs": 0, "endMs": 0} for _ in lines]
+    pos = 0
+    for s_ms, e_ms, wtxt in words:
+        if not wtxt:
+            continue
+        w_start = pos
+        w_end = pos + len(wtxt)
+        if w_start < prefix_len:
+            title_end_ms = max(title_end_ms, e_ms)
+        for li, (ls, le) in enumerate(line_ranges):
+            if w_end > ls and w_start < le:
+                if line_timings[li]["startMs"] == 0:
+                    line_timings[li]["startMs"] = s_ms
+                line_timings[li]["endMs"] = max(line_timings[li]["endMs"], e_ms)
+        pos = w_end
+
+    last_end = words[-1][1] if words else 0
+    if line_timings and line_timings[0]["startMs"] > 0:
+        title_end_ms = min(title_end_ms or line_timings[0]["startMs"], line_timings[0]["startMs"])
+    for i in range(len(line_timings)):
+        if i > 0 and line_timings[i]["startMs"] < line_timings[i - 1]["startMs"] + 200:
+            line_timings[i]["startMs"] = max(line_timings[i]["startMs"], line_timings[i - 1]["endMs"] + 10)
+        if line_timings[i]["startMs"] == 0:
+            line_timings[i]["startMs"] = title_end_ms if i == 0 else line_timings[i - 1]["endMs"]
+    for i in range(len(line_timings)):
+        if i + 1 < len(line_timings):
+            # 严格不重叠、单调不倒退
+            next_s = line_timings[i + 1]["startMs"]
+            if next_s <= line_timings[i]["startMs"]:
+                line_timings[i + 1]["startMs"] = line_timings[i]["startMs"] + 600
+                next_s = line_timings[i + 1]["startMs"]
+            line_timings[i]["endMs"] = max(line_timings[i]["startMs"] + 100, min(line_timings[i]["endMs"], next_s - 10))
+            if line_timings[i]["endMs"] < next_s - 10:
+                line_timings[i]["endMs"] = next_s - 10
+        elif line_timings[i]["endMs"] <= line_timings[i]["startMs"]:
+            line_timings[i]["endMs"] = max(last_end, line_timings[i]["startMs"] + 1200)
+
+    return {
+        "titleEndMs": title_end_ms,
+        "lines": line_timings,
+        "durationMs": last_end,
+    }
+
+
+async def run_poem_sync(cards: list[dict], force: bool = False) -> None:
+    timings: dict[str, dict] = {}
+    if POEM_TIMINGS.exists():
+        try:
+            timings = json.loads(POEM_TIMINGS.read_text(encoding="utf-8"))
+        except Exception:
+            timings = {}
+
+    poems = [c for c in cards if c.get("type") == "poem"]
+    todo = [
+        c
+        for c in poems
+        if force
+        or c["id"] not in timings
+        or not (OUT / "poem" / f"{c['id']}.mp3").exists()
+    ]
+    if not todo:
+        print("古诗/童谣整首时间轴已全部存在")
+        return
+
+    print(f"同步生成 {len(todo)} 首古诗/童谣整首音频 + 时间戳...")
+    sem = asyncio.Semaphore(4)
+    done = 0
+
+    async def one(c: dict) -> None:
+        nonlocal done
+        async with sem:
+            try:
+                res = await synth_poem_full_with_timing(c)
+            except Exception:
+                await asyncio.sleep(1.5)
+                res = await synth_poem_full_with_timing(c)
+            timings[c["id"]] = res
+            done += 1
+            if done % 5 == 0 or done == len(todo):
+                print(f"  poem-sync {done}/{len(todo)}", flush=True)
+
+    await asyncio.gather(*(one(c) for c in todo))
+    POEM_TIMINGS.write_text(json.dumps(timings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已写入时间轴 → {POEM_TIMINGS}")
 
 
 async def run(jobs: list[tuple[Path, str, str]], force: bool, jobs_parallel: int = 4) -> None:
@@ -221,9 +363,15 @@ def main() -> int:
     ap.add_argument("--ui", action="store_true", help="只生成模式切换与数数提示人声")
     ap.add_argument("--count", action="store_true", help="只生成数数卡的总数确认语音")
     ap.add_argument("--guide", action="store_true", help="只生成四类内容的进卡引导语")
+    ap.add_argument("--poem-sync", action="store_true", help="生成古诗/童谣整首连贯音频与时间戳")
+    ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    if args.poem_sync:
+        asyncio.run(run_poem_sync(load_cards(), force=args.force))
+        return 0
 
     jobs: list[tuple[Path, str, str]] = []
 
@@ -255,7 +403,7 @@ def main() -> int:
             print(f"{p.relative_to(ROOT)}  [{v}]  {t}")
         return 0
 
-    asyncio.run(run(jobs, args.force))
+    asyncio.run(run(jobs, args.force, jobs_parallel=args.jobs))
     return 0
 
 

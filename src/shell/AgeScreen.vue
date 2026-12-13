@@ -89,7 +89,7 @@ function pick(band: AgeBand): void {
   gap: 2px;
   padding: 20px 18px;
   border-radius: var(--pa-r-lg);
-  background: #fff;
+  background: var(--pa-card);
   box-shadow: var(--pa-shadow-md);
   transition:
     transform var(--pa-dur-fast) var(--pa-ease-out),

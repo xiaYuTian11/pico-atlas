@@ -19,7 +19,7 @@ const props = defineProps<{
   highlight: string | null;
 }>();
 
-const emit = defineEmits<{ jumpToStoryPage: [page: number] }>();
+const emit = defineEmits<{ jumpToStoryPage: [page: number]; nextStory: [] }>();
 
 const band = computed(() => state.ageBand ?? 'L1');
 const text = computed(() => props.card.levels?.[band.value]?.text ?? props.card.zh);
@@ -29,7 +29,9 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
 
 <template>
   <div class="pa-story">
-    <div class="pa-story__badge">{{ card.title }} · {{ card.page }} / {{ card.pageCount }}</div>
+    <div class="pa-story__badge" :class="{ 'is-speaking': highlight === 'poemTitle' }">
+      {{ card.title }} · {{ card.page }} / {{ card.pageCount }}
+    </div>
 
     <div class="pa-story__visual">
       <CardImage :card-id="card.id" :emoji="card.emoji" :alt="card.zh" />
@@ -45,19 +47,38 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
         {{ text }}
       </button>
 
-      <!-- 终章：四格缩略连环画 -->
-      <div v-if="isFinal && group.length" class="pa-story__recap">
-        <button
-          v-for="p in group"
-          :key="p.id"
-          type="button"
-          class="pa-story__recap-item pa-hit"
-          :aria-label="`回到第 ${p.page} 页`"
-          @click.stop="emit('jumpToStoryPage', p.page ?? 1)"
-        >
-          <CardImage :card-id="p.id" :emoji="p.emoji" :alt="p.zh" size="small" />
-          <span class="pa-story__recap-num">{{ p.page }}</span>
-        </button>
+      <!-- 终章：四格缩略连环画 + 再听一遍 / 下一本 -->
+      <div v-if="isFinal && group.length" class="pa-story__final">
+        <div class="pa-story__recap">
+          <button
+            v-for="p in group"
+            :key="p.id"
+            type="button"
+            class="pa-story__recap-item pa-hit"
+            :aria-label="`回到第 ${p.page} 页`"
+            @click.stop="emit('jumpToStoryPage', p.page ?? 1)"
+          >
+            <CardImage :card-id="p.id" :emoji="p.emoji" :alt="p.zh" size="small" />
+            <span class="pa-story__recap-num">{{ p.page }}</span>
+          </button>
+        </div>
+
+        <div class="pa-story__actions">
+          <button
+            type="button"
+            class="pa-story__action-btn"
+            @click.stop="emit('jumpToStoryPage', 1)"
+          >
+            从头再听
+          </button>
+          <button
+            type="button"
+            class="pa-story__action-btn pa-story__action-btn--primary"
+            @click.stop="emit('nextStory')"
+          >
+            下一本故事 →
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -81,11 +102,46 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   font-size: var(--pa-fs-badge);
   font-weight: 700;
   color: var(--pa-ink-muted);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--pa-surface-glass);
   padding: 4px 12px;
   border-radius: var(--pa-r-pill);
   white-space: nowrap;
   z-index: 2;
+  transition: color var(--pa-dur-base), transform var(--pa-dur-base);
+}
+.pa-story__badge.is-speaking {
+  color: var(--pa-accent-deep);
+}
+
+.pa-story__final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.pa-story__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pa-story__action-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-surface-btn);
+  color: var(--pa-ink);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: var(--pa-shadow-sm);
+}
+.pa-story__action-btn--primary {
+  background: var(--pa-accent);
+  color: #fff;
+  box-shadow: var(--pa-shadow-accent);
 }
 
 .pa-story__visual {
@@ -142,7 +198,7 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   width: 64px;
   height: 64px;
   border-radius: var(--pa-r-md);
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--pa-surface-glass);
   box-shadow: var(--pa-shadow-sm);
   overflow: hidden;
   flex: 0 0 64px;
@@ -155,7 +211,7 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   font-size: 12px;
   font-weight: 800;
   color: var(--pa-ink-muted);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--pa-surface-glass);
   border-radius: 4px;
   padding: 0 3px;
   line-height: 1.4;

@@ -49,6 +49,11 @@ export function cardsOfSection(sectionId: string): Card[] {
   return ALL_CARDS.filter((c) => c.section === sectionId);
 }
 
+/** 某个家里场景下的所有识物卡片 */
+export function cardsOfScene(sceneId: string): Card[] {
+  return ALL_CARDS.filter((c) => c.lane === 'look' && c.scene === sceneId);
+}
+
 /** 分区定义 */
 export function getSection(sectionId: string): SectionDef | undefined {
   return SECTION_MAP[sectionId];

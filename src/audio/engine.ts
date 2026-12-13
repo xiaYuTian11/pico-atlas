@@ -20,23 +20,55 @@ import { rateFor, state, type RateKey } from '@/state/store';
 
 let sessionId = 0;
 let currentTrack: HTMLAudioElement | null = null;
+let activeCancel: (() => void) | null = null;
 let speakSeq = 0;
 
-/** 音频元素池：按 URL 复用，避免重复解码 */
+/** 音频元素池：按 URL 复用（有界 LRU 上限 48 条），避免长时间使用内存暴涨 */
+const MAX_POOL_SIZE = 48;
 const pool = new Map<string, HTMLAudioElement>();
 
 function acquire(url: string): HTMLAudioElement {
   let el = pool.get(url);
-  if (!el) {
-    el = new Audio();
-    el.preload = 'auto';
-    el.src = url;
+  if (el) {
+    // 刷新 LRU 位置
+    pool.delete(url);
     pool.set(url, el);
+    return el;
   }
+  if (pool.size >= MAX_POOL_SIZE) {
+    for (const [oldUrl, oldEl] of pool) {
+      if (oldEl !== currentTrack) {
+        try {
+          oldEl.pause();
+          oldEl.removeAttribute('src');
+          oldEl.load();
+        } catch {
+          /* ignore */
+        }
+        pool.delete(oldUrl);
+        break;
+      }
+    }
+  }
+  el = new Audio();
+  el.preload = 'auto';
+  el.src = url;
+  pool.set(url, el);
   return el;
 }
 
-/** 预加载一组 URL（进入某个分区时调用，减少首次播放延迟） */
+/** 当前正在播放音轨的已播放毫秒数（用于古诗/故事单时钟同步高亮） */
+export function getCurrentAudioTimeMs(): number {
+  if (!currentTrack || currentTrack.paused) return -1;
+  const sec = currentTrack.currentTime;
+  return Number.isFinite(sec) ? Math.max(0, sec * 1000) : 0;
+}
+
+export function getCurrentTrack(): HTMLAudioElement | null {
+  return currentTrack;
+}
+
+/** 预加载一组 URL（进入某个分区/切卡时调用，减少首次播放延迟） */
 export function preload(urls: Array<string | undefined>): void {
   for (const u of urls) {
     if (!u) continue;
@@ -50,10 +82,13 @@ export function currentSession(): number {
   return sessionId;
 }
 
-/** 作废所有进行中的播放（原子打断） */
-export function stopAll(): void {
-  sessionId++;
-  speakSeq++;
+/** 清空正在发声的通道并立即唤醒所有悬空 Promise */
+function cancelCurrentTrack(): void {
+  if (activeCancel) {
+    const fn = activeCancel;
+    activeCancel = null;
+    fn();
+  }
   if (currentTrack) {
     try {
       currentTrack.pause();
@@ -70,6 +105,13 @@ export function stopAll(): void {
       /* 无 TTS 环境 */
     }
   }
+}
+
+/** 作废所有进行中的播放（原子打断） */
+export function stopAll(): void {
+  sessionId++;
+  speakSeq++;
+  cancelCurrentTrack();
 }
 
 /** 新开一个朗读会话，返回票据 */
@@ -115,6 +157,8 @@ interface SpeakOptions {
   rateKey?: RateKey;
   /** 临时覆盖语速（引导语、报数等不想跟随家长档位时用） */
   rate?: number;
+  /** 仅用于模式切换语音提示等，允许在切换为静音时说完当前这句 */
+  allowWhenMuted?: boolean;
 }
 
 /**
@@ -122,28 +166,26 @@ interface SpeakOptions {
  * 返回 true = 正常播完；false = 被打断 / 失败。
  */
 export async function speak(opts: SpeakOptions): Promise<boolean> {
-  const { url, text, lang = 'zh', ticket, timeoutMs = 8000 } = opts;
+  const { url, text, lang = 'zh', ticket, timeoutMs = 8000, allowWhenMuted = false } = opts;
   const rate = opts.rate && opts.rate > 0 ? opts.rate : rateFor(opts.rateKey);
 
   if (!alive(ticket)) return false;
-  if (state.prefs.playMode === 'quiet_mute') {
+  if (!allowWhenMuted && state.prefs.playMode === 'quiet_mute') {
     // 静音模式下不发声，但仍走完节奏（由调用方决定是否 sleep）
     return true;
   }
 
-  // 打断上一段（同一时刻只允许一段）
-  if (currentTrack) {
-    try {
-      currentTrack.pause();
-      currentTrack.currentTime = 0;
-    } catch {
-      /* noop */
-    }
-    currentTrack = null;
-  }
+  // 打断上一段（同一时刻只允许一段，且立刻 resolve 上一段的 Promise 不留悬挂）
+  cancelCurrentTrack();
 
   if (url) {
-    return speakAudio(url, ticket, timeoutMs, rate);
+    const ok = await speakAudio(url, ticket, timeoutMs, rate);
+    if (ok) return true;
+    // 只有在没被打断且文件真正加载/播放失败时，才安全回退 WebSpeech
+    if (alive(ticket) && text) {
+      return speakWebSpeech(text, lang, ticket, timeoutMs, rate);
+    }
+    return false;
   }
   return speakWebSpeech(text, lang, ticket, timeoutMs, rate);
 }
@@ -164,12 +206,17 @@ function speakAudio(url: string, ticket: number, timeoutMs: number, rate: number
     const finish = (ok: boolean): void => {
       if (settled) return;
       settled = true;
+      if (activeCancel === onCancel) activeCancel = null;
       if (guard !== undefined) clearTimeout(guard);
       el.removeEventListener('loadedmetadata', onMeta);
       el.onended = null;
       el.onerror = null;
+      if (currentTrack === el && !ok) currentTrack = null;
       resolve(ok);
     };
+
+    const onCancel = (): void => finish(false);
+    activeCancel = onCancel;
 
     /**
      * 卡死保护。默认用 8 秒兜底，但故事 L3 有的读到 10 秒——
@@ -183,17 +230,19 @@ function speakAudio(url: string, ticket: number, timeoutMs: number, rate: number
     };
     const onMeta = (): void => {
       const dur = el.duration;
-      if (Number.isFinite(dur) && dur > 0) armGuard((dur / rate) * 1000 + 1200);
+      if (Number.isFinite(dur) && dur > 0) armGuard((dur / rate) * 1000 + 1400);
     };
 
     el.addEventListener('loadedmetadata', onMeta);
     armGuard(timeoutMs);
     onMeta(); // 预加载过的话 metadata 已经在了，不会再有事件，这里直接按真实时长重算
 
-    el.onended = () => finish(alive(ticket));
+    el.onended = () => {
+      if (currentTrack === el) currentTrack = null;
+      finish(alive(ticket));
+    };
     el.onerror = () => {
-      // 音频文件坏了：回退 WebSpeech 是安全的，因为这里只是兜底
-      currentTrack = null;
+      if (currentTrack === el) currentTrack = null;
       finish(false);
     };
 
@@ -201,7 +250,7 @@ function speakAudio(url: string, ticket: number, timeoutMs: number, rate: number
     const p = el.play();
     if (p && typeof p.catch === 'function') {
       p.catch(() => {
-        // 自动播放被浏览器拦截，或用户还没交互过
+        if (currentTrack === el) currentTrack = null;
         finish(false);
       });
     }
@@ -225,9 +274,13 @@ function speakWebSpeech(
     const finish = (ok: boolean): void => {
       if (settled) return;
       settled = true;
+      if (activeCancel === onCancel) activeCancel = null;
       clearTimeout(guard);
       resolve(ok);
     };
+    const onCancel = (): void => finish(false);
+    activeCancel = onCancel;
+
     // 按字数估个说话时长来定超时：短句 8 秒够，故事整段就不够了。
     const estimatedMs = ((lang === 'en' ? 80 : 240) * text.length) / Math.min(2, 0.75 * rate);
     const guard = setTimeout(() => finish(alive(ticket)), Math.max(timeoutMs, estimatedMs + 1500));

@@ -28,7 +28,8 @@
     },
     "art": {
       "subject": "a single shiny red apple with one green leaf and a small brown stem"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "banana",
@@ -59,7 +60,8 @@
     },
     "art": {
       "subject": "a bunch of three ripe yellow bananas"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "strawberry",
@@ -90,7 +92,8 @@
     },
     "art": {
       "subject": "a single whole ripe red strawberry, plump and shiny, with tiny seeds and a green leafy crown"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "carrot",
@@ -121,7 +124,8 @@
     },
     "art": {
       "subject": "a single long pointed orange carrot with a fluffy green leafy top, standing upright"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "tomato",
@@ -152,7 +156,8 @@
     },
     "art": {
       "subject": "a single ripe round red tomato with a green star-shaped stem, fully red, shiny but flat"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "corn",
@@ -183,7 +188,8 @@
     },
     "art": {
       "subject": "a single bright yellow corn cob with rows of yellow kernels, small green husk leaves at the base"
-    }
+    },
+    "scene": "kitchen"
   },
   {
     "id": "cat",
@@ -214,7 +220,8 @@
     },
     "art": {
       "subject": "a cute ginger kitten sitting and looking at the viewer, whiskers and green eyes"
-    }
+    },
+    "scene": "outdoor"
   },
   {
     "id": "dog",
@@ -245,7 +252,8 @@
     },
     "art": {
       "subject": "a cute brown puppy sitting with floppy ears and a happy face"
-    }
+    },
+    "scene": "outdoor"
   },
   {
     "id": "rabbit",
@@ -276,7 +284,8 @@
     },
     "art": {
       "subject": "a small white bunny with long floppy ears, pink inner ears, pink nose, big black eyes, sitting and looking at the viewer"
-    }
+    },
+    "scene": "outdoor"
   },
   {
     "id": "yonge",
@@ -1651,7 +1660,8 @@
         "emoji": "😁",
         "sound": "chime"
       },
-      "requiredPasses": 6
+      "requiredPasses": 6,
+      "interaction": "scrub"
     }
   },
   {
@@ -1681,7 +1691,8 @@
         "emoji": "🛁",
         "sound": "chime"
       },
-      "requiredPasses": 6
+      "requiredPasses": 6,
+      "interaction": "scrub"
     }
   },
   {
@@ -1711,7 +1722,8 @@
         "emoji": "🌻",
         "sound": "chime"
       },
-      "requiredPasses": 6
+      "requiredPasses": 6,
+      "interaction": "pour"
     }
   },
   {
@@ -3404,7 +3416,8 @@
         "emoji": "🙌",
         "sound": "chime"
       },
-      "requiredPasses": 6
+      "requiredPasses": 6,
+      "interaction": "scrub"
     }
   },
   {
@@ -3434,7 +3447,8 @@
         "emoji": "💇",
         "sound": "chime"
       },
-      "requiredPasses": 5
+      "requiredPasses": 5,
+      "interaction": "scrub"
     }
   },
   {
@@ -3464,7 +3478,8 @@
         "emoji": "🐠",
         "sound": "chime"
       },
-      "requiredPasses": 5
+      "requiredPasses": 5,
+      "interaction": "scrub"
     }
   },
   {
@@ -3494,7 +3509,8 @@
         "emoji": "✨",
         "sound": "chime"
       },
-      "requiredPasses": 6
+      "requiredPasses": 6,
+      "interaction": "scrub"
     }
   },
   {
@@ -3524,7 +3540,8 @@
         "emoji": "🎵",
         "sound": "chime"
       },
-      "requiredPasses": 5
+      "requiredPasses": 5,
+      "interaction": "pour"
     }
   },
   {
@@ -6988,6 +7005,1302 @@
           "sound": "pop"
         }
       ]
+    }
+  },
+  {
+    "id": "color-black",
+    "lane": "play",
+    "type": "color",
+    "section": "colors",
+    "zh": "黑色",
+    "en": "black",
+    "pinyin": "hēi sè",
+    "colorHex": "#2E2A26",
+    "emoji": "🎨",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "examples": [
+      {
+        "zh": "黑猫",
+        "emoji": "🐈‍⬛"
+      },
+      {
+        "zh": "墨水",
+        "emoji": "🖋️"
+      }
+    ],
+    "parentGuide": {
+      "explain": "黑色像夜晚的天空，酷酷的也很稳重。",
+      "prompt": "找一找家里有哪些黑色的东西？"
+    },
+    "levels": {
+      "L2": {
+        "sentence_zh": "黑黑的小黑猫"
+      },
+      "L3": {
+        "sentence_zh": "黑黑的小黑猫",
+        "fact": "夜晚的时候，天空就是黑黑的。"
+      }
+    }
+  },
+  {
+    "id": "color-white",
+    "lane": "play",
+    "type": "color",
+    "section": "colors",
+    "zh": "白色",
+    "en": "white",
+    "pinyin": "bái sè",
+    "colorHex": "#FFFFFF",
+    "emoji": "🎨",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "examples": [
+      {
+        "zh": "白云",
+        "emoji": "☁️"
+      },
+      {
+        "zh": "牛奶",
+        "emoji": "🥛"
+      }
+    ],
+    "parentGuide": {
+      "explain": "白色像天上的云朵和冬天的雪花，干干净净的。",
+      "prompt": "宝宝的牙齿和喝的牛奶是不是白色的呀？"
+    },
+    "levels": {
+      "L2": {
+        "sentence_zh": "白白的云朵"
+      },
+      "L3": {
+        "sentence_zh": "白白的云朵",
+        "fact": "太阳光其实包含了七种颜色，合起来看起来就是白的。"
+      }
+    }
+  },
+  {
+    "id": "color-brown",
+    "lane": "play",
+    "type": "color",
+    "section": "colors",
+    "zh": "棕色",
+    "en": "brown",
+    "pinyin": "zōng sè",
+    "colorHex": "#8D5B4C",
+    "emoji": "🎨",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "examples": [
+      {
+        "zh": "小熊",
+        "emoji": "🐻"
+      },
+      {
+        "zh": "树干",
+        "emoji": "🪵"
+      }
+    ],
+    "parentGuide": {
+      "explain": "棕色像大树的树干和暖呼呼的小熊。",
+      "prompt": "看看地板、桌子或者小熊玩具是不是棕色？"
+    },
+    "levels": {
+      "L2": {
+        "sentence_zh": "棕色的小熊"
+      },
+      "L3": {
+        "sentence_zh": "棕色的小熊",
+        "fact": "大树的树干和泥土常常是棕色的。"
+      }
+    }
+  },
+  {
+    "id": "color-gray",
+    "lane": "play",
+    "type": "color",
+    "section": "colors",
+    "zh": "灰色",
+    "en": "gray",
+    "pinyin": "huī sè",
+    "colorHex": "#94989E",
+    "emoji": "🎨",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "examples": [
+      {
+        "zh": "大象",
+        "emoji": "🐘"
+      },
+      {
+        "zh": "小石头",
+        "emoji": "🪨"
+      }
+    ],
+    "parentGuide": {
+      "explain": "把黑色和白色混在一起，就会变成温柔的灰色。",
+      "prompt": "阴天时的云朵是不是灰灰的呀？"
+    },
+    "levels": {
+      "L2": {
+        "sentence_zh": "灰色的胖大象"
+      },
+      "L3": {
+        "sentence_zh": "灰色的胖大象",
+        "fact": "黑色和白色混合，能调出不同深浅的灰色。"
+      }
+    }
+  },
+  {
+    "id": "rhyme-rabbit",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "小兔子乖乖",
+    "emoji": "🐰",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "lines": [
+      "小兔子乖乖，",
+      "把门儿开开，",
+      "不开不开我不开，",
+      "妈妈没回来。"
+    ],
+    "pinyinLines": [
+      "xiǎo tù zi guāi guāi ，",
+      "bǎ mén ér kāi kāi ，",
+      "bù kāi bu kāi wǒ bù kāi ，",
+      "mā ma méi huí lái 。"
+    ],
+    "parentGuide": {
+      "explain": "只有妈妈回来才开门，记住不给陌生人开门哦。",
+      "prompt": "门外有人敲门，妈妈不在家能开吗？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-five",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "一二三四五",
+    "emoji": "🐯",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "lines": [
+      "一二三四五，",
+      "上山打老虎，",
+      "老虎没打到，",
+      "打到小松鼠。"
+    ],
+    "pinyinLines": [
+      "yī èr sān sì wǔ ，",
+      "shàng shān dǎ lǎo hǔ ，",
+      "lǎo hǔ méi dǎ dào ，",
+      "dǎ dào xiǎo sōng shǔ 。"
+    ],
+    "parentGuide": {
+      "explain": "用手指跟着节奏一起数一到五，真好玩！",
+      "prompt": "伸出你的五根小手指，我们一起数一数！"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-wash",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "洗手歌",
+    "emoji": "🫧",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "lines": [
+      "排好队，拧开水，",
+      "搓出泡泡手心揉，",
+      "手背指缝全洗净，",
+      "擦干小手真干净。"
+    ],
+    "pinyinLines": [
+      "pái hǎo duì ， nǐng kāi shuǐ ，",
+      "cuō chū pào pào shǒu xīn róu ，",
+      "shǒu bèi zhǐ fèng quán xǐ jìng ，",
+      "cā gān xiǎo shǒu zhēn gān jìng 。"
+    ],
+    "parentGuide": {
+      "explain": "饭前便后洗洗手，搓出泡泡把细菌冲走。",
+      "prompt": "洗完手要用什么把水擦干呢？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-ducks",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "数鸭子",
+    "emoji": "🦆",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "lines": [
+      "门前大桥下，",
+      "游过一群鸭，",
+      "快来快来数一数，",
+      "二四六七八。"
+    ],
+    "pinyinLines": [
+      "mén qián dà qiáo xià ，",
+      "yóu guò yì qún yā ，",
+      "kuài lái kuài lái shù yi shù ，",
+      "èr sì liù qī bā 。"
+    ],
+    "parentGuide": {
+      "explain": "好多小鸭子排队游过小桥，一个一个慢慢数。",
+      "prompt": "小鸭子在水里是怎么叫的呀？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-star",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "小星星",
+    "emoji": "⭐",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "lines": [
+      "一闪一闪亮晶晶，",
+      "满天都是小星星，",
+      "挂在天空放光明，",
+      "好像许多小眼睛。"
+    ],
+    "pinyinLines": [
+      "yì shǎn yi shǎn liàng jīng jīng ，",
+      "mǎn tiān dōu shì xiǎo xīng xīng ，",
+      "guà zài tiān kōng fàng guāng míng ，",
+      "hǎo xiàng xǔ duō xiǎo yǎn jīng 。"
+    ],
+    "parentGuide": {
+      "explain": "夜晚的天空亮晶晶的，小星星在眨眼睛呢。",
+      "prompt": "晚上抬头看看天空，今天能找到几颗星星？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-sit",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "排排坐吃果果",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "lines": [
+      "排排坐，吃果果，",
+      "你一个，我一个，",
+      "大家一起分着吃，",
+      "甜在嘴里乐呵呵。"
+    ],
+    "pinyinLines": [
+      "pái pái zuò ， chī guǒ guǒ ，",
+      "nǐ yí gè ， wǒ yí gè ，",
+      "dà jiā yì qǐ fēn zhe chī ，",
+      "tián zài zuǐ lǐ lè hē hē 。"
+    ],
+    "parentGuide": {
+      "explain": "好东西和小伙伴一起分享，心里最开心啦！",
+      "prompt": "如果有两个苹果，你会分给谁吃呀？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-tiger",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "两只老虎",
+    "emoji": "🐯",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "lines": [
+      "两只老虎跑得快，",
+      "跑得快，跑得快，",
+      "一只没有耳朵，",
+      "一只没有尾巴。"
+    ],
+    "pinyinLines": [
+      "liǎng zhī lǎo hǔ pǎo dé kuài ，",
+      "pǎo dé kuài ， pǎo dé kuài ，",
+      "yì zhī méi yǒu ěr duo ，",
+      "yì zhī méi yǒu wěi ba 。"
+    ],
+    "parentGuide": {
+      "explain": "两只迷糊的小老虎跑步真有趣呀！",
+      "prompt": "我们和宝宝一起学小老虎嗷呜一声吧！"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-turnip",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "拔萝卜",
+    "emoji": "🥕",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "lines": [
+      "拔萝卜，拔萝卜，",
+      "嘿哟嘿哟拔不动，",
+      "大家快来帮帮忙，",
+      "拔出大萝卜。"
+    ],
+    "pinyinLines": [
+      "bá luó bo ， bá luó bo ，",
+      "hēi yō hēi yō bá bú dòng ，",
+      "dà jiā kuài lái bāng bāng máng ，",
+      "bá chū dà luó bo 。"
+    ],
+    "parentGuide": {
+      "explain": "人多力量大，大家互相帮忙就能成功。",
+      "prompt": "拔大萝卜的时候要怎么使劲呀？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-friend",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "找朋友",
+    "emoji": "🤝",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "lines": [
+      "找呀找呀找朋友，",
+      "找到一个好朋友，",
+      "敬个礼呀握握手，",
+      "你是我的好朋友。"
+    ],
+    "pinyinLines": [
+      "zhǎo ya zhǎo ya zhǎo péng yǒu ，",
+      "zhǎo dào yí gè hǎo péng yǒu ，",
+      "jìng gè lǐ ya wò wò shǒu ，",
+      "nǐ shì wǒ de hǎo péng yǒu 。"
+    ],
+    "parentGuide": {
+      "explain": "见了朋友有礼貌地问好握手，大家都喜欢。",
+      "prompt": "你最好的小伙伴叫什么名字呀？"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "rhyme-eyes",
+    "lane": "read",
+    "type": "poem",
+    "section": "rhymes",
+    "zh": "保护眼睛歌",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "lines": [
+      "看书画画坐端正，",
+      "眼睛离远不趴着，",
+      "看一会儿，望远方，",
+      "眨眨眼睛亮晶晶。"
+    ],
+    "pinyinLines": [
+      "kàn shū huà huà zuò duān zhèng ，",
+      "yǎn jīng lí yuǎn bù pā zhe ，",
+      "kàn yí huì er ， wàng yuǎn fāng ，",
+      "zhǎ zhǎ yǎn jīng liàng jīng jīng 。"
+    ],
+    "parentGuide": {
+      "explain": "坐端正、常远眺，我们的小眼睛才不会累哦。",
+      "prompt": "现在一起看看窗外远处有什么颜色的东西吧！"
+    },
+    "levels": {
+      "L1": {
+        "focusLines": 2
+      },
+      "L2": {
+        "focusLines": 4
+      },
+      "L3": {
+        "focusLines": 4
+      }
+    }
+  },
+  {
+    "id": "story-eyes-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eyes",
+    "page": 1,
+    "pageCount": 4,
+    "title": "保护小眼睛",
+    "zh": "小猴看书",
+    "en": "Little Monkey",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "凑太近看书和屏幕，眼睛会很累。",
+      "prompt": "看看小猴的姿势对吗？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小猴趴在桌子上看画册。"
+      },
+      "L2": {
+        "text": "小猴凑得好近好近看画册，鼻子快贴到书上啦。"
+      },
+      "L3": {
+        "text": "周末下午，小猴趴在沙发上凑得很近看画册，眼睛酸酸的。"
+      }
+    }
+  },
+  {
+    "id": "story-eyes-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eyes",
+    "page": 2,
+    "pageCount": 4,
+    "title": "保护小眼睛",
+    "zh": "猫头鹰医生",
+    "en": "Doctor Owl",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "坐端正保持距离能保护视力。",
+      "prompt": "宝宝现在坐得端不端正呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "猫头鹰说要坐端正。"
+      },
+      "L2": {
+        "text": "猫头鹰走过来说：快坐直，离远一点看！"
+      },
+      "L3": {
+        "text": "猫头鹰医生轻声提醒：坐端正，保持一尺远，小眼睛才舒服。"
+      }
+    }
+  },
+  {
+    "id": "story-eyes-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eyes",
+    "page": 3,
+    "pageCount": 4,
+    "title": "保护小眼睛",
+    "zh": "看看远方",
+    "en": "Look Far Away",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "看远处的绿树可以让眼肌放松。",
+      "prompt": "窗外远处有什么呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "他们一起看窗外的大树。"
+      },
+      "L2": {
+        "text": "放下书本，小猴跑到窗边看远处的绿树。"
+      },
+      "L3": {
+        "text": "每看一会儿就要休息，他们一起站在窗边看远处绿色的大树和白云。"
+      }
+    }
+  },
+  {
+    "id": "story-eyes-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eyes",
+    "page": 4,
+    "pageCount": 4,
+    "title": "保护小眼睛",
+    "zh": "明亮大眼睛",
+    "en": "Bright Eyes",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "养成远眺与定时休息的好习惯。",
+      "prompt": "待会儿我们也去望一望远处吧！"
+    },
+    "levels": {
+      "L1": {
+        "text": "小猴的眼睛又亮又精神！"
+      },
+      "L2": {
+        "text": "眨眨眼歇一歇，小猴的眼睛亮晶晶啦。"
+      },
+      "L3": {
+        "text": "从此小猴养成了定时休息和户外玩耍的好习惯，眼睛每天都亮晶晶的。"
+      }
+    }
+  },
+  {
+    "id": "story-tidy-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-tidy",
+    "page": 1,
+    "pageCount": 4,
+    "title": "玩具回小家",
+    "zh": "乱糟糟",
+    "en": "Messy Floor",
+    "emoji": "🧸",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "玩完不收拾容易绊倒，也找不到心爱玩具。",
+      "prompt": "地上都有哪些玩具呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "地上的玩具撒得到处都是。"
+      },
+      "L2": {
+        "text": "玩完积木后，小汽车和小熊全躺在地上。"
+      },
+      "L3": {
+        "text": "玩了一上午，积木、皮球和小火车撒得满地都是，差点绊倒啦。"
+      }
+    }
+  },
+  {
+    "id": "story-tidy-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-tidy",
+    "page": 2,
+    "pageCount": 4,
+    "title": "玩具回小家",
+    "zh": "玩具框",
+    "en": "Toy Box",
+    "emoji": "🧸",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "用具体的盒子做分类收纳，孩子更容易动手。",
+      "prompt": "你的玩具住在哪个箱子里？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小兔拿出大大的玩具框。"
+      },
+      "L2": {
+        "text": "小兔指着大箱子说：玩具也有自己的家哦。"
+      },
+      "L3": {
+        "text": "妈妈拿来玩具收纳箱说：太阳快下山了，我们送玩具回家吧。"
+      }
+    }
+  },
+  {
+    "id": "story-tidy-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-tidy",
+    "page": 3,
+    "pageCount": 4,
+    "title": "玩具回小家",
+    "zh": "一个个收",
+    "en": "Put Away",
+    "emoji": "🧸",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一边收一边数数，把整理变成游戏。",
+      "prompt": "宝宝也会自己把积木放回盒子里吗？"
+    },
+    "levels": {
+      "L1": {
+        "text": "积木跳进小盒子里。"
+      },
+      "L2": {
+        "text": "小兔弯下腰，把小汽车和积木一个个放回去。"
+      },
+      "L3": {
+        "text": "小兔哼着歌，把方块积木放进红盒子，小汽车停进车库，真整齐！"
+      }
+    }
+  },
+  {
+    "id": "story-tidy-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-tidy",
+    "page": 4,
+    "pageCount": 4,
+    "title": "玩具回小家",
+    "zh": "真干净",
+    "en": "Clean Room",
+    "emoji": "🧸",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "完成后及时肯定孩子的成就感。",
+      "prompt": "我们待会儿也和玩具说晚安让它们回家吧！"
+    },
+    "levels": {
+      "L1": {
+        "text": "房间整整齐齐真舒服！"
+      },
+      "L2": {
+        "text": "玩具都回家了，地毯变得又大又干净。"
+      },
+      "L3": {
+        "text": "所有玩具都乖乖回了小家，房间变干净了，小兔开心地拍手跳起来。"
+      }
+    }
+  },
+  {
+    "id": "story-shoes-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-shoes",
+    "page": 1,
+    "pageCount": 4,
+    "title": "自己穿鞋子",
+    "zh": "想出门",
+    "en": "Going Out",
+    "emoji": "👟",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "鼓励 3-5 岁孩子尝试自己穿脱鞋袜。",
+      "prompt": "小熊准备去哪里呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小熊穿上外套要出门玩。"
+      },
+      "L2": {
+        "text": "天气真好，小熊穿好小外套准备去公园啦。"
+      },
+      "L3": {
+        "text": "阳光暖暖的，小熊穿好外套走到门口鞋柜前，准备自己穿鞋子。"
+      }
+    }
+  },
+  {
+    "id": "story-shoes-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-shoes",
+    "page": 2,
+    "pageCount": 4,
+    "title": "自己穿鞋子",
+    "zh": "穿反啦",
+    "en": "Wrong Foot",
+    "emoji": "👟",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "教孩子「鞋尖亲亲/像小船碰头」来分辨左右。",
+      "prompt": "看看鞋头怎么摆才像好朋友亲亲？"
+    },
+    "levels": {
+      "L1": {
+        "text": "两只鞋子背靠背歪着。"
+      },
+      "L2": {
+        "text": "哎呀，小熊穿反了，鞋子像在吵架！"
+      },
+      "L3": {
+        "text": "小熊套上鞋一走有点挤，低头一看，两个鞋尖朝着外边背靠背呢。"
+      }
+    }
+  },
+  {
+    "id": "story-shoes-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-shoes",
+    "page": 3,
+    "pageCount": 4,
+    "title": "自己穿鞋子",
+    "zh": "好朋友",
+    "en": "Right Feet",
+    "emoji": "👟",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "用形象比喻替代死记左和右。",
+      "prompt": "伸出你的小脚丫比一比吧！"
+    },
+    "levels": {
+      "L1": {
+        "text": "左右换一下，鞋尖亲亲！"
+      },
+      "L2": {
+        "text": "换换脚，两只小鞋子面对面像好朋友啦。"
+      },
+      "L3": {
+        "text": "小熊把左脚和右脚的鞋子换了个位置，鞋头弯弯地靠在一起笑啦。"
+      }
+    }
+  },
+  {
+    "id": "story-shoes-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-shoes",
+    "page": 4,
+    "pageCount": 4,
+    "title": "自己穿鞋子",
+    "zh": "跑起来",
+    "en": "Run Outside",
+    "emoji": "👟",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "自己完成穿鞋会带来极强的独立自信。",
+      "prompt": "明天出门宝宝也自己穿鞋好不好？"
+    },
+    "levels": {
+      "L1": {
+        "text": "穿好鞋子，哒哒跑出门！"
+      },
+      "L2": {
+        "text": "自己系好魔术贴，小熊大步跑去公园啦。"
+      },
+      "L3": {
+        "text": "粘好魔术贴，小熊骄傲地站起来，迈着稳稳的步子跑向太阳下。"
+      }
+    }
+  },
+  {
+    "id": "story-eat-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eat",
+    "page": 1,
+    "pageCount": 4,
+    "title": "我不挑食",
+    "zh": "开饭啦",
+    "en": "Dinner Time",
+    "emoji": "🥕",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "用颜色丰富的食物命名激发食欲。",
+      "prompt": "盘子里有哪几种颜色的菜呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "桌上摆着胡萝卜和青菜。"
+      },
+      "L2": {
+        "text": "吃饭时间到了，碗里有红红的胡萝卜和绿油油的青菜。"
+      },
+      "L3": {
+        "text": "晚餐香气扑鼻，妈妈准备了橙色胡萝卜、绿色西兰花和白米饭。"
+      }
+    }
+  },
+  {
+    "id": "story-eat-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eat",
+    "page": 2,
+    "pageCount": 4,
+    "title": "我不挑食",
+    "zh": "扭头躲",
+    "en": "Say No",
+    "emoji": "🥕",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "不强迫说教，用故事展示身体需要不同颜色的营养。",
+      "prompt": "小猪为什么嘟着嘴巴呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小猪皱眉头不想吃青菜。"
+      },
+      "L2": {
+        "text": "小猪嘟着嘴摇摇头：我只想吃肉肉和蛋糕。"
+      },
+      "L3": {
+        "text": "小猪看着绿油油的青菜摇了摇头，只想挑喜欢的甜食吃。"
+      }
+    }
+  },
+  {
+    "id": "story-eat-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eat",
+    "page": 3,
+    "pageCount": 4,
+    "title": "我不挑食",
+    "zh": "彩虹力量",
+    "en": "Rainbow Power",
+    "emoji": "🥕",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "把不爱吃的蔬菜分成「勇敢咬一小口」低门槛尝试。",
+      "prompt": "胡萝卜咬起来是不是咔嚓响呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "一口红萝卜，一口绿青菜。"
+      },
+      "L2": {
+        "text": "妈妈说：五颜六色的蔬菜能给身体充电哦！"
+      },
+      "L3": {
+        "text": "爸爸说：红色护眼睛、绿色长力气，小猪试着咬了一小口，脆脆甜甜的！"
+      }
+    }
+  },
+  {
+    "id": "story-eat-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-eat",
+    "page": 4,
+    "pageCount": 4,
+    "title": "我不挑食",
+    "zh": "光盘子",
+    "en": "Clean Plate",
+    "emoji": "🥕",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "光盘后夸赞身体更有力气了。",
+      "prompt": "你最喜欢吃哪种颜色的蔬菜？"
+    },
+    "levels": {
+      "L1": {
+        "text": "盘子吃光光，大力士小猪！"
+      },
+      "L2": {
+        "text": "把饭菜都吃光光，小猪感觉力气满满！"
+      },
+      "L3": {
+        "text": "不一会儿，碗里的彩虹饭菜全部吃光光，小猪摸摸肚子觉得精力十足。"
+      }
+    }
+  },
+  {
+    "id": "story-traffic-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-traffic",
+    "page": 1,
+    "pageCount": 4,
+    "title": "过马路看红绿灯",
+    "zh": "到路口",
+    "en": "Street Corner",
+    "emoji": "🚦",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "交通启蒙核心规则：停、看、牵手。",
+      "prompt": "马路上有什么车在开呀？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小狗和妈妈走到大马路口。"
+      },
+      "L2": {
+        "text": "马路上车来车往，小狗紧紧牵着妈妈的手。"
+      },
+      "L3": {
+        "text": "去超市的路上要穿过宽宽的马路，小狗乖乖停在路口白线后面。"
+      }
+    }
+  },
+  {
+    "id": "story-traffic-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-traffic",
+    "page": 2,
+    "pageCount": 4,
+    "title": "过马路看红绿灯",
+    "zh": "红灯停",
+    "en": "Red Light Stop",
+    "emoji": "🚦",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "红灯亮时绝对不能往前冲。",
+      "prompt": "现在是什么颜色的灯亮了？"
+    },
+    "levels": {
+      "L1": {
+        "text": "红灯亮起，停下小脚丫。"
+      },
+      "L2": {
+        "text": "红灯像小太阳眨眼：红灯停，等一等！"
+      },
+      "L3": {
+        "text": "红灯亮起来了，小狗大声念着儿歌：红灯停，小脚丫站在斑马线前等一等。"
+      }
+    }
+  },
+  {
+    "id": "story-traffic-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-traffic",
+    "page": 3,
+    "pageCount": 4,
+    "title": "过马路看红绿灯",
+    "zh": "绿灯行",
+    "en": "Green Light Go",
+    "emoji": "🚦",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "即便绿灯也要左右看看再走。",
+      "prompt": "我们过马路要走在哪条白线上？"
+    },
+    "levels": {
+      "L1": {
+        "text": "绿灯亮了，牵手走斑马线。"
+      },
+      "L2": {
+        "text": "叮咚！绿灯亮了，踩着白色斑马线过马路。"
+      },
+      "L3": {
+        "text": "绿色小人亮起来，车子都停下来了，小狗和妈妈牵手走过白色斑马线。"
+      }
+    }
+  },
+  {
+    "id": "story-traffic-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-traffic",
+    "page": 4,
+    "pageCount": 4,
+    "title": "过马路看红绿灯",
+    "zh": "安全到",
+    "en": "Safe Arrival",
+    "emoji": "🚦",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "出门实景中反复让孩子充当「红绿灯指挥官」。",
+      "prompt": "下次出门换宝宝提醒大人看红绿灯好吗？"
+    },
+    "levels": {
+      "L1": {
+        "text": "安全穿过马路真棒！"
+      },
+      "L2": {
+        "text": "遵守交通规则，平平安安到达马路对面啦。"
+      },
+      "L3": {
+        "text": "顺顺利利走到对面，妈妈夸小狗是最棒的交通小卫士！"
+      }
+    }
+  },
+  {
+    "id": "story-brush-1",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-brush",
+    "page": 1,
+    "pageCount": 4,
+    "title": "睡觉前刷刷牙",
+    "zh": "吃甜甜",
+    "en": "Sweet Cake",
+    "emoji": "🪥",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "建立甜食与刷牙之间的因果认知。",
+      "prompt": "小鳄鱼吃了什么甜东西？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小鳄鱼晚饭吃了甜蛋糕。"
+      },
+      "L2": {
+        "text": "睡前小鳄鱼刚吃过草莓和甜饼干，牙齿黏糊糊。"
+      },
+      "L3": {
+        "text": "晚饭后小鳄鱼吃了好多小饼干，准备钻进被窝前突然觉得牙齿痒痒的。"
+      }
+    }
+  },
+  {
+    "id": "story-brush-2",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-brush",
+    "page": 2,
+    "pageCount": 4,
+    "title": "睡觉前刷刷牙",
+    "zh": "牙菌菌",
+    "en": "Tiny Germs",
+    "emoji": "🪥",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "用拟人化比喻代替吓唬孩子。",
+      "prompt": "我们请谁来帮忙赶走小污渍？"
+    },
+    "levels": {
+      "L1": {
+        "text": "小细菌藏在牙齿缝里。"
+      },
+      "L2": {
+        "text": "呀，调皮的小细菌正想在牙齿上盖房子呢！"
+      },
+      "L3": {
+        "text": "镜子里好像有几个调皮的小糖渍想留下来过夜，必须请它们走开。"
+      }
+    }
+  },
+  {
+    "id": "story-brush-3",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-brush",
+    "page": 3,
+    "pageCount": 4,
+    "title": "睡觉前刷刷牙",
+    "zh": "刷刷刷",
+    "en": "Brush Brush",
+    "emoji": "🪥",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "演示上下刷、吐掉泡泡水不吞咽。",
+      "prompt": "宝宝今天晚上刷牙了吗？"
+    },
+    "levels": {
+      "L1": {
+        "text": "拿起小牙刷上下刷一刷。"
+      },
+      "L2": {
+        "text": "挤上泡泡牙膏，上刷刷下刷刷，咕噜漱口吐掉！"
+      },
+      "L3": {
+        "text": "小鳄鱼拿起牙刷，左刷刷、右刷刷、里面外面都转圈刷出香香的白泡泡。"
+      }
+    }
+  },
+  {
+    "id": "story-brush-4",
+    "lane": "read",
+    "type": "story",
+    "section": "stories",
+    "storyId": "story-brush",
+    "page": 4,
+    "pageCount": 4,
+    "title": "睡觉前刷刷牙",
+    "zh": "亮白牙",
+    "en": "Shiny Teeth",
+    "emoji": "🪥",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "睡前刷牙变成固定睡前仪式。",
+      "prompt": "我们一起来张开嘴巴检查牙齿亮不亮！"
+    },
+    "levels": {
+      "L1": {
+        "text": "牙齿白白亮晶晶，晚安！"
+      },
+      "L2": {
+        "text": "张嘴笑一笑，满嘴亮晶晶的白牙齿去睡觉啦。"
+      },
+      "L3": {
+        "text": "漱完口擦干嘴巴，小鳄鱼对着镜子露出亮闪闪的白牙齿，安心睡着了。"
+      }
+    }
+  },
+  {
+    "id": "habit-shoes",
+    "lane": "play",
+    "type": "cause_habit",
+    "section": "habit",
+    "zh": "帮帮忙：把鞋子放进鞋柜",
+    "en": "Tidy Shoes",
+    "emoji": "👟",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "回家脱下小鞋子，整齐放进鞋柜里。",
+      "prompt": "回到家脱下来的鞋子要放哪里呀？"
+    },
+    "quizPayload": {
+      "tool": "basket",
+      "toolLabel": "鞋柜",
+      "toolEmoji": "👞",
+      "interaction": "drop",
+      "beforeState": {
+        "text": "鞋子乱丢在门口啦",
+        "emoji": "👟"
+      },
+      "afterState": {
+        "text": "鞋子整齐摆好啦！",
+        "emoji": "✨",
+        "sound": "chime"
+      },
+      "requiredPasses": 4
+    }
+  },
+  {
+    "id": "habit-eye",
+    "lane": "play",
+    "type": "cause_habit",
+    "section": "habit",
+    "zh": "帮帮忙：给小熊擦亮护眼绿树",
+    "en": "Rest Eyes",
+    "emoji": "🌳",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "用绿树和小水滴让小熊疲惫的眼睛休息清爽起来。",
+      "prompt": "看久了屏幕记得看看窗外绿色的树哦！"
+    },
+    "quizPayload": {
+      "tool": "watering-can",
+      "toolLabel": "清凉绿意",
+      "toolEmoji": "🌿",
+      "interaction": "pour",
+      "beforeState": {
+        "text": "看太久眼睛累累的",
+        "emoji": "😵‍💫"
+      },
+      "afterState": {
+        "text": "远眺休息后亮晶晶！",
+        "emoji": "🤩",
+        "sound": "chime"
+      },
+      "requiredPasses": 4
     }
   }
 ]

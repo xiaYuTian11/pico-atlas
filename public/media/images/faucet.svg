@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <path d="M90 220 V110 A50 50 0 0 1 190 110 V126" fill="none" stroke="#8C97A4" stroke-width="18" stroke-linecap="round"/>
+              <ellipse cx="190" cy="136" rx="28" ry="12" fill="#E87D55" stroke="#2E2A26" stroke-width="4"/>
+              <path d="M174 156 L166 184 M190 158 L190 190 M206 156 L214 184" stroke="#5BB5E5" stroke-width="6" stroke-linecap="round"/>
+  <title>水龙头</title>
+</svg>

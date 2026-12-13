@@ -1,46 +1,86 @@
 <script setup lang="ts">
 /**
- * 数数卡 —— 阿拉伯数字当主角，十格阵（ten-frame）当数量模型。
+ * 数数卡 —— CPA 四阶数感与现实迁移重构版。
  *
- * 为什么是十格阵：
- *   5 和 10 是人类直觉的锚点。排成 2 行 × 5 格，
- *   孩子一眼就能看出"6 比 5 多一个"、"9 差一个就满十"。
- *   散乱的 emoji 阵列做不到这一点。
- *
- * 关键不是"会念 1-10"，而是「基数原则」(cardinality)：
- *   数到的最后一个数，就是这堆东西的总数。
- *   孩子会唱歌式数数（rote counting）但答不出"一共几个"，
- *   就是因为没人把这两件事在同一时刻绑定过。所以这里有三步：
- *     1. 点第 n 个 → 立刻报出 n（序数）
- *     2. 点满     → 报"一共有 N 个"（基数），数字放大
- *     3. 立刻提问 → 三选一确认，答错不惩罚，重新数
+ * 解决「在手机上数完，现实中数同样东西不会数」的 4 个抓手：
+ *   1. 取消顶部大数字剧透：计数完成并回答前显示为 `?`，逼出真正计数记忆与基数原则；
+ *   2. 多样生活物品轮换：默认随数字配不同物品（🍎🚗🧦🥣🧸🍓🌼⭐🎈🍌），也可一键「换物品」；
+ *   3. 三种递进练习模式：
+ *      - ordered（有序十格阵）：点亮标序，建立 5/10 空间锚点；
+ *      - scatter（散乱移物计数）：物体散乱摆放，点一个移入上方托盘排成一排，专练手口一致防重防漏；
+ *      - give（按数取物 Give-N）：要求拿 N 个放进盘子再自己点「拿好啦」，检验真正基数理解；
+ *   4. 现实生活迁移任务：答对后弹出「快去家里找 N 个真的东西数一数」，打通屏幕到现实。
  */
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
 import { state } from '@/state/store';
 import { audioCountNum, audioCountTotal, audioCountUi } from '@/content/media';
 import { alive, newSession, playSfx, speak } from '@/audio/engine';
 import CardText from './parts/CardText.vue';
+import HandGuide from '@/ui/HandGuide.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
 
 const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
+interface ItemTheme {
+  emoji: string;
+  zh: string;
+}
+
+const ITEM_THEMES: ItemTheme[] = [
+  { emoji: '🍎', zh: '苹果' },
+  { emoji: '🍓', zh: '草莓' },
+  { emoji: '🚗', zh: '小汽车' },
+  { emoji: '🥣', zh: '小碗' },
+  { emoji: '🧦', zh: '小袜子' },
+  { emoji: '🧸', zh: '小熊' },
+  { emoji: '🍌', zh: '香蕉' },
+  { emoji: '🌼', zh: '小花' },
+  { emoji: '🎈', zh: '气球' },
+  { emoji: '⭐', zh: '小星星' },
+];
+
+/** 散乱模式不规则坐标（百分比，避免重叠且超出边界） */
+const SCATTER_SPOTS: Array<{ x: number; y: number; rot: number }> = [
+  { x: 16, y: 20, rot: -10 },
+  { x: 52, y: 15, rot: 8 },
+  { x: 82, y: 24, rot: -6 },
+  { x: 28, y: 48, rot: 12 },
+  { x: 66, y: 44, rot: -9 },
+  { x: 14, y: 74, rot: 6 },
+  { x: 46, y: 76, rot: -12 },
+  { x: 80, y: 72, rot: 10 },
+  { x: 38, y: 31, rot: -5 },
+  { x: 64, y: 66, rot: 7 },
+];
+
+type CountMode = 'ordered' | 'scatter' | 'give';
+type Phase = 'counting' | 'total' | 'asking' | 'correct';
+
 const band = computed(() => state.ageBand ?? 'L1');
 const count = computed(() => props.card.count ?? 1);
-/** 十格阵固定 10 格，第二行永远存在，'满十' 是可感知的 */
-const cells = computed(() => Array.from({ length: 10 }, (_, i) => i));
 const showPinyin = computed(() => band.value !== 'L1' && !!props.card.pinyin);
+const cells = computed(() => Array.from({ length: 10 }, (_, i) => i));
+
+const mode = ref<CountMode>('ordered');
+const themeOffset = ref(0);
+const currentItem = computed(() => ITEM_THEMES[(count.value - 1 + themeOffset.value) % ITEM_THEMES.length]!);
 
 const counted = ref<number[]>([]);
-/**
- * total = 正在报“一共有N个”（此阶段不出选项，否则孩子一点就把基数语音截掉）
- * asking = 问完、选项已出；correct = 答对
- */
-type Phase = 'counting' | 'total' | 'asking' | 'correct';
+const basket = ref<number[]>([]);
 const phase = ref<Phase>('counting');
+const giveFeedback = ref('');
+const showGuide = ref(false);
+let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
-/** 三选一：正确值 + 相邻干扰项，位置按 count 轮转，答案不会总在中间 */
+/** 按数取物候选总数：比目标多 2~3 个（上限 10） */
+const poolCount = computed(() => Math.min(10, Math.max(count.value + 2, 4)));
+const poolItems = computed(() => Array.from({ length: poolCount.value }, (_, i) => i));
+
+/** 隐藏答案：只有完全答对后才揭晓大数字和中文汉字，消除抬头照抄 */
+const revealed = computed(() => phase.value === 'correct');
+
 const options = computed(() => {
   const c = count.value;
   const raw = c <= 1 ? [1, 2, 3] : c >= 10 ? [8, 9, 10] : [c - 1, c, c + 1];
@@ -48,21 +88,79 @@ const options = computed(() => {
   return [...raw.slice(rot), ...raw.slice(0, rot)];
 });
 
+const realMission = computed(() => {
+  const n = count.value;
+  const item = currentItem.value.zh;
+  const missions: Record<number, string> = {
+    1: `去家里找 1 个真的${item}或杯子指给妈妈看`,
+    2: '找一找家里哪两只鞋或袜子是一对（2 只）',
+    3: `从桌上数出 3 个小玩具排成一排吧`,
+    4: '数一数客厅里的椅子有几条腿（4 条）',
+    5: '伸出一只小手，和爸爸妈妈一起拍 5 下手',
+  };
+  return missions[n] ?? `快在家里找 ${n} 个一样的东西，边拿边数给家人听！`;
+});
+
+function armGuideTimer(): void {
+  if (idleTimer) clearTimeout(idleTimer);
+  showGuide.value = false;
+  idleTimer = setTimeout(() => {
+    if (phase.value === 'counting' && counted.value.length === 0 && basket.value.length === 0) {
+      showGuide.value = true;
+    }
+  }, 3200);
+}
+
+function resetState(): void {
+  counted.value = [];
+  basket.value = [];
+  phase.value = 'counting';
+  giveFeedback.value = '';
+  armGuideTimer();
+}
+
+onMounted(armGuideTimer);
+onUnmounted(() => {
+  if (idleTimer) clearTimeout(idleTimer);
+});
+
 watch(
   () => props.card.id,
   () => {
-    counted.value = [];
-    phase.value = 'counting';
+    themeOffset.value = 0;
+    mode.value = 'ordered';
+    resetState();
   },
 );
 
+function switchMode(next: CountMode): void {
+  if (mode.value === next) return;
+  playSfx('pop');
+  mode.value = next;
+  resetState();
+  if (next === 'give') {
+    speakCount(
+      audioCountUi(`count_give_${count.value}`) ?? undefined,
+      `请帮小熊拿${CN[count.value] ?? count.value}个${currentItem.value.zh}放进盘子里吧！`,
+    );
+  } else if (next === 'scatter') {
+    speakCount(undefined, `点一个，移一个，把${currentItem.value.zh}放进盘子数一数`);
+  }
+}
+
+function swapTheme(): void {
+  playSfx('soft');
+  themeOffset.value = (themeOffset.value + 1) % ITEM_THEMES.length;
+  resetState();
+}
+
 function speakCount(url: string | undefined, text: string): Promise<boolean> {
-  // 报数/提示都走一次新会话：任何新点击或翻页都会作废上一条，避免"幽灵声音"
   const ticket = newSession();
-  return speak({ url, text, lang: 'zh', ticket, rateKey: 'number', timeoutMs: 4000 });
+  return speak({ url, text, lang: 'zh', ticket, rateKey: 'number', timeoutMs: 4200 });
 }
 
 async function tapItem(i: number): Promise<void> {
+  showGuide.value = false;
   if (i >= count.value) return;
   if (phase.value !== 'counting') return;
   if (counted.value.includes(i)) {
@@ -72,20 +170,15 @@ async function tapItem(i: number): Promise<void> {
   counted.value = [...counted.value, i];
   playSfx('pop');
   const nth = counted.value.length;
-  // 序数：点到第 n 个，立刻说出 n
   const spoken = speakCount(audioCountNum(nth), CN[nth] ?? String(nth));
 
   if (nth === count.value) {
-    // 必须等最后一个数说完再进基数确认。
-    // 之前这里直接 finishCounting()，那个函数开头的 stopAll 会在 0ms 内
-    // 把刚发起的"五"掐掉 —— 孩子永远听不到最后一个数，恰是基数原则的关键一环。
     await spoken;
     if (phase.value !== 'counting') return;
     void finishCounting();
   }
 }
 
-/** 数满了：先把"最后一个数 = 总数"说出来，说完才出选项 */
 async function finishCounting(): Promise<void> {
   phase.value = 'total';
   const ticket = newSession();
@@ -115,30 +208,123 @@ async function finishCounting(): Promise<void> {
 function answer(n: number): void {
   if (phase.value !== 'asking') return;
   if (n === count.value) {
-    phase.value = 'correct';
-    playSfx('chime');
-    speakCount(audioCountUi('count_yes'), '对啦，你真棒！');
+    celebrateCorrect();
     return;
   }
-  // 答错不惩罚：不红叉、不"错了"。格子立即清空 = "我们再来一次"的最直观信号。
-  // （之前延迟 1.5s 才清，孩子在那 1.5s 里点格子全无反应，看起来像卡死）
   playSfx('soft');
   counted.value = [];
   phase.value = 'counting';
   speakCount(audioCountUi('count_retry'), '我们再数一次。');
+}
+
+/* ---------------- 模式 3：按数取物 Give-N ---------------- */
+
+function toggleGiveItem(i: number): void {
+  showGuide.value = false;
+  if (phase.value === 'correct') return;
+  giveFeedback.value = '';
+  const idx = basket.value.indexOf(i);
+  if (idx >= 0) {
+    basket.value = basket.value.filter((x) => x !== i);
+    playSfx('soft');
+    return;
+  }
+  basket.value = [...basket.value, i];
+  playSfx('pop');
+  const nth = basket.value.length;
+  void speakCount(audioCountNum(nth), CN[nth] ?? String(nth));
+}
+
+function confirmGive(): void {
+  if (phase.value === 'correct') return;
+  const got = basket.value.length;
+  if (got === count.value) {
+    celebrateCorrect();
+  } else if (got < count.value) {
+    playSfx('soft');
+    const need = count.value - got;
+    giveFeedback.value = `现在有 ${got} 个，还需要再拿 ${need} 个哦`;
+    void speakCount(
+      audioCountUi('count_more') ?? undefined,
+      `现在有${CN[got] ?? got}个，还不够哦，再拿几个试试`,
+    );
+  } else {
+    playSfx('soft');
+    const extra = got - count.value;
+    giveFeedback.value = `多拿了 ${extra} 个，点盘子里的放回去一点吧`;
+    void speakCount(
+      audioCountUi('count_less') ?? undefined,
+      `多拿了一点点，放回几个再数一数`,
+    );
+  }
+}
+
+function celebrateCorrect(): void {
+  phase.value = 'correct';
+  playSfx('chime');
+  setTimeout(() => playSfx('sparkle'), 180);
+  void speakCount(
+    audioCountUi(`count_real_${count.value}`) ?? audioCountUi('count_yes'),
+    `对啦，一共有${CN[count.value] ?? count.value}个！${realMission.value}`,
+  );
 }
 </script>
 
 <template>
   <div class="pa-number">
     <div class="pa-number__visual">
-      <div class="pa-number__head">
-        <span class="pa-number__digit" :class="{ 'is-zoom': phase !== 'counting' }">{{ count }}</span>
-        <span class="pa-number__zh">{{ card.zh }}</span>
-        <span v-if="showPinyin" class="pa-number__py">{{ card.pinyin }}</span>
+      <!-- 顶部：模式切换 + 换物品（让数量脱离单一苹果图标） -->
+      <div class="pa-number__bar">
+        <div class="pa-number__tabs" role="tablist">
+          <button
+            type="button"
+            class="pa-number__tab"
+            :class="{ 'is-active': mode === 'ordered' }"
+            @click.stop="switchMode('ordered')"
+          >
+            十格数
+          </button>
+          <button
+            type="button"
+            class="pa-number__tab"
+            :class="{ 'is-active': mode === 'scatter' }"
+            @click.stop="switchMode('scatter')"
+          >
+            散乱数
+          </button>
+          <button
+            type="button"
+            class="pa-number__tab"
+            :class="{ 'is-active': mode === 'give' }"
+            @click.stop="switchMode('give')"
+          >
+            按数拿
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="pa-number__swap pa-hit"
+          aria-label="换一种东西数一数"
+          @click.stop="swapTheme"
+        >
+          {{ currentItem.emoji }} 换物品
+        </button>
       </div>
 
-      <div class="pa-number__frame" :class="{ 'is-done': phase !== 'counting' }">
+      <!-- 答案遮掩头：计数完成答对前显示 ?，防止直接抬头抄答案 -->
+      <div class="pa-number__head">
+        <span class="pa-number__digit" :class="{ 'is-zoom': revealed, 'is-hidden': !revealed }">
+          {{ revealed ? count : '?' }}
+        </span>
+        <span class="pa-number__zh">
+          {{ revealed ? `${card.zh}个${currentItem.zh}` : mode === 'give' ? `帮小熊拿 ${count} 个${currentItem.zh}` : `有几个${currentItem.zh}？` }}
+        </span>
+        <span v-if="revealed && showPinyin" class="pa-number__py">{{ card.pinyin }}</span>
+      </div>
+
+      <!-- 模式 1：有序十格阵 -->
+      <div v-if="mode === 'ordered'" class="pa-number__frame" :class="{ 'is-done': phase !== 'counting' }">
         <button
           v-for="i in cells"
           :key="i"
@@ -149,22 +335,102 @@ function answer(n: number): void {
             'is-counted': counted.includes(i),
           }"
           :disabled="i >= count"
-          :aria-label="i < count ? `第 ${i + 1} 个 ${card.zh}` : '空格子'"
+          :aria-label="i < count ? `第 ${i + 1} 个 ${currentItem.zh}` : '空格子'"
           @click.stop="tapItem(i)"
         >
           <template v-if="i < count">
-            <span class="pa-number__emoji">{{ card.emoji }}</span>
+            <span class="pa-number__emoji">{{ currentItem.emoji }}</span>
             <span v-if="counted.includes(i)" class="pa-number__ord">{{ counted.indexOf(i) + 1 }}</span>
           </template>
           <span v-else class="pa-number__empty" aria-hidden="true" />
         </button>
+        <HandGuide :visible="showGuide" mode="tap" label="点一个数一个" />
       </div>
 
-      <!-- 基数确认：数完必须回答"一共几个"，这是本条交互的重点 -->
+      <!-- 模式 2：散乱移物计数（手口一致防重防漏） -->
+      <div v-else-if="mode === 'scatter'" class="pa-number__scatter-wrap">
+        <div class="pa-number__tray">
+          <span class="pa-number__tray-label">已数：</span>
+          <span v-for="(itemIdx, ordIdx) in counted" :key="itemIdx" class="pa-number__tray-item">
+            <span>{{ currentItem.emoji }}</span>
+            <b>{{ ordIdx + 1 }}</b>
+          </span>
+          <span v-if="counted.length === 0" class="pa-number__tray-empty">点下面的放进来</span>
+        </div>
+
+        <div class="pa-number__scatter">
+          <button
+            v-for="i in count"
+            :key="i - 1"
+            type="button"
+            class="pa-number__scatter-item pa-hit"
+            :class="{ 'is-picked': counted.includes(i - 1) }"
+            :style="{
+              left: `${SCATTER_SPOTS[(i - 1) % SCATTER_SPOTS.length]!.x}%`,
+              top: `${SCATTER_SPOTS[(i - 1) % SCATTER_SPOTS.length]!.y}%`,
+              transform: `translate(-50%, -50%) rotate(${SCATTER_SPOTS[(i - 1) % SCATTER_SPOTS.length]!.rot}deg)`,
+            }"
+            @click.stop="tapItem(i - 1)"
+          >
+            {{ currentItem.emoji }}
+          </button>
+          <HandGuide :visible="showGuide" mode="tap" label="数一个移一个" />
+        </div>
+      </div>
+
+      <!-- 模式 3：按数取物（Give-N） -->
+      <div v-else class="pa-number__give">
+        <div class="pa-number__plate" :class="{ 'is-win': phase === 'correct' }">
+          <div class="pa-number__plate-title">🐻 小熊的盘子（已拿 {{ basket.length }} 个）</div>
+          <div class="pa-number__plate-items">
+            <button
+              v-for="itemIdx in basket"
+              :key="itemIdx"
+              type="button"
+              class="pa-number__plate-chip pa-hit"
+              aria-label="放回一个"
+              @click.stop="toggleGiveItem(itemIdx)"
+            >
+              {{ currentItem.emoji }}
+            </button>
+            <span v-if="basket.length === 0" class="pa-number__tray-empty">点下面放到盘子里</span>
+          </div>
+        </div>
+
+        <div class="pa-number__pool">
+          <button
+            v-for="i in poolItems"
+            :key="i"
+            type="button"
+            class="pa-number__pool-item"
+            :class="{ 'is-taken': basket.includes(i) }"
+            :disabled="basket.includes(i) || phase === 'correct'"
+            @click.stop="toggleGiveItem(i)"
+          >
+            {{ currentItem.emoji }}
+          </button>
+        </div>
+
+        <div v-if="giveFeedback" class="pa-number__give-tip">{{ giveFeedback }}</div>
+
+        <button
+          v-if="phase !== 'correct'"
+          type="button"
+          class="pa-number__confirm pa-hit"
+          @click.stop="confirmGive"
+        >
+          拿好啦 ✓
+        </button>
+        <HandGuide :visible="showGuide" mode="tap" :label="`拿 ${count} 个`" />
+      </div>
+
+      <!-- 基数确认 / 过关后现实生活迁移任务 -->
       <div v-if="phase !== 'counting'" class="pa-number__ask">
-        <div v-if="phase !== 'correct'" class="pa-number__ask-label">一共几个？</div>
-        <div v-else class="pa-number__ask-label pa-number__ask-label--win">
-          {{ count }} 个！
+        <div v-if="phase !== 'correct'" class="pa-number__ask-label">刚才一共数了几个？</div>
+        <div v-else class="pa-number__mission">
+          <div class="pa-number__ask-label pa-number__ask-label--win">对啦，{{ count }} 个！</div>
+          <div class="pa-number__mission-text">🏠 现实小任务：{{ realMission }}</div>
+          <button type="button" class="pa-number__again" @click.stop="resetState">再玩一次</button>
         </div>
         <div v-if="phase === 'asking'" class="pa-number__opts">
           <button
@@ -180,7 +446,7 @@ function answer(n: number): void {
       </div>
     </div>
 
-    <div class="pa-number__content">
+    <div v-if="revealed" class="pa-number__content">
       <CardText :card="card" :highlight="highlight" hide-zh />
     </div>
   </div>
@@ -202,58 +468,102 @@ function answer(n: number): void {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 2.2vh, 20px);
-  padding: 8px var(--pa-gutter);
+  gap: clamp(6px, 1.5vh, 14px);
+  padding: 6px var(--pa-gutter);
+  position: relative;
+}
+
+.pa-number__bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pa-number__tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--pa-surface-glass);
+  padding: 3px;
+  border-radius: var(--pa-r-pill);
+  box-shadow: var(--pa-shadow-sm);
+}
+
+.pa-number__tab {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: var(--pa-r-pill);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+.pa-number__tab.is-active {
+  background: var(--pa-accent);
+  color: #fff;
+}
+
+.pa-number__swap {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-surface-btn);
+  box-shadow: var(--pa-shadow-sm);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pa-ink);
 }
 
 .pa-number__head {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 2px;
 }
 
-/* 阿拉伯数字是主角 */
 .pa-number__digit {
-  font-size: clamp(76px, 24vw, 132px);
+  font-size: clamp(54px, 16vw, 92px);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 0.92;
   color: var(--pa-accent);
-  letter-spacing: -2px;
   text-shadow: 0 8px 26px rgba(245, 144, 74, 0.28);
   transition: transform var(--pa-dur-base) var(--pa-ease-spring);
 }
-/* 数满时数字"跳一下"：视觉上与"一共有 N 个"同步 */
+.pa-number__digit.is-hidden {
+  color: var(--pa-ink-faint);
+  opacity: 0.55;
+}
 .pa-number__digit.is-zoom {
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
 
 .pa-number__zh {
-  font-size: clamp(20px, 5.6vw, 28px);
+  font-size: clamp(18px, 4.8vw, 24px);
   font-weight: 900;
-  color: var(--pa-ink-muted);
-  letter-spacing: 4px;
-  line-height: 1.1;
+  color: var(--pa-ink);
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .pa-number__py {
-  font-size: clamp(13px, 3.6vw, 16px);
+  font-size: 15px;
   font-weight: 600;
-  color: var(--pa-ink-faint);
+  color: var(--pa-ink-muted);
 }
 
 /* ---------- 十格阵 ---------- */
 .pa-number__frame {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: clamp(4px, 1.4vw, 8px);
   width: min(86vw, 340px);
   padding: clamp(6px, 2vw, 10px);
   border-radius: var(--pa-r-lg);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--pa-surface-tab);
   box-shadow: var(--pa-shadow-sm);
-  transition: transform var(--pa-dur-base) var(--pa-ease-spring);
 }
 .pa-number__frame.is-done {
   animation: paCountDone 0.7s var(--pa-ease-spring);
@@ -265,7 +575,7 @@ function answer(n: number): void {
     transform: scale(1);
   }
   45% {
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
 }
 
@@ -276,19 +586,17 @@ function answer(n: number): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    transform var(--pa-dur-fast) var(--pa-ease-spring),
-    background var(--pa-dur-base);
+  transition: transform var(--pa-dur-fast) var(--pa-ease-spring);
 }
 .pa-number__cell.is-filled {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--pa-surface-glass);
   box-shadow: inset 0 0 0 2px rgba(245, 144, 74, 0.28);
 }
 .pa-number__cell.is-filled:active {
   transform: scale(0.9);
 }
 .pa-number__cell.is-counted {
-  box-shadow: inset 0 0 0 3px var(--pa-green, #4fa88b);
+  box-shadow: inset 0 0 0 3px var(--pa-green);
 }
 
 .pa-number__emoji {
@@ -300,7 +608,7 @@ function answer(n: number): void {
   width: 22%;
   height: 22%;
   border-radius: 50%;
-  background: rgba(46, 42, 38, 0.08);
+  background: var(--pa-surface-empty-dot);
 }
 
 .pa-number__ord {
@@ -311,7 +619,7 @@ function answer(n: number): void {
   height: 18px;
   padding: 0 3px;
   border-radius: 999px;
-  background: var(--pa-green, #4fa88b);
+  background: var(--pa-green);
   color: #fff;
   font-size: 11px;
   font-weight: 900;
@@ -320,50 +628,202 @@ function answer(n: number): void {
   justify-content: center;
 }
 
-/* ---------- 基数确认 ---------- */
+/* ---------- 散乱移物计数 ---------- */
+.pa-number__scatter-wrap {
+  width: min(90vw, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pa-number__tray {
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: var(--pa-r-md);
+  background: var(--pa-surface-glass);
+  box-shadow: var(--pa-shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pa-number__tray-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+.pa-number__tray-empty {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pa-ink-faint);
+}
+.pa-number__tray-item {
+  position: relative;
+  font-size: 24px;
+  line-height: 1;
+}
+.pa-number__tray-item b {
+  font-size: 11px;
+  color: var(--pa-green);
+  vertical-align: super;
+}
+
+.pa-number__scatter {
+  position: relative;
+  height: clamp(160px, 26vh, 220px);
+  border-radius: var(--pa-r-lg);
+  background: var(--pa-surface-tab);
+  box-shadow: inset 0 2px 10px rgba(120, 90, 60, 0.08);
+}
+
+.pa-number__scatter-item {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pa-surface-btn);
+  box-shadow: var(--pa-shadow-sm);
+  transition: opacity 0.25s ease, transform 0.25s var(--pa-ease-spring);
+}
+.pa-number__scatter-item.is-picked {
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.75) !important;
+}
+
+/* ---------- 按数取物 Give-N ---------- */
+.pa-number__give {
+  position: relative;
+  width: min(90vw, 380px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pa-number__plate {
+  width: 100%;
+  min-height: 82px;
+  padding: 8px 12px;
+  border-radius: var(--pa-r-lg);
+  background: var(--pa-surface-glass);
+  border: 3px dashed var(--pa-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pa-number__plate.is-win {
+  border-style: solid;
+  border-color: var(--pa-green);
+  background: var(--pa-green-soft);
+}
+.pa-number__plate-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+.pa-number__plate-items {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pa-number__plate-chip {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.pa-number__pool {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pa-number__pool-item {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--pa-r-md);
+  background: var(--pa-surface-btn);
+  box-shadow: var(--pa-shadow-sm);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.pa-number__pool-item.is-taken {
+  opacity: 0.25;
+  transform: scale(0.88);
+}
+
+.pa-number__give-tip {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pa-accent-deep);
+  text-align: center;
+}
+
+.pa-number__confirm {
+  min-height: 52px;
+  padding: 10px 26px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: var(--pa-shadow-accent);
+}
+
+/* ---------- 基数确认与现实迁移 ---------- */
 .pa-number__ask {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.6vh, 12px);
-  animation: paAskIn 0.35s var(--pa-ease-spring);
-}
-
-@keyframes paAskIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  gap: 8px;
+  width: 100%;
 }
 
 .pa-number__ask-label {
-  font-size: clamp(18px, 5vw, 24px);
+  font-size: clamp(18px, 5vw, 22px);
   font-weight: 900;
   color: var(--pa-ink);
-  letter-spacing: 1px;
 }
 .pa-number__ask-label--win {
-  color: var(--pa-accent-deep);
-  font-size: clamp(28px, 9vw, 44px);
-  animation: paWin 0.5s var(--pa-ease-spring);
+  color: var(--pa-green);
+  font-size: clamp(24px, 7vw, 34px);
 }
 
-@keyframes paWin {
-  0% {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
+.pa-number__mission {
+  width: min(90vw, 380px);
+  padding: 10px 14px;
+  border-radius: var(--pa-r-lg);
+  background: var(--pa-green-soft);
+  border: 2px solid var(--pa-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.pa-number__mission-text {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pa-ink);
+  line-height: 1.4;
+}
+.pa-number__again {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-surface-btn);
+  color: var(--pa-accent-deep);
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .pa-number__opts {
@@ -371,13 +831,12 @@ function answer(n: number): void {
   gap: clamp(10px, 3vw, 18px);
 }
 
-/* 触控区 ≥ 64px：3-5 岁手指精度低 */
 .pa-number__opt {
   min-width: 64px;
   min-height: 64px;
   padding: 0 16px;
-  border-radius: var(--pa-r-md, 20px);
-  background: #fff;
+  border-radius: var(--pa-r-md);
+  background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-sm);
   font-size: clamp(26px, 7vw, 34px);
   font-weight: 900;
@@ -385,7 +844,6 @@ function answer(n: number): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--pa-dur-fast) var(--pa-ease-spring);
 }
 .pa-number__opt:active {
   transform: scale(0.92);
@@ -393,10 +851,6 @@ function answer(n: number): void {
 
 .pa-number__content {
   flex: 0 0 auto;
-  padding: 2px var(--pa-gutter) 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  padding: 2px var(--pa-gutter) 10px;
 }
 </style>

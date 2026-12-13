@@ -8,9 +8,21 @@ import {
   audioStory,
   audioZh,
   audioQuiz,
+  audioCountUi,
+  audioGuide,
 } from '@/content/media';
+import poemTimingsRaw from '@/content/poem-timings.json';
 import { state, type PlayMode, type RateKey } from '@/state/store';
-import { alive, newSession, playSfx, sleep, speak, stopAll } from './engine';
+import { followPromptActive } from '@/state/runtime';
+import { alive, getCurrentAudioTimeMs, newSession, playSfx, sleep, speak, stopAll } from './engine';
+
+export interface PoemTimingItem {
+  titleEndMs: number;
+  lines: Array<{ startMs: number; endMs: number }>;
+  durationMs: number;
+}
+
+const POEM_TIMINGS = poemTimingsRaw as Record<string, PoemTimingItem>;
 
 /** 卡片类型 → 语速分类（家长可以给古诗/故事单独调慢） */
 export function rateKeyOf(card: Card): RateKey {
@@ -41,20 +53,31 @@ export function rateKeyOf(card: Card): RateKey {
 
 export const TIMING = {
   /** 翻页落定 → 开始朗读的留白（视觉认知窗口） */
-  flipSettleMs: 700,
+  flipSettleMs: 520,
   /** 中文播完 → 英文开始 */
-  zhToEnMs: 1000,
+  zhToEnMs: 750,
   /** 自动巡航：一张读完 → 翻下一张 */
-  cruiseGapMs: 1400,
+  cruiseGapMs: 1200,
+  /** 故事整本自动翻页停留（画面消化） */
+  storyPageGapMs: 1150,
   /** 单卡循环：一轮结束 → 下一轮 */
-  loopGapMs: 1500,
+  loopGapMs: 1400,
   /** 静音巡航：纯看图停留 */
   muteCruiseHoldMs: 3000,
-  /** 诗句之间 */
-  poemLineGapMs: 450,
+  /** 逐句跟读模式下留白拍子 */
+  followPauseMs: 1700,
 } as const;
 
-export type HighlightTarget = 'zh' | 'en' | 'sentenceZh' | 'sentenceEn' | 'poemLine' | 'storyText' | null;
+export type HighlightTarget =
+  | 'zh'
+  | 'en'
+  | 'sentenceZh'
+  | 'sentenceEn'
+  | 'poemTitle'
+  | 'poemLine'
+  | 'poemExplain'
+  | 'storyText'
+  | null;
 
 export interface ReadHooks {
   /** 高亮某段文本（null = 清除） */
@@ -66,8 +89,17 @@ export function levelOf(card: Card, band: 'L1' | 'L2' | 'L3') {
   return card.levels?.[band] ?? {};
 }
 
+/** 读完后如开启跟读模式，留出跟读节奏并亮起小提示 */
+async function maybeFollowPause(ticket: number): Promise<boolean> {
+  if (!state.prefs.followReadPause) return alive(ticket);
+  followPromptActive.value = true;
+  const ok = await sleep(TIMING.followPauseMs, ticket);
+  followPromptActive.value = false;
+  return ok;
+}
+
 /**
- * 读一张卡片。返回 true = 完整读完；false = 被打断。
+ * 读一张卡片。返回 true = 完整读完；false = 被打断/全部失败。
  * 调用方负责在打断时不再继续后续动作。
  */
 export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
@@ -75,7 +107,6 @@ export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Pr
 
   const mode = state.prefs.playMode;
   if (mode === 'quiet_mute') {
-    // 静音：完全不发声，但给一个视觉提示让用户知道"这一步发生了"
     hooks.onHighlight(null);
     return true;
   }
@@ -85,6 +116,8 @@ export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Pr
       return readPoem(card, ticket, hooks);
     case 'story':
       return readStory(card, ticket, hooks);
+    case 'number':
+      return readNumberPrompt(card, ticket, hooks);
     case 'quiz_shadow':
     case 'quiz_sound':
     case 'quiz_sort':
@@ -97,7 +130,7 @@ export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Pr
   }
 }
 
-/* ---------------- 识物 / 数数 / 图形 / 颜色 / 对比 / 画板 ---------------- */
+/* ---------------- 识物 / 图形 / 颜色 / 对比 / 画板 ---------------- */
 
 async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
   const band = state.ageBand ?? 'L1';
@@ -105,7 +138,7 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
 
   // 1. 中文主词
   hooks.onHighlight('zh');
-  await speak({
+  const zhOk = await speak({
     url: audioZh(card.id),
     text: card.zh,
     lang: 'zh',
@@ -114,8 +147,11 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
   });
   if (!alive(ticket)) return false;
   hooks.onHighlight(null);
+  if (!zhOk) return false;
 
-  // 2. 中英之间的留白（语音码切换窗口）
+  if (!(await maybeFollowPause(ticket))) return false;
+
+  // 2. 中英之间的留白
   if (!(await sleep(TIMING.zhToEnMs, ticket))) return false;
 
   // 3. 英文主词
@@ -124,20 +160,21 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
     await speak({ url: audioEn(card.id), text: card.en, lang: 'en', ticket, rateKey });
     if (!alive(ticket)) return false;
     hooks.onHighlight(null);
+    if (!(await maybeFollowPause(ticket))) return false;
   }
 
   // 4. L2/L3 追加短句
   if (band !== 'L1') {
     const lv = levelOf(card, band);
     if (lv.sentence_zh) {
-      if (!(await sleep(600, ticket))) return false;
+      if (!(await sleep(500, ticket))) return false;
       hooks.onHighlight('sentenceZh');
       await speak({ url: audioSentZh(card.id, band), text: lv.sentence_zh, lang: 'zh', ticket, rateKey });
       if (!alive(ticket)) return false;
       hooks.onHighlight(null);
     }
     if (lv.sentence_en) {
-      if (!(await sleep(800, ticket))) return false;
+      if (!(await sleep(650, ticket))) return false;
       hooks.onHighlight('sentenceEn');
       await speak({ url: audioSentEn(card.id, band), text: lv.sentence_en, lang: 'en', ticket, rateKey });
       if (!alive(ticket)) return false;
@@ -145,74 +182,141 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
     }
   }
 
-  // 逐段朗读是否被打断由 alive(ticket) 判断；能走到这里就是完整读完
   return true;
 }
 
-/* ---------------- 古诗：整首优先，逐句兜底 ---------------- */
+/* ---------------- 数数卡：进卡不剧透答案，只给温柔点数引导 ---------------- */
+
+async function readNumberPrompt(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
+  void card;
+  hooks.onHighlight(null);
+  return speak({
+    url: audioGuide('number') ?? audioCountUi('count_ask'),
+    text: '点一点，数一数，一起数吧。',
+    lang: 'zh',
+    ticket,
+    rateKey: 'number',
+  });
+}
+
+/* ---------------- 古诗 / 童谣：三模式单轨连贯 + 精准时间戳同步 ---------------- */
 
 async function readPoem(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
   const rateKey: RateKey = 'poem';
   const lines = card.lines ?? [];
-  // 不管哪个年龄档，整首都要读完。
-  // （旧版 L1 只读前两句，孩子听到一半就停，是最容易被当成“坏了”的体验）
-  const focusLines = lines.length;
+  const poemMode = state.prefs.poemReadMode ?? 'full';
 
-  const full = audioPoemFull(card.id);
-  const lineUrls = lines.map((_, i) => audioPoemLine(card.id, i + 1));
-  const hasAllLines = lines.length > 0 && lineUrls.every((u) => !!u);
+  // 模式 C：白话讲诗（家长浅释）
+  if (poemMode === 'explain' && card.parentGuide?.explain) {
+    hooks.onHighlight('poemExplain');
+    const ok = await speak({
+      url: undefined,
+      text: `${card.zh}。${card.parentGuide.explain}`,
+      lang: 'zh',
+      ticket,
+      rateKey,
+      timeoutMs: 16000,
+    });
+    hooks.onHighlight(null);
+    return ok;
+  }
 
-  // 优先逐句播：高亮与声音天然同步，句尾降调也更自然
-  if (hasAllLines) {
+  // 模式 B：逐句跟读（逐句音频 + 停顿留白让孩子开口）
+  if (poemMode === 'follow' || !audioPoemFull(card.id)) {
+    hooks.onHighlight('poemTitle');
+    await speak({ url: audioZh(card.id), text: card.zh, lang: 'zh', ticket, rateKey });
+    if (!alive(ticket)) {
+      hooks.onHighlight(null);
+      return false;
+    }
+    if (!(await sleep(420, ticket))) return false;
+
     for (let i = 0; i < lines.length; i++) {
-      if (!alive(ticket)) return false;
+      if (!alive(ticket)) {
+        hooks.onHighlight(null);
+        return false;
+      }
       hooks.onHighlight('poemLine', i);
-      if (i < focusLines) {
-        await speak({ url: lineUrls[i], text: lines[i], lang: 'zh', ticket, rateKey });
-        if (!alive(ticket)) return false;
-        if (!(await sleep(TIMING.poemLineGapMs, ticket))) return false;
-      } else {
-        // 超出本档重点的句子：只亮不读，给孩子一个“还有”的预期
-        if (!(await sleep(420, ticket))) return false;
+      const lineAudio = audioPoemLine(card.id, i + 1);
+      await speak({ url: lineAudio, text: lines[i], lang: 'zh', ticket, rateKey });
+      if (!alive(ticket)) {
+        hooks.onHighlight(null);
+        return false;
+      }
+      followPromptActive.value = true;
+      const stayed = await sleep(poemMode === 'follow' ? TIMING.followPauseMs : 450, ticket);
+      followPromptActive.value = false;
+      if (!stayed) {
+        hooks.onHighlight(null);
+        return false;
       }
     }
     hooks.onHighlight(null);
     return true;
   }
 
-  if (full) {
-    // 只有整首音频时：按时长均分高亮（近似，会有一点点滑拍）
+  // 模式 A（默认）：整首连贯单轨吟诵（先题名作者后整首，无句间硬断裂）
+  const full = audioPoemFull(card.id)!;
+  const timing = POEM_TIMINGS[card.id];
+  const titlePrefix = card.dynasty && card.author ? `${card.zh}，${card.dynasty}，${card.author}。` : `${card.zh}。`;
+  const fullText = titlePrefix + lines.join('');
+
+  let rafId = 0;
+  let fallbackTimer: ReturnType<typeof setInterval> | null = null;
+  const stopSync = (): void => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (fallbackTimer) clearInterval(fallbackTimer);
+    fallbackTimer = null;
+  };
+
+  if (timing && timing.lines.length > 0) {
+    hooks.onHighlight('poemTitle');
+    const syncLoop = (): void => {
+      if (!alive(ticket)) {
+        stopSync();
+        return;
+      }
+      const ms = getCurrentAudioTimeMs();
+      if (ms >= 0) {
+        if (ms < timing.titleEndMs) {
+          hooks.onHighlight('poemTitle');
+        } else {
+          let hit = timing.lines.length - 1;
+          for (let i = 0; i < timing.lines.length; i++) {
+            if (ms <= timing.lines[i]!.endMs) {
+              hit = i;
+              break;
+            }
+          }
+          hooks.onHighlight('poemLine', hit);
+        }
+      }
+      rafId = requestAnimationFrame(syncLoop);
+    };
+    rafId = requestAnimationFrame(syncLoop);
+  } else {
+    // 尚未生成时间戳时的优雅近似兜底
     const el = new Audio(full);
     const dur = await getDuration(el);
-    const perLine = dur > 0 ? (dur / lines.length) * 1000 : 1500;
-    let idx = 0;
-    hooks.onHighlight('poemLine', 0);
-    const ticker = setInterval(() => {
-      idx++;
-      if (idx < lines.length) hooks.onHighlight('poemLine', idx);
+    if (!alive(ticket)) return false;
+    const perLine = dur > 0 && lines.length > 0 ? (dur / (lines.length + 0.6)) * 1000 : 1800;
+    let step = -1;
+    hooks.onHighlight('poemTitle');
+    fallbackTimer = setInterval(() => {
+      if (!alive(ticket)) {
+        stopSync();
+        return;
+      }
+      step++;
+      if (step < lines.length) hooks.onHighlight('poemLine', step);
     }, perLine);
-    const ok = await speak({ url: full, text: lines.join(''), lang: 'zh', ticket, rateKey });
-    clearInterval(ticker);
-    hooks.onHighlight(null);
-    return ok;
   }
 
-  // 无整首音频：逐句播
-  for (let i = 0; i < lines.length; i++) {
-    if (!alive(ticket)) return false;
-    hooks.onHighlight('poemLine', i);
-    const lineAudio = audioPoemLine(card.id, i + 1);
-    // L1 只读前 focusLines 句；其余只高亮不读
-    if (i < focusLines) {
-      await speak({ url: lineAudio, text: lines[i], lang: 'zh', ticket, rateKey });
-      if (!alive(ticket)) return false;
-      if (!(await sleep(TIMING.poemLineGapMs, ticket))) return false;
-    } else {
-      if (!(await sleep(400, ticket))) return false;
-    }
-  }
+  const ok = await speak({ url: full, text: fullText, lang: 'zh', ticket, rateKey, timeoutMs: 22000 });
+  stopSync();
   hooks.onHighlight(null);
-  return true;
+  return ok;
 }
 
 function getDuration(el: HTMLAudioElement): Promise<number> {
@@ -229,13 +333,33 @@ function getDuration(el: HTMLAudioElement): Promise<number> {
   });
 }
 
-/* ---------------- 故事：单页正文 ---------------- */
+/* ---------------- 故事：封面报题 + 单页连贯正文 ---------------- */
 
 async function readStory(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
   const band = state.ageBand ?? 'L1';
   const lv = levelOf(card, band);
-  // 校验保证三档都有 text，所以这里不会再回退成名词
   const text = lv.text ?? card.zh;
+
+  // 第一页轻报故事名，建立完整绘本听感
+  if (card.page === 1 && card.title) {
+    hooks.onHighlight('poemTitle');
+    await speak({
+      url: undefined,
+      text: card.title,
+      lang: 'zh',
+      ticket,
+      rateKey: 'story',
+      timeoutMs: 4000,
+    });
+    if (!alive(ticket)) {
+      hooks.onHighlight(null);
+      return false;
+    }
+    if (!(await sleep(360, ticket))) {
+      hooks.onHighlight(null);
+      return false;
+    }
+  }
 
   hooks.onHighlight('storyText');
   const ok = await speak({
@@ -244,6 +368,7 @@ async function readStory(card: Card, ticket: number, hooks: ReadHooks): Promise<
     lang: 'zh',
     ticket,
     rateKey: 'story',
+    timeoutMs: 18000,
   });
   hooks.onHighlight(null);
   return ok;
@@ -266,83 +391,73 @@ async function readQuizPrompt(card: Card, ticket: number, hooks: ReadHooks): Pro
 
 /* ---------------- 单卡点击：点哪读哪 ---------------- */
 
-export async function readPart(card: Card, part: HighlightTarget, poemLineIndex?: number): Promise<void> {
+export async function readPart(card: Card, part: HighlightTarget, poemLineIndex?: number): Promise<boolean> {
   const mode = state.prefs.playMode;
   const rateKey = rateKeyOf(card);
 
-  // 任何点击都先作废进行中的播放（强打断）
-  // 注意：newSession 已递增，所以 stopAll 只需清音频
   stopAll();
   const t = newSession();
 
   if (mode === 'quiet_mute') {
-    // 静音态也要有声音反馈？不 —— 静音就是静音。
-    // 但必须有视觉反馈，由调用方（组件）负责。
-    return;
+    return true;
   }
 
   switch (part) {
     case 'zh': {
-      // 先给即时反馈（拟声/气泡音），再读中文词。
-      // CardText 的 aria-label 承诺「点一下听中文」，不能只响音效。
-      // 点图区播拟声的路径在 StageShell.onCardTap 里，与此处不重叠。
       playSfx(card.sound ?? 'pop');
-      await speak({ url: audioZh(card.id), text: card.zh, lang: 'zh', ticket: t, rateKey });
-      break;
+      return speak({ url: audioZh(card.id), text: card.zh, lang: 'zh', ticket: t, rateKey });
     }
     case 'en':
-      await speak({ url: audioEn(card.id), text: card.en ?? '', lang: 'en', ticket: t, rateKey });
-      break;
+      return speak({ url: audioEn(card.id), text: card.en ?? '', lang: 'en', ticket: t, rateKey });
     case 'sentenceZh': {
       const band = state.ageBand ?? 'L1';
       const lv = levelOf(card, band);
-      await speak({
+      return speak({
         url: audioSentZh(card.id, band),
         text: lv.sentence_zh ?? '',
         lang: 'zh',
         ticket: t,
         rateKey,
       });
-      break;
     }
     case 'sentenceEn': {
       const band = state.ageBand ?? 'L1';
       const lv = levelOf(card, band);
-      await speak({
+      return speak({
         url: audioSentEn(card.id, band),
         text: lv.sentence_en ?? '',
         lang: 'en',
         ticket: t,
         rateKey,
       });
-      break;
     }
+    case 'poemTitle':
+      return speak({ url: audioZh(card.id), text: card.zh, lang: 'zh', ticket: t, rateKey });
     case 'poemLine': {
       const lines = card.lines ?? [];
       const i = poemLineIndex ?? 0;
-      await speak({
+      return speak({
         url: audioPoemLine(card.id, i + 1),
         text: lines[i] ?? '',
         lang: 'zh',
         ticket: t,
         rateKey,
       });
-      break;
     }
     case 'storyText': {
       const band = state.ageBand ?? 'L1';
       const lv = levelOf(card, band);
-      await speak({
+      return speak({
         url: audioStory(card.id, band),
         text: lv.text ?? card.zh,
         lang: 'zh',
         ticket: t,
         rateKey,
+        timeoutMs: 18000,
       });
-      break;
     }
     default:
-      break;
+      return true;
   }
 }
 

@@ -7,7 +7,7 @@
  * 这里给图包一层"画片"边框 + 内阴影 + 白边，
  * 让白底变成"纸"，与暖色卡片底形成两层纵深。
  */
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { cardImage } from '@/content/media';
 
 const props = withDefaults(
@@ -23,6 +23,12 @@ const props = withDefaults(
 
 const src = computed(() => cardImage(props.cardId));
 const failed = ref(false);
+watch(
+  () => props.cardId,
+  () => {
+    failed.value = false;
+  },
+);
 const showImage = computed(() => !!src.value && !failed.value);
 
 function onError(): void {
@@ -35,7 +41,9 @@ function onError(): void {
     <div v-if="showImage" class="pa-hero__paper">
       <img :src="src" :alt="alt" draggable="false" @error="onError" />
     </div>
-    <span v-else class="pa-hero__emoji" aria-hidden="true">{{ emoji || '🖼️' }}</span>
+    <div v-else class="pa-hero__paper pa-hero__paper--emoji">
+      <span class="pa-hero__emoji" aria-hidden="true">{{ emoji || '🖼️' }}</span>
+    </div>
   </div>
 </template>
 
@@ -63,6 +71,18 @@ function onError(): void {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.pa-hero__paper--emoji {
+  width: min(56vw, 240px);
+  height: min(56vw, 240px);
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, var(--pa-paper) 75%);
+}
+
+.pa-hero--small .pa-hero__paper--emoji {
+  width: auto;
+  height: auto;
+  background: transparent;
 }
 
 .pa-hero__paper img {

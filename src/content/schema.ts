@@ -32,6 +32,7 @@ export const CardSchema = z
       'drawing',
     ]),
     section: z.string().min(1),
+    scene: z.enum(['living', 'kitchen', 'bedroom', 'bath', 'study', 'outdoor']).optional(),
 
     zh: zhStr,
     en: z.string().optional(),
@@ -103,15 +104,15 @@ export const CardSchema = z
   .passthrough()
   // ---- 按类型做专项断言 ----
   .superRefine((c, ctx) => {
-    // 1. 古诗：4 句 + 拼音 4 行
+    // 1. 古诗 / 童谣：4 句 + 拼音 4 行（童谣可免朝代作者）
     if (c.type === 'poem') {
       if (!c.lines || c.lines.length !== 4) {
-        ctx.addIssue({ code: 'custom', message: '古诗必须有 4 句 lines', path: ['lines'] });
+        ctx.addIssue({ code: 'custom', message: '古诗/童谣必须有 4 句 lines', path: ['lines'] });
       }
       if (!c.pinyinLines || c.pinyinLines.length !== 4) {
-        ctx.addIssue({ code: 'custom', message: '古诗必须有 4 行 pinyinLines', path: ['pinyinLines'] });
+        ctx.addIssue({ code: 'custom', message: '古诗/童谣必须有 4 行 pinyinLines', path: ['pinyinLines'] });
       }
-      if (!c.dynasty || !c.author) {
+      if (c.section === 'poems' && (!c.dynasty || !c.author)) {
         ctx.addIssue({ code: 'custom', message: '古诗必须有 dynasty + author', path: ['author'] });
       }
     }

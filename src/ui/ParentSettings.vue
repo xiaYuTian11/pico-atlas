@@ -18,7 +18,9 @@ import {
   state,
   sessionMinutes,
   resetSession,
+  removeFromGallery,
   type RateKey,
+  type EyeCareMode,
 } from '@/state/store';
 import { playSfx, speak, newSession } from '@/audio/engine';
 import { audioZh, cardImage } from '@/content/media';
@@ -115,6 +117,43 @@ function resetTimer(): void {
   resetSession();
   playSfx('chime');
 }
+
+const EYE_CARE_MODES: Array<{ id: EyeCareMode; zh: string }> = [
+  { id: 'off', zh: '关闭' },
+  { id: 'warm', zh: '纸感护眼' },
+  { id: 'night', zh: '柔暖夜读' },
+];
+
+function setEyeCare(mode: EyeCareMode): void {
+  state.prefs.eyeCare = mode;
+  playSfx('soft');
+}
+
+function toggleEyeAutoNight(): void {
+  state.prefs.eyeCareAutoNight = !state.prefs.eyeCareAutoNight;
+  playSfx('soft');
+}
+
+function setRestInterval(min: number): void {
+  state.prefs.restIntervalMinutes = min;
+  state.session.sinceRestSeconds = 0;
+  playSfx('soft');
+}
+
+function togglePosture(): void {
+  state.prefs.postureReminder = !state.prefs.postureReminder;
+  playSfx('soft');
+}
+
+function toggleFollowPause(): void {
+  state.prefs.followReadPause = !state.prefs.followReadPause;
+  playSfx('soft');
+}
+
+function deletePainting(id: string): void {
+  removeFromGallery(id);
+  playSfx('soft');
+}
 </script>
 
 <template>
@@ -191,10 +230,81 @@ function resetTimer(): void {
             </button>
           </div>
           <div class="pa-settings__stat">
-            本次已用 <b>{{ usedMin }}</b> 分钟 · 累计
-            <b>{{ Math.floor(state.stats.totalSeconds / 60) }}</b> 分钟
+            本次看屏 <b>{{ usedMin }}</b> 分钟 · 累计看屏
+            <b>{{ Math.floor(state.stats.totalSeconds / 60) }}</b> 分钟 · 闭眼听书
+            <b>{{ Math.floor((state.stats.listenSeconds ?? 0) / 60) }}</b> 分钟
             <button type="button" class="pa-settings__link" @click="resetTimer">重置本次</button>
           </div>
+        </section>
+
+        <!-- 护眼与习惯养成 -->
+        <section class="pa-settings__group">
+          <div class="pa-settings__label">
+            护眼与习惯养成
+            <span class="pa-settings__hint">（保护视力、养成远眺与跟读好习惯）</span>
+          </div>
+
+          <div class="pa-settings__limits">
+            <button
+              v-for="e in EYE_CARE_MODES"
+              :key="e.id"
+              type="button"
+              class="pa-settings__limit"
+              :class="{ 'is-active': state.prefs.eyeCare === e.id }"
+              @click="setEyeCare(e.id)"
+            >
+              {{ e.zh }}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="pa-settings__switch"
+            :class="{ 'is-on': state.prefs.eyeCareAutoNight }"
+            @click="toggleEyeAutoNight"
+          >
+            <span class="pa-settings__switch-dot" />
+            晚间（19:30–07:00）自动柔暖低蓝光
+          </button>
+
+          <div class="pa-settings__rate-row">
+            <div class="pa-settings__rate-name">
+              远眺微休息
+              <span class="pa-settings__hint">每隔一段时间提醒看远方 20 秒</span>
+            </div>
+            <div class="pa-settings__limits">
+              <button
+                v-for="m in [5, 8, 10, 0]"
+                :key="m"
+                type="button"
+                class="pa-settings__limit"
+                :class="{ 'is-active': (state.prefs.restIntervalMinutes ?? 8) === m }"
+                @click="setRestInterval(m)"
+              >
+                {{ m === 0 ? '关闭' : `${m} 分钟` }}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="pa-settings__switch"
+            :class="{ 'is-on': state.prefs.postureReminder }"
+            @click="togglePosture"
+          >
+            <span class="pa-settings__switch-dot" />
+            开场坐姿与视距轻提醒
+          </button>
+
+          <button
+            type="button"
+            class="pa-settings__switch"
+            :class="{ 'is-on': state.prefs.followReadPause }"
+            @click="toggleFollowPause"
+          >
+            <span class="pa-settings__switch-dot" />
+            识物读完留白 1.7 秒鼓励宝宝跟读
+          </button>
         </section>
 
         <!-- 语速：按内容类型分开设，古诗/故事通常要比识物慢 -->
@@ -265,6 +375,23 @@ function resetTimer(): void {
           <button type="button" class="pa-settings__danger" @click="clearFavorites">
             清空「我的最爱」（当前 {{ state.favorites.length }} 张）
           </button>
+        </section>
+
+        <!-- 宝宝画廊 -->
+        <section v-if="state.gallery.length" class="pa-settings__group">
+          <div class="pa-settings__label">
+            宝宝画廊
+            <span class="pa-settings__hint">（最近保存 {{ state.gallery.length }} 幅作品）</span>
+          </div>
+          <div class="pa-settings__gallery">
+            <div v-for="g in state.gallery" :key="g.id" class="pa-settings__art">
+              <img :src="g.dataUrl" :alt="g.title" />
+              <div class="pa-settings__art-foot">
+                <span>{{ g.title }}</span>
+                <button type="button" class="pa-settings__art-del" @click="deletePainting(g.id)">删</button>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- 备份与恢复 -->
@@ -558,10 +685,45 @@ function resetTimer(): void {
   margin-left: 6px;
 }
 
+.pa-settings__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pa-settings__art {
+  background: var(--pa-card);
+  border-radius: var(--pa-r-md);
+  padding: 6px;
+  box-shadow: var(--pa-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pa-settings__art img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--pa-r-sm);
+  background: #fffdf8;
+}
+.pa-settings__art-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--pa-ink-muted);
+}
+.pa-settings__art-del {
+  color: var(--pa-red);
+  font-weight: 800;
+  padding: 2px 6px;
+}
+
 .pa-settings__danger {
   padding: 12px 16px;
   border-radius: var(--pa-r-md);
-  background: #fff1f0;
+  background: var(--pa-surface-danger);
   color: var(--pa-red);
   font-size: var(--pa-fs-parent);
   font-weight: 800;

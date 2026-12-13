@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <rect x="98" y="64" width="84" height="58" rx="14" fill="#FFFFFF" stroke="#2E2A26" stroke-width="5"/>
+              <path d="M88 134 H212 C212 184 184 212 150 212 C116 212 88 184 88 134Z" fill="#FFFFFF" stroke="#2E2A26" stroke-width="5"/>
+              <rect x="114" y="206" width="72" height="28" rx="10" fill="#E5EEF5" stroke="#2E2A26" stroke-width="4"/>
+  <title>马桶</title>
+</svg>

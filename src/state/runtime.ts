@@ -1,28 +1,71 @@
 /**
  * 运行期瞬时状态（不落盘）。
  *
- * 为什么要单独放一个文件：
- *   `store.ts` 里的东西会被持久化成存档，而"现在是不是正在朗读"
- *   是纯瞬时的 UI 状态，写进存档既没意义还会在重启后残留。
- *
- * 谁在用：
- *   - StageShell 在每次 readCard 前后置位
- *   - BottomBar 用它把播放键切成"正在朗读"的样子（播放中要有跳动的动效）
+ * 单一播放状态机真理源：
+ *   - playerStatus 明确区分 idle / speaking / cruising / looping / story_auto / mode_announce
+ *   - reading 保持为衍生兼容布尔值（非 idle 即为正在朗读流程）
  */
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-/** 是否有朗读流程正在进行（含自动朗读、巡航、单曲循环） */
-export const reading = ref(false);
+export type PlayerStatus =
+  | 'idle'
+  | 'speaking'
+  | 'cruising'
+  | 'looping'
+  | 'story_auto'
+  | 'mode_announce';
 
-/** 当前朗读的来源（调试用，也方便以后做埋点） */
-export const readingSource = ref<'auto' | 'cruise' | 'loop' | 'manual' | null>(null);
+export type ReadingSource = 'auto' | 'cruise' | 'loop' | 'manual' | 'story_auto' | 'mode';
 
-export function beginReading(source: 'auto' | 'cruise' | 'loop' | 'manual'): void {
-  reading.value = true;
+/** 当前播放状态机态 */
+export const playerStatus = ref<PlayerStatus>('idle');
+
+/** 是否有朗读流程正在进行（含自动朗读、巡航、单卡循环、故事连读） */
+export const reading = computed(() => playerStatus.value !== 'idle' && playerStatus.value !== 'mode_announce');
+
+/** 巡航 / 故事连播 / 循环中（底栏播放键亮起） */
+export const isContinuousPlaying = computed(
+  () =>
+    playerStatus.value === 'cruising' ||
+    playerStatus.value === 'looping' ||
+    playerStatus.value === 'story_auto' ||
+    playerStatus.value === 'speaking',
+);
+
+/** 当前朗读的来源 */
+export const readingSource = ref<ReadingSource | null>(null);
+
+/** 跟读等待提示（识物/古诗跟读模式时亮起“轮到你读啦”） */
+export const followPromptActive = ref(false);
+
+/** 模式确认播报完成 Promise，防止切模式语音被立即新启动的朗读自杀掐断 */
+let modeAnnouncePromise: Promise<void> | null = null;
+
+export function setModeAnnouncePromise(p: Promise<void> | null): void {
+  modeAnnouncePromise = p;
+}
+
+export async function waitModeAnnounceIfAny(): Promise<void> {
+  if (modeAnnouncePromise) {
+    try {
+      await modeAnnouncePromise;
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+export function beginReading(source: ReadingSource): void {
   readingSource.value = source;
+  if (source === 'cruise') playerStatus.value = 'cruising';
+  else if (source === 'loop') playerStatus.value = 'looping';
+  else if (source === 'story_auto') playerStatus.value = 'story_auto';
+  else if (source === 'mode') playerStatus.value = 'mode_announce';
+  else playerStatus.value = 'speaking';
 }
 
 export function endReading(): void {
-  reading.value = false;
+  playerStatus.value = 'idle';
   readingSource.value = null;
+  followPromptActive.value = false;
 }

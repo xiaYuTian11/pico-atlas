@@ -1,17 +1,9 @@
 /**
- * 今日学习 —— 三个入口各挑 3 张，家长照着点就行。
- *
- * 为什么需要它：孩子不识字，打开 App 只会对着大图标乱点；
- * 家长又不可能每次都翻一遍网格挑卡片。给一个"今天就学这三张"的确定序列，
- * 比让孩子自己随机撞到 100 张里的任意一张更有安全感。
- *
- * 规则：
- *   - 同一天、同一入口 → 结果固定（不会刷新一下就变，家长能复述"我们就学这三张"）
- *   - 优先没看过的卡（progress[lane].seen），都看过了才从全部里挑
- *   - 不做"打卡/连续天数"：那属于诱导，与项目红线冲突
+ * 今日小探索 —— 每天固定精选 4 张组合（1 识物 + 1 诗/童谣 + 1 故事封面 + 1 数数/益智），
+ * 既能让家长从设置打开，也在首页以低干扰形式让孩子完成今日有限闭环（无打卡/无惩罚）。
  */
 import type { Card, Lane } from './types';
-import { cardsOfLane } from './index';
+import { cardsOfLane, cardsOfSection } from './index';
 import { state } from '@/state/store';
 
 /** 日期种子：同一天同一序列 */
@@ -34,7 +26,11 @@ function shuffleStable<T>(arr: T[], seed: number): T[] {
 }
 
 export function dailyPicks(lane: Lane, n = 3): Card[] {
-  const all = cardsOfLane(lane);
+  const raw = cardsOfLane(lane);
+  const all =
+    lane === 'read'
+      ? raw.filter((c, i, arr) => c.type !== 'story' || arr.findIndex((x) => x.storyId === c.storyId) === i)
+      : raw;
   if (all.length === 0) return [];
   const seen = new Set(state.progress[lane]?.seen ?? []);
   const fresh = all.filter((c) => !seen.has(c.id));
@@ -43,13 +39,36 @@ export function dailyPicks(lane: Lane, n = 3): Card[] {
   const picked = shuffleStable(fresh, seed).slice(0, n);
   if (picked.length >= n) return picked;
 
-  // 没看过的不足 n 张：用已看过的补，但不要把刚挑中的再推一遍。
-  // （不能直接回退到全量重洗 —— 那会把刚学的那张又推回来）
   const rest = shuffleStable(
     all.filter((c) => !picked.some((p) => p.id === c.id)),
     seed + 7919,
   );
   return [...picked, ...rest.slice(0, n - picked.length)];
+}
+
+/** 首页「今日小探索」4 张均衡组合：1 识物 + 1 诗/童谣 + 1 故事封面 + 1 数数/益智 */
+export function dailyQuestCards(): Card[] {
+  const seed = daySeed();
+  const pickOne = (pool: Card[], salt: number): Card | undefined => {
+    if (pool.length === 0) return undefined;
+    const seen = new Set([
+      ...state.progress.look.seen,
+      ...state.progress.read.seen,
+      ...state.progress.play.seen,
+    ]);
+    const fresh = pool.filter((c) => !seen.has(c.id));
+    const arr = fresh.length ? fresh : pool;
+    return shuffleStable(arr, seed + salt)[0];
+  };
+
+  const lookCard = pickOne(cardsOfLane('look'), 101);
+  const poemPool = [...cardsOfSection('poems'), ...cardsOfSection('rhymes')];
+  const poemCard = pickOne(poemPool, 202);
+  const storyCovers = cardsOfSection('stories').filter((c) => c.page === 1);
+  const storyCard = pickOne(storyCovers, 303);
+  const playCard = pickOne(cardsOfLane('play'), 404);
+
+  return [lookCard, poemCard, storyCard, playCard].filter((c): c is Card => !!c);
 }
 
 /** 每个入口一个独立 seed，否则三个入口会挑出同一批位置的卡片 */

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <path d="M54 136 H246 C246 196 216 218 150 218 C84 218 54 196 54 136Z" fill="#FFFFFF" stroke="#2E2A26" stroke-width="5"/>
+              <rect x="44" y="122" width="212" height="20" rx="10" fill="#4895D6" stroke="#2E2A26" stroke-width="4"/>
+              <circle cx="110" cy="112" r="14" fill="#BFE7FA" stroke="#5BB5E5" stroke-width="3"/>
+              <circle cx="144" cy="104" r="18" fill="#BFE7FA" stroke="#5BB5E5" stroke-width="3"/>
+              <circle cx="178" cy="112" r="12" fill="#BFE7FA" stroke="#5BB5E5" stroke-width="3"/>
+  <title>浴盆</title>
+</svg>

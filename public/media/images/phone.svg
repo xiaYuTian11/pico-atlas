@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <rect x="92" y="58" width="116" height="184" rx="24" fill="#3B4252" stroke="#2E2A26" stroke-width="5"/>
+              <rect x="104" y="76" width="92" height="142" rx="14" fill="#BFE3F7"/>
+              <circle cx="150" cy="230" r="6" fill="#ECEFF4"/>
+              <circle cx="134" cy="134" r="14" fill="#FFE066"/><path d="M112 184 Q150 156 188 184" fill="#7BC96F"/>
+  <title>手机</title>
+</svg>

@@ -12,7 +12,8 @@
  */
 import { computed, ref } from 'vue';
 import { PLAY_MODE_META, state, cyclePlayMode } from '@/state/store';
-import { playSfx, speak, newSession } from '@/audio/engine';
+import { setModeAnnouncePromise } from '@/state/runtime';
+import { playSfx, speak, newSession, alive } from '@/audio/engine';
 import { audioMode } from '@/content/media';
 import PaIcon from './PaIcon.vue';
 
@@ -64,18 +65,23 @@ function onMode(): void {
   if (modeToastTimer) clearTimeout(modeToastTimer);
   modeToastTimer = setTimeout(() => (modeToast.value = null), 1900);
 
-  // 三重确认之一：人声报读当前模式（缺音频时 speak 会回退 WebSpeech）
+  // 三重确认之一：人声报读当前模式，登记 Promise 避免被 StageShell 的模式切换 watch 自杀掐断
   const url = audioMode(PLAY_MODE_META[next].voice);
   const ticket = newSession();
-  void speak({
+  const announce = speak({
     url,
     text: PLAY_MODE_META[next].zh,
     lang: 'zh',
     ticket,
     timeoutMs: 2600,
-    // 导航语音跟随“识物/日常”语速档，否则家长调慢后这里依旧原速，听着割裂
     rateKey: 'object',
-  });
+    allowWhenMuted: true,
+  })
+    .then(() => undefined)
+    .finally(() => {
+      if (alive(ticket)) setModeAnnouncePromise(null);
+    });
+  setModeAnnouncePromise(announce);
 }
 
 function onPlay(): void {
@@ -164,17 +170,22 @@ function onFav(): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* 窄屏也放得下：视觉 48+48+76+48+48 = 268 + 4*10 gap = 308 < 343 */
-  gap: clamp(6px, 2.4vw, 14px);
-  padding: 4px 12px calc(8px + env(safe-area-inset-bottom));
+  gap: clamp(10px, 3vw, 18px);
+  padding: 4px 12px calc(10px + env(safe-area-inset-bottom));
   z-index: 10;
+}
+
+/* 收紧底栏内 48px 圆钮热区宽度，避免窄屏 5 槽之间横向碰撞误触 */
+.pa-bottombar :deep(.pa-hit::before) {
+  width: max(100%, 56px);
+  height: max(100%, 64px);
 }
 
 /* ---------- 通用圆钮 ---------- */
 .pa-bb-btn {
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pa-surface-btn);
   color: var(--pa-ink);
   box-shadow: var(--pa-shadow-sm);
   display: flex;
@@ -199,28 +210,33 @@ function onFav(): void {
   pointer-events: none;
 }
 
-/* 模式钮：视觉 48px，暖米底 */
+/* 模式钮：视觉 48px，圆心与其余四槽严格对齐，微标浮于下方不撑高 */
 .pa-bb-mode-wrap {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1px;
+  justify-content: center;
   flex: 0 0 auto;
 }
 
 .pa-bb-mode-label {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.2px;
   color: var(--pa-ink-muted);
   white-space: nowrap;
-  line-height: 1.1;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .pa-bb-mode {
   width: var(--pa-touch-visual-sm);
   height: var(--pa-touch-visual-sm);
-  background: #f4ece4;
+  background: var(--pa-surface-muted);
   position: relative;
 }
 .pa-bb-mode.is-bouncing {
@@ -316,8 +332,9 @@ function onFav(): void {
   gap: 10px;
   padding: 10px 18px 10px 12px;
   border-radius: var(--pa-r-pill);
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 10px 34px rgba(120, 90, 60, 0.24);
+  background: var(--pa-bg-elevated);
+  border: 1px solid var(--pa-line);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.2);
   z-index: 8000;
   pointer-events: none;
   max-width: 88vw;
@@ -378,10 +395,10 @@ function onFav(): void {
 .pa-bb-fav {
   width: var(--pa-touch-visual-sm);
   height: var(--pa-touch-visual-sm);
-  background: #f4ece4;
+  background: var(--pa-surface-muted);
 }
 .pa-bb-fav.is-fav {
-  background: #fff1f0;
+  background: var(--pa-surface-danger);
   color: var(--pa-red);
 }
 

@@ -6,16 +6,22 @@
  * 旧版用一块不透明的色块盖住整张图，孩子只能读到一行字，等于没线索。
  * 现在直接用卡片插画当谜面（插画本身就是"躲在草后/树后"的构图）。
  */
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, PartToWholePayload, QuizOption } from '@/content/types';
-import { playSfx } from '@/audio/engine';
+import { newSession, playSfx, speak } from '@/audio/engine';
+import { cardImage } from '@/content/media';
+import { state } from '@/state/store';
 import CardImage from '../parts/CardImage.vue';
+import HandGuide from '@/ui/HandGuide.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
 
 const payload = computed(() => props.card.quizPayload as PartToWholePayload);
 const solved = ref(false);
 const wrongId = ref<string | null>(null);
+const showGuide = ref(false);
+let clueTimer: ReturnType<typeof setTimeout> | null = null;
+let guideTimer: ReturnType<typeof setTimeout> | null = null;
 
 const options = computed<QuizOption[]>(() => {
   if (payload.value.options?.length) return payload.value.options;
@@ -30,23 +36,82 @@ const options = computed<QuizOption[]>(() => {
   ];
 });
 
+function optImg(opt: QuizOption): string | undefined {
+  return cardImage(opt.id.replace(/^opt-/, ''));
+}
+
+function startClueAndGuide(): void {
+  if (clueTimer) clearTimeout(clueTimer);
+  if (guideTimer) clearTimeout(guideTimer);
+  showGuide.value = false;
+  if (state.prefs.playMode !== 'quiet_mute' && payload.value.partialClue) {
+    clueTimer = setTimeout(() => {
+      if (solved.value) return;
+      const t = newSession();
+      void speak({
+        url: undefined,
+        text: `${payload.value.partialClue}，猜猜是谁呀？`,
+        lang: 'zh',
+        ticket: t,
+        rateKey: 'number',
+      });
+    }, 1700);
+  }
+  guideTimer = setTimeout(() => {
+    if (!solved.value) showGuide.value = true;
+  }, 3600);
+}
+
+onMounted(startClueAndGuide);
+onUnmounted(() => {
+  if (clueTimer) clearTimeout(clueTimer);
+  if (guideTimer) clearTimeout(guideTimer);
+});
+
+watch(
+  () => props.card.id,
+  () => {
+    solved.value = false;
+    wrongId.value = null;
+    startClueAndGuide();
+  },
+);
+
 function choose(opt: QuizOption): void {
+  showGuide.value = false;
   if (solved.value) return;
   if (!opt.isCorrect) {
     wrongId.value = opt.id;
-    playSfx('pop');
+    playSfx('soft');
     setTimeout(() => (wrongId.value = null), 340);
+    const t = newSession();
+    void speak({
+      url: undefined,
+      text: `这不是${opt.zh}哦，再看看${payload.value.partialClue}`,
+      lang: 'zh',
+      ticket: t,
+      rateKey: 'number',
+    });
     return;
   }
   solved.value = true;
   playSfx(opt.sound ?? 'chime');
   setTimeout(() => playSfx('sparkle'), 180);
+  const t = newSession();
+  void speak({
+    url: undefined,
+    text: `猜对啦，原来是${payload.value.wholeItem.zh}！`,
+    lang: 'zh',
+    ticket: t,
+    rateKey: 'number',
+  });
 }
 
 function reset(): void {
   solved.value = false;
   wrongId.value = null;
   playSfx('soft');
+  startClueAndGuide();
 }
 </script>
 
@@ -54,7 +119,11 @@ function reset(): void {
   <div class="pa-peek">
     <div class="pa-peek__visual">
       <div class="pa-peek__stage" :class="{ 'is-solved': solved }">
-        <CardImage :card-id="card.id" :emoji="payload.wholeItem.emoji" :alt="card.zh" />
+        <CardImage
+          :card-id="solved ? payload.wholeItem.id : card.id"
+          :emoji="payload.wholeItem.emoji"
+          :alt="card.zh"
+        />
         <div v-if="!solved" class="pa-peek__clue">{{ payload.partialClue }}</div>
         <div v-else class="pa-peek__answer">是{{ payload.wholeItem.zh }}呀！</div>
       </div>
@@ -69,14 +138,24 @@ function reset(): void {
           :aria-label="opt.zh"
           @click.stop="choose(opt)"
         >
-          <span class="pa-peek__opt-emoji">{{ opt.emoji }}</span>
+          <img v-if="optImg(opt)" :src="optImg(opt)" :alt="opt.zh" class="pa-peek__opt-img" />
+          <span v-else class="pa-peek__opt-emoji">{{ opt.emoji }}</span>
           <span class="pa-peek__opt-zh">{{ opt.zh }}</span>
         </button>
       </div>
+
+      <HandGuide :visible="showGuide" mode="tap" label="选出躲起来的谁" />
     </div>
 
     <div class="pa-peek__content">
-      <div class="pa-peek__prompt">{{ card.zh }}</div>
+      <button
+        type="button"
+        class="pa-peek__prompt pa-hit"
+        :class="{ 'is-speaking': highlight === 'zh' }"
+        data-part="zh"
+      >
+        {{ card.zh }}
+      </button>
       <button v-if="solved" type="button" class="pa-peek__reset pa-hit" @click.stop="reset">再猜一次</button>
     </div>
   </div>
@@ -100,6 +179,7 @@ function reset(): void {
   justify-content: center;
   gap: clamp(10px, 2.4vh, 20px);
   padding: 10px var(--pa-gutter) 6px;
+  position: relative;
 }
 
 /* ---------- 谜面图 ---------- */
@@ -166,10 +246,10 @@ function reset(): void {
 }
 
 .pa-peek__opt {
-  width: clamp(76px, 22vw, 104px);
-  min-height: clamp(76px, 22vw, 104px);
+  width: clamp(80px, 23vw, 108px);
+  min-height: clamp(80px, 23vw, 108px);
   border-radius: var(--pa-r-md);
-  background: #fff;
+  background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-md);
   display: flex;
   flex-direction: column;
@@ -185,12 +265,23 @@ function reset(): void {
 .pa-peek__opt.is-wrong {
   animation: paJelly4 0.34s var(--pa-ease-in-out);
 }
+.pa-peek__opt-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: var(--pa-r-sm);
+}
+
+.pa-peek__prompt.is-speaking {
+  color: var(--pa-accent-deep);
+}
+
 .pa-peek__opt-emoji {
   font-size: clamp(34px, 10vw, 50px);
   line-height: 1;
 }
 .pa-peek__opt-zh {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--pa-ink-muted);
 }

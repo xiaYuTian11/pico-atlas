@@ -61,6 +61,31 @@ export const SPEECH_RATES: Array<{ v: number; zh: string }> = [
 /** 可以单独调语速的内容类别（孩子不同内容需要的节奏不一样） */
 export type RateKey = 'object' | 'poem' | 'story' | 'number';
 
+export type EyeCareMode = 'off' | 'warm' | 'night';
+
+export type PoemReadMode = 'full' | 'follow' | 'explain';
+
+export interface GalleryItem {
+  id: string;
+  cardId: string;
+  title: string;
+  dataUrl: string;
+  createdAt: string;
+}
+
+export interface NavState {
+  lastSectionByLane: Partial<Record<Lane, string>>;
+  lastPageBySection: Record<string, number>;
+  lastCardBySection: Record<string, string>;
+  gridViewMode: 'section' | 'scene';
+  activeScene: string;
+  lastSpecialIndex: {
+    favorites: number;
+    recent: number;
+  };
+  lastOpenedCardId: string | null;
+}
+
 export const RATE_GROUPS: Array<{ key: RateKey; zh: string; desc: string }> = [
   { key: 'object', zh: '识物短词', desc: '单词 + 短句' },
   { key: 'poem', zh: '古诗词', desc: '建议偏慢' },
@@ -91,6 +116,15 @@ export interface AppState {
   favorites: string[];
   /** 最近看过（新的在前，最多 24 张）—— 复习用 */
   recent: string[];
+  /** 导航与网格上下文记忆 */
+  nav: NavState;
+  /** 今日小探索完成记录（按本地自然日存当天已完成的卡片 id） */
+  dailyDone: {
+    day: string;
+    ids: string[];
+  };
+  /** 宝宝画廊（最多保留 16 幅） */
+  gallery: GalleryItem[];
   prefs: {
     playMode: PlayMode;
     /** 家长可锁定模式，防止孩子在舞台乱点 */
@@ -107,15 +141,32 @@ export interface AppState {
     speechRates: Partial<Record<RateKey, number>>;
     /** 已播过引导语的内容类型（每类只引导一次，不反复打扰） */
     guidedTypes: RateKey[];
+    /** 古诗朗读风格：整首吟诵 / 逐句跟读 / 白话讲诗 */
+    poemReadMode: PoemReadMode;
+    /** 护眼纸感滤镜 */
+    eyeCare: EyeCareMode;
+    /** 晚间（19:30–07:00）自动柔暖低蓝光 */
+    eyeCareAutoNight: boolean;
+    /** 远眺微休息间隔（分钟），0 = 关闭 */
+    restIntervalMinutes: number;
+    /** 开场坐姿/距离轻提醒 */
+    postureReminder: boolean;
+    /** 识物/古诗跟读拍子留白 */
+    followReadPause: boolean;
   };
   session: {
     /** 本次已用秒数 */
     currentSessionSeconds: number;
+    /** 上次微休息后已用看屏秒数 */
+    sinceRestSeconds: number;
+    /** 本轮是否已播过 2 分钟临近晚安预告 */
+    warnedLimitSoon: boolean;
     /** 是否已进入晚安态 */
     isSleeping: boolean;
   };
   stats: {
     totalSeconds: number;
+    listenSeconds: number;
     lastOpenAt: string | null;
   };
 }
@@ -133,6 +184,20 @@ function defaultState(): AppState {
     // 默认空！不给孩子"不是自己收的"假数据
     favorites: [],
     recent: [],
+    nav: {
+      lastSectionByLane: {},
+      lastPageBySection: {},
+      lastCardBySection: {},
+      gridViewMode: 'section',
+      activeScene: 'living',
+      lastSpecialIndex: { favorites: 0, recent: 0 },
+      lastOpenedCardId: null,
+    },
+    dailyDone: {
+      day: localDay(),
+      ids: [],
+    },
+    gallery: [],
     prefs: {
       playMode: 'flip_and_read',
       modeLocked: false,
@@ -142,9 +207,15 @@ function defaultState(): AppState {
       speechRate: 1,
       speechRates: {},
       guidedTypes: [],
+      poemReadMode: 'full',
+      eyeCare: 'warm',
+      eyeCareAutoNight: true,
+      restIntervalMinutes: 8,
+      postureReminder: true,
+      followReadPause: false,
     },
-    session: { currentSessionSeconds: 0, isSleeping: false },
-    stats: { totalSeconds: 0, lastOpenAt: null },
+    session: { currentSessionSeconds: 0, sinceRestSeconds: 0, warnedLimitSoon: false, isSleeping: false },
+    stats: { totalSeconds: 0, listenSeconds: 0, lastOpenAt: null },
   };
 }
 
@@ -163,10 +234,29 @@ function mergeState(base: AppState, loaded: Partial<AppState>): AppState {
       };
     }
   }
+  const loadedNav = loaded.nav ?? ({} as Partial<NavState>);
+  const mergedNav: NavState = {
+    ...base.nav,
+    ...loadedNav,
+    lastSectionByLane: { ...base.nav.lastSectionByLane, ...(loadedNav.lastSectionByLane ?? {}) },
+    lastPageBySection: { ...base.nav.lastPageBySection, ...(loadedNav.lastPageBySection ?? {}) },
+    lastCardBySection: { ...base.nav.lastCardBySection, ...(loadedNav.lastCardBySection ?? {}) },
+    lastSpecialIndex: { ...base.nav.lastSpecialIndex, ...(loadedNav.lastSpecialIndex ?? {}) },
+  };
+  const loadedDaily = loaded.dailyDone;
+  const today = localDay();
+  const dailyDone =
+    loadedDaily && loadedDaily.day === today && Array.isArray(loadedDaily.ids)
+      ? { day: today, ids: loadedDaily.ids }
+      : { day: today, ids: [] };
+
   return {
     ...base,
     ...loaded,
     progress: { ...base.progress, ...(loaded.progress ?? {}) },
+    nav: mergedNav,
+    dailyDone,
+    gallery: Array.isArray(loaded.gallery) ? loaded.gallery.slice(0, 16) : [],
     prefs: mergedPrefs,
     session: { ...base.session, ...(loaded.session ?? {}) },
     stats: { ...base.stats, ...(loaded.stats ?? {}) },
@@ -247,7 +337,12 @@ export async function initState(): Promise<void> {
   // 防沉迷按自然日重置：跨天开新局，不把昨天的时长算到今天
   const lastOpen = state.stats.lastOpenAt ? new Date(state.stats.lastOpenAt) : null;
   const lastDay = lastOpen && !Number.isNaN(lastOpen.getTime()) ? localDay(lastOpen) : '';
-  if (lastDay !== localDay()) state.session.currentSessionSeconds = 0;
+  if (lastDay !== localDay()) {
+    state.session.currentSessionSeconds = 0;
+    state.session.sinceRestSeconds = 0;
+    state.session.warnedLimitSoon = false;
+    state.dailyDone = { day: localDay(), ids: [] };
+  }
 
   state.stats.lastOpenAt = new Date().toISOString();
   state.session.isSleeping = false;
@@ -281,7 +376,20 @@ export function markSeen(lane: Lane, id: string): void {
   const p = state.progress[lane];
   if (!p.seen.includes(id)) p.seen.push(id);
   p.lastId = id;
+  state.nav.lastOpenedCardId = id;
   pushRecent(id);
+}
+
+/** 记录今日小探索已完成某张卡 */
+export function markDailyDone(id: string): void {
+  const today = localDay();
+  if (state.dailyDone.day !== today) {
+    state.dailyDone = { day: today, ids: [id] };
+    return;
+  }
+  if (!state.dailyDone.ids.includes(id)) {
+    state.dailyDone.ids.push(id);
+  }
 }
 
 /** 维护"最近看过"：去重 + 新的在前 + 上限 24 */
@@ -292,10 +400,62 @@ export function pushRecent(id: string): void {
   if (state.recent.length > 24) state.recent.length = 24;
 }
 
-export function setLastId(lane: Lane | 'favorites' | 'recent', id: string): void {
-  const key = lane === 'recent' ? 'favorites' : lane;
-  const p = state.progress[key];
+export function setLastId(lane: Lane | 'favorites' | 'recent', id: string, index = 0): void {
+  state.nav.lastOpenedCardId = id;
+  if (lane === 'recent') {
+    state.nav.lastSpecialIndex.recent = Math.max(0, index);
+    return;
+  }
+  if (lane === 'favorites') {
+    state.progress.favorites.lastId = id;
+    state.nav.lastSpecialIndex.favorites = Math.max(0, index);
+    return;
+  }
+  const p = state.progress[lane];
   if (p) p.lastId = id;
+}
+
+/** 保存某个入口最后停留的分区与页码 */
+export function saveGridState(lane: Lane, sectionId: string, page: number): void {
+  if (!sectionId) return;
+  state.nav.lastSectionByLane[lane] = sectionId;
+  state.nav.lastPageBySection[sectionId] = Math.max(0, page);
+}
+
+/** 保存某个分区最后点开的卡片 */
+export function saveSectionCard(sectionId: string, cardId: string): void {
+  if (!sectionId || !cardId) return;
+  state.nav.lastCardBySection[sectionId] = cardId;
+}
+
+export function getSavedSection(lane: Lane): string | undefined {
+  return state.nav.lastSectionByLane[lane];
+}
+
+export function getSavedPage(sectionId: string): number {
+  return Math.max(0, state.nav.lastPageBySection[sectionId] ?? 0);
+}
+
+export function getSavedCard(sectionId: string): string | undefined {
+  return state.nav.lastCardBySection[sectionId];
+}
+
+/** 保存宝宝画作到画廊 */
+export function saveToGallery(cardId: string, title: string, dataUrl: string): void {
+  const item: GalleryItem = {
+    id: `${cardId}-${Date.now()}`,
+    cardId,
+    title,
+    dataUrl,
+    createdAt: new Date().toISOString(),
+  };
+  state.gallery.unshift(item);
+  if (state.gallery.length > 16) state.gallery.length = 16;
+}
+
+export function removeFromGallery(id: string): void {
+  const idx = state.gallery.findIndex((g) => g.id === id);
+  if (idx >= 0) state.gallery.splice(idx, 1);
 }
 
 export function cyclePlayMode(): PlayMode {
@@ -304,23 +464,56 @@ export function cyclePlayMode(): PlayMode {
   return state.prefs.playMode;
 }
 
-/* ---------------- 会话计时（防沉迷） ---------------- */
+/* ---------------- 护眼与会话计时（防沉迷 + 20-20-20 微休息） ---------------- */
+
+export interface SessionTimerCallbacks {
+  onReachLimit: () => void;
+  onLimitSoon?: () => void;
+  onRestNeeded?: () => void;
+  isListening?: () => boolean;
+}
 
 let tickTimer: ReturnType<typeof setInterval> | null = null;
 
-/** 每 30 秒累加一次，省电且够精确 */
-export function startSessionTimer(onReachLimit: () => void): void {
+/** 每 15 秒评估一次真实看屏时间：息屏/后台或闭眼听书时不累计看屏时长 */
+export function startSessionTimer(cbOrLimit: SessionTimerCallbacks | (() => void)): void {
   if (tickTimer) return;
+  const cbs: SessionTimerCallbacks =
+    typeof cbOrLimit === 'function' ? { onReachLimit: cbOrLimit } : cbOrLimit;
+
   tickTimer = setInterval(() => {
     if (state.session.isSleeping) return;
-    state.session.currentSessionSeconds += 30;
-    state.stats.totalSeconds += 30;
-    const limit = state.prefs.limitMinutes * 60;
-    if (limit > 0 && state.session.currentSessionSeconds >= limit) {
-      state.session.isSleeping = true;
-      onReachLimit();
+    if (typeof document !== 'undefined' && document.hidden) return;
+
+    if (cbs.isListening?.()) {
+      state.stats.listenSeconds += 15;
+      return;
     }
-  }, 30_000);
+
+    state.session.currentSessionSeconds += 15;
+    state.session.sinceRestSeconds += 15;
+    state.stats.totalSeconds += 15;
+
+    const limit = state.prefs.limitMinutes * 60;
+    if (limit > 0) {
+      if (state.session.currentSessionSeconds >= limit) {
+        state.session.isSleeping = true;
+        cbs.onReachLimit();
+        return;
+      }
+      const remaining = limit - state.session.currentSessionSeconds;
+      if (!state.session.warnedLimitSoon && remaining <= 120 && remaining > 0) {
+        state.session.warnedLimitSoon = true;
+        cbs.onLimitSoon?.();
+      }
+    }
+
+    const restSec = (state.prefs.restIntervalMinutes ?? 0) * 60;
+    if (restSec > 0 && state.session.sinceRestSeconds >= restSec) {
+      state.session.sinceRestSeconds = 0;
+      cbs.onRestNeeded?.();
+    }
+  }, 15_000);
 }
 
 export function stopSessionTimer(): void {
@@ -330,10 +523,30 @@ export function stopSessionTimer(): void {
   }
 }
 
+/** 微休息完成后清零本段用眼计时 */
+export function ackEyeRest(): void {
+  state.session.sinceRestSeconds = 0;
+}
+
 /** 晚安仪式后家长重置 */
 export function resetSession(): void {
   state.session.currentSessionSeconds = 0;
+  state.session.sinceRestSeconds = 0;
+  state.session.warnedLimitSoon = false;
   state.session.isSleeping = false;
+}
+
+/** 计算当前生效的护眼滤镜（结合夜间时段自动增强） */
+export function effectiveEyeCare(now = new Date()): EyeCareMode {
+  const base = state.prefs.eyeCare ?? 'warm';
+  if (base === 'night') return 'night';
+  if (state.prefs.eyeCareAutoNight) {
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (mins >= 19 * 60 + 30 || mins < 7 * 60) {
+      return 'night';
+    }
+  }
+  return base;
 }
 
 /** 导出存档（家长备份用） */

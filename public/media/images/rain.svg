@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect width="300" height="300" rx="28" fill="#FFFDF8"/>
+  <ellipse cx="150" cy="244" rx="82" ry="14" fill="rgba(120,90,60,0.10)"/>
+  <circle cx="150" cy="145" r="88" fill="#E4F6EC" stroke="#4FA88B" stroke-width="4" stroke-dasharray="10 8"/>
+     <circle cx="96" cy="96" r="16" fill="#F5A623" opacity="0.22"/>
+     <circle cx="212" cy="196" r="22" fill="#4FA88B" opacity="0.2"/>
+     <text x="150" y="168" font-size="112" text-anchor="middle" dominant-baseline="middle"
+       font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🌧️</text>
+  <title>雨</title>
+</svg>
