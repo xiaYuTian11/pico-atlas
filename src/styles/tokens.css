@@ -114,6 +114,17 @@
   --pa-eyecare-veil: rgba(255, 196, 118, 0.28);
 }
 
+/* 短高横屏（手机横放 ~390px 高）：略收敛英雄字号，防止右栏短句+小知识溢出 */
+@media (orientation: landscape) and (max-height: 460px) {
+  :root {
+    --pa-fs-hero: clamp(26px, 4vw, 36px);
+    --pa-fs-en: clamp(16px, 2.3vw, 22px);
+    --pa-fs-sent: clamp(15px, 2vw, 18px);
+    --pa-fs-fact: 15px;
+    --pa-fs-story: clamp(17px, 2.3vw, 21px);
+  }
+}
+
 /* ---------- 暗色（晚安仪式 / 系统深色）---------- */
 @media (prefers-color-scheme: dark) {
   :root {

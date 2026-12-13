@@ -113,20 +113,22 @@ function tapSide(side: 'A' | 'B'): void {
       </button>
     </div>
 
-    <div class="pa-opp__quiz-bar">
-      <button type="button" class="pa-opp__quiz-btn" @click.stop="startQuiz">
-        {{
-          quizWin
-            ? `答对啦，是${quizTarget === 'A' ? words.a : words.b}！再考一次`
-            : quizTarget
-              ? `请点出：${quizTarget === 'A' ? words.a : words.b}`
-              : '考考你：点一点'
-        }}
-      </button>
-    </div>
+    <div class="pa-opp__side-panel">
+      <div class="pa-opp__quiz-bar">
+        <button type="button" class="pa-opp__quiz-btn" @click.stop="startQuiz">
+          {{
+            quizWin
+              ? `答对啦，是${quizTarget === 'A' ? words.a : words.b}！再考一次`
+              : quizTarget
+                ? `请点出：${quizTarget === 'A' ? words.a : words.b}`
+                : '考考你：点一点'
+          }}
+        </button>
+      </div>
 
-    <div class="pa-opp__content">
-      <CardText :card="card" :highlight="highlight" />
+      <div class="pa-opp__content">
+        <CardText :card="card" :highlight="highlight" />
+      </div>
     </div>
   </div>
 </template>
@@ -167,7 +169,7 @@ function tapSide(side: 'A' | 'B'): void {
   box-shadow: 0 0 0 3px var(--pa-green);
 }
 .pa-opp__side.is-big .pa-opp__emoji {
-  font-size: clamp(78px, 23vw, 120px);
+  font-size: clamp(58px, 17vw, 96px);
 }
 .pa-opp__side.is-small .pa-opp__emoji {
   font-size: clamp(28px, 8vw, 42px);
@@ -288,8 +290,17 @@ function tapSide(side: 'A' | 'B'): void {
   flex-shrink: 0;
 }
 
+.pa-opp__side-panel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
 .pa-opp__content {
   flex: 0 0 auto;
-  padding: 2px var(--pa-gutter) 16px;
+  width: 100%;
+  padding: 2px var(--pa-gutter) 14px;
 }
 </style>

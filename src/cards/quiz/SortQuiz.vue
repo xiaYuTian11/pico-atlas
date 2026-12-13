@@ -22,6 +22,8 @@ const placed = ref<Record<string, string>>({});
 const shaking = ref<string | null>(null);
 const showGuide = ref(false);
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
+let wrongTimer: ReturnType<typeof setTimeout> | null = null;
+let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
 
 // 拖拽状态
 const dragItem = ref<SortItem | null>(null);
@@ -47,17 +49,32 @@ function armGuide(): void {
   }, 3000);
 }
 
+function clearTimers(): void {
+  if (guideTimer) {
+    clearTimeout(guideTimer);
+    guideTimer = null;
+  }
+  if (wrongTimer) {
+    clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
+  if (sparkleTimer) {
+    clearTimeout(sparkleTimer);
+    sparkleTimer = null;
+  }
+}
+
 onMounted(armGuide);
-onUnmounted(() => {
-  if (guideTimer) clearTimeout(guideTimer);
-});
+onUnmounted(clearTimers);
 
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
     placed.value = {};
     selected.value = null;
     dragItem.value = null;
+    shaking.value = null;
     armGuide();
   },
 );
@@ -87,14 +104,16 @@ function dropTo(bucket: SortBucket, itemOverride?: SortItem): void {
     selected.value = null;
     playSfx('chime');
     if (remaining.value.length === 0) {
-      setTimeout(() => playSfx('sparkle'), 240);
+      if (sparkleTimer) clearTimeout(sparkleTimer);
+      sparkleTimer = setTimeout(() => playSfx('sparkle'), 240);
       const t = newSession();
       void speak({ url: undefined, text: '太棒啦，全部分好啦！', lang: 'zh', ticket: t, rateKey: 'number' });
     }
   } else {
     shaking.value = it.id;
     playSfx('soft');
-    setTimeout(() => (shaking.value = null), 340);
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => (shaking.value = null), 340);
     const rightBucket = payload.value.buckets.find((b) => b.id === it.targetBucketId);
     const t = newSession();
     void speak({
@@ -267,7 +286,7 @@ function itemsInBucket(bucketId: string): SortItem[] {
 .pa-quiz-sort__bucket {
   flex: 1 1 0;
   max-width: 200px;
-  min-height: 108px;
+  min-height: 88px;
   border-radius: var(--pa-r-lg);
   background: var(--pa-surface-glass);
   box-shadow: var(--pa-shadow-sm);
@@ -407,22 +426,6 @@ function itemsInBucket(bucketId: string): SortItem[] {
   color: var(--pa-green, #4fa88b);
 }
 
-.pa-quiz-sort__item {
-  width: clamp(58px, 17vw, 84px);
-  height: clamp(58px, 17vw, 84px);
-  border-radius: var(--pa-r-md);
-  background: var(--pa-surface-btn);
-  box-shadow: var(--pa-shadow-md);
-  font-size: clamp(28px, 8.5vw, 44px);
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    transform var(--pa-dur-fast) var(--pa-ease-spring),
-    box-shadow var(--pa-dur-base);
-}
-
 .pa-quiz-sort__item.is-selected {
   transform: scale(1.12);
   box-shadow:
@@ -472,5 +475,50 @@ function itemsInBucket(bucketId: string): SortItem[] {
   padding: 10px 24px;
   border-radius: var(--pa-r-pill);
   min-height: 52px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-quiz-sort {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 6px 12px;
+  }
+  .pa-quiz-sort__buckets {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0;
+  }
+  .pa-quiz-sort__hint {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .pa-quiz-sort__content {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 0;
+  }
+  .pa-quiz-sort__pool {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    height: 100%;
+    overflow-y: auto;
+    gap: 8px;
+    padding: 4px;
+  }
+  .pa-quiz-sort__item {
+    width: clamp(52px, 14vh, 68px);
+    height: clamp(52px, 14vh, 68px);
+  }
+  .pa-quiz-sort__item.is-large {
+    width: clamp(62px, 17vh, 80px);
+    height: clamp(62px, 17vh, 80px);
+  }
+  .pa-quiz-sort__item.is-small {
+    width: clamp(44px, 12vh, 58px);
+    height: clamp(44px, 12vh, 58px);
+  }
 }
 </style>

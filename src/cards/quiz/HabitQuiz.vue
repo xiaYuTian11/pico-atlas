@@ -28,6 +28,10 @@ const done = computed(() => passes.value >= required.value);
 const dirty = computed(() => !done.value);
 const showGuide = ref(false);
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
+let pourTimer: ReturnType<typeof setTimeout> | null = null;
+let completeTimer1: ReturnType<typeof setTimeout> | null = null;
+let completeTimer2: ReturnType<typeof setTimeout> | null = null;
+let scrubbing = false;
 
 // 跟手工具坐标（scrub 模式）
 const toolPos = ref<{ x: number; y: number } | null>(null);
@@ -54,14 +58,33 @@ function armGuide(): void {
   }, 3000);
 }
 
+function clearTimers(): void {
+  if (guideTimer) {
+    clearTimeout(guideTimer);
+    guideTimer = null;
+  }
+  if (pourTimer) {
+    clearTimeout(pourTimer);
+    pourTimer = null;
+  }
+  if (completeTimer1) {
+    clearTimeout(completeTimer1);
+    completeTimer1 = null;
+  }
+  if (completeTimer2) {
+    clearTimeout(completeTimer2);
+    completeTimer2 = null;
+  }
+}
+
 onMounted(armGuide);
-onUnmounted(() => {
-  if (guideTimer) clearTimeout(guideTimer);
-});
+onUnmounted(clearTimers);
 
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
+    scrubbing = false;
     passes.value = 0;
     droppedItems.value = [];
     toolPos.value = null;
@@ -71,8 +94,10 @@ watch(
 );
 
 function onComplete(): void {
-  setTimeout(() => playSfx(payload.value.afterState.sound ?? 'chime'), 60);
-  setTimeout(() => playSfx('sparkle'), 260);
+  if (completeTimer1) clearTimeout(completeTimer1);
+  if (completeTimer2) clearTimeout(completeTimer2);
+  completeTimer1 = setTimeout(() => playSfx(payload.value.afterState.sound ?? 'chime'), 60);
+  completeTimer2 = setTimeout(() => playSfx('sparkle'), 260);
   const t = newSession();
   const tip = payload.value.afterState.text || '好习惯真棒！';
   void speak({ url: undefined, text: tip, lang: 'zh', ticket: t, rateKey: 'number' });
@@ -91,6 +116,8 @@ function updateToolPos(e: PointerEvent): void {
 function down(e: PointerEvent): void {
   showGuide.value = false;
   if (done.value) return;
+  scrubbing = true;
+  (e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId);
   lastX = e.clientX;
   lastY = e.clientY;
   dragDist = 0;
@@ -98,8 +125,12 @@ function down(e: PointerEvent): void {
   playSfx('soft');
 }
 
+function stopScrub(): void {
+  scrubbing = false;
+}
+
 function scrub(e: PointerEvent): void {
-  if (done.value) return;
+  if (!scrubbing || done.value) return;
   updateToolPos(e);
   const dx = e.clientX - lastX;
   const dy = e.clientY - lastY;
@@ -110,14 +141,18 @@ function scrub(e: PointerEvent): void {
   dragDist = 0;
   passes.value++;
   playSfx(payload.value.toolEmoji === '💧' ? 'water' : 'soft');
-  if (passes.value >= required.value) onComplete();
+  if (passes.value >= required.value) {
+    scrubbing = false;
+    onComplete();
+  }
 }
 
 function pourOnce(): void {
   showGuide.value = false;
   if (done.value) return;
   pouring.value = true;
-  setTimeout(() => (pouring.value = false), 420);
+  if (pourTimer) clearTimeout(pourTimer);
+  pourTimer = setTimeout(() => (pouring.value = false), 420);
   passes.value++;
   playSfx(payload.value.toolEmoji === '💧' || payload.value.toolEmoji === '🚿' ? 'water' : 'pop');
   if (passes.value >= required.value) onComplete();
@@ -162,7 +197,13 @@ function reset(): void {
           >
             {{ payload.toolEmoji }}
           </span>
-          <div class="pa-habit__touch" @pointerdown.stop.prevent="down" @pointermove.stop.prevent="scrub" />
+          <div
+            class="pa-habit__touch"
+            @pointerdown.stop.prevent="down"
+            @pointermove.stop.prevent="scrub"
+            @pointerup.stop="stopScrub"
+            @pointercancel.stop="stopScrub"
+          />
           <HandGuide :visible="showGuide" mode="scrub" :label="`用${payload.toolLabel}擦一擦`" />
         </div>
       </template>
@@ -486,5 +527,21 @@ function reset(): void {
   padding: 10px 22px;
   border-radius: var(--pa-r-pill);
   min-height: 52px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-habit__target {
+    width: min(36vw, 40vh);
+    height: min(36vw, 40vh);
+  }
+  .pa-habit__target--small {
+    width: min(30vw, 32vh);
+    height: min(30vw, 32vh);
+  }
+  .pa-habit__drop-item {
+    width: 52px;
+    height: 52px;
+    font-size: 28px;
+  }
 }
 </style>

@@ -10,10 +10,10 @@
  *   3. 外圈转一圈
  * 家长锁定后模式键不可点。
  */
-import { computed, ref } from 'vue';
+import { computed, ref, onUnmounted } from 'vue';
 import { PLAY_MODE_META, state, cyclePlayMode } from '@/state/store';
 import { setModeAnnouncePromise } from '@/state/runtime';
-import { playSfx, speak, newSession, alive } from '@/audio/engine';
+import { playSfx, speak, newSession } from '@/audio/engine';
 import { audioMode } from '@/content/media';
 import PaIcon from './PaIcon.vue';
 
@@ -39,6 +39,7 @@ const modeBounce = ref(false);
 /** 切模式时浮在底栏上方的一句提示（图标 + 名字 + 一句说明） */
 const modeToast = ref<{ zh: string; desc: string } | null>(null);
 let modeToastTimer: ReturnType<typeof setTimeout> | null = null;
+let activeAnnounce: Promise<void> | null = null;
 
 const modeMeta = computed(() => PLAY_MODE_META[state.prefs.playMode]);
 const modeLocked = computed(() => state.prefs.modeLocked);
@@ -76,13 +77,24 @@ function onMode(): void {
     timeoutMs: 2600,
     rateKey: 'object',
     allowWhenMuted: true,
-  })
-    .then(() => undefined)
-    .finally(() => {
-      if (alive(ticket)) setModeAnnouncePromise(null);
-    });
+  }).then(() => undefined);
+  activeAnnounce = announce;
   setModeAnnouncePromise(announce);
+  void announce.finally(() => {
+    if (activeAnnounce === announce) {
+      activeAnnounce = null;
+      setModeAnnouncePromise(null);
+    }
+  });
 }
+
+onUnmounted(() => {
+  if (modeToastTimer) clearTimeout(modeToastTimer);
+  if (activeAnnounce) {
+    activeAnnounce = null;
+    setModeAnnouncePromise(null);
+  }
+});
 
 function onPlay(): void {
   playSfx('pop');

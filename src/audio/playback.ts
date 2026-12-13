@@ -1,4 +1,4 @@
-import type { Card } from '@/content/types';
+import type { Card, QuizSoundPayload } from '@/content/types';
 import {
   audioEn,
   audioPoemFull,
@@ -118,8 +118,16 @@ export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Pr
       return readStory(card, ticket, hooks);
     case 'number':
       return readNumberPrompt(card, ticket, hooks);
+    case 'quiz_sound': {
+      const ok = await readQuizPrompt(card, ticket, hooks);
+      if (!ok || !alive(ticket)) return false;
+      const cue = (card.quizPayload as QuizSoundPayload | undefined)?.soundCue;
+      if (cue && (await sleep(280, ticket))) {
+        playSfx(cue);
+      }
+      return alive(ticket);
+    }
     case 'quiz_shadow':
-    case 'quiz_sound':
     case 'quiz_sort':
     case 'tracing':
     case 'part_to_whole':
@@ -313,7 +321,7 @@ async function readPoem(card: Card, ticket: number, hooks: ReadHooks): Promise<b
     }, perLine);
   }
 
-  const ok = await speak({ url: full, text: fullText, lang: 'zh', ticket, rateKey, timeoutMs: 22000 });
+  const ok = await speak({ url: full, text: fullText, lang: 'zh', ticket, rateKey, timeoutMs: 35000 });
   stopSync();
   hooks.onHighlight(null);
   return ok;
@@ -321,45 +329,33 @@ async function readPoem(card: Card, ticket: number, hooks: ReadHooks): Promise<b
 
 function getDuration(el: HTMLAudioElement): Promise<number> {
   return new Promise((resolve) => {
+    const finish = (v: number): void => {
+      try {
+        el.removeAttribute('src');
+        el.load();
+      } catch {
+        /* ignore */
+      }
+      resolve(v);
+    };
     if (Number.isFinite(el.duration) && el.duration > 0) {
-      resolve(el.duration);
+      finish(el.duration);
       return;
     }
-    const done = (): void => resolve(el.duration || 0);
+    const done = (): void => finish(el.duration || 0);
     el.addEventListener('loadedmetadata', done, { once: true });
-    el.addEventListener('error', () => resolve(0), { once: true });
+    el.addEventListener('error', () => finish(0), { once: true });
     el.load();
-    setTimeout(() => resolve(el.duration || 0), 1200);
+    setTimeout(() => finish(el.duration || 0), 1200);
   });
 }
 
-/* ---------------- 故事：封面报题 + 单页连贯正文 ---------------- */
+/* ---------------- 故事：单页预烘焙连贯正文（不再叠一层浏览器 TTS 报题） ---------------- */
 
 async function readStory(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
   const band = state.ageBand ?? 'L1';
   const lv = levelOf(card, band);
   const text = lv.text ?? card.zh;
-
-  // 第一页轻报故事名，建立完整绘本听感
-  if (card.page === 1 && card.title) {
-    hooks.onHighlight('poemTitle');
-    await speak({
-      url: undefined,
-      text: card.title,
-      lang: 'zh',
-      ticket,
-      rateKey: 'story',
-      timeoutMs: 4000,
-    });
-    if (!alive(ticket)) {
-      hooks.onHighlight(null);
-      return false;
-    }
-    if (!(await sleep(360, ticket))) {
-      hooks.onHighlight(null);
-      return false;
-    }
-  }
 
   hooks.onHighlight('storyText');
   const ok = await speak({
@@ -368,7 +364,7 @@ async function readStory(card: Card, ticket: number, hooks: ReadHooks): Promise<
     lang: 'zh',
     ticket,
     rateKey: 'story',
-    timeoutMs: 18000,
+    timeoutMs: 25000,
   });
   hooks.onHighlight(null);
   return ok;

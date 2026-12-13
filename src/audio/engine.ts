@@ -19,41 +19,46 @@ import { audioSfx } from '@/content/media';
 import { rateFor, state, type RateKey } from '@/state/store';
 
 let sessionId = 0;
+let playAttemptSeq = 0;
 let currentTrack: HTMLAudioElement | null = null;
 let activeCancel: (() => void) | null = null;
 let speakSeq = 0;
 
-/** 音频元素池：按 URL 复用（有界 LRU 上限 48 条），避免长时间使用内存暴涨 */
-const MAX_POOL_SIZE = 48;
-const pool = new Map<string, HTMLAudioElement>();
+/** 全局唯一人声/朗读音频通道：物理杜绝两首诗或两段故事同时出声 */
+const speechEl = new Audio();
+speechEl.preload = 'auto';
+let speechMetaCleanup: (() => void) | null = null;
 
-function acquire(url: string): HTMLAudioElement {
-  let el = pool.get(url);
+/** 音效池：仅用于短促点击/动物拟声，独立于人声主轨 */
+const MAX_SFX_POOL = 24;
+const sfxPool = new Map<string, HTMLAudioElement>();
+const preloadedUrls = new Set<string>();
+
+function acquireSfx(url: string): HTMLAudioElement {
+  let el = sfxPool.get(url);
   if (el) {
-    // 刷新 LRU 位置
-    pool.delete(url);
-    pool.set(url, el);
+    sfxPool.delete(url);
+    sfxPool.set(url, el);
     return el;
   }
-  if (pool.size >= MAX_POOL_SIZE) {
-    for (const [oldUrl, oldEl] of pool) {
-      if (oldEl !== currentTrack) {
-        try {
-          oldEl.pause();
-          oldEl.removeAttribute('src');
-          oldEl.load();
-        } catch {
-          /* ignore */
-        }
-        pool.delete(oldUrl);
-        break;
+  if (sfxPool.size >= MAX_SFX_POOL) {
+    const firstKey = sfxPool.keys().next().value;
+    if (firstKey) {
+      const old = sfxPool.get(firstKey);
+      try {
+        old?.pause();
+        old?.removeAttribute('src');
+        old?.load();
+      } catch {
+        /* ignore */
       }
+      sfxPool.delete(firstKey);
     }
   }
   el = new Audio();
   el.preload = 'auto';
   el.src = url;
-  pool.set(url, el);
+  sfxPool.set(url, el);
   return el;
 }
 
@@ -68,12 +73,15 @@ export function getCurrentTrack(): HTMLAudioElement | null {
   return currentTrack;
 }
 
-/** 预加载一组 URL（进入某个分区/切卡时调用，减少首次播放延迟） */
+/** 预热缓存一组 URL（只拉网络/磁盘缓存，绝不占用或启动多余音频解码器） */
 export function preload(urls: Array<string | undefined>): void {
+  if (preloadedUrls.size > 160) preloadedUrls.clear();
   for (const u of urls) {
-    if (!u) continue;
-    const el = acquire(u);
-    if (el.readyState === 0) el.load();
+    if (!u || preloadedUrls.has(u)) continue;
+    preloadedUrls.add(u);
+    void fetch(u, { cache: 'force-cache' }).catch(() => {
+      preloadedUrls.delete(u);
+    });
   }
 }
 
@@ -84,20 +92,25 @@ export function currentSession(): number {
 
 /** 清空正在发声的通道并立即唤醒所有悬空 Promise */
 function cancelCurrentTrack(): void {
+  playAttemptSeq++;
   if (activeCancel) {
     const fn = activeCancel;
     activeCancel = null;
     fn();
   }
-  if (currentTrack) {
-    try {
-      currentTrack.pause();
-      currentTrack.currentTime = 0;
-    } catch {
-      /* 已销毁 */
-    }
-    currentTrack = null;
+  if (speechMetaCleanup) {
+    speechMetaCleanup();
+    speechMetaCleanup = null;
   }
+  speechEl.onended = null;
+  speechEl.onerror = null;
+  try {
+    speechEl.pause();
+    if (speechEl.readyState > 0) speechEl.currentTime = 0;
+  } catch {
+    /* ignore */
+  }
+  currentTrack = null;
   if ('speechSynthesis' in window) {
     try {
       speechSynthesis.cancel();
@@ -114,9 +127,11 @@ export function stopAll(): void {
   cancelCurrentTrack();
 }
 
-/** 新开一个朗读会话，返回票据 */
+/** 新开一个朗读会话：先强制停净上一条，再发新票据 */
 export function newSession(): number {
   sessionId++;
+  speakSeq++;
+  cancelCurrentTrack();
   return sessionId;
 }
 
@@ -165,6 +180,8 @@ interface SpeakOptions {
  * 播一段音频，等它播完（或被打断）。
  * 返回 true = 正常播完；false = 被打断 / 失败。
  */
+type AudioOutcome = 'ok' | 'cancelled' | 'error';
+
 export async function speak(opts: SpeakOptions): Promise<boolean> {
   const { url, text, lang = 'zh', ticket, timeoutMs = 8000, allowWhenMuted = false } = opts;
   const rate = opts.rate && opts.rate > 0 ? opts.rate : rateFor(opts.rateKey);
@@ -177,12 +194,13 @@ export async function speak(opts: SpeakOptions): Promise<boolean> {
 
   // 打断上一段（同一时刻只允许一段，且立刻 resolve 上一段的 Promise 不留悬挂）
   cancelCurrentTrack();
+  if (!alive(ticket)) return false;
 
   if (url) {
-    const ok = await speakAudio(url, ticket, timeoutMs, rate);
-    if (ok) return true;
+    const res = await speakAudio(url, ticket, timeoutMs, rate);
+    if (res === 'ok') return alive(ticket);
     // 只有在没被打断且文件真正加载/播放失败时，才安全回退 WebSpeech
-    if (alive(ticket) && text) {
+    if (res === 'error' && alive(ticket) && text) {
       return speakWebSpeech(text, lang, ticket, timeoutMs, rate);
     }
     return false;
@@ -190,68 +208,114 @@ export async function speak(opts: SpeakOptions): Promise<boolean> {
   return speakWebSpeech(text, lang, ticket, timeoutMs, rate);
 }
 
-function speakAudio(url: string, ticket: number, timeoutMs: number, rate: number): Promise<boolean> {
+function speakAudio(url: string, ticket: number, timeoutMs: number, rate: number): Promise<AudioOutcome> {
   return new Promise((resolve) => {
-    const el = acquire(url);
+    if (!alive(ticket)) {
+      resolve('cancelled');
+      return;
+    }
+    const attempt = ++playAttemptSeq;
+    const el = speechEl;
     currentTrack = el;
-
-    // 语速：家长可在设置里按内容类型分别调慢。preservesPitch 保证变速不变调（否则会变成小黄人）。
-    el.preservesPitch = true;
-    (el as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
-    el.playbackRate = rate;
-    el.defaultPlaybackRate = rate;
 
     let settled = false;
     let guard: ReturnType<typeof setTimeout> | undefined;
-    const finish = (ok: boolean): void => {
+    const onMeta = (): void => {
+      const dur = el.duration;
+      if (Number.isFinite(dur) && dur > 0) {
+        armGuard(Math.max(timeoutMs, (dur / rate) * 1000 + 3000));
+      }
+    };
+    const finish = (outcome: AudioOutcome): void => {
       if (settled) return;
       settled = true;
       if (activeCancel === onCancel) activeCancel = null;
       if (guard !== undefined) clearTimeout(guard);
       el.removeEventListener('loadedmetadata', onMeta);
+      if (speechMetaCleanup === cleanupMeta) speechMetaCleanup = null;
       el.onended = null;
       el.onerror = null;
-      if (currentTrack === el && !ok) currentTrack = null;
-      resolve(ok);
+      if (outcome !== 'ok') {
+        try {
+          el.pause();
+        } catch {
+          /* ignore */
+        }
+        if (currentTrack === el) currentTrack = null;
+      } else {
+        try {
+          el.pause();
+        } catch {
+          /* ignore */
+        }
+        if (currentTrack === el) currentTrack = null;
+      }
+      resolve(outcome);
     };
+    const cleanupMeta = (): void => el.removeEventListener('loadedmetadata', onMeta);
+    speechMetaCleanup = cleanupMeta;
 
-    const onCancel = (): void => finish(false);
+    const onCancel = (): void => finish('cancelled');
     activeCancel = onCancel;
 
-    /**
-     * 卡死保护。默认用 8 秒兜底，但故事 L3 有的读到 10 秒——
-     * 固定 8 秒会在朗读还没结束时就当“读完了”，自动巡航直接翻页，
-     * 孩子听到一半被切掉。所以拿到真实时长后按「时长 / 语速 + 余量」重算。
-     */
     const armGuard = (ms: number): void => {
       if (settled) return;
       if (guard !== undefined) clearTimeout(guard);
-      guard = setTimeout(() => finish(alive(ticket)), ms);
+      guard = setTimeout(() => {
+        finish(alive(ticket) ? 'ok' : 'cancelled');
+      }, ms);
     };
-    const onMeta = (): void => {
-      const dur = el.duration;
-      if (Number.isFinite(dur) && dur > 0) armGuard((dur / rate) * 1000 + 1400);
-    };
+
+    try {
+      el.pause();
+    } catch {
+      /* ignore */
+    }
+    if (el.getAttribute('src') !== url) {
+      el.setAttribute('src', url);
+    } else {
+      try {
+        el.currentTime = 0;
+      } catch {
+        /* ignore */
+      }
+    }
+
+    // 语速：家长可在设置里按内容类型分别调慢。preservesPitch 保证变速不变调。
+    el.preservesPitch = true;
+    (el as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
+    el.playbackRate = rate;
+    el.defaultPlaybackRate = rate;
 
     el.addEventListener('loadedmetadata', onMeta);
     armGuard(timeoutMs);
-    onMeta(); // 预加载过的话 metadata 已经在了，不会再有事件，这里直接按真实时长重算
+    onMeta();
 
     el.onended = () => {
-      if (currentTrack === el) currentTrack = null;
-      finish(alive(ticket));
+      finish(alive(ticket) ? 'ok' : 'cancelled');
     };
     el.onerror = () => {
-      if (currentTrack === el) currentTrack = null;
-      finish(false);
+      finish(alive(ticket) ? 'error' : 'cancelled');
     };
 
-    el.currentTime = 0;
+    try {
+      el.currentTime = 0;
+    } catch {
+      /* 等待 metadata */
+    }
     const p = el.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {
-        if (currentTrack === el) currentTrack = null;
-        finish(false);
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (settled || !alive(ticket) || attempt !== playAttemptSeq) {
+          finish('cancelled');
+        }
+      }).catch((err: unknown) => {
+        const name = (err as { name?: string })?.name;
+        if (!alive(ticket) || attempt !== playAttemptSeq || name === 'AbortError') {
+          finish('cancelled');
+        } else {
+          finish('error');
+        }
       });
     }
   });
@@ -350,7 +414,7 @@ export function playSfx(name: string): void {
   if (!state.prefs.soundFx) return;
   const real = audioSfx(name);
   if (real) {
-    const el = acquire(real);
+    const el = acquireSfx(real);
     el.currentTime = 0;
     void el.play().catch(() => synth(name as SfxName));
     return;

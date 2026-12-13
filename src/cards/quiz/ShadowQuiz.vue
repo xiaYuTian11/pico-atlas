@@ -22,6 +22,8 @@ const wrongId = ref<string | null>(null);
 const correctId = ref<string | null>(null);
 const showGuide = ref(false);
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
+let wrongTimer: ReturnType<typeof setTimeout> | null = null;
+let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
 
 const shadowUrl = computed(() => shadowImage(props.card.id));
 const correctOption = computed(() => payload.value.options.find((o) => o.isCorrect));
@@ -44,14 +46,28 @@ function armGuide(): void {
   }, 3400);
 }
 
+function clearTimers(): void {
+  if (guideTimer) {
+    clearTimeout(guideTimer);
+    guideTimer = null;
+  }
+  if (wrongTimer) {
+    clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
+  if (sparkleTimer) {
+    clearTimeout(sparkleTimer);
+    sparkleTimer = null;
+  }
+}
+
 onMounted(armGuide);
-onUnmounted(() => {
-  if (guideTimer) clearTimeout(guideTimer);
-});
+onUnmounted(clearTimers);
 
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
     solved.value = false;
     correctId.value = null;
     wrongId.value = null;
@@ -67,13 +83,15 @@ function choose(opt: QuizOption): void {
     solved.value = true;
     correctId.value = opt.id;
     playSfx(opt.sound ?? 'chime');
-    setTimeout(() => playSfx('sparkle'), 180);
+    if (sparkleTimer) clearTimeout(sparkleTimer);
+    sparkleTimer = setTimeout(() => playSfx('sparkle'), 180);
     const t = newSession();
     void speak({ url: undefined, text: `对啦，是${opt.zh}！`, lang: 'zh', ticket: t, rateKey: 'number' });
   } else {
     wrongId.value = opt.id;
     playSfx('soft');
-    setTimeout(() => (wrongId.value = null), 340);
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => (wrongId.value = null), 340);
     const t = newSession();
     void speak({
       url: undefined,
@@ -311,5 +329,16 @@ function replay(): void {
   padding: 10px 24px;
   border-radius: var(--pa-r-pill);
   min-height: 52px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-quiz-shadow__target {
+    width: min(36vw, 44vh);
+    height: min(36vw, 44vh);
+  }
+  .pa-quiz-shadow__opt {
+    width: clamp(56px, 15vh, 78px);
+    height: clamp(56px, 15vh, 78px);
+  }
 }
 </style>

@@ -168,6 +168,7 @@ export interface AppState {
     totalSeconds: number;
     listenSeconds: number;
     lastOpenAt: string | null;
+    lastActiveAt?: string | null;
   };
 }
 
@@ -210,18 +211,22 @@ function defaultState(): AppState {
       poemReadMode: 'full',
       eyeCare: 'warm',
       eyeCareAutoNight: true,
-      restIntervalMinutes: 8,
+      restIntervalMinutes: 15,
       postureReminder: true,
       followReadPause: false,
     },
     session: { currentSessionSeconds: 0, sinceRestSeconds: 0, warnedLimitSoon: false, isSleeping: false },
-    stats: { totalSeconds: 0, listenSeconds: 0, lastOpenAt: null },
+    stats: { totalSeconds: 0, listenSeconds: 0, lastOpenAt: null, lastActiveAt: null },
   };
 }
 
 /** 深合并，保证旧存档升级后不缺字段 */
 function mergeState(base: AppState, loaded: Partial<AppState>): AppState {
   const mergedPrefs = { ...base.prefs, ...(loaded.prefs ?? {}) };
+  // 旧版默认 8 分钟微休息过频，升级到 15 分钟
+  if (mergedPrefs.restIntervalMinutes === 8) {
+    mergedPrefs.restIntervalMinutes = 15;
+  }
   // 旧存档只有全局 speechRate：用户调过的值平移到四个分类，别让设置"突然变回原速"
   if (!loaded.prefs?.speechRates) {
     const legacy = loaded.prefs?.speechRate;
@@ -334,17 +339,35 @@ export async function initState(): Promise<void> {
   }
   if (loaded) Object.assign(state, mergeState(defaultState(), loaded));
 
-  // 防沉迷按自然日重置：跨天开新局，不把昨天的时长算到今天
+  // 防沉迷与护眼会话恢复策略：
+  //   1. 跨自然日重置（含今日小探索）；
+  //   2. 离开 App 超过 5 分钟视为“已休息完毕”，重置单次连续时长；
+  //   3. 若上次退出时已达上限/处于晚安态，重开直接开启新一轮，避免 15 秒后立刻再弹锁屏。
+  const now = new Date();
+  const nowIso = now.toISOString();
   const lastOpen = state.stats.lastOpenAt ? new Date(state.stats.lastOpenAt) : null;
   const lastDay = lastOpen && !Number.isNaN(lastOpen.getTime()) ? localDay(lastOpen) : '';
-  if (lastDay !== localDay()) {
+  const crossedDay = lastDay !== localDay(now);
+
+  const lastActiveRaw = state.stats.lastActiveAt ?? state.stats.lastOpenAt;
+  const lastActive = lastActiveRaw ? new Date(lastActiveRaw) : null;
+  const lastActiveMs = lastActive && !Number.isNaN(lastActive.getTime()) ? lastActive.getTime() : 0;
+  const restedLongEnough = !lastActiveMs || now.getTime() - lastActiveMs >= 5 * 60_000;
+
+  const limitSec = (state.prefs.limitMinutes ?? 15) * 60;
+  const alreadyHitLimit = limitSec > 0 && state.session.currentSessionSeconds >= limitSec;
+
+  if (crossedDay) {
+    state.dailyDone = { day: localDay(now), ids: [] };
+  }
+  if (crossedDay || restedLongEnough || state.session.isSleeping || alreadyHitLimit) {
     state.session.currentSessionSeconds = 0;
     state.session.sinceRestSeconds = 0;
     state.session.warnedLimitSoon = false;
-    state.dailyDone = { day: localDay(), ids: [] };
   }
 
-  state.stats.lastOpenAt = new Date().toISOString();
+  state.stats.lastOpenAt = nowIso;
+  state.stats.lastActiveAt = nowIso;
   state.session.isSleeping = false;
   persist();
 }
@@ -471,11 +494,12 @@ export interface SessionTimerCallbacks {
   onLimitSoon?: () => void;
   onRestNeeded?: () => void;
   isListening?: () => boolean;
+  isPaused?: () => boolean;
 }
 
 let tickTimer: ReturnType<typeof setInterval> | null = null;
 
-/** 每 15 秒评估一次真实看屏时间：息屏/后台或闭眼听书时不累计看屏时长 */
+/** 每 15 秒评估一次真实看屏时间：息屏/后台、弹窗暂停或闭眼听书时不累计看屏时长 */
 export function startSessionTimer(cbOrLimit: SessionTimerCallbacks | (() => void)): void {
   if (tickTimer) return;
   const cbs: SessionTimerCallbacks =
@@ -484,6 +508,9 @@ export function startSessionTimer(cbOrLimit: SessionTimerCallbacks | (() => void
   tickTimer = setInterval(() => {
     if (state.session.isSleeping) return;
     if (typeof document !== 'undefined' && document.hidden) return;
+    if (cbs.isPaused?.()) return;
+
+    state.stats.lastActiveAt = new Date().toISOString();
 
     if (cbs.isListening?.()) {
       state.stats.listenSeconds += 15;
@@ -509,7 +536,9 @@ export function startSessionTimer(cbOrLimit: SessionTimerCallbacks | (() => void
     }
 
     const restSec = (state.prefs.restIntervalMinutes ?? 0) * 60;
-    if (restSec > 0 && state.session.sinceRestSeconds >= restSec) {
+    // 即将到达晚安上限（≤3 分钟）时不再叠加远眺休息，避免连续弹出两个门禁弹窗
+    const nearSleep = limit > 0 && limit - state.session.currentSessionSeconds <= 180;
+    if (restSec > 0 && !nearSleep && state.session.sinceRestSeconds >= restSec) {
       state.session.sinceRestSeconds = 0;
       cbs.onRestNeeded?.();
     }

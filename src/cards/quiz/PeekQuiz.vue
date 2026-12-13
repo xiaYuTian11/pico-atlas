@@ -10,7 +10,6 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, PartToWholePayload, QuizOption } from '@/content/types';
 import { newSession, playSfx, speak } from '@/audio/engine';
 import { cardImage } from '@/content/media';
-import { state } from '@/state/store';
 import CardImage from '../parts/CardImage.vue';
 import HandGuide from '@/ui/HandGuide.vue';
 
@@ -20,8 +19,9 @@ const payload = computed(() => props.card.quizPayload as PartToWholePayload);
 const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const showGuide = ref(false);
-let clueTimer: ReturnType<typeof setTimeout> | null = null;
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
+let wrongTimer: ReturnType<typeof setTimeout> | null = null;
+let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
 
 const options = computed<QuizOption[]>(() => {
   if (payload.value.options?.length) return payload.value.options;
@@ -40,40 +40,52 @@ function optImg(opt: QuizOption): string | undefined {
   return cardImage(opt.id.replace(/^opt-/, ''));
 }
 
-function startClueAndGuide(): void {
-  if (clueTimer) clearTimeout(clueTimer);
+function clearTimers(): void {
+  if (guideTimer) {
+    clearTimeout(guideTimer);
+    guideTimer = null;
+  }
+  if (wrongTimer) {
+    clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
+  if (sparkleTimer) {
+    clearTimeout(sparkleTimer);
+    sparkleTimer = null;
+  }
+}
+
+function startGuide(): void {
   if (guideTimer) clearTimeout(guideTimer);
   showGuide.value = false;
-  if (state.prefs.playMode !== 'quiet_mute' && payload.value.partialClue) {
-    clueTimer = setTimeout(() => {
-      if (solved.value) return;
-      const t = newSession();
-      void speak({
-        url: undefined,
-        text: `${payload.value.partialClue}，猜猜是谁呀？`,
-        lang: 'zh',
-        ticket: t,
-        rateKey: 'number',
-      });
-    }, 1700);
-  }
   guideTimer = setTimeout(() => {
     if (!solved.value) showGuide.value = true;
   }, 3600);
 }
 
-onMounted(startClueAndGuide);
-onUnmounted(() => {
-  if (clueTimer) clearTimeout(clueTimer);
-  if (guideTimer) clearTimeout(guideTimer);
-});
+function speakClue(): void {
+  if (!payload.value.partialClue) return;
+  playSfx('soft');
+  const t = newSession();
+  void speak({
+    url: undefined,
+    text: `${payload.value.partialClue}，猜猜是谁呀？`,
+    lang: 'zh',
+    ticket: t,
+    rateKey: 'number',
+  });
+}
+
+onMounted(startGuide);
+onUnmounted(clearTimers);
 
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
     solved.value = false;
     wrongId.value = null;
-    startClueAndGuide();
+    startGuide();
   },
 );
 
@@ -83,7 +95,8 @@ function choose(opt: QuizOption): void {
   if (!opt.isCorrect) {
     wrongId.value = opt.id;
     playSfx('soft');
-    setTimeout(() => (wrongId.value = null), 340);
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => (wrongId.value = null), 340);
     const t = newSession();
     void speak({
       url: undefined,
@@ -96,7 +109,8 @@ function choose(opt: QuizOption): void {
   }
   solved.value = true;
   playSfx(opt.sound ?? 'chime');
-  setTimeout(() => playSfx('sparkle'), 180);
+  if (sparkleTimer) clearTimeout(sparkleTimer);
+  sparkleTimer = setTimeout(() => playSfx('sparkle'), 180);
   const t = newSession();
   void speak({
     url: undefined,
@@ -111,7 +125,7 @@ function reset(): void {
   solved.value = false;
   wrongId.value = null;
   playSfx('soft');
-  startClueAndGuide();
+  startGuide();
 }
 </script>
 
@@ -124,7 +138,9 @@ function reset(): void {
           :emoji="payload.wholeItem.emoji"
           :alt="card.zh"
         />
-        <div v-if="!solved" class="pa-peek__clue">{{ payload.partialClue }}</div>
+        <button v-if="!solved" type="button" class="pa-peek__clue pa-hit" @click.stop="speakClue">
+          {{ payload.partialClue }} 🔊
+        </button>
         <div v-else class="pa-peek__answer">是{{ payload.wholeItem.zh }}呀！</div>
       </div>
 
@@ -323,5 +339,19 @@ function reset(): void {
   padding: 10px 22px;
   border-radius: var(--pa-r-pill);
   min-height: 52px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-peek__opt {
+    width: clamp(68px, 16vh, 92px);
+    min-height: clamp(68px, 16vh, 92px);
+  }
+  .pa-peek__opt-img {
+    width: 38px;
+    height: 38px;
+  }
+  .pa-peek__opt-zh {
+    font-size: 16px;
+  }
 }
 </style>

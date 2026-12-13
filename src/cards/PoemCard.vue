@@ -50,26 +50,26 @@ function lineState(i: number): string {
 
 <template>
   <div class="pa-poem">
-    <div class="pa-poem__modes" role="tablist" aria-label="诵读方式">
-      <button
-        v-for="m in modes"
-        :key="m.id"
-        type="button"
-        role="tab"
-        class="pa-poem__mode-btn"
-        :class="{ 'is-active': poemMode === m.id }"
-        :aria-selected="poemMode === m.id"
-        @click.stop="setMode(m.id)"
-      >
-        {{ m.label }}
-      </button>
-    </div>
-
     <div class="pa-poem__visual">
       <CardImage :card-id="card.id" :emoji="card.emoji" :alt="card.zh" />
     </div>
 
     <div class="pa-poem__content">
+      <div class="pa-poem__modes" role="tablist" aria-label="诵读方式">
+        <button
+          v-for="m in modes"
+          :key="m.id"
+          type="button"
+          role="tab"
+          class="pa-poem__mode-btn"
+          :class="{ 'is-active': poemMode === m.id }"
+          :aria-selected="poemMode === m.id"
+          @click.stop="setMode(m.id)"
+        >
+          {{ m.label }}
+        </button>
+      </div>
+
       <button
         type="button"
         class="pa-poem__meta pa-hit"
@@ -112,25 +112,25 @@ function lineState(i: number): string {
 }
 
 .pa-poem__modes {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  z-index: 4;
+  margin-top: 4px;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   padding: 3px;
   border-radius: var(--pa-r-pill);
   background: var(--pa-surface-glass);
   box-shadow: var(--pa-shadow-sm);
+  flex: 0 0 auto;
 }
 
 .pa-poem__mode-btn {
-  padding: 5px 10px;
+  padding: 5px 12px;
   border-radius: var(--pa-r-pill);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--pa-ink-muted);
-  min-height: 32px;
+  min-height: 36px;
   transition: background var(--pa-dur-fast), color var(--pa-dur-fast);
 }
 .pa-poem__mode-btn.is-active {
@@ -141,13 +141,15 @@ function lineState(i: number): string {
 .pa-poem__explain {
   font-size: var(--pa-fs-sent);
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--pa-ink);
   text-align: center;
-  padding: 8px 14px;
+  padding: 10px 14px;
   border-radius: var(--pa-r-md);
   background: var(--pa-surface-glass);
-  max-width: 94%;
+  max-width: 96%;
+  max-height: 34vh;
+  overflow-y: auto;
   transition: transform var(--pa-dur-base), color var(--pa-dur-base);
 }
 .pa-poem__explain.is-speaking {
@@ -161,16 +163,18 @@ function lineState(i: number): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px var(--pa-gutter);
+  padding: 4px var(--pa-gutter);
 }
 
 .pa-poem__content {
   flex: 0 0 auto;
-  padding: 2px var(--pa-gutter) 16px;
+  padding: 2px var(--pa-gutter) 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  max-height: 62%;
+  overflow-y: auto;
 }
 
 .pa-poem__lines {
@@ -256,11 +260,56 @@ function lineState(i: number): string {
   transform: scale(1.05);
 }
 
-/* 横屏时诗句可以更大更宽 */
-@media (orientation: landscape) and (min-width: 640px) {
+/* 横屏时诗句可适当舒展，紧凑屏自适应防裁切 */
+@media (max-height: 760px) and (orientation: portrait) {
+  .pa-poem__line {
+    min-height: 38px;
+    padding: 2px 6px;
+  }
   .pa-poem__text {
-    font-size: clamp(26px, 3.4vw, 34px);
-    letter-spacing: 5px;
+    font-size: clamp(20px, 5.6vw, 26px);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-poem__content {
+    max-height: 100%;
+    justify-content: safe center;
+    gap: 4px;
+  }
+  .pa-poem__modes {
+    margin-top: 0;
+    padding: 2px;
+  }
+  .pa-poem__mode-btn {
+    min-height: 28px;
+    padding: 2px 9px;
+    font-size: 12px;
+  }
+  .pa-poem__meta {
+    font-size: 14px;
+    padding: 1px 8px;
+    margin-bottom: 0;
+  }
+  .pa-poem__lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+  }
+  .pa-poem__line {
+    min-height: 32px;
+    padding: 2px 4px;
+  }
+  .pa-poem__text {
+    font-size: clamp(16px, 2.2vw, 22px);
+    letter-spacing: 1px;
+  }
+  .pa-poem__line.is-seven .pa-poem__text {
+    font-size: clamp(14px, 1.9vw, 18px);
+    letter-spacing: 0.5px;
+  }
+  .pa-poem__py {
+    font-size: 11px;
   }
 }
 </style>

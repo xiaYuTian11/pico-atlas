@@ -53,6 +53,8 @@ const hooks = {
   },
 };
 
+let listenAlive = true;
+
 function stopPlay(): void {
   playing.value = false;
   stopAll();
@@ -65,21 +67,26 @@ async function runPlay(): Promise<void> {
     activeHint.value = '这个频道还没有卡片哦';
     return;
   }
+  stopAll();
+  if (!listenAlive) return;
   playing.value = true;
   const ticket = newSession();
   void engageListen(`小图鉴听书中 · ${CHANNELS.find((c) => c.id === channel.value)?.zh ?? ''}`);
 
-  while (playing.value && alive(ticket)) {
+  while (playing.value && alive(ticket) && listenAlive) {
     const c = playlist.value[idx.value];
     if (!c) break;
     activeHint.value = c.type === 'story' ? (c.levels?.[state.ageBand ?? 'L1']?.text ?? '') : '';
     const ok = await readCard(c, ticket, hooks);
-    if (!playing.value || !alive(ticket) || !ok) break;
+    if (!listenAlive || !playing.value || !alive(ticket) || !ok) break;
     if (!(await sleep(1100, ticket))) break;
+    if (!listenAlive || !alive(ticket)) break;
     idx.value = (idx.value + 1) % playlist.value.length;
   }
-  playing.value = false;
-  if (document.hidden) void releaseListen();
+  if (alive(ticket) && listenAlive) {
+    playing.value = false;
+    if (document.hidden) void releaseListen();
+  }
 }
 
 function togglePlay(): void {
@@ -121,6 +128,7 @@ function back(): void {
 let stopSub: { remove: () => void } | null = null;
 
 onMounted(() => {
+  listenAlive = true;
   void onStopRequested(() => {
     stopPlay();
     void releaseListen();
@@ -129,6 +137,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  listenAlive = false;
   stopPlay();
   void releaseListen();
   void stopSub?.remove();

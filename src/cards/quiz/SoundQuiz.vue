@@ -3,11 +3,10 @@
  * 听声辨物 —— 中央大喇叭（带声波扩散），下方三选一。
  * 喇叭可反复点，每次都重播声音。
  */
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import type { Card, QuizSoundPayload, QuizOption } from '@/content/types';
 import { newSession, playSfx, speak } from '@/audio/engine';
 import { cardImage } from '@/content/media';
-import { state } from '@/state/store';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
 
@@ -16,7 +15,29 @@ const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const correctId = ref<string | null>(null);
 const pulsing = ref(false);
-let autoCueTimer: ReturnType<typeof setTimeout> | null = null;
+let pulseTimer: ReturnType<typeof setTimeout> | null = null;
+let wrongTimer: ReturnType<typeof setTimeout> | null = null;
+let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
+let replayTimer: ReturnType<typeof setTimeout> | null = null;
+
+function clearTimers(): void {
+  if (pulseTimer) {
+    clearTimeout(pulseTimer);
+    pulseTimer = null;
+  }
+  if (wrongTimer) {
+    clearTimeout(wrongTimer);
+    wrongTimer = null;
+  }
+  if (sparkleTimer) {
+    clearTimeout(sparkleTimer);
+    sparkleTimer = null;
+  }
+  if (replayTimer) {
+    clearTimeout(replayTimer);
+    replayTimer = null;
+  }
+}
 
 function optionImage(opt: QuizOption): string | undefined {
   return cardImage(opt.id.replace(/^opt-/, ''));
@@ -24,30 +45,21 @@ function optionImage(opt: QuizOption): string | undefined {
 
 function playCue(): void {
   pulsing.value = true;
-  setTimeout(() => (pulsing.value = false), 900);
+  if (pulseTimer) clearTimeout(pulseTimer);
+  pulseTimer = setTimeout(() => (pulsing.value = false), 900);
   playSfx(payload.value.soundCue);
 }
 
-function scheduleAutoCue(): void {
-  if (autoCueTimer) clearTimeout(autoCueTimer);
-  if (state.prefs.playMode === 'quiet_mute') return;
-  autoCueTimer = setTimeout(() => {
-    playCue();
-  }, 1650);
-}
-
-onMounted(scheduleAutoCue);
-onUnmounted(() => {
-  if (autoCueTimer) clearTimeout(autoCueTimer);
-});
+onUnmounted(clearTimers);
 
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
     solved.value = false;
     correctId.value = null;
     wrongId.value = null;
-    scheduleAutoCue();
+    pulsing.value = false;
   },
 );
 
@@ -57,7 +69,8 @@ function choose(opt: QuizOption): void {
     solved.value = true;
     correctId.value = opt.id;
     playSfx('chime');
-    setTimeout(() => playSfx('sparkle'), 180);
+    if (sparkleTimer) clearTimeout(sparkleTimer);
+    sparkleTimer = setTimeout(() => playSfx('sparkle'), 180);
     const t = newSession();
     void speak({
       url: undefined,
@@ -69,7 +82,8 @@ function choose(opt: QuizOption): void {
   } else {
     wrongId.value = opt.id;
     playSfx('soft');
-    setTimeout(() => (wrongId.value = null), 340);
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => (wrongId.value = null), 340);
     const t = newSession();
     void speak({
       url: undefined,
@@ -86,7 +100,8 @@ function replay(): void {
   correctId.value = null;
   wrongId.value = null;
   playSfx('soft');
-  setTimeout(playCue, 240);
+  if (replayTimer) clearTimeout(replayTimer);
+  replayTimer = setTimeout(playCue, 240);
 }
 </script>
 
@@ -301,5 +316,16 @@ function replay(): void {
   padding: 10px 24px;
   border-radius: var(--pa-r-pill);
   min-height: 52px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-quiz-sound__speaker {
+    width: clamp(64px, 16vh, 92px);
+    height: clamp(64px, 16vh, 92px);
+  }
+  .pa-quiz-sound__opt {
+    width: clamp(56px, 15vh, 78px);
+    height: clamp(56px, 15vh, 78px);
+  }
 }
 </style>

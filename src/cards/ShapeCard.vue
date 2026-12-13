@@ -3,7 +3,7 @@
  * 图形卡 —— 内联 SVG 几何图形（矢量，任意分辨率清晰）。
  * 图形本身可点击，点一下会放大回弹 + pop 音。
  */
-import { computed, ref } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
 import { state } from '@/state/store';
 import { audioZh } from '@/content/media';
@@ -15,6 +15,19 @@ const props = defineProps<{ card: Card; highlight: string | null }>();
 const band = computed(() => state.ageBand ?? 'L1');
 const examples = computed(() => props.card.examples ?? []);
 const tracing = ref(false);
+let traceTimer: ReturnType<typeof setTimeout> | null = null;
+
+onUnmounted(() => {
+  if (traceTimer) clearTimeout(traceTimer);
+});
+
+watch(
+  () => props.card.id,
+  () => {
+    if (traceTimer) clearTimeout(traceTimer);
+    tracing.value = false;
+  },
+);
 
 /** 形状 → SVG 路径参数 + 边数提示 */
 const SHAPES: Record<string, { fill: string; sides: string }> = {
@@ -34,7 +47,8 @@ const shape = computed(() => props.card.shape ?? 'round');
 function tapShape(): void {
   playSfx('pop');
   tracing.value = true;
-  setTimeout(() => (tracing.value = false), 1100);
+  if (traceTimer) clearTimeout(traceTimer);
+  traceTimer = setTimeout(() => (tracing.value = false), 1100);
   const ticket = newSession();
   void (async () => {
     await speak({

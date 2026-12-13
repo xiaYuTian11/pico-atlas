@@ -118,6 +118,8 @@ function preloadAdjacent(idx: number): void {
 
 let flipTimer: ReturnType<typeof setTimeout> | null = null;
 let manualSeq = 0;
+let autoSeq = 0;
+let stageAlive = true;
 
 function takeOverManual(): void {
   manualSeq++;
@@ -164,6 +166,7 @@ function stopPlayback(): void {
     clearTimeout(flipTimer);
     flipTimer = null;
   }
+  autoSeq++;
   takeOverManual();
   stopAll();
   clearHighlight();
@@ -171,15 +174,22 @@ function stopPlayback(): void {
 }
 
 /** 翻页落定后的自动播放编排 */
-function scheduleAutoRead(): void {
-  if (flipTimer) clearTimeout(flipTimer);
+function scheduleAutoRead(delayMs: number = TIMING.flipSettleMs): void {
+  if (flipTimer) {
+    clearTimeout(flipTimer);
+    flipTimer = null;
+  }
+  if (!stageAlive) return;
   if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
+  const myAuto = ++autoSeq;
 
   flipTimer = setTimeout(() => {
+    flipTimer = null;
     void (async () => {
+      if (!stageAlive || myAuto !== autoSeq) return;
       // 若正在播切换模式确认语，耐心等它说完再接管，不再自杀掐断！
       await waitModeAnnounceIfAny();
-      if (!card.value) return;
+      if (!stageAlive || myAuto !== autoSeq || !card.value) return;
       const c = card.value;
       const currentMode = state.prefs.playMode;
       if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
@@ -191,7 +201,7 @@ function scheduleAutoRead(): void {
         if (currentMode === 'tap_to_read') {
           beginReading('auto');
           await maybeGuide(c, ticket);
-          if (alive(ticket)) endReading();
+          if (stageAlive && alive(ticket)) endReading();
         }
         return;
       }
@@ -209,13 +219,19 @@ function scheduleAutoRead(): void {
 
       beginReading('auto');
       await maybeGuide(c, ticket);
-      if (!alive(ticket)) return;
+      if (!stageAlive || !alive(ticket)) return;
       await readCard(c, ticket, hooks);
-      if (!alive(ticket)) return;
+      if (!stageAlive || !alive(ticket)) return;
       clearHighlight();
       endReading();
     })();
-  }, TIMING.flipSettleMs);
+  }, delayMs);
+}
+
+/** 诗卡内切换「整首 / 跟读 / 讲诗」时立刻重播当前卡，绝不和上一条撞车 */
+function replayCurrentCard(): void {
+  stopPlayback();
+  scheduleAutoRead(80);
 }
 
 /** 单卡循环：仅通过会话安全的 sleep 循环，无裸定时器 */
@@ -250,17 +266,10 @@ async function runStoryBook(ticket: number): Promise<void> {
 
     if (canNext.value && state.prefs.playMode !== 'single_loop') {
       if (!(await sleep(TIMING.storyPageGapMs, ticket))) break;
-      if (!alive(ticket)) break;
+      if (!stageAlive || !alive(ticket)) break;
       goTo(index.value + 1, { silent: true });
       preloadAdjacent(index.value);
     } else {
-      // 终章读完：轻声抛出亲子提问或收尾语，让孩子自然收尾
-      const prompt = c.parentGuide?.prompt;
-      if (prompt) {
-        if (await sleep(600, ticket)) {
-          await speak({ url: undefined, text: prompt, lang: 'zh', ticket, rateKey: 'story', timeoutMs: 8000 });
-        }
-      }
       break;
     }
   }
@@ -615,6 +624,7 @@ watch(reading, (r) => {
 });
 
 onMounted(() => {
+  stageAlive = true;
   unlockAudio();
   if (card.value) {
     markSeen(progressLane, card.value.id);
@@ -637,6 +647,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  stageAlive = false;
   stopPlayback();
   document.removeEventListener('visibilitychange', onVisibility);
   document.removeEventListener('keydown', onKey);
@@ -660,17 +671,19 @@ watch(
   },
 );
 
-/* 模式切换后协调执行：先停止当前卡朗读，等模式确认音播完再启动新模式 */
+/* 模式切换后协调执行：先清空待触发流程，等模式确认音播完再启动新模式 */
 watch(
   () => state.prefs.playMode,
   (m) => {
-    if (flipTimer) clearTimeout(flipTimer);
-    if (m === 'quiet_mute') {
-      // 不调用 stopAll()，避免把刚触发的「安静看书，不出声音」掐断
-      clearHighlight();
-      endReading();
-      return;
+    if (flipTimer) {
+      clearTimeout(flipTimer);
+      flipTimer = null;
     }
+    autoSeq++;
+    takeOverManual();
+    clearHighlight();
+    endReading();
+    if (m === 'quiet_mute') return;
     scheduleAutoRead();
   },
 );
@@ -727,39 +740,43 @@ watch(
           transition: dragX ? 'none' : 'transform 0.22s cubic-bezier(.34,1.56,.64,1)',
         }"
       >
-        <!-- 卡片角标：故事卡自己带页码，这里不重复 -->
-        <div v-if="card.type !== 'story'" class="pa-card-badge">
-          <span v-if="card.type === 'poem' && card.dynasty && card.author">{{ card.dynasty }} · {{ card.author }}</span>
-          <span v-else-if="card.type === 'poem'">童谣 · {{ card.zh }}</span>
-          <span v-else-if="card.gestureLock" class="pa-card-badge-lock">✋ 手绘卡片</span>
-          <span v-else-if="section?.zh">{{ section.zh }}</span>
+        <!-- 流式卡片头部条：角标 + 跟读提示，正常占流绝不悬浮遮挡插画/文字 -->
+        <div v-if="card.type !== 'story' || followPromptActive" class="pa-stage__card-bar">
+          <div v-if="card.type !== 'story'" class="pa-card-badge">
+            <span v-if="card.type === 'poem' && card.dynasty && card.author">{{ card.dynasty }} · {{ card.author }}</span>
+            <span v-else-if="card.type === 'poem'">童谣 · {{ card.zh }}</span>
+            <span v-else-if="card.gestureLock" class="pa-card-badge-lock">✋ 手绘卡片</span>
+            <span v-else-if="section?.zh">{{ section.zh }}</span>
+          </div>
+          <span v-else />
+
+          <Transition name="pa-next-hint">
+            <div v-if="followPromptActive" class="pa-follow-chip" role="status">
+              <PaIcon name="mic" class="pa-follow-chip__icon" />
+              <span>轮到你读啦</span>
+            </div>
+          </Transition>
         </div>
 
-        <!-- 跟读拍子提示（不遮挡） -->
-        <Transition name="pa-next-hint">
-          <div v-if="followPromptActive" class="pa-follow-chip" role="status">
-            <PaIcon name="mic" class="pa-follow-chip__icon" />
-            <span>轮到你读啦</span>
-          </div>
-        </Transition>
-
-        <!-- 卡片本体：注册表渲染 -->
-        <component
-          :is="renderer"
-          v-if="renderer && card"
-          :key="card.id"
-          :card="card"
-          :highlight="highlight"
-          :poem-line-index="poemLineIndex"
-          @replay-poem="() => scheduleAutoRead()"
-          @next-story="() => emit('nextStory', card?.storyId)"
-          @jump-to-story-page="
-            (p: number) => {
-              const target = cards.findIndex((c) => c.storyId === card?.storyId && c.page === p);
-              if (target >= 0) goTo(target);
-            }
-          "
-        />
+        <!-- 卡片主体：注册表渲染 -->
+        <div class="pa-stage__body">
+          <component
+            :is="renderer"
+            v-if="renderer && card"
+            :key="card.id"
+            :card="card"
+            :highlight="highlight"
+            :poem-line-index="poemLineIndex"
+            @replay-poem="replayCurrentCard"
+            @next-story="() => emit('nextStory', card?.storyId)"
+            @jump-to-story-page="
+              (p: number) => {
+                const target = cards.findIndex((c) => c.storyId === card?.storyId && c.page === p);
+                if (target >= 0) goTo(target);
+              }
+            "
+          />
+        </div>
         <!-- 故事翻页提示 -->
         <Transition name="pa-next-hint">
           <button v-if="showNextHint" type="button" class="pa-stage__next pa-hit" @click.stop="step(1)">
@@ -868,6 +885,9 @@ watch(
 
 .pa-stage__card {
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
   border-radius: var(--pa-r-xl);
   overflow: hidden;
   box-shadow: var(--pa-shadow-lg);
@@ -875,7 +895,7 @@ watch(
   flex-direction: column;
   position: relative;
   will-change: transform;
-  /* 上下结构：视觉 + 文本 */
+  /* 上下结构：头部流式条 + 卡片主体 */
 }
 
 /* 手势锁定卡片：给个视觉暗示 */
@@ -934,15 +954,29 @@ watch(
   transform: translateX(-50%) translateY(10px);
 }
 
+.pa-stage__card-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 0;
+  min-height: 36px;
+}
+
+.pa-stage__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
 .pa-follow-chip {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: var(--pa-r-pill);
   background: var(--pa-green);
   color: #fff;
@@ -950,6 +984,7 @@ watch(
   font-weight: 800;
   box-shadow: var(--pa-shadow-sm);
   pointer-events: none;
+  margin-left: auto;
 }
 .pa-follow-chip__icon {
   width: 16px;
@@ -957,9 +992,6 @@ watch(
 }
 
 .pa-card-badge {
-  position: absolute;
-  top: 10px;
-  left: 12px;
   font-size: 12px;
   font-weight: 700;
   color: var(--pa-ink-muted);
@@ -967,9 +999,8 @@ watch(
   padding: 4px 10px;
   border-radius: var(--pa-r-pill);
   white-space: nowrap;
-  z-index: 3;
   pointer-events: none;
-  max-width: 60%;
+  max-width: 65%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -984,69 +1015,61 @@ watch(
     padding: 4px var(--pa-gutter) 4px;
   }
 
-  .pa-stage__card {
-    flex-direction: row;
+  .pa-stage__card-bar {
+    padding: 6px 12px 0;
+    min-height: 30px;
   }
 
-  /* 横屏时覆盖全部 14 种卡片类型 */
-  .pa-stage__card > :deep(.pa-object),
-  .pa-stage__card > :deep(.pa-poem),
-  .pa-stage__card > :deep(.pa-story),
-  .pa-stage__card > :deep(.pa-shape),
-  .pa-stage__card > :deep(.pa-color),
-  .pa-stage__card > :deep(.pa-opp),
-  .pa-stage__card > :deep(.pa-number),
-  .pa-stage__card > :deep(.pa-quiz-shadow),
-  .pa-stage__card > :deep(.pa-quiz-sound),
-  .pa-stage__card > :deep(.pa-quiz-sort),
-  .pa-stage__card > :deep(.pa-tracing),
-  .pa-stage__card > :deep(.pa-peek),
-  .pa-stage__card > :deep(.pa-habit),
-  .pa-stage__card > :deep(.pa-draw) {
+  /* 横屏时覆盖卡片双栏布局（Number / Sort 在各自组件内单独适配多区域布局） */
+  .pa-stage__body > :deep(.pa-object),
+  .pa-stage__body > :deep(.pa-poem),
+  .pa-stage__body > :deep(.pa-shape),
+  .pa-stage__body > :deep(.pa-color),
+  .pa-stage__body > :deep(.pa-opp),
+  .pa-stage__body > :deep(.pa-quiz-shadow),
+  .pa-stage__body > :deep(.pa-quiz-sound),
+  .pa-stage__body > :deep(.pa-tracing),
+  .pa-stage__body > :deep(.pa-peek),
+  .pa-stage__body > :deep(.pa-habit),
+  .pa-stage__body > :deep(.pa-draw) {
     flex-direction: row;
     align-items: center;
   }
 
-  .pa-stage__card :deep(.pa-object__visual),
-  .pa-stage__card :deep(.pa-poem__visual),
-  .pa-stage__card :deep(.pa-story__visual),
-  .pa-stage__card :deep(.pa-shape__visual),
-  .pa-stage__card :deep(.pa-color__visual),
-  .pa-stage__card :deep(.pa-opp__visual),
-  .pa-stage__card :deep(.pa-number__visual),
-  .pa-stage__card :deep(.pa-quiz-shadow__visual),
-  .pa-stage__card :deep(.pa-quiz-sound__visual),
-  .pa-stage__card :deep(.pa-quiz-sort__pool),
-  .pa-stage__card :deep(.pa-tracing__visual),
-  .pa-stage__card :deep(.pa-peek__visual),
-  .pa-stage__card :deep(.pa-habit__visual),
-  .pa-stage__card :deep(.pa-draw__visual) {
-    flex: 0 0 52%;
+  .pa-stage__body :deep(.pa-object__visual),
+  .pa-stage__body :deep(.pa-poem__visual),
+  .pa-stage__body :deep(.pa-shape__visual),
+  .pa-stage__body :deep(.pa-color__visual),
+  .pa-stage__body :deep(.pa-opp__visual),
+  .pa-stage__body :deep(.pa-quiz-shadow__visual),
+  .pa-stage__body :deep(.pa-quiz-sound__visual),
+  .pa-stage__body :deep(.pa-tracing__visual),
+  .pa-stage__body :deep(.pa-peek__visual),
+  .pa-stage__body :deep(.pa-habit__visual),
+  .pa-stage__body :deep(.pa-draw__visual) {
+    flex: 0 0 50%;
+    min-width: 0;
     height: 100%;
-    padding: 16px 10px;
+    padding: 8px 10px;
+    overflow: hidden;
   }
 
-  .pa-stage__card :deep(.pa-object__content),
-  .pa-stage__card :deep(.pa-poem__content),
-  .pa-stage__card :deep(.pa-story__content),
-  .pa-stage__card :deep(.pa-shape__content),
-  .pa-stage__card :deep(.pa-color__content),
-  .pa-stage__card :deep(.pa-opp__content),
-  .pa-stage__card :deep(.pa-number__content),
-  .pa-stage__card :deep(.pa-quiz-shadow__content),
-  .pa-stage__card :deep(.pa-quiz-sound__content),
-  .pa-stage__card :deep(.pa-quiz-sort__content),
-  .pa-stage__card :deep(.pa-tracing__content),
-  .pa-stage__card :deep(.pa-peek__content),
-  .pa-stage__card :deep(.pa-habit__content),
-  .pa-stage__card :deep(.pa-draw__side) {
-    flex: 1 1 48%;
-    justify-content: center;
-    padding: 16px 20px;
-  }
-
-  .pa-stage__card :deep(.pa-story__badge) {
-    left: 26%;
+  .pa-stage__body :deep(.pa-object__content),
+  .pa-stage__body :deep(.pa-poem__content),
+  .pa-stage__body :deep(.pa-shape__content),
+  .pa-stage__body :deep(.pa-color__content),
+  .pa-stage__body :deep(.pa-opp__side-panel),
+  .pa-stage__body :deep(.pa-quiz-shadow__content),
+  .pa-stage__body :deep(.pa-quiz-sound__content),
+  .pa-stage__body :deep(.pa-tracing__content),
+  .pa-stage__body :deep(.pa-peek__content),
+  .pa-stage__body :deep(.pa-habit__content),
+  .pa-stage__body :deep(.pa-draw__side) {
+    flex: 1 1 50%;
+    max-height: 100%;
+    overflow-y: auto;
+    justify-content: safe center;
+    padding: 8px 16px;
   }
 }
 </style>

@@ -4,7 +4,7 @@
  *
  * 关闭必须长按 3 秒（文案与行为一致，防止孩子自行退出）。
  */
-import { ref, onUnmounted } from 'vue';
+import { ref, watch, onUnmounted } from 'vue';
 import { playSfx } from '@/audio/engine';
 
 const props = defineProps<{ open: boolean }>();
@@ -41,8 +41,16 @@ function stop(): void {
   if (progress.value < 1) progress.value = 0;
 }
 
+watch(
+  () => props.open,
+  () => {
+    holding.value = false;
+    progress.value = 0;
+    cancelAnimationFrame(raf);
+  },
+);
+
 onUnmounted(() => cancelAnimationFrame(raf));
-void props;
 </script>
 
 <template>
@@ -58,14 +66,14 @@ void props;
       type="button"
       class="pa-sleep__hold"
       :class="{ 'is-holding': holding }"
-      aria-label="家长长按 3 秒结束"
+      aria-label="家长长按 3 秒解锁"
       @pointerdown="start"
       @pointerup="stop"
       @pointerleave="stop"
       @pointercancel="stop"
     >
       <span class="pa-sleep__hold-fill" :style="{ width: `${progress * 100}%` }" />
-      <span class="pa-sleep__hold-text">家长长按 3 秒结束</span>
+      <span class="pa-sleep__hold-text">家长长按 3 秒解锁（重新计时）</span>
     </button>
   </div>
 </template>

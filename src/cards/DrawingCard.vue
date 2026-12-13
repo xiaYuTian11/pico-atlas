@@ -375,14 +375,14 @@ watch(
 
 .pa-draw__colors {
   display: flex;
-  gap: 14px;
+  gap: clamp(8px, 2.4vw, 14px);
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .pa-draw__color {
-  width: 40px;
-  height: 40px;
+  width: clamp(34px, 9.4vw, 40px);
+  height: clamp(34px, 9.4vw, 40px);
   border-radius: 50%;
   box-shadow: var(--pa-shadow-sm);
   transition: transform var(--pa-dur-fast) var(--pa-ease-spring);

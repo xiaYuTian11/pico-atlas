@@ -73,6 +73,7 @@ const phase = ref<Phase>('counting');
 const giveFeedback = ref('');
 const showGuide = ref(false);
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
+let celebrateTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** 按数取物候选总数：比目标多 2~3 个（上限 10） */
 const poolCount = computed(() => Math.min(10, Math.max(count.value + 2, 4)));
@@ -112,6 +113,10 @@ function armGuideTimer(): void {
 }
 
 function resetState(): void {
+  if (celebrateTimer) {
+    clearTimeout(celebrateTimer);
+    celebrateTimer = null;
+  }
   counted.value = [];
   basket.value = [];
   phase.value = 'counting';
@@ -122,6 +127,7 @@ function resetState(): void {
 onMounted(armGuideTimer);
 onUnmounted(() => {
   if (idleTimer) clearTimeout(idleTimer);
+  if (celebrateTimer) clearTimeout(celebrateTimer);
 });
 
 watch(
@@ -262,7 +268,8 @@ function confirmGive(): void {
 function celebrateCorrect(): void {
   phase.value = 'correct';
   playSfx('chime');
-  setTimeout(() => playSfx('sparkle'), 180);
+  if (celebrateTimer) clearTimeout(celebrateTimer);
+  celebrateTimer = setTimeout(() => playSfx('sparkle'), 180);
   void speakCount(
     audioCountUi(`count_real_${count.value}`) ?? audioCountUi('count_yes'),
     `对啦，一共有${CN[count.value] ?? count.value}个！${realMission.value}`,
@@ -467,10 +474,11 @@ function celebrateCorrect(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(6px, 1.5vh, 14px);
-  padding: 6px var(--pa-gutter);
+  justify-content: safe center;
+  gap: clamp(6px, 1.4vh, 12px);
+  padding: 4px var(--pa-gutter) 8px;
   position: relative;
+  overflow-y: auto;
 }
 
 .pa-number__bar {
@@ -852,5 +860,74 @@ function celebrateCorrect(): void {
 .pa-number__content {
   flex: 0 0 auto;
   padding: 2px var(--pa-gutter) 10px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-number__visual {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 4px 12px;
+    padding: 4px var(--pa-gutter);
+    overflow: hidden;
+  }
+  .pa-number__bar {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .pa-number__tab,
+  .pa-number__swap {
+    min-height: 32px;
+    padding: 3px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .pa-number__frame,
+  .pa-number__scatter-wrap,
+  .pa-number__give {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 240px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .pa-number__head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pa-number__digit {
+    font-size: clamp(34px, 5vw, 50px);
+  }
+  .pa-number__ask {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 4px;
+  }
+  .pa-number__opt {
+    min-width: 54px;
+    min-height: 50px;
+  }
+  .pa-number__scatter {
+    height: 110px;
+  }
+  .pa-number__plate {
+    min-height: 58px;
+    padding: 4px 8px;
+  }
+  .pa-number__pool-item {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .pa-number__confirm {
+    min-height: 40px;
+    padding: 6px 18px;
+    font-size: 15px;
+  }
 }
 </style>

@@ -19,7 +19,7 @@ defineProps<{ visible: boolean }>();
 <style scoped>
 .pa-posture {
   position: fixed;
-  top: calc(14px + env(safe-area-inset-top));
+  top: calc(64px + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 8500;

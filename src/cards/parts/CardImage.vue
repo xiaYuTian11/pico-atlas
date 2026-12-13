@@ -68,6 +68,8 @@ function onError(): void {
     inset 0 -2px 8px rgba(160, 130, 100, 0.1);
   max-width: 100%;
   max-height: 100%;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,10 +89,10 @@ function onError(): void {
 
 .pa-hero__paper img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
   max-width: min(74vw, 420px);
-  max-height: 44vh;
+  max-height: min(40vh, 100%);
   object-fit: contain;
   border-radius: calc(var(--pa-r-lg) - 6px);
   -webkit-user-drag: none;
@@ -123,11 +125,17 @@ function onError(): void {
   filter: drop-shadow(0 3px 8px rgba(120, 90, 60, 0.18));
 }
 
-/* 横屏时图可以更高 */
+/* 横屏时图片高度严格贴合父栏（绝不撑破或盖住角标） */
 @media (orientation: landscape) and (min-width: 640px) {
+  .pa-hero--hero .pa-hero__paper {
+    height: 100%;
+    padding: 6px;
+  }
   .pa-hero--hero .pa-hero__paper img {
+    width: auto;
+    height: 100%;
     max-width: 100%;
-    max-height: 58vh;
+    max-height: 100%;
   }
 }
 </style>

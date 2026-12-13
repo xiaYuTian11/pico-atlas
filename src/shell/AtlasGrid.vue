@@ -392,6 +392,10 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 
 .pa-grid__title {
   flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 18px;
   font-weight: 900;
   letter-spacing: 1px;

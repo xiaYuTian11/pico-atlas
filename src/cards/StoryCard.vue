@@ -33,51 +33,53 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
       {{ card.title }} · {{ card.page }} / {{ card.pageCount }}
     </div>
 
-    <div class="pa-story__visual">
-      <CardImage :card-id="card.id" :emoji="card.emoji" :alt="card.zh" />
-    </div>
+    <div class="pa-story__main">
+      <div class="pa-story__visual">
+        <CardImage :card-id="card.id" :emoji="card.emoji" :alt="card.zh" />
+      </div>
 
-    <div class="pa-story__content">
-      <button
-        type="button"
-        class="pa-story__text pa-hit"
-        :class="{ 'is-speaking': highlight === 'storyText' }"
-        data-part="storyText"
-      >
-        {{ text }}
-      </button>
+      <div class="pa-story__content">
+        <button
+          type="button"
+          class="pa-story__text pa-hit"
+          :class="{ 'is-speaking': highlight === 'storyText' }"
+          data-part="storyText"
+        >
+          {{ text }}
+        </button>
 
-      <!-- 终章：四格缩略连环画 + 再听一遍 / 下一本 -->
-      <div v-if="isFinal && group.length" class="pa-story__final">
-        <div class="pa-story__recap">
-          <button
-            v-for="p in group"
-            :key="p.id"
-            type="button"
-            class="pa-story__recap-item pa-hit"
-            :aria-label="`回到第 ${p.page} 页`"
-            @click.stop="emit('jumpToStoryPage', p.page ?? 1)"
-          >
-            <CardImage :card-id="p.id" :emoji="p.emoji" :alt="p.zh" size="small" />
-            <span class="pa-story__recap-num">{{ p.page }}</span>
-          </button>
-        </div>
+        <!-- 终章：四格缩略连环画 + 再听一遍 / 下一本 -->
+        <div v-if="isFinal && group.length" class="pa-story__final">
+          <div class="pa-story__recap">
+            <button
+              v-for="p in group"
+              :key="p.id"
+              type="button"
+              class="pa-story__recap-item pa-hit"
+              :aria-label="`回到第 ${p.page} 页`"
+              @click.stop="emit('jumpToStoryPage', p.page ?? 1)"
+            >
+              <CardImage :card-id="p.id" :emoji="p.emoji" :alt="p.zh" size="small" />
+              <span class="pa-story__recap-num">{{ p.page }}</span>
+            </button>
+          </div>
 
-        <div class="pa-story__actions">
-          <button
-            type="button"
-            class="pa-story__action-btn"
-            @click.stop="emit('jumpToStoryPage', 1)"
-          >
-            从头再听
-          </button>
-          <button
-            type="button"
-            class="pa-story__action-btn pa-story__action-btn--primary"
-            @click.stop="emit('nextStory')"
-          >
-            下一本故事 →
-          </button>
+          <div class="pa-story__actions">
+            <button
+              type="button"
+              class="pa-story__action-btn"
+              @click.stop="emit('jumpToStoryPage', 1)"
+            >
+              从头再听
+            </button>
+            <button
+              type="button"
+              class="pa-story__action-btn pa-story__action-btn--primary"
+              @click.stop="emit('nextStory')"
+            >
+              下一本故事 →
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -95,10 +97,9 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
 }
 
 .pa-story__badge {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 8px 12px 0;
   font-size: var(--pa-fs-badge);
   font-weight: 700;
   color: var(--pa-ink-muted);
@@ -106,11 +107,21 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   padding: 4px 12px;
   border-radius: var(--pa-r-pill);
   white-space: nowrap;
-  z-index: 2;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color var(--pa-dur-base), transform var(--pa-dur-base);
 }
 .pa-story__badge.is-speaking {
   color: var(--pa-accent-deep);
+}
+
+.pa-story__main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .pa-story__final {
@@ -150,16 +161,16 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px var(--pa-gutter) 6px;
+  padding: 6px var(--pa-gutter) 4px;
 }
 
 .pa-story__content {
   flex: 0 0 auto;
-  padding: 2px var(--pa-gutter) 16px;
+  padding: 2px var(--pa-gutter) 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .pa-story__text {
@@ -215,5 +226,41 @@ const group = computed(() => (props.card.storyId ? storyGroup(props.card.storyId
   border-radius: 4px;
   padding: 0 3px;
   line-height: 1.4;
+}
+
+@media (max-height: 760px) and (orientation: portrait) {
+  .pa-story__recap-item {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+  .pa-story__text {
+    font-size: clamp(19px, 5.2vw, 24px);
+    min-height: 44px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-story__badge {
+    margin: 4px 12px 0;
+  }
+  .pa-story__main {
+    flex-direction: row;
+    align-items: center;
+  }
+  .pa-story__visual {
+    flex: 0 0 48%;
+    min-width: 0;
+    height: 100%;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+  .pa-story__content {
+    flex: 1 1 52%;
+    max-height: 100%;
+    overflow-y: auto;
+    justify-content: safe center;
+    padding: 8px 16px;
+  }
 }
 </style>

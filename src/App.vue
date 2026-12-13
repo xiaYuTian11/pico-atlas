@@ -16,6 +16,7 @@ import {
   startSessionTimer,
   stopSessionTimer,
   ackEyeRest,
+  resetSession,
   getSavedSection,
   getSavedCard,
   saveGridState,
@@ -288,7 +289,8 @@ function onEyeRestDone(): void {
 
 function onSleepClose(): void {
   sleepOpen.value = false;
-  // 回到首页，家长可继续或交还手机
+  // 家长解锁后开启新一轮计时，否则 15 秒后还会再锁屏
+  resetSession();
   screen.value = 'home';
 }
 
@@ -319,6 +321,7 @@ onMounted(async () => {
     onLimitSoon,
     onRestNeeded,
     isListening: () => screen.value === 'listen',
+    isPaused: () => gateOpen.value || settingsOpen.value || eyeRestOpen.value || sleepOpen.value || screen.value === 'age',
   });
 
   window.addEventListener('pointerdown', onFirstGesture, { once: true });

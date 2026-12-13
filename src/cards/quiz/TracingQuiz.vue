@@ -19,6 +19,8 @@ const done = ref(false);
 const progress = ref(0);
 const showGuide = ref(false);
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
+let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
+let drawTimer: ReturnType<typeof setTimeout> | null = null;
 let lastNoteStep = -1;
 
 /** 路径点（0~1 归一化坐标），按形状生成 */
@@ -169,7 +171,8 @@ function markNear(p: { x: number; y: number }): void {
   if (progress.value >= 0.82 && !done.value) {
     done.value = true;
     playSfx('chime');
-    setTimeout(() => playSfx('sparkle'), 200);
+    if (sparkleTimer) clearTimeout(sparkleTimer);
+    sparkleTimer = setTimeout(() => playSfx('sparkle'), 200);
     const t = newSession();
     void speak({ url: undefined, text: '描得真棒！', lang: 'zh', ticket: t, rateKey: 'number' });
   }
@@ -211,23 +214,39 @@ function armGuide(): void {
   }, 2800);
 }
 
+function clearTimers(): void {
+  if (guideTimer) {
+    clearTimeout(guideTimer);
+    guideTimer = null;
+  }
+  if (sparkleTimer) {
+    clearTimeout(sparkleTimer);
+    sparkleTimer = null;
+  }
+  if (drawTimer) {
+    clearTimeout(drawTimer);
+    drawTimer = null;
+  }
+}
+
 onMounted(() => {
   draw();
   armGuide();
   window.addEventListener('resize', draw);
 });
 onUnmounted(() => {
-  if (guideTimer) clearTimeout(guideTimer);
+  clearTimers();
   window.removeEventListener('resize', draw);
 });
 watch(
   () => props.card.id,
   () => {
+    clearTimers();
     covered.clear();
     progress.value = 0;
     lastNoteStep = -1;
     done.value = false;
-    setTimeout(draw, 60);
+    drawTimer = setTimeout(draw, 60);
     armGuide();
   },
 );

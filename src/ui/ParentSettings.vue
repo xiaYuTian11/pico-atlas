@@ -219,7 +219,7 @@ function deletePainting(id: string): void {
           <div class="pa-settings__label">每次时长上限</div>
           <div class="pa-settings__limits">
             <button
-              v-for="v in [10, 15, 20, 0]"
+              v-for="v in [10, 15, 20, 30, 0]"
               :key="v"
               type="button"
               class="pa-settings__limit"
@@ -274,11 +274,11 @@ function deletePainting(id: string): void {
             </div>
             <div class="pa-settings__limits">
               <button
-                v-for="m in [5, 8, 10, 0]"
+                v-for="m in [10, 15, 20, 0]"
                 :key="m"
                 type="button"
                 class="pa-settings__limit"
-                :class="{ 'is-active': (state.prefs.restIntervalMinutes ?? 8) === m }"
+                :class="{ 'is-active': (state.prefs.restIntervalMinutes ?? 15) === m }"
                 @click="setRestInterval(m)"
               >
                 {{ m === 0 ? '关闭' : `${m} 分钟` }}
