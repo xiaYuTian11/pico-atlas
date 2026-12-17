@@ -1,19 +1,25 @@
 <script setup lang="ts">
 /**
- * 影子配对 —— 上方剪影，下方三选一。
+ * 影子配对 —— 上方剪影，下方随机排列三选一。
  *
- * 答对：金色粒子 + 贴合成位 + 风铃音 + 允许重玩
- * 答错：果冻左右摇摆 + 柔和水泡音，绝不红叉、绝不打叉
- *
- * 3 岁喜欢重复，所以答对后**不自动翻页**，而是给"再玩一次"的机会。
+ * 修复：
+ *   1. 选项真洗牌，消灭所有正确项固定在第 1 格的假考验；
+ *   2. 统一 ID 归一化查图，恢复后 9 题 22 个水彩选项图与全部揭晓图；
+ *   3. 引导手势锚定到下方选项区，不遮挡剪影；
+ *   4. 答对颁发星星、触发撒花鼓励并展示「下一关 →」。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, QuizShadowPayload, QuizOption } from '@/content/types';
-import { newSession, playSfx, speak } from '@/audio/engine';
-import { cardImage, shadowImage } from '@/content/media';
+import { awardStar } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
+import { playSfx } from '@/audio/engine';
+import { playEncourageRetry, playPraise } from '@/audio/praise';
+import { shadowImage } from '@/content/media';
 import HandGuide from '@/ui/HandGuide.vue';
+import { resolveQuizOptionImage, shuffleArray } from './quizUtils';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const payload = computed(() => props.card.quizPayload as QuizShadowPayload);
 
@@ -21,21 +27,27 @@ const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const correctId = ref<string | null>(null);
 const showGuide = ref(false);
+const shuffledOptions = ref<QuizOption[]>([]);
+
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
 let wrongTimer: ReturnType<typeof setTimeout> | null = null;
 let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
+
+function refreshOptions(): void {
+  shuffledOptions.value = shuffleArray(payload.value.options);
+}
 
 const shadowUrl = computed(() => shadowImage(props.card.id));
 const correctOption = computed(() => payload.value.options.find((o) => o.isCorrect));
 const revealedUrl = computed(() => {
   const c = correctOption.value;
   if (!c) return undefined;
-  const rawId = payload.value.targetImageId ?? c.id.replace(/^opt-/, '');
-  return cardImage(rawId);
+  const rawId = payload.value.targetImageId ?? c.id;
+  return resolveQuizOptionImage(rawId, c.zh);
 });
 
 function optionImage(opt: QuizOption): string | undefined {
-  return cardImage(opt.id.replace(/^opt-/, ''));
+  return resolveQuizOptionImage(opt.id, opt.zh);
 }
 
 function armGuide(): void {
@@ -43,7 +55,7 @@ function armGuide(): void {
   showGuide.value = false;
   guideTimer = setTimeout(() => {
     if (!solved.value) showGuide.value = true;
-  }, 3400);
+  }, 3200);
 }
 
 function clearTimers(): void {
@@ -61,7 +73,10 @@ function clearTimers(): void {
   }
 }
 
-onMounted(armGuide);
+onMounted(() => {
+  refreshOptions();
+  armGuide();
+});
 onUnmounted(clearTimers);
 
 watch(
@@ -71,6 +86,7 @@ watch(
     solved.value = false;
     correctId.value = null;
     wrongId.value = null;
+    refreshOptions();
     armGuide();
   },
 );
@@ -82,24 +98,24 @@ function choose(opt: QuizOption): void {
   if (opt.isCorrect) {
     solved.value = true;
     correctId.value = opt.id;
+    const reward = awardStar(1, props.card.id);
+    emit('completeCard', props.card.id);
+    triggerCelebration({
+      kind: reward.newSticker ? 'sticker' : 'star',
+      text: `找对啦，是${opt.zh}！`,
+      emoji: opt.emoji,
+      starsAdded: reward.starsAdded,
+      sticker: reward.newSticker,
+    });
     playSfx(opt.sound ?? 'chime');
     if (sparkleTimer) clearTimeout(sparkleTimer);
     sparkleTimer = setTimeout(() => playSfx('sparkle'), 180);
-    const t = newSession();
-    void speak({ url: undefined, text: `对啦，是${opt.zh}！`, lang: 'zh', ticket: t, rateKey: 'number' });
+    void playPraise({ text: `对啦，是${opt.zh}！`, silentSfx: true });
   } else {
     wrongId.value = opt.id;
-    playSfx('soft');
     if (wrongTimer) clearTimeout(wrongTimer);
     wrongTimer = setTimeout(() => (wrongId.value = null), 340);
-    const t = newSession();
-    void speak({
-      url: undefined,
-      text: `这个是${opt.zh}，再仔细看看影子轮廓哦`,
-      lang: 'zh',
-      ticket: t,
-      rateKey: 'number',
-    });
+    void playEncourageRetry(`这个是${opt.zh}，再仔细看看影子轮廓哦`);
   }
 }
 
@@ -107,13 +123,14 @@ function replay(): void {
   solved.value = false;
   correctId.value = null;
   wrongId.value = null;
+  refreshOptions();
   playSfx('soft');
   armGuide();
 }
 </script>
 
 <template>
-  <div class="pa-quiz-shadow">
+  <div class="pa-quiz-shadow" @pointerdown.capture="showGuide = false">
     <div class="pa-quiz-shadow__visual">
       <div class="pa-quiz-shadow__target" :class="{ 'is-solved': solved }">
         <img
@@ -128,7 +145,7 @@ function replay(): void {
 
       <div class="pa-quiz-shadow__options">
         <button
-          v-for="opt in payload.options"
+          v-for="opt in shuffledOptions"
           :key="opt.id"
           type="button"
           class="pa-quiz-shadow__opt"
@@ -142,23 +159,23 @@ function replay(): void {
           <img v-if="optionImage(opt)" :src="optionImage(opt)" :alt="opt.zh" class="pa-quiz-shadow__opt-img" />
           <span v-else>{{ opt.emoji }}</span>
         </button>
+        <HandGuide :visible="showGuide" mode="tap" placement="center" label="点出影子是谁" />
       </div>
-
-      <HandGuide :visible="showGuide" mode="tap" label="点出影子是谁" />
     </div>
 
     <div class="pa-quiz-shadow__content">
       <button
         type="button"
-        class="pa-quiz-shadow__prompt pa-hit"
+        class="pa-quiz-shadow__prompt"
         :class="{ 'is-speaking': highlight === 'zh' }"
         data-part="zh"
       >
-        {{ solved && correctOption ? `是${correctOption.zh}呀！` : card.zh }}
+        {{ solved && correctOption ? `是${correctOption.zh}呀！⭐` : card.zh }}
       </button>
-      <button v-if="solved" type="button" class="pa-quiz-shadow__replay pa-hit" @click.stop="replay">
-        再玩一次
-      </button>
+      <div v-if="solved" class="pa-quiz-shadow__actions">
+        <button type="button" class="pa-quiz-shadow__replay" @click.stop="replay">再玩一次</button>
+        <button type="button" class="pa-quiz-shadow__next" @click.stop="emit('nextCard')">下一关 →</button>
+      </div>
     </div>
   </div>
 </template>
@@ -186,8 +203,8 @@ function replay(): void {
 
 /* ---------- 剪影框 ---------- */
 .pa-quiz-shadow__target {
-  width: min(58vw, 240px);
-  height: min(58vw, 240px);
+  width: min(56vw, 232px);
+  height: min(56vw, 232px);
   border-radius: var(--pa-r-lg);
   background: rgba(46, 42, 38, 0.08);
   border: 3px dashed var(--pa-ink-faint);
@@ -258,6 +275,7 @@ function replay(): void {
 
 /* ---------- 三选一 ---------- */
 .pa-quiz-shadow__options {
+  position: relative;
   display: flex;
   gap: clamp(10px, 3vw, 20px);
   justify-content: center;
@@ -265,12 +283,12 @@ function replay(): void {
 }
 
 .pa-quiz-shadow__opt {
-  width: clamp(64px, 20vw, 96px);
-  height: clamp(64px, 20vw, 96px);
+  width: clamp(72px, 21vw, 98px);
+  height: clamp(72px, 21vw, 98px);
   border-radius: var(--pa-r-md);
   background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-md);
-  font-size: clamp(30px, 9vw, 48px);
+  font-size: clamp(32px, 9vw, 48px);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -319,26 +337,46 @@ function replay(): void {
   color: var(--pa-ink);
   text-align: center;
   line-height: 1.35;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+
+.pa-quiz-shadow__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .pa-quiz-shadow__replay {
-  font-size: var(--pa-fs-quiz);
+  font-size: 16px;
   font-weight: 800;
   color: var(--pa-accent-deep);
   background: var(--pa-accent-soft);
-  padding: 10px 24px;
+  padding: 10px 20px;
   border-radius: var(--pa-r-pill);
-  min-height: 52px;
+  min-height: 48px;
+}
+
+.pa-quiz-shadow__next {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--pa-accent);
+  padding: 10px 22px;
+  border-radius: var(--pa-r-pill);
+  box-shadow: var(--pa-shadow-accent);
+  min-height: 48px;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
   .pa-quiz-shadow__target {
-    width: min(36vw, 44vh);
-    height: min(36vw, 44vh);
+    width: min(34vw, 42vh);
+    height: min(34vw, 42vh);
   }
   .pa-quiz-shadow__opt {
-    width: clamp(56px, 15vh, 78px);
-    height: clamp(56px, 15vh, 78px);
+    width: clamp(60px, 16vh, 82px);
+    height: clamp(60px, 16vh, 82px);
   }
 }
 </style>

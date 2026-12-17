@@ -10,10 +10,10 @@
     "pinyin": "xī guā",
     "emoji": "🍉",
     "palette": "var(--pa-pal-warm)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
-      "explain": "西瓜里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有西瓜？它是什么颜色的？"
+      "explain": "绿皮红瓤黑瓜子，拍拍会有咚咚声。",
+      "prompt": "敲一敲西瓜，听听声音清不清脆呀？"
     },
     "art": {
       "subject": "a single cute watermelon, plain background, no text"
@@ -21,13 +21,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是西瓜。",
+        "sentence_zh": "大西瓜圆滚滚，切开红瓤甜又多汁。",
         "sentence_en": "This is watermelon."
       },
       "L3": {
-        "sentence_zh": "这是西瓜。",
+        "sentence_zh": "大西瓜圆滚滚，切开红瓤甜又多汁。",
         "sentence_en": "Look at the watermelon.",
-        "fact": "西瓜里有好多维生素，天天吃水果身体棒！"
+        "fact": "西瓜九成都是水，夏天吃一口真凉快！"
       }
     }
   },
@@ -44,8 +44,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "葡萄里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有葡萄？它是什么颜色的？"
+      "explain": "葡萄甜甜酸酸的，剥皮吃要吐出小籽哦。",
+      "prompt": "数数这串画里的葡萄有多少粒呀？"
     },
     "art": {
       "subject": "a single cute grapes, plain background, no text"
@@ -53,13 +53,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是葡萄。",
+        "sentence_zh": "一串串紫色小葡萄，像闪亮的小玛瑙。",
         "sentence_en": "This is grapes."
       },
       "L3": {
-        "sentence_zh": "这是葡萄。",
+        "sentence_zh": "一串串紫色小葡萄，像闪亮的小玛瑙。",
         "sentence_en": "Look at the grapes.",
-        "fact": "葡萄里有好多维生素，天天吃水果身体棒！"
+        "fact": "葡萄喜欢一粒粒挤在一起变成一串串。"
       }
     }
   },
@@ -76,8 +76,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "橙子里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有橙子？它是什么颜色的？"
+      "explain": "橙子维生素可多啦，剥开闻一闻好香。",
+      "prompt": "橙子皮为什么闻起来香喷喷的呀？"
     },
     "art": {
       "subject": "a single cute orange, plain background, no text"
@@ -85,13 +85,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是橙子。",
+        "sentence_zh": "橙子穿着橙色的厚外套，香味真浓。",
         "sentence_en": "This is orange."
       },
       "L3": {
-        "sentence_zh": "这是橙子。",
+        "sentence_zh": "橙子穿着橙色的厚外套，香味真浓。",
         "sentence_en": "Look at the orange.",
-        "fact": "橙子里有好多维生素，天天吃水果身体棒！"
+        "fact": "剥开橙子皮，里面有一瓣一瓣像小月亮。"
       }
     }
   },
@@ -108,8 +108,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "桃子里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有桃子？它是什么颜色的？"
+      "explain": "水蜜桃汁水特别多，洗干净咬一口甜丝丝。",
+      "prompt": "摸摸桃子画片，猜猜它摸起来绒绒的吗？"
     },
     "art": {
       "subject": "a single cute peach, plain background, no text"
@@ -117,13 +117,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是桃子。",
+        "sentence_zh": "粉嘟嘟的大桃子，上面长着软软小绒毛。",
         "sentence_en": "This is peach."
       },
       "L3": {
-        "sentence_zh": "这是桃子。",
+        "sentence_zh": "粉嘟嘟的大桃子，上面长着软软小绒毛。",
         "sentence_en": "Look at the peach.",
-        "fact": "桃子里有好多维生素，天天吃水果身体棒！"
+        "fact": "桃子中间藏着一颗硬硬的大桃核不能咬。"
       }
     }
   },
@@ -140,8 +140,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "梨里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有梨？它是什么颜色的？"
+      "explain": "梨子上面细细的，下面圆鼓鼓的真可爱。",
+      "prompt": "咬一口梨子会发出什么声音呀？"
     },
     "art": {
       "subject": "a single cute pear, plain background, no text"
@@ -149,13 +149,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是梨。",
+        "sentence_zh": "黄澄澄的大鸭梨，吃起来咔嚓咔嚓脆。",
         "sentence_en": "This is pear."
       },
       "L3": {
-        "sentence_zh": "这是梨。",
+        "sentence_zh": "黄澄澄的大鸭梨，吃起来咔嚓咔嚓脆。",
         "sentence_en": "Look at the pear.",
-        "fact": "梨里有好多维生素，天天吃水果身体棒！"
+        "fact": "鸭梨水分很足，喉咙干时吃一口好舒服。"
       }
     }
   },
@@ -172,8 +172,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "菠萝里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有菠萝？它是什么颜色的？"
+      "explain": "菠萝披着格子铠甲，闻起来有热带果香。",
+      "prompt": "数一数菠萝头顶有几片尖尖的绿叶子？"
     },
     "art": {
       "subject": "a single cute pineapple, plain background, no text"
@@ -181,13 +181,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是菠萝。",
+        "sentence_zh": "菠萝顶着绿色小王冠，全身是一格一格的。",
         "sentence_en": "This is pineapple."
       },
       "L3": {
-        "sentence_zh": "这是菠萝。",
+        "sentence_zh": "菠萝顶着绿色小王冠，全身是一格一格的。",
         "sentence_en": "Look at the pineapple.",
-        "fact": "菠萝里有好多维生素，天天吃水果身体棒！"
+        "fact": "菠萝直接吃会有点扎嘴，泡过盐水更甜。"
       }
     }
   },
@@ -204,8 +204,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "樱桃里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有樱桃？它是什么颜色的？"
+      "explain": "樱桃小小圆圆的，像一对红红的小耳环。",
+      "prompt": "小樱桃里面藏着小果核，吃时记得吐出来。"
     },
     "art": {
       "subject": "three shiny red cherries with green stems, connected by one stem"
@@ -213,13 +213,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是樱桃。",
+        "sentence_zh": "红彤彤的小樱桃，两颗常手拉手连在一起。",
         "sentence_en": "This is cherry."
       },
       "L3": {
-        "sentence_zh": "这是樱桃。",
+        "sentence_zh": "红彤彤的小樱桃，两颗常手拉手连在一起。",
         "sentence_en": "Look at the cherry.",
-        "fact": "樱桃里有好多维生素，天天吃水果身体棒！"
+        "fact": "樱桃又叫车厘子，成熟时会变成深红色。"
       }
     }
   },
@@ -236,8 +236,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "柠檬里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有柠檬？它是什么颜色的？"
+      "explain": "黄色柠檬两头尖尖的，像一只小橄榄球。",
+      "prompt": "假装舔一口柠檬，会酸得怎么眨眼睛呀？"
     },
     "art": {
       "subject": "a single cute lemon, plain background, no text"
@@ -245,13 +245,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是柠檬。",
+        "sentence_zh": "黄柠檬闻起来好清香，咬一口酸得眯眯眼。",
         "sentence_en": "This is lemon."
       },
       "L3": {
-        "sentence_zh": "这是柠檬。",
+        "sentence_zh": "黄柠檬闻起来好清香，咬一口酸得眯眯眼。",
         "sentence_en": "Look at the lemon.",
-        "fact": "柠檬里有好多维生素，天天吃水果身体棒！"
+        "fact": "柠檬太酸啦，常常切一片放进温水里泡着喝。"
       }
     }
   },
@@ -268,8 +268,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "芒果里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有芒果？它是什么颜色的？"
+      "explain": "成熟芒果香气扑鼻，切开像一块块金元宝。",
+      "prompt": "芒果是什么颜色的？摸上去滑滑的吗？"
     },
     "art": {
       "subject": "a single cute mango, plain background, no text"
@@ -277,13 +277,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是芒果。",
+        "sentence_zh": "金黄的大芒果，果肉软软滑滑甜进心里。",
         "sentence_en": "This is mango."
       },
       "L3": {
-        "sentence_zh": "这是芒果。",
+        "sentence_zh": "金黄的大芒果，果肉软软滑滑甜进心里。",
         "sentence_en": "Look at the mango.",
-        "fact": "芒果里有好多维生素，天天吃水果身体棒！"
+        "fact": "芒果中间有一片扁扁长长的大果核。"
       }
     }
   },
@@ -300,8 +300,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蓝莓里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有蓝莓？它是什么颜色的？"
+      "explain": "蓝莓一口吃一颗，酸酸甜甜对眼睛特别好。",
+      "prompt": "找一找蓝莓屁股上是不是有个小花托？"
     },
     "art": {
       "subject": "a single cute blueberry, plain background, no text"
@@ -309,13 +309,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蓝莓。",
+        "sentence_zh": "蓝莓小小一颗颗，顶上还有一朵小皇冠。",
         "sentence_en": "This is blueberry."
       },
       "L3": {
-        "sentence_zh": "这是蓝莓。",
+        "sentence_zh": "蓝莓小小一颗颗，顶上还有一朵小皇冠。",
         "sentence_en": "Look at the blueberry.",
-        "fact": "蓝莓里有好多维生素，天天吃水果身体棒！"
+        "fact": "蓝莓是深紫蓝色的，被称为护眼小浆果。"
       }
     }
   },
@@ -332,8 +332,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "猕猴桃里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有猕猴桃？它是什么颜色的？"
+      "explain": "软软的猕猴桃才甜，硬硬的要再放两天。",
+      "prompt": "猜一猜毛茸茸的棕色皮里面是什么颜色？"
     },
     "art": {
       "subject": "a kiwi fruit cut in half, showing bright green flesh and tiny black seeds"
@@ -341,13 +341,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是猕猴桃。",
+        "sentence_zh": "猕猴桃毛茸茸的，切开里面是翠绿色的。",
         "sentence_en": "This is kiwi."
       },
       "L3": {
-        "sentence_zh": "这是猕猴桃。",
+        "sentence_zh": "猕猴桃毛茸茸的，切开里面是翠绿色的。",
         "sentence_en": "Look at the kiwi.",
-        "fact": "猕猴桃里有好多维生素，天天吃水果身体棒！"
+        "fact": "绿绿的果肉中间围着一圈小黑籽。"
       }
     }
   },
@@ -364,8 +364,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "椰子里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有椰子？它是什么颜色的？"
+      "explain": "敲开厚厚的椰子壳，就能用吸管喝椰汁啦。",
+      "prompt": "晃一晃椰子，听听里面是不是哗啦哗啦响？"
     },
     "art": {
       "subject": "a whole brown coconut with a straw"
@@ -373,13 +373,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是椰子。",
+        "sentence_zh": "大椰子圆滚滚硬邦邦，里面装着清甜椰子水。",
         "sentence_en": "This is coconut."
       },
       "L3": {
-        "sentence_zh": "这是椰子。",
+        "sentence_zh": "大椰子圆滚滚硬邦邦，里面装着清甜椰子水。",
         "sentence_en": "Look at the coconut.",
-        "fact": "椰子里有好多维生素，天天吃水果身体棒！"
+        "fact": "椰子树喜欢长在海边晒太阳，椰子能漂在水上。"
       }
     }
   },
@@ -396,8 +396,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "哈密瓜里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有哈密瓜？它是什么颜色的？"
+      "explain": "哈密瓜咬起来脆脆甜甜的，像在吃蜜糖。",
+      "prompt": "看看哈密瓜外皮上是不是画着格子网？"
     },
     "art": {
       "subject": "a striped green cantaloupe melon, whole"
@@ -405,13 +405,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是哈密瓜。",
+        "sentence_zh": "哈密瓜切开黄橙橙，瓜皮上有网状花纹。",
         "sentence_en": "This is melon."
       },
       "L3": {
-        "sentence_zh": "这是哈密瓜。",
+        "sentence_zh": "哈密瓜切开黄橙橙，瓜皮上有网状花纹。",
         "sentence_en": "Look at the melon.",
-        "fact": "哈密瓜里有好多维生素，天天吃水果身体棒！"
+        "fact": "新疆太阳足，种出的哈密瓜特别香甜。"
       }
     }
   },
@@ -428,8 +428,8 @@
     "palette": "var(--pa-pal-warm)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "石榴里有好多维生素，天天吃水果身体棒！",
-      "prompt": "找找家里现在有没有石榴？它是什么颜色的？"
+      "explain": "剥石榴需要耐心，一颗一颗数着吃真有趣。",
+      "prompt": "石榴里面的小粒粒像不像闪闪的红宝石？"
     },
     "art": {
       "subject": "a single cute pomegranate, plain background, no text"
@@ -437,13 +437,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是石榴。",
+        "sentence_zh": "红石榴掰开来，里面挤满红宝石一样的小籽。",
         "sentence_en": "This is pomegranate."
       },
       "L3": {
-        "sentence_zh": "这是石榴。",
+        "sentence_zh": "红石榴掰开来，里面挤满红宝石一样的小籽。",
         "sentence_en": "Look at the pomegranate.",
-        "fact": "石榴里有好多维生素，天天吃水果身体棒！"
+        "fact": "石榴像个小灯笼，一颗石榴里有上百颗果粒。"
       }
     }
   },
@@ -460,8 +460,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "白菜是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有白菜？"
+      "explain": "白菜叶子像小被子，一片片把自己裹起来。",
+      "prompt": "帮妈妈剥白菜时，看看里面有几层叶子？"
     },
     "art": {
       "subject": "a round green cabbage with tightly layered leaves"
@@ -469,13 +469,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是白菜。",
+        "sentence_zh": "大白菜一层包着一层，绿叶白帮甜滋滋。",
         "sentence_en": "This is cabbage."
       },
       "L3": {
-        "sentence_zh": "这是白菜。",
+        "sentence_zh": "大白菜一层包着一层，绿叶白帮甜滋滋。",
         "sentence_en": "Look at the cabbage.",
-        "fact": "白菜是健康的蔬菜，常吃能长高高哦。"
+        "fact": "冬天的大白菜越冻越甜，炖汤炒着吃都香。"
       }
     }
   },
@@ -492,8 +492,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "土豆是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有土豆？"
+      "explain": "土豆是长在地下茎上的宝贝，最怕晒绿发芽。",
+      "prompt": "吃过土豆泥吗？它是不是绵绵软软的？"
     },
     "art": {
       "subject": "a single oval brown potato with a few eyes"
@@ -501,13 +501,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是土豆。",
+        "sentence_zh": "土豆长在泥土里，圆滚滚的好像小鹅卵石。",
         "sentence_en": "This is potato."
       },
       "L3": {
-        "sentence_zh": "这是土豆。",
+        "sentence_zh": "土豆长在泥土里，圆滚滚的好像小鹅卵石。",
         "sentence_en": "Look at the potato.",
-        "fact": "土豆是健康的蔬菜，常吃能长高高哦。"
+        "fact": "土豆能做成土豆泥、薯条和香喷喷土豆丝。"
       }
     }
   },
@@ -522,10 +522,10 @@
     "pinyin": "huáng guā",
     "emoji": "🥒",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
-      "explain": "黄瓜是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有黄瓜？"
+      "explain": "长长的黄瓜开过小黄花才结出果子来。",
+      "prompt": "摸一摸真的黄瓜，是不是有小小凸起？"
     },
     "art": {
       "subject": "a single cute cucumber, plain background, no text"
@@ -533,13 +533,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是黄瓜。",
+        "sentence_zh": "绿绿的长黄瓜，表皮上还有一粒粒小刺。",
         "sentence_en": "This is cucumber."
       },
       "L3": {
-        "sentence_zh": "这是黄瓜。",
+        "sentence_zh": "绿绿的长黄瓜，表皮上还有一粒粒小刺。",
         "sentence_en": "Look at the cucumber.",
-        "fact": "黄瓜是健康的蔬菜，常吃能长高高哦。"
+        "fact": "黄瓜九成以上都是水，洗净生吃咔嚓响。"
       }
     }
   },
@@ -556,8 +556,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "茄子是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有茄子？"
+      "explain": "紫色茄子表皮亮晶晶，像打过蜡一样光滑。",
+      "prompt": "茄子头顶的小绿帽子摸起来怎么样？"
     },
     "art": {
       "subject": "a single cute eggplant, plain background, no text"
@@ -565,13 +565,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是茄子。",
+        "sentence_zh": "紫亮亮的长茄子，头顶戴着一顶绿小帽。",
         "sentence_en": "This is eggplant."
       },
       "L3": {
-        "sentence_zh": "这是茄子。",
+        "sentence_zh": "紫亮亮的长茄子，头顶戴着一顶绿小帽。",
         "sentence_en": "Look at the eggplant.",
-        "fact": "茄子是健康的蔬菜，常吃能长高高哦。"
+        "fact": "茄子吸油又入味，蒸着吃软绵绵好下饭。"
       }
     }
   },
@@ -588,8 +588,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "南瓜是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有南瓜？"
+      "explain": "南瓜藤爬在地上，先开大黄花再结大南瓜。",
+      "prompt": "万圣节的小南瓜灯就是用它刻出来的哦！"
     },
     "art": {
       "subject": "a single cute pumpkin, plain background, no text"
@@ -597,13 +597,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是南瓜。",
+        "sentence_zh": "金黄的大南瓜圆鼓鼓，像一只橘色小灯笼。",
         "sentence_en": "This is pumpkin."
       },
       "L3": {
-        "sentence_zh": "这是南瓜。",
+        "sentence_zh": "金黄的大南瓜圆鼓鼓，像一只橘色小灯笼。",
         "sentence_en": "Look at the pumpkin.",
-        "fact": "南瓜是健康的蔬菜，常吃能长高高哦。"
+        "fact": "南瓜蒸熟后甜丝丝面面的，不用加糖也好吃。"
       }
     }
   },
@@ -620,8 +620,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "洋葱是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有洋葱？"
+      "explain": "洋葱炒熟后其实一点也不辣，还带有甜味呢。",
+      "prompt": "剥开洋葱时，看一看里面是一圈一圈的吗？"
     },
     "art": {
       "subject": "a single cute onion, plain background, no text"
@@ -629,13 +629,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是洋葱。",
+        "sentence_zh": "紫洋葱一圈包一圈，切开时眼睛会辣得流泪。",
         "sentence_en": "This is onion."
       },
       "L3": {
-        "sentence_zh": "这是洋葱。",
+        "sentence_zh": "紫洋葱一圈包一圈，切开时眼睛会辣得流泪。",
         "sentence_en": "Look at the onion.",
-        "fact": "洋葱是健康的蔬菜，常吃能长高高哦。"
+        "fact": "切洋葱流眼泪是因为它释放了保护自己的气味。"
       }
     }
   },
@@ -652,8 +652,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蘑菇是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有蘑菇？"
+      "explain": "野外不认识的彩色蘑菇千万不能采也不能吃！",
+      "prompt": "记住哦，只在菜市场和饭桌上吃安全蘑菇。"
     },
     "art": {
       "subject": "a single cute mushroom, plain background, no text"
@@ -661,13 +661,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蘑菇。",
+        "sentence_zh": "小蘑菇撑着一把圆伞，下雨后爱往外冒。",
         "sentence_en": "This is mushroom."
       },
       "L3": {
-        "sentence_zh": "这是蘑菇。",
+        "sentence_zh": "小蘑菇撑着一把圆伞，下雨后爱往外冒。",
         "sentence_en": "Look at the mushroom.",
-        "fact": "蘑菇是健康的蔬菜，常吃能长高高哦。"
+        "fact": "蘑菇不是植物也不是动物，它们是菌类宝宝。"
       }
     }
   },
@@ -684,8 +684,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "西兰花是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有西兰花？"
+      "explain": "小花冠烫熟吃脆嫩营养好，宝宝越吃越壮。",
+      "prompt": "看一看西兰花像不像小森林里的一棵小树？"
     },
     "art": {
       "subject": "a single cute broccoli, plain background, no text"
@@ -693,13 +693,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是西兰花。",
+        "sentence_zh": "绿油油的西兰花，长得多像一棵迷你小树！",
         "sentence_en": "This is broccoli."
       },
       "L3": {
-        "sentence_zh": "这是西兰花。",
+        "sentence_zh": "绿油油的西兰花，长得多像一棵迷你小树！",
         "sentence_en": "Look at the broccoli.",
-        "fact": "西兰花是健康的蔬菜，常吃能长高高哦。"
+        "fact": "西兰花由好多好多个还没开的小花苞组成。"
       }
     }
   },
@@ -716,8 +716,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "辣椒是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有辣椒？"
+      "explain": "有的甜椒也是辣椒家族，红红绿绿的一点不辣。",
+      "prompt": "宝宝还小，遇到红辣椒先闻一闻别直接啃哦。"
     },
     "art": {
       "subject": "a single bright red chili pepper with a green stem"
@@ -725,13 +725,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是辣椒。",
+        "sentence_zh": "红红的小辣椒辣呼呼，大人炒菜用它来提味。",
         "sentence_en": "This is chili."
       },
       "L3": {
-        "sentence_zh": "这是辣椒。",
+        "sentence_zh": "红红的小辣椒辣呼呼，大人炒菜用它来提味。",
         "sentence_en": "Look at the chili.",
-        "fact": "辣椒是健康的蔬菜，常吃能长高高哦。"
+        "fact": "辣椒里藏着辣椒素，所以吃一口嘴唇会发烫。"
       }
     }
   },
@@ -748,8 +748,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "豌豆是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有豌豆？"
+      "explain": "小豌豆宝宝排成一列，躲在豆荚摇篮里睡觉。",
+      "prompt": "帮爸爸妈妈剥一次豌豆，数数一荚有几颗？"
     },
     "art": {
       "subject": "a green pea pod opened to show round green peas inside"
@@ -757,13 +757,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是豌豆。",
+        "sentence_zh": "绿绿的长豆荚像小船，里面坐着圆圆小豌豆。",
         "sentence_en": "This is pea."
       },
       "L3": {
-        "sentence_zh": "这是豌豆。",
+        "sentence_zh": "绿绿的长豆荚像小船，里面坐着圆圆小豌豆。",
         "sentence_en": "Look at the pea.",
-        "fact": "豌豆是健康的蔬菜，常吃能长高高哦。"
+        "fact": "剥开一根豌豆荚，常能数出五六颗绿豆豆。"
       }
     }
   },
@@ -780,8 +780,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "红薯是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有红薯？"
+      "explain": "冬天捧一块热烤红薯，整双手都变得暖洋洋。",
+      "prompt": "猜一猜烤红薯闻起来是什么味道？"
     },
     "art": {
       "subject": "a single cute sweet potato, plain background, no text"
@@ -789,13 +789,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是红薯。",
+        "sentence_zh": "烤红薯紫红皮黄心心，捧在手里暖乎乎。",
         "sentence_en": "This is sweet potato."
       },
       "L3": {
-        "sentence_zh": "这是红薯。",
+        "sentence_zh": "烤红薯紫红皮黄心心，捧在手里暖乎乎。",
         "sentence_en": "Look at the sweet potato.",
-        "fact": "红薯是健康的蔬菜，常吃能长高高哦。"
+        "fact": "红薯也是长在土里的块根，越烤越流出蜜糖。"
       }
     }
   },
@@ -812,8 +812,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "生菜是健康的蔬菜，常吃能长高高哦。",
-      "prompt": "晚上吃饭时，盘子里找找有没有生菜？"
+      "explain": "生菜水分足热量低，许多小兔子也爱嚼叶子。",
+      "prompt": "听一听嚼生菜叶时发出的脆脆声音吧！"
     },
     "art": {
       "subject": "a head of fresh green lettuce with ruffled leaves"
@@ -821,13 +821,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是生菜。",
+        "sentence_zh": "脆生生的绿生菜，叶子卷卷的铺在盘子里。",
         "sentence_en": "This is lettuce."
       },
       "L3": {
-        "sentence_zh": "这是生菜。",
+        "sentence_zh": "脆生生的绿生菜，叶子卷卷的铺在盘子里。",
         "sentence_en": "Look at the lettuce.",
-        "fact": "生菜是健康的蔬菜，常吃能长高高哦。"
+        "fact": "生菜洗干净包着烤肉吃，又清爽又解腻。"
       }
     }
   },
@@ -842,10 +842,10 @@
     "pinyin": "dà xiàng",
     "emoji": "🐘",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "elephant",
     "parentGuide": {
-      "explain": "大象是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到大象？"
+      "explain": "大象的长鼻子不仅能喝水洗澡，还能互相打招呼。",
+      "prompt": "学一学大象甩着长长的手臂走路吧！"
     },
     "art": {
       "subject": "a single cute elephant, plain background, no text"
@@ -853,13 +853,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是大象。",
+        "sentence_zh": "大象甩着长鼻子，呼呼卷起树叶送进嘴里。",
         "sentence_en": "This is elephant."
       },
       "L3": {
-        "sentence_zh": "这是大象。",
+        "sentence_zh": "大象甩着长鼻子，呼呼卷起树叶送进嘴里。",
         "sentence_en": "Look at the elephant.",
-        "fact": "大象是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "大象的大耳朵扇一扇，就能帮自己散热降温。"
       }
     }
   },
@@ -874,10 +874,10 @@
     "pinyin": "shī zi",
     "emoji": "🦁",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "lion",
     "parentGuide": {
-      "explain": "狮子是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到狮子？"
+      "explain": "狮子每天花十几个小时在太阳底下睡大觉。",
+      "prompt": "学一声威风的狮子吼，看看谁最响亮？"
     },
     "art": {
       "subject": "a single cute lion, plain background, no text"
@@ -885,13 +885,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是狮子。",
+        "sentence_zh": "狮子王脖子围着金色鬃毛，吼一声震天响。",
         "sentence_en": "This is lion."
       },
       "L3": {
-        "sentence_zh": "这是狮子。",
+        "sentence_zh": "狮子王脖子围着金色鬃毛，吼一声震天响。",
         "sentence_en": "Look at the lion.",
-        "fact": "狮子是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "雄狮子有厚厚的鬃毛，母狮子负责一起去打猎。"
       }
     }
   },
@@ -906,10 +906,10 @@
     "pinyin": "lǎo hǔ",
     "emoji": "🐯",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "lion",
     "parentGuide": {
-      "explain": "老虎是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到老虎？"
+      "explain": "老虎额头上经常有个像“王”字一样的花纹。",
+      "prompt": "仔细看老虎的额头上是不是写着汉字呀？"
     },
     "art": {
       "subject": "a single cute tiger, plain background, no text"
@@ -917,13 +917,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是老虎。",
+        "sentence_zh": "大老虎披着黄黑条纹大衣，跑得像风一样快。",
         "sentence_en": "This is tiger."
       },
       "L3": {
-        "sentence_zh": "这是老虎。",
+        "sentence_zh": "大老虎披着黄黑条纹大衣，跑得像风一样快。",
         "sentence_en": "Look at the tiger.",
-        "fact": "老虎是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "每只老虎身上的条纹都不一样，就像我们的指纹。"
       }
     }
   },
@@ -940,8 +940,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "猴子是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到猴子？"
+      "explain": "小猴子喜欢大家住在一起，互相理毛抓痒痒。",
+      "prompt": "学一学小猴子抓抓脑袋晃尾巴的样子！"
     },
     "art": {
       "subject": "a single cute monkey, plain background, no text"
@@ -949,13 +949,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是猴子。",
+        "sentence_zh": "调皮小猴子长尾巴卷一卷，荡在树枝上玩。",
         "sentence_en": "This is monkey."
       },
       "L3": {
-        "sentence_zh": "这是猴子。",
+        "sentence_zh": "调皮小猴子长尾巴卷一卷，荡在树枝上玩。",
         "sentence_en": "Look at the monkey.",
-        "fact": "猴子是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "猴子有灵活的手指和脚趾，最爱剥香蕉吃。"
       }
     }
   },
@@ -972,8 +972,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "熊猫是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到熊猫？"
+      "explain": "刚出生的大熊猫宝宝只有老鼠那么大，粉粉的。",
+      "prompt": "大熊猫一天里有大半时间都在吃竹子和睡觉。"
     },
     "art": {
       "subject": "a single cute panda, plain background, no text"
@@ -981,13 +981,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是熊猫。",
+        "sentence_zh": "国宝大熊猫戴着黑眼圈，最爱咔嚓啃竹子。",
         "sentence_en": "This is panda."
       },
       "L3": {
-        "sentence_zh": "这是熊猫。",
+        "sentence_zh": "国宝大熊猫戴着黑眼圈，最爱咔嚓啃竹子。",
         "sentence_en": "Look at the panda.",
-        "fact": "熊猫是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "大熊猫前掌有六根指头，正好抓稳圆圆的竹竿。"
       }
     }
   },
@@ -1004,8 +1004,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "长颈鹿是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到长颈鹿？"
+      "explain": "别看长颈鹿脖子那么长，它的颈骨数量和人一样！",
+      "prompt": "踮起脚尖伸长脖子，学一学长颈鹿够树叶！"
     },
     "art": {
       "subject": "a single cute giraffe, plain background, no text"
@@ -1013,13 +1013,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是长颈鹿。",
+        "sentence_zh": "长颈鹿伸着长脖子，轻松够到高高树顶的嫩叶。",
         "sentence_en": "This is giraffe."
       },
       "L3": {
-        "sentence_zh": "这是长颈鹿。",
+        "sentence_zh": "长颈鹿伸着长脖子，轻松够到高高树顶的嫩叶。",
         "sentence_en": "Look at the giraffe.",
-        "fact": "长颈鹿是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "长颈鹿的舌头又长又蓝，卷树叶时不容易晒伤。"
       }
     }
   },
@@ -1036,8 +1036,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "斑马是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到斑马？"
+      "explain": "斑马宝宝出生没多久就会站起来跟着妈妈走。",
+      "prompt": "数一数斑马身上有几条黑黑的条纹？"
     },
     "art": {
       "subject": "a single cute zebra, plain background, no text"
@@ -1045,13 +1045,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是斑马。",
+        "sentence_zh": "斑马穿了一身黑白条纹睡衣，在草原上奔跑。",
         "sentence_en": "This is zebra."
       },
       "L3": {
-        "sentence_zh": "这是斑马。",
+        "sentence_zh": "斑马穿了一身黑白条纹睡衣，在草原上奔跑。",
         "sentence_en": "Look at the zebra.",
-        "fact": "斑马是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "黑白条纹聚在一起会让狮子花眼，保护自己。"
       }
     }
   },
@@ -1068,8 +1068,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "河马是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到河马？"
+      "explain": "河马张开大嘴巴比洗脸盆还要大，能一口吃西瓜。",
+      "prompt": "学一学河马张大嘴巴打哈欠的样子吧！"
     },
     "art": {
       "subject": "a single cute hippo, plain background, no text"
@@ -1077,13 +1077,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是河马。",
+        "sentence_zh": "胖河马最喜欢泡在水里，只露出眼睛和耳朵。",
         "sentence_en": "This is hippo."
       },
       "L3": {
-        "sentence_zh": "这是河马。",
+        "sentence_zh": "胖河马最喜欢泡在水里，只露出眼睛和耳朵。",
         "sentence_en": "Look at the hippo.",
-        "fact": "河马是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "河马皮肤怕晒太阳，会自己分泌粉红色防晒汗。"
       }
     }
   },
@@ -1100,8 +1100,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "袋鼠是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到袋鼠？"
+      "explain": "小袋鼠刚出生时小小一只，自己爬进妈妈口袋里。",
+      "prompt": "双脚并拢向前蹦一蹦，学学袋鼠跳吧！"
     },
     "art": {
       "subject": "a single cute kangaroo, plain background, no text"
@@ -1109,13 +1109,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是袋鼠。",
+        "sentence_zh": "袋鼠妈妈肚子前有个暖兜兜，装着袋鼠宝宝。",
         "sentence_en": "This is kangaroo."
       },
       "L3": {
-        "sentence_zh": "这是袋鼠。",
+        "sentence_zh": "袋鼠妈妈肚子前有个暖兜兜，装着袋鼠宝宝。",
         "sentence_en": "Look at the kangaroo.",
-        "fact": "袋鼠是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "袋鼠强壮的后腿一蹬能跳好几米远，不会往后退。"
       }
     }
   },
@@ -1132,8 +1132,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "熊是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到熊？"
+      "explain": "天气冷食物少了，大熊吃得胖胖的就会去冬眠。",
+      "prompt": "学一学小熊晃晃悠悠散步的样子。"
     },
     "art": {
       "subject": "a single cute bear, plain background, no text"
@@ -1141,13 +1141,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是熊。",
+        "sentence_zh": "毛茸茸的大黑熊最爱甜蜂蜜，冬天会躲洞里睡觉。",
         "sentence_en": "This is bear."
       },
       "L3": {
-        "sentence_zh": "这是熊。",
+        "sentence_zh": "毛茸茸的大黑熊最爱甜蜂蜜，冬天会躲洞里睡觉。",
         "sentence_en": "Look at the bear.",
-        "fact": "熊是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "黑熊闻味道特别灵，很远就能发现树洞里的蜂蜜。"
       }
     }
   },
@@ -1164,8 +1164,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "狐狸是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到狐狸？"
+      "explain": "狐狸耳朵又大又尖，雪地里微小的声音也能听清。",
+      "prompt": "猜一猜狐狸的尾巴有什么用处呀？"
     },
     "art": {
       "subject": "a single cute fox, plain background, no text"
@@ -1173,13 +1173,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是狐狸。",
+        "sentence_zh": "红狐狸拖着蓬松大尾巴，机灵又爱在夜里转悠。",
         "sentence_en": "This is fox."
       },
       "L3": {
-        "sentence_zh": "这是狐狸。",
+        "sentence_zh": "红狐狸拖着蓬松大尾巴，机灵又爱在夜里转悠。",
         "sentence_en": "Look at the fox.",
-        "fact": "狐狸是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "狐狸冷的时候会把毛茸茸的大尾巴当棉被盖在身上。"
       }
     }
   },
@@ -1194,10 +1194,10 @@
     "pinyin": "láng",
     "emoji": "🐺",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "lion",
     "parentGuide": {
-      "explain": "狼是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到狼？"
+      "explain": "狼的脚印踩在雪地上常常排成一条直线。",
+      "prompt": "学一学狼叫声，哇呜——是不是远远传开了？"
     },
     "art": {
       "subject": "a single cute wolf, plain background, no text"
@@ -1205,13 +1205,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是狼。",
+        "sentence_zh": "大灰狼抬头对着月亮呜呜叫，它们常成群行动。",
         "sentence_en": "This is wolf."
       },
       "L3": {
-        "sentence_zh": "这是狼。",
+        "sentence_zh": "大灰狼抬头对着月亮呜呜叫，它们常成群行动。",
         "sentence_en": "Look at the wolf.",
-        "fact": "狼是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "狼群很团结，大家互相合作保护狼宝宝和伙伴。"
       }
     }
   },
@@ -1226,10 +1226,10 @@
     "pinyin": "zhū",
     "emoji": "🐷",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "pig",
     "parentGuide": {
-      "explain": "猪是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到猪？"
+      "explain": "小猪的圆鼻子特别灵敏，比小狗还容易找到土里的果子。",
+      "prompt": "摸摸自己的小鼻子，学小猪哼哼两声吧。"
     },
     "art": {
       "subject": "a single cute pig, plain background, no text"
@@ -1237,13 +1237,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是猪。",
+        "sentence_zh": "粉嫩嫩的小猪拱拱鼻子，哼哼哼找好吃的。",
         "sentence_en": "This is pig."
       },
       "L3": {
-        "sentence_zh": "这是猪。",
+        "sentence_zh": "粉嫩嫩的小猪拱拱鼻子，哼哼哼找好吃的。",
         "sentence_en": "Look at the pig.",
-        "fact": "猪是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "小猪爱在泥巴里打滚，其实是为了凉快和防蚊虫！"
       }
     }
   },
@@ -1258,10 +1258,10 @@
     "pinyin": "niú",
     "emoji": "🐮",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "cow",
     "parentGuide": {
-      "explain": "牛是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到牛？"
+      "explain": "每天早上喝的新鲜牛奶，就是从奶牛妈妈那儿来的。",
+      "prompt": "哪一种饮品是奶牛妈妈带给我们的礼物呀？"
     },
     "art": {
       "subject": "a single cute cow, plain background, no text"
@@ -1269,13 +1269,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是牛。",
+        "sentence_zh": "花奶牛站在草地上，哞——哞——慢悠悠嚼青草。",
         "sentence_en": "This is cow."
       },
       "L3": {
-        "sentence_zh": "这是牛。",
+        "sentence_zh": "花奶牛站在草地上，哞——哞——慢悠悠嚼青草。",
         "sentence_en": "Look at the cow.",
-        "fact": "牛是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "奶牛有四个胃室，吃下去的草会慢慢反刍消化。"
       }
     }
   },
@@ -1290,10 +1290,10 @@
     "pinyin": "yáng",
     "emoji": "🐑",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "sheep",
     "parentGuide": {
-      "explain": "羊是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到羊？"
+      "explain": "小羊群走路喜欢紧紧跟着领头的羊妈妈。",
+      "prompt": "摸摸家里的毛衣，想一想是不是像小羊的卷毛？"
     },
     "art": {
       "subject": "a single cute sheep, plain background, no text"
@@ -1301,13 +1301,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是羊。",
+        "sentence_zh": "白白卷毛的小羊在山坡上咩咩叫着吃嫩草。",
         "sentence_en": "This is sheep."
       },
       "L3": {
-        "sentence_zh": "这是羊。",
+        "sentence_zh": "白白卷毛的小羊在山坡上咩咩叫着吃嫩草。",
         "sentence_en": "Look at the sheep.",
-        "fact": "羊是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "小羊的毛又厚又暖，剪下来能织成软软的毛衣。"
       }
     }
   },
@@ -1324,8 +1324,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "马是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到马？"
+      "explain": "小马最喜欢吃甜胡萝卜和嫩青草，还会晃长尾巴。",
+      "prompt": "听听小马奔跑时“哒哒哒”的蹄声节奏吧！"
     },
     "art": {
       "subject": "a single cute horse, plain background, no text"
@@ -1333,13 +1333,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是马。",
+        "sentence_zh": "高大帅气的小马哒哒跑，站着也能打盹睡觉。",
         "sentence_en": "This is horse."
       },
       "L3": {
-        "sentence_zh": "这是马。",
+        "sentence_zh": "高大帅气的小马哒哒跑，站着也能打盹睡觉。",
         "sentence_en": "Look at the horse.",
-        "fact": "马是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "马跑得飞快，脚上只长着一根厚厚硬硬的蹄趾。"
       }
     }
   },
@@ -1354,10 +1354,10 @@
     "pinyin": "jī",
     "emoji": "🐔",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "rooster",
     "parentGuide": {
-      "explain": "鸡是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到鸡？"
+      "explain": "鸡妈妈会把毛茸茸的小鸡宝宝护在翅膀底下。",
+      "prompt": "太阳刚升起时，是谁第一个喔喔叫大家起床？"
     },
     "art": {
       "subject": "a single cute chicken, plain background, no text"
@@ -1365,13 +1365,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鸡。",
+        "sentence_zh": "大公鸡清晨喔喔叫，母鸡咯咯哒下了热鸡蛋。",
         "sentence_en": "This is chicken."
       },
       "L3": {
-        "sentence_zh": "这是鸡。",
+        "sentence_zh": "大公鸡清晨喔喔叫，母鸡咯咯哒下了热鸡蛋。",
         "sentence_en": "Look at the chicken.",
-        "fact": "鸡是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "小鸡用尖嘴巴啄食，还会吃小沙粒帮肚子磨碎食物。"
       }
     }
   },
@@ -1386,10 +1386,10 @@
     "pinyin": "yā zi",
     "emoji": "🦆",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "duck",
     "parentGuide": {
-      "explain": "鸭子是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到鸭子？"
+      "explain": "鸭羽毛上涂着天然油脂，在水里游完抖抖水就干啦。",
+      "prompt": "学小鸭子扇动小胳膊，一摇一摆走路吧！"
     },
     "art": {
       "subject": "a single cute duck, plain background, no text"
@@ -1397,13 +1397,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鸭子。",
+        "sentence_zh": "扁嘴巴小鸭子摇摇摆摆，扑通跳进水里划呀划。",
         "sentence_en": "This is duck."
       },
       "L3": {
-        "sentence_zh": "这是鸭子。",
+        "sentence_zh": "扁嘴巴小鸭子摇摇摆摆，扑通跳进水里划呀划。",
         "sentence_en": "Look at the duck.",
-        "fact": "鸭子是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "鸭子脚趾连着蹼，像两把自带的小船桨！"
       }
     }
   },
@@ -1420,8 +1420,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "鹅是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到鹅？"
+      "explain": "曲项向天歌写的正是大白鹅伸长脖子唱歌的样子。",
+      "prompt": "还记得《咏鹅》里大白鹅红红的什么在水里划？"
     },
     "art": {
       "subject": "a single cute goose, plain background, no text"
@@ -1429,13 +1429,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鹅。",
+        "sentence_zh": "长脖子大白鹅昂着头，白毛浮在清清绿水上。",
         "sentence_en": "This is goose."
       },
       "L3": {
-        "sentence_zh": "这是鹅。",
+        "sentence_zh": "长脖子大白鹅昂着头，白毛浮在清清绿水上。",
         "sentence_en": "Look at the goose.",
-        "fact": "鹅是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "大白鹅其实很勇敢，会拍翅膀帮院子看大门。"
       }
     }
   },
@@ -1450,10 +1450,10 @@
     "pinyin": "xiǎo niǎo",
     "emoji": "🐦",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "bird",
     "parentGuide": {
-      "explain": "小鸟是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到小鸟？"
+      "explain": "每到春天，小鸟会衔来干草和树枝搭起圆圆的窝。",
+      "prompt": "听一听窗外早晨是不是也有小鸟在唱歌？"
     },
     "art": {
       "subject": "a single cute bird, plain background, no text"
@@ -1461,13 +1461,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是小鸟。",
+        "sentence_zh": "小鸟拍拍翅膀飞上蓝天，叽叽喳喳唱起欢快歌。",
         "sentence_en": "This is bird."
       },
       "L3": {
-        "sentence_zh": "这是小鸟。",
+        "sentence_zh": "小鸟拍拍翅膀飞上蓝天，叽叽喳喳唱起欢快歌。",
         "sentence_en": "Look at the bird.",
-        "fact": "小鸟是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "鸟儿的骨头中间是空心的，又轻又结实才飞得起来。"
       }
     }
   },
@@ -1482,10 +1482,10 @@
     "pinyin": "māo tóu yīng",
     "emoji": "🦉",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "bird",
     "parentGuide": {
-      "explain": "猫头鹰是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到猫头鹰？"
+      "explain": "猫头鹰的一只耳朵高一只低，黑夜也能听准位置。",
+      "prompt": "睁大眼睛一动不动，学一学猫头鹰站岗吧！"
     },
     "art": {
       "subject": "a single cute owl, plain background, no text"
@@ -1493,13 +1493,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是猫头鹰。",
+        "sentence_zh": "大眼睛猫头鹰白天睡大觉，夜晚瞪圆眼睛抓老鼠。",
         "sentence_en": "This is owl."
       },
       "L3": {
-        "sentence_zh": "这是猫头鹰。",
+        "sentence_zh": "大眼睛猫头鹰白天睡大觉，夜晚瞪圆眼睛抓老鼠。",
         "sentence_en": "Look at the owl.",
-        "fact": "猫头鹰是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "猫头鹰的脖子能往后转大半圈，飞行时几乎没有声音。"
       }
     }
   },
@@ -1514,10 +1514,10 @@
     "pinyin": "qǐ é",
     "emoji": "🐧",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "bird",
     "parentGuide": {
-      "explain": "企鹅是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到企鹅？"
+      "explain": "企鹅爸爸会把蛋稳稳放在脚背上，用肚皮捂着孵宝宝。",
+      "prompt": "学企鹅挺着小肚子一摇一摆走两步吧！"
     },
     "art": {
       "subject": "a single cute penguin, plain background, no text"
@@ -1525,13 +1525,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是企鹅。",
+        "sentence_zh": "黑背白肚的小企鹅摇摇摆摆，滑着肚子在冰上玩。",
         "sentence_en": "This is penguin."
       },
       "L3": {
-        "sentence_zh": "这是企鹅。",
+        "sentence_zh": "黑背白肚的小企鹅摇摇摆摆，滑着肚子在冰上玩。",
         "sentence_en": "Look at the penguin.",
-        "fact": "企鹅是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "企鹅虽然也是鸟，但翅膀变成了桨，水里游得飞快！"
       }
     }
   },
@@ -1546,10 +1546,10 @@
     "pinyin": "yú",
     "emoji": "🐟",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "鱼是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到鱼？"
+      "explain": "鱼身上的鱼鳞滑溜溜的，能减小游动时的水阻力。",
+      "prompt": "嘟起小嘴巴，学小金鱼噗噗吐两个泡泡吧！"
     },
     "art": {
       "subject": "a single cute fish, plain background, no text"
@@ -1557,13 +1557,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鱼。",
+        "sentence_zh": "小鱼摆着尾巴吐泡泡，在水里自由自在地游。",
         "sentence_en": "This is fish."
       },
       "L3": {
-        "sentence_zh": "这是鱼。",
+        "sentence_zh": "小鱼摆着尾巴吐泡泡，在水里自由自在地游。",
         "sentence_en": "Look at the fish.",
-        "fact": "鱼是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "鱼用身体两侧的鳃在水里呼吸，不用探出水面换气。"
       }
     }
   },
@@ -1578,10 +1578,10 @@
     "pinyin": "hǎi tún",
     "emoji": "🐬",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "海豚是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到海豚？"
+      "explain": "海豚会用声波和伙伴聊天，就像在大海里吹口哨。",
+      "prompt": "见过海豚跃出水面的漂亮弧线吗？"
     },
     "art": {
       "subject": "a single cute dolphin, plain background, no text"
@@ -1589,13 +1589,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是海豚。",
+        "sentence_zh": "聪明的小海豚跃出蓝色大海，在浪花里翻跟头。",
         "sentence_en": "This is dolphin."
       },
       "L3": {
-        "sentence_zh": "这是海豚。",
+        "sentence_zh": "聪明的小海豚跃出蓝色大海，在浪花里翻跟头。",
         "sentence_en": "Look at the dolphin.",
-        "fact": "海豚是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "海豚用头顶的气孔呼吸，还要时不时浮出海面换气。"
       }
     }
   },
@@ -1610,10 +1610,10 @@
     "pinyin": "jīng yú",
     "emoji": "🐳",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "鲸鱼是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到鲸鱼？"
+      "explain": "一头成年蓝鲸的体重比二十头大象加起来还要重！",
+      "prompt": "想想喷泉喷出高高水柱时是什么样子？"
     },
     "art": {
       "subject": "a single cute whale, plain background, no text"
@@ -1621,13 +1621,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鲸鱼。",
+        "sentence_zh": "大蓝鲸是海里最大的宝宝，喷起水柱像小喷泉。",
         "sentence_en": "This is whale."
       },
       "L3": {
-        "sentence_zh": "这是鲸鱼。",
+        "sentence_zh": "大蓝鲸是海里最大的宝宝，喷起水柱像小喷泉。",
         "sentence_en": "Look at the whale.",
-        "fact": "鲸鱼是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "蓝鲸不是鱼而是哺乳动物，用肺呼吸还会唱歌传好远。"
       }
     }
   },
@@ -1644,8 +1644,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "章鱼是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到章鱼？"
+      "explain": "章鱼没有硬骨头，再窄的礁石缝也能轻轻钻进去。",
+      "prompt": "数一数自己的两只手，章鱼可是有八条长手臂呢！"
     },
     "art": {
       "subject": "a single cute octopus, plain background, no text"
@@ -1653,13 +1653,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是章鱼。",
+        "sentence_zh": "八爪章鱼长着长长的软触手，在水里像跳舞。",
         "sentence_en": "This is octopus."
       },
       "L3": {
-        "sentence_zh": "这是章鱼。",
+        "sentence_zh": "八爪章鱼长着长长的软触手，在水里像跳舞。",
         "sentence_en": "Look at the octopus.",
-        "fact": "章鱼是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "章鱼其实有三颗心脏，遇到危险还会喷出黑墨汁逃跑。"
       }
     }
   },
@@ -1676,8 +1676,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "螃蟹是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到螃蟹？"
+      "explain": "小螃蟹长大后壳不会跟着变大，它会脱掉旧壳换新壳。",
+      "prompt": "伸出两根小手指比成剪刀，横着走两步试试！"
     },
     "art": {
       "subject": "a single cute crab, plain background, no text"
@@ -1685,13 +1685,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是螃蟹。",
+        "sentence_zh": "红壳大螃蟹举着两只大钳子，横着沙沙沙爬过沙滩。",
         "sentence_en": "This is crab."
       },
       "L3": {
-        "sentence_zh": "这是螃蟹。",
+        "sentence_zh": "红壳大螃蟹举着两只大钳子，横着沙沙沙爬过沙滩。",
         "sentence_en": "Look at the crab.",
-        "fact": "螃蟹是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "螃蟹的腿关节只适合向左右弯曲，所以横着走最快！"
       }
     }
   },
@@ -1708,8 +1708,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "虾是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到虾？"
+      "explain": "小河虾平时身体近乎透明，能帮它藏在水草里。",
+      "prompt": "把背轻轻弯成小拱桥，学学小虾米的样子！"
     },
     "art": {
       "subject": "a single cute shrimp, plain background, no text"
@@ -1717,13 +1717,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是虾。",
+        "sentence_zh": "弯弯身子的小虾在水里一弹一弹，长胡须探路忙。",
         "sentence_en": "This is shrimp."
       },
       "L3": {
-        "sentence_zh": "这是虾。",
+        "sentence_zh": "弯弯身子的小虾在水里一弹一弹，长胡须探路忙。",
         "sentence_en": "Look at the shrimp.",
-        "fact": "虾是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "虾遇热变成红彤彤的，那是因为壳里的虾青素露出来了。"
       }
     }
   },
@@ -1740,8 +1740,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "乌龟是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到乌龟？"
+      "explain": "乌龟新陈代谢慢，有些陆龟能活到一百多岁呢！",
+      "prompt": "把双手缩进衣服里，学一学小乌龟藏起来！"
     },
     "art": {
       "subject": "a single cute turtle, plain background, no text"
@@ -1749,13 +1749,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是乌龟。",
+        "sentence_zh": "慢吞吞的小乌龟背着硬壳壳，缩进壳里像块小石头。",
         "sentence_en": "This is turtle."
       },
       "L3": {
-        "sentence_zh": "这是乌龟。",
+        "sentence_zh": "慢吞吞的小乌龟背着硬壳壳，缩进壳里像块小石头。",
         "sentence_en": "Look at the turtle.",
-        "fact": "乌龟是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "乌龟的龟壳和它的肋骨长在一起，是甩不掉的小房子。"
       }
     }
   },
@@ -1772,8 +1772,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蛇是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到蛇？"
+      "explain": "冬天太冷时，小蛇也会躲进深深的洞里睡个长觉。",
+      "prompt": "把手当成小蛇，在空中弯弯曲曲扭一扭吧！"
     },
     "art": {
       "subject": "a single cute snake, plain background, no text"
@@ -1781,13 +1781,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蛇。",
+        "sentence_zh": "长长的小青蛇扭着身子，顺着草丛悄悄滑过去。",
         "sentence_en": "This is snake."
       },
       "L3": {
-        "sentence_zh": "这是蛇。",
+        "sentence_zh": "长长的小青蛇扭着身子，顺着草丛悄悄滑过去。",
         "sentence_en": "Look at the snake.",
-        "fact": "蛇是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "蛇没有耳朵和眼皮，靠吐出小信子闻空气里的气味。"
       }
     }
   },
@@ -1802,10 +1802,10 @@
     "pinyin": "qīng wā",
     "emoji": "🐸",
     "palette": "var(--pa-pal-sand)",
-    "sound": "pop",
+    "sound": "frog",
     "parentGuide": {
-      "explain": "青蛙是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到青蛙？"
+      "explain": "小青蛙小时候是圆头长尾巴的小蝌蚪，在水里长大。",
+      "prompt": "蹲在地上轻轻跳一下，喊一声“呱呱”！"
     },
     "art": {
       "subject": "a single cute frog, plain background, no text"
@@ -1813,13 +1813,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是青蛙。",
+        "sentence_zh": "绿衣裳小青蛙蹲在荷叶上，呱呱叫着捉害虫。",
         "sentence_en": "This is frog."
       },
       "L3": {
-        "sentence_zh": "这是青蛙。",
+        "sentence_zh": "绿衣裳小青蛙蹲在荷叶上，呱呱叫着捉害虫。",
         "sentence_en": "Look at the frog.",
-        "fact": "青蛙是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "青蛙用长长的黏舌头一弹就粘住飞虫，是庄稼的好帮手。"
       }
     }
   },
@@ -1836,8 +1836,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蝴蝶是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到蝴蝶？"
+      "explain": "蝴蝶用脚掌尝味道，落到花瓣上就知道有没有花蜜。",
+      "prompt": "挥挥两只小胳膊，像蝴蝶一样转圈飞吧！"
     },
     "art": {
       "subject": "a single cute butterfly, plain background, no text"
@@ -1845,13 +1845,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蝴蝶。",
+        "sentence_zh": "花蝴蝶扑闪着彩翅膀，飞到香香的花朵上采蜜。",
         "sentence_en": "This is butterfly."
       },
       "L3": {
-        "sentence_zh": "这是蝴蝶。",
+        "sentence_zh": "花蝴蝶扑闪着彩翅膀，飞到香香的花朵上采蜜。",
         "sentence_en": "Look at the butterfly.",
-        "fact": "蝴蝶是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "蝴蝶小时候其实是毛茸茸的小毛毛虫，吐丝结茧变身。"
       }
     }
   },
@@ -1868,8 +1868,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蜜蜂是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到蜜蜂？"
+      "explain": "蜂巢里六边形的小格子既省材料又特别结实。",
+      "prompt": "嗡嗡嗡——学小蜜蜂扇动快快的小翅膀飞吧！"
     },
     "art": {
       "subject": "a single cute bee, plain background, no text"
@@ -1877,13 +1877,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蜜蜂。",
+        "sentence_zh": "勤劳小蜜蜂嗡嗡飞进花丛，把花粉和甜花蜜带回家。",
         "sentence_en": "This is bee."
       },
       "L3": {
-        "sentence_zh": "这是蜜蜂。",
+        "sentence_zh": "勤劳小蜜蜂嗡嗡飞进花丛，把花粉和甜花蜜带回家。",
         "sentence_en": "Look at the bee.",
-        "fact": "蜜蜂是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "小蜜蜂找到花丛后，会在蜂巢里跳“八字舞”告诉同伴方向。"
       }
     }
   },
@@ -1900,8 +1900,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蚂蚁是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到蚂蚁？"
+      "explain": "蚂蚁路过的地方会留下气味脚印，后面的伙伴就不会迷路。",
+      "prompt": "看看地上如果有蚂蚁排队，记得小脚绕开别踩到它们！"
     },
     "art": {
       "subject": "a single cute ant, plain background, no text"
@@ -1909,13 +1909,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蚂蚁。",
+        "sentence_zh": "小小黑蚂蚁排着长队搬粮食，碰碰触角互相打招呼。",
         "sentence_en": "This is ant."
       },
       "L3": {
-        "sentence_zh": "这是蚂蚁。",
+        "sentence_zh": "小小黑蚂蚁排着长队搬粮食，碰碰触角互相打招呼。",
         "sentence_en": "Look at the ant.",
-        "fact": "蚂蚁是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "小蚂蚁力量特别大，能举起比自己重好几十倍的食物！"
       }
     }
   },
@@ -1932,8 +1932,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "瓢虫是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到瓢虫？"
+      "explain": "瓢虫碰到惊吓时会缩起小脚假装睡觉保护自己。",
+      "prompt": "数数画片上的小瓢虫背上有几颗小黑点？"
     },
     "art": {
       "subject": "a single cute ladybug, plain background, no text"
@@ -1941,13 +1941,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是瓢虫。",
+        "sentence_zh": "红壳七星瓢虫背上点着小黑点，最爱吃伤害花草的蚜虫。",
         "sentence_en": "This is ladybug."
       },
       "L3": {
-        "sentence_zh": "这是瓢虫。",
+        "sentence_zh": "红壳七星瓢虫背上点着小黑点，最爱吃伤害花草的蚜虫。",
         "sentence_en": "Look at the ladybug.",
-        "fact": "瓢虫是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "并不是所有瓢虫都是七颗星，有的是益虫，有的是害虫。"
       }
     }
   },
@@ -1964,8 +1964,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "蜗牛是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到蜗牛？"
+      "explain": "天太干或太冷时，蜗牛会躲进壳里用黏液封住门睡大觉。",
+      "prompt": "慢慢地、轻轻地伸出两根小手指，学学小蜗牛的触角！"
     },
     "art": {
       "subject": "a single cute snail, plain background, no text"
@@ -1973,13 +1973,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是蜗牛。",
+        "sentence_zh": "小蜗牛背着螺旋小房子，雨后湿湿的地面最喜欢它。",
         "sentence_en": "This is snail."
       },
       "L3": {
-        "sentence_zh": "这是蜗牛。",
+        "sentence_zh": "小蜗牛背着螺旋小房子，雨后湿湿的地面最喜欢它。",
         "sentence_en": "Look at the snail.",
-        "fact": "蜗牛是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "蜗牛爬过时会留下滑滑的黏液，保护软软的肚子不磨破。"
       }
     }
   },
@@ -1996,8 +1996,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "松鼠是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到松鼠？"
+      "explain": "秋天小松鼠会把多余松果埋进土里，留着冬天慢慢找。",
+      "prompt": "双手捧着假装抱住一颗大松果，咔嚓啃一口！"
     },
     "art": {
       "subject": "a single cute squirrel, plain background, no text"
@@ -2005,13 +2005,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是松鼠。",
+        "sentence_zh": "蓬松大尾巴的小松鼠抱起大松果，咔嚓咔嚓啃得香。",
         "sentence_en": "This is squirrel."
       },
       "L3": {
-        "sentence_zh": "这是松鼠。",
+        "sentence_zh": "蓬松大尾巴的小松鼠抱起大松果，咔嚓咔嚓啃得香。",
         "sentence_en": "Look at the squirrel.",
-        "fact": "松鼠是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "松鼠的尾巴就像自带的小降落伞，从树上跳下也能站稳。"
       }
     }
   },
@@ -2028,8 +2028,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "刺猬是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到刺猬？"
+      "explain": "小刺猬白天喜欢躲在枯叶堆里，晚上才出来找果子和虫子。",
+      "prompt": "团起小身子抱住膝盖，学小刺猬变身小圆球！"
     },
     "art": {
       "subject": "a single cute hedgehog, plain background, no text"
@@ -2037,13 +2037,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是刺猬。",
+        "sentence_zh": "背满尖刺的小刺猬缩成刺球，滚呀滚藏起自己。",
         "sentence_en": "This is hedgehog."
       },
       "L3": {
-        "sentence_zh": "这是刺猬。",
+        "sentence_zh": "背满尖刺的小刺猬缩成刺球，滚呀滚藏起自己。",
         "sentence_en": "Look at the hedgehog.",
-        "fact": "刺猬是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "刚出生的小刺猬背上的刺是软绵绵白色的，长大了才变硬。"
       }
     }
   },
@@ -2060,8 +2060,8 @@
     "palette": "var(--pa-pal-sand)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "恐龙是大自然里的好伙伴，我们要爱护小动物。",
-      "prompt": "在家里或出门找一找，有没有看到恐龙？"
+      "explain": "科学家通过埋在石头里的恐龙化石，拼出它们的样子。",
+      "prompt": "你最喜欢哪一种大恐龙？学它走一步轰隆隆吧！"
     },
     "art": {
       "subject": "a single cute dinosaur, plain background, no text"
@@ -2069,13 +2069,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是恐龙。",
+        "sentence_zh": "高大威猛的大恐龙很久以前住在地球的森林与湖边。",
         "sentence_en": "This is dinosaur."
       },
       "L3": {
-        "sentence_zh": "这是恐龙。",
+        "sentence_zh": "高大威猛的大恐龙很久以前住在地球的森林与湖边。",
         "sentence_en": "Look at the dinosaur.",
-        "fact": "恐龙是大自然里的好伙伴，我们要爱护小动物。"
+        "fact": "恐龙家族有吃草的长颈龙，也有奔跑很快的霸王龙。"
       }
     }
   },
@@ -2092,8 +2092,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃米饭前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到米饭？"
+      "explain": "吃饭时每一颗米粒都很珍贵，要把小碗里吃得干干净净。",
+      "prompt": "记住《悯农》里的“谁知盘中餐，粒粒皆辛苦”哦！"
     },
     "art": {
       "subject": "a single cute rice, plain background, no text"
@@ -2101,13 +2101,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的米饭。",
+        "sentence_zh": "雪白软糯的大米饭，颗颗米粒都来自太阳照耀的稻田。",
         "sentence_en": "This is rice."
       },
       "L3": {
-        "sentence_zh": "香喷喷的米饭。",
+        "sentence_zh": "雪白软糯的大米饭，颗颗米粒都来自太阳照耀的稻田。",
         "sentence_en": "Look at the rice.",
-        "fact": "吃米饭前要记得先洗干净小手哦！"
+        "fact": "农民伯伯春种秋收种出稻谷，脱壳煮熟就成香喷喷米饭。"
       }
     }
   },
@@ -2124,8 +2124,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃面条前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到面条？"
+      "explain": "生日那天妈妈常会煮一碗长寿面，祝宝宝健康长大！",
+      "prompt": "用勺子和儿童筷子挑起长长面条时，小心别烫着哦！"
     },
     "art": {
       "subject": "a single cute noodles, plain background, no text"
@@ -2133,13 +2133,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的面条。",
+        "sentence_zh": "长长的面条滑溜溜，吸溜吸溜吃进肚子里真暖和。",
         "sentence_en": "This is noodles."
       },
       "L3": {
-        "sentence_zh": "香喷喷的面条。",
+        "sentence_zh": "长长的面条滑溜溜，吸溜吸溜吃进肚子里真暖和。",
         "sentence_en": "Look at the noodles.",
-        "fact": "吃面条前要记得先洗干净小手哦！"
+        "fact": "面条由小麦磨成面粉揉成面团，有的拉出来，有的切出来。"
       }
     }
   },
@@ -2154,10 +2154,10 @@
     "pinyin": "miàn bāo",
     "emoji": "🍞",
     "palette": "var(--pa-pal-cream)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
-      "explain": "吃面包前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到面包？"
+      "explain": "咬一口软软的面包，配上一杯温热牛奶营养真全面。",
+      "prompt": "按按真的吐司面包，是不是一会儿又自己弹回来了？"
     },
     "art": {
       "subject": "a loaf of bread with a sliced end, no face, no character"
@@ -2165,13 +2165,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的面包。",
+        "sentence_zh": "松软蓬松的小面包烤得金黄，闻起来有麦香和奶香。",
         "sentence_en": "This is bread."
       },
       "L3": {
-        "sentence_zh": "香喷喷的面包。",
+        "sentence_zh": "松软蓬松的小面包烤得金黄，闻起来有麦香和奶香。",
         "sentence_en": "Look at the bread.",
-        "fact": "吃面包前要记得先洗干净小手哦！"
+        "fact": "面包房里加了小酵母，让面团吸饱空气变得胖嘟嘟。"
       }
     }
   },
@@ -2186,10 +2186,10 @@
     "pinyin": "dàn gāo",
     "emoji": "🍰",
     "palette": "var(--pa-pal-cream)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
-      "explain": "吃蛋糕前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到蛋糕？"
+      "explain": "蛋糕松软甜美，吃一小块解解馋就好，别忘了喝水漱口。",
+      "prompt": "过生日如果给你画个蛋糕，你想放什么水果在上面？"
     },
     "art": {
       "subject": "a single cute cake, plain background, no text"
@@ -2197,13 +2197,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的蛋糕。",
+        "sentence_zh": "抹上甜甜奶油的蛋糕，摆满水果真像一座小花园。",
         "sentence_en": "This is cake."
       },
       "L3": {
-        "sentence_zh": "香喷喷的蛋糕。",
+        "sentence_zh": "抹上甜甜奶油的蛋糕，摆满水果真像一座小花园。",
         "sentence_en": "Look at the cake.",
-        "fact": "吃蛋糕前要记得先洗干净小手哦！"
+        "fact": "生日吹蜡烛许心愿时，大家都会拍手唱生日快乐歌！"
       }
     }
   },
@@ -2218,10 +2218,10 @@
     "pinyin": "bǐng gān",
     "emoji": "🍪",
     "palette": "var(--pa-pal-cream)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
-      "explain": "吃饼干前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到饼干？"
+      "explain": "香脆饼干配一杯热牛奶或温水，吃起来更不会口干哦。",
+      "prompt": "吃过饼干记得接一接小碎屑，不要掉到沙发上啦！"
     },
     "art": {
       "subject": "a single cute cookie, plain background, no text"
@@ -2229,13 +2229,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的饼干。",
+        "sentence_zh": "烤得金黄脆脆的小饼干，咬一口咔嚓掉出香酥渣渣。",
         "sentence_en": "This is cookie."
       },
       "L3": {
-        "sentence_zh": "香喷喷的饼干。",
+        "sentence_zh": "烤得金黄脆脆的小饼干，咬一口咔嚓掉出香酥渣渣。",
         "sentence_en": "Look at the cookie.",
-        "fact": "吃饼干前要记得先洗干净小手哦！"
+        "fact": "面粉加上黄油拌成面团，压出小熊或星星形状放进烤箱。"
       }
     }
   },
@@ -2252,8 +2252,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃冰淇淋前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到冰淇淋？"
+      "explain": "冰凉的食物小口慢慢舔着吃，保护小肚子不着凉！",
+      "prompt": "舔一口冰冰凉凉的，如果化得快要赶紧接着吃哦。"
     },
     "art": {
       "subject": "a single cute ice cream, plain background, no text"
@@ -2261,13 +2261,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的冰淇淋。",
+        "sentence_zh": "甜甜冰冰的冰淇淋，在太阳底下晒久了就会融化掉。",
         "sentence_en": "This is ice cream."
       },
       "L3": {
-        "sentence_zh": "香喷喷的冰淇淋。",
+        "sentence_zh": "甜甜冰冰的冰淇淋，在太阳底下晒久了就会融化掉。",
         "sentence_en": "Look at the ice cream.",
-        "fact": "吃冰淇淋前要记得先洗干净小手哦！"
+        "fact": "牛奶和果汁经过快速搅拌降温，才会变得像云朵一样绵滑。"
       }
     }
   },
@@ -2284,8 +2284,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃鸡蛋前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到鸡蛋？"
+      "explain": "天天吃一个水煮蛋或鸡蛋羹，个子长得快又聪明！",
+      "prompt": "想想鸡蛋没煮熟前晃一晃和煮熟后有什么不一样？"
     },
     "art": {
       "subject": "a single cute egg, plain background, no text"
@@ -2293,13 +2293,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的鸡蛋。",
+        "sentence_zh": "圆溜溜的白鸡蛋，敲开里面藏着黄澄澄的蛋黄。",
         "sentence_en": "This is egg."
       },
       "L3": {
-        "sentence_zh": "香喷喷的鸡蛋。",
+        "sentence_zh": "圆溜溜的白鸡蛋，敲开里面藏着黄澄澄的蛋黄。",
         "sentence_en": "Look at the egg.",
-        "fact": "吃鸡蛋前要记得先洗干净小手哦！"
+        "fact": "鸡蛋煮熟后蛋白变成软白块，里面藏着满满的优质蛋白。"
       }
     }
   },
@@ -2316,8 +2316,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃牛奶前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到牛奶？"
+      "explain": "热牛奶时不要煮太久，温度温热刚好入口最营养。",
+      "prompt": "喝完牛奶嘴巴上是不是留了一圈白白的小胡子？"
     },
     "art": {
       "subject": "a glass of milk with a straw, no face, no character"
@@ -2325,13 +2325,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的牛奶。",
+        "sentence_zh": "白白温温的纯牛奶，每天早晚喝一杯帮助长高高。",
         "sentence_en": "This is milk."
       },
       "L3": {
-        "sentence_zh": "香喷喷的牛奶。",
+        "sentence_zh": "白白温温的纯牛奶，每天早晚喝一杯帮助长高高。",
         "sentence_en": "Look at the milk.",
-        "fact": "吃牛奶前要记得先洗干净小手哦！"
+        "fact": "牛奶里有很多钙质，能让宝宝的小牙齿和骨骼变结实。"
       }
     }
   },
@@ -2348,8 +2348,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃包子前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到包子？"
+      "explain": "吃刚出锅的热包子小心汤汁烫嘴，先吹一吹凉一点再咬！",
+      "prompt": "数一数包子顶上捏出了一圈多少个小褶子？"
     },
     "art": {
       "subject": "two steamed buns on a bamboo steamer, no face, no character"
@@ -2357,13 +2357,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的包子。",
+        "sentence_zh": "白胖胖的热包子捏出好看的褶子，里面包着香香的馅。",
         "sentence_en": "This is bun."
       },
       "L3": {
-        "sentence_zh": "香喷喷的包子。",
+        "sentence_zh": "白胖胖的热包子捏出好看的褶子，里面包着香香的馅。",
         "sentence_en": "Look at the bun.",
-        "fact": "吃包子前要记得先洗干净小手哦！"
+        "fact": "蒸笼冒出呼呼白气，热气把皮面蒸得软绵绵又有弹性。"
       }
     }
   },
@@ -2380,8 +2380,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃饺子前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到饺子？"
+      "explain": "一家人围坐一起包饺子、吃团圆饭，心里暖洋洋。",
+      "prompt": "看看饺子弯弯的形状，是不是像小月亮又像小元宝？"
     },
     "art": {
       "subject": "three crescent-shaped dumplings with pleated edges on a small white plate, no face, no text"
@@ -2389,13 +2389,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的饺子。",
+        "sentence_zh": "弯弯的饺子像一只只白元宝，煮熟浮到水面上就能捞。",
         "sentence_en": "This is dumpling."
       },
       "L3": {
-        "sentence_zh": "香喷喷的饺子。",
+        "sentence_zh": "弯弯的饺子像一只只白元宝，煮熟浮到水面上就能捞。",
         "sentence_en": "Look at the dumpling.",
-        "fact": "吃饺子前要记得先洗干净小手哦！"
+        "fact": "饺子下锅后水开一滚再加点冷水，熟透了皮才筋道不破。"
       }
     }
   },
@@ -2412,8 +2412,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃汉堡前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到汉堡？"
+      "explain": "自己在家也可以用全麦面包夹鸡蛋和生菜做成营养汉堡！",
+      "prompt": "数一数汉堡从上到下叠了几层好吃的呀？"
     },
     "art": {
       "subject": "a single cute hamburger, plain background, no text"
@@ -2421,13 +2421,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的汉堡。",
+        "sentence_zh": "圆面包中间夹着嫩肉饼、脆生菜和红红番茄片。",
         "sentence_en": "This is hamburger."
       },
       "L3": {
-        "sentence_zh": "香喷喷的汉堡。",
+        "sentence_zh": "圆面包中间夹着嫩肉饼、脆生菜和红红番茄片。",
         "sentence_en": "Look at the hamburger.",
-        "fact": "吃汉堡前要记得先洗干净小手哦！"
+        "fact": "汉堡把主食、肉类和蔬菜叠在一起，抓在手里一口咬下。"
       }
     }
   },
@@ -2444,8 +2444,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃披萨前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到披萨？"
+      "explain": "大家围着一张大披萨每人拿一块三角，分享起来最开心。",
+      "prompt": "看看切开的一块披萨像不像我们学过的三角形？"
     },
     "art": {
       "subject": "a single cute pizza, plain background, no text"
@@ -2453,13 +2453,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的披萨。",
+        "sentence_zh": "圆圆的烤披萨切成三角形，拉起来还有长长奶酪丝！",
         "sentence_en": "This is pizza."
       },
       "L3": {
-        "sentence_zh": "香喷喷的披萨。",
+        "sentence_zh": "圆圆的烤披萨切成三角形，拉起来还有长长奶酪丝！",
         "sentence_en": "Look at the pizza.",
-        "fact": "吃披萨前要记得先洗干净小手哦！"
+        "fact": "披萨面饼抹上番茄酱，再撒满玉米、青椒和拉丝芝士。"
       }
     }
   },
@@ -2476,8 +2476,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃糖果前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到糖果？"
+      "explain": "吃完甜糖果记得去喝口清水漱口，晚上认真刷牙哦！",
+      "prompt": "选一颗糖果的颜色，找找家里有什么东西也是这个色？"
     },
     "art": {
       "subject": "a colourful wrapped candy, no face, no character"
@@ -2485,13 +2485,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的糖果。",
+        "sentence_zh": "五颜六色的小糖果亮晶晶，含在嘴里甜滋滋的。",
         "sentence_en": "This is candy."
       },
       "L3": {
-        "sentence_zh": "香喷喷的糖果。",
+        "sentence_zh": "五颜六色的小糖果亮晶晶，含在嘴里甜滋滋的。",
         "sentence_en": "Look at the candy.",
-        "fact": "吃糖果前要记得先洗干净小手哦！"
+        "fact": "糖果甜度很高，总含着吃糖会让小细菌喜欢上你的牙齿。"
       }
     }
   },
@@ -2508,8 +2508,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃巧克力前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到巧克力？"
+      "explain": "黑巧克力稍微有点苦，牛奶巧克力才会甜甜滑滑的。",
+      "prompt": "小狗狗和猫咪可千万不能吃巧克力，会不舒服哦！"
     },
     "art": {
       "subject": "a bar of milk chocolate in a partly opened brown wrapper, one square broken off beside it, no face, no text"
@@ -2517,13 +2517,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的巧克力。",
+        "sentence_zh": "棕褐色的巧克力含在嘴里慢慢化开，浓浓可可香。",
         "sentence_en": "This is chocolate."
       },
       "L3": {
-        "sentence_zh": "香喷喷的巧克力。",
+        "sentence_zh": "棕褐色的巧克力含在嘴里慢慢化开，浓浓可可香。",
         "sentence_en": "Look at the chocolate.",
-        "fact": "吃巧克力前要记得先洗干净小手哦！"
+        "fact": "巧克力是用热带可可树上的可可豆研磨发酵做出来的。"
       }
     }
   },
@@ -2540,8 +2540,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃蜂蜜前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到蜂蜜？"
+      "explain": "用温水冲一小勺蜂蜜，不要用滚烫开水才不破坏营养。",
+      "prompt": "还记得小熊在故事里最想找的香甜宝贝是什么吗？"
     },
     "art": {
       "subject": "a honey jar with a wooden dipper and a bee, no face, no character"
@@ -2549,13 +2549,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的蜂蜜。",
+        "sentence_zh": "金黄粘稠的蜂蜜，是小蜜蜂采集百花酿成的礼物。",
         "sentence_en": "This is honey."
       },
       "L3": {
-        "sentence_zh": "香喷喷的蜂蜜。",
+        "sentence_zh": "金黄粘稠的蜂蜜，是小蜜蜂采集百花酿成的礼物。",
         "sentence_en": "Look at the honey.",
-        "fact": "吃蜂蜜前要记得先洗干净小手哦！"
+        "fact": "一岁以内的小宝宝肠胃娇嫩还不适合喝蜂蜜哦！"
       }
     }
   },
@@ -2572,8 +2572,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃果汁前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到果汁？"
+      "explain": "自己用水果压出来的汁新鲜没添加，当天喝完最健康。",
+      "prompt": "猜猜橙汁、苹果汁和西瓜汁分别是什么颜色的？"
     },
     "art": {
       "subject": "a single cute juice, plain background, no text"
@@ -2581,13 +2581,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的果汁。",
+        "sentence_zh": "水果榨出来的橙汁红汁水，颜色亮晶晶又好喝。",
         "sentence_en": "This is juice."
       },
       "L3": {
-        "sentence_zh": "香喷喷的果汁。",
+        "sentence_zh": "水果榨出来的橙汁红汁水，颜色亮晶晶又好喝。",
         "sentence_en": "Look at the juice.",
-        "fact": "吃果汁前要记得先洗干净小手哦！"
+        "fact": "其实直接吃新鲜水果比喝果汁保留了更多助消化的纤维。"
       }
     }
   },
@@ -2604,8 +2604,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃粥前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到粥？"
+      "explain": "放点南瓜、红枣或青菜丝一起煮，粥就变成彩色营养锅！",
+      "prompt": "喝热粥记得先从碗边轻轻吹凉，小口吸溜不烫舌头。"
     },
     "art": {
       "subject": "a single cute porridge, plain background, no text"
@@ -2613,13 +2613,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的粥。",
+        "sentence_zh": "熬得绵绵糯糯的热米粥，小肚子最容易消化吸收。",
         "sentence_en": "This is porridge."
       },
       "L3": {
-        "sentence_zh": "香喷喷的粥。",
+        "sentence_zh": "熬得绵绵糯糯的热米粥，小肚子最容易消化吸收。",
         "sentence_en": "Look at the porridge.",
-        "fact": "吃粥前要记得先洗干净小手哦！"
+        "fact": "大米加水小火慢慢煮到开花，表面会浮起一层米油。"
       }
     }
   },
@@ -2636,8 +2636,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃馒头前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到馒头？"
+      "explain": "小馒头捏在手里软绵绵的，一口馒头一口菜真香！",
+      "prompt": "掰一小块馒头嚼十下，尝尝嘴巴里是不是慢慢变甜了？"
     },
     "art": {
       "subject": "a single cute steamed bread, plain background, no text"
@@ -2645,13 +2645,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的馒头。",
+        "sentence_zh": "白嫩蓬松的大馒头，越嚼越香甜，填饱小肚子。",
         "sentence_en": "This is steamed bread."
       },
       "L3": {
-        "sentence_zh": "香喷喷的馒头。",
+        "sentence_zh": "白嫩蓬松的大馒头，越嚼越香甜，填饱小肚子。",
         "sentence_en": "Look at the steamed bread.",
-        "fact": "吃馒头前要记得先洗干净小手哦！"
+        "fact": "发酵好的面团上锅一蒸，吸饱蒸汽涨得圆鼓鼓的。"
       }
     }
   },
@@ -2668,8 +2668,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃油条前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到油条？"
+      "explain": "油炸食物好吃但容易油腻，偶尔尝一尝就好啦。",
+      "prompt": "看看两根金黄的面棒是不是手拉手排排站？"
     },
     "art": {
       "subject": "a single cute fried dough, plain background, no text"
@@ -2677,13 +2677,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的油条。",
+        "sentence_zh": "两根面条拧在一起炸成金黄大油条，松脆喷香。",
         "sentence_en": "This is fried dough."
       },
       "L3": {
-        "sentence_zh": "香喷喷的油条。",
+        "sentence_zh": "两根面条拧在一起炸成金黄大油条，松脆喷香。",
         "sentence_en": "Look at the fried dough.",
-        "fact": "吃油条前要记得先洗干净小手哦！"
+        "fact": "油条外酥里嫩，常常被爸爸妈妈配着热豆浆当早餐。"
       }
     }
   },
@@ -2700,8 +2700,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃豆腐前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到豆腐？"
+      "explain": "豆腐软软的不用费力嚼，还能给小宝宝补足钙和蛋白。",
+      "prompt": "用小勺舀一口嫩豆腐，看看它像不像小白布丁？"
     },
     "art": {
       "subject": "a single cute tofu, plain background, no text"
@@ -2709,13 +2709,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的豆腐。",
+        "sentence_zh": "白嫩嫩的水豆腐切得四四方方，轻轻一拿会晃呀晃。",
         "sentence_en": "This is tofu."
       },
       "L3": {
-        "sentence_zh": "香喷喷的豆腐。",
+        "sentence_zh": "白嫩嫩的水豆腐切得四四方方，轻轻一拿会晃呀晃。",
         "sentence_en": "Look at the tofu.",
-        "fact": "吃豆腐前要记得先洗干净小手哦！"
+        "fact": "豆腐是把黄豆泡发磨成豆浆，再点卤凝固变成的宝贝！"
       }
     }
   },
@@ -2732,8 +2732,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃蔬菜汤前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到蔬菜汤？"
+      "explain": "煮汤时汤色清亮，吹散热气喝下去舒服极了。",
+      "prompt": "找一找这碗热汤里飘着几种不同颜色的蔬菜？"
     },
     "art": {
       "subject": "a single cute vegetable soup, plain background, no text"
@@ -2741,13 +2741,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的蔬菜汤。",
+        "sentence_zh": "一碗五颜六色的热蔬菜汤，有红萝卜有绿青菜。",
         "sentence_en": "This is vegetable soup."
       },
       "L3": {
-        "sentence_zh": "香喷喷的蔬菜汤。",
+        "sentence_zh": "一碗五颜六色的热蔬菜汤，有红萝卜有绿青菜。",
         "sentence_en": "Look at the vegetable soup.",
-        "fact": "吃蔬菜汤前要记得先洗干净小手哦！"
+        "fact": "热汤暖胃又补充水分，挑食的小朋友喝汤也能尝到鲜味。"
       }
     }
   },
@@ -2764,8 +2764,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃鱼肉前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到鱼肉？"
+      "explain": "清蒸的做法最能留住鱼肉的原汁原味，一点也不油腻。",
+      "prompt": "吃鱼时要请大人先帮忙把小细刺挑干净哦！"
     },
     "art": {
       "subject": "a single cute cooked fish, plain background, no text"
@@ -2773,13 +2773,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的鱼肉。",
+        "sentence_zh": "清蒸鱼鲜美嫩滑，刺少又营养，帮小脑袋变得更聪明。",
         "sentence_en": "This is cooked fish."
       },
       "L3": {
-        "sentence_zh": "香喷喷的鱼肉。",
+        "sentence_zh": "清蒸鱼鲜美嫩滑，刺少又营养，帮小脑袋变得更聪明。",
         "sentence_en": "Look at the cooked fish.",
-        "fact": "吃鱼肉前要记得先洗干净小手哦！"
+        "fact": "鱼肉里含有丰富营养，记得仔细挑掉鱼刺再小口吃。"
       }
     }
   },
@@ -2796,8 +2796,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃鸡肉前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到鸡肉？"
+      "explain": "把鸡肉和土豆萝卜一起炖，汤汁拌饭能吃一整碗！",
+      "prompt": "鸡腿和鸡翅长得不一样，你更喜欢哪一块呀？"
     },
     "art": {
       "subject": "a single cute chicken meat, plain background, no text"
@@ -2805,13 +2805,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的鸡肉。",
+        "sentence_zh": "炖得嫩嫩的鸡肉香喷喷，撕成小丝宝宝嚼着最省力。",
         "sentence_en": "This is chicken meat."
       },
       "L3": {
-        "sentence_zh": "香喷喷的鸡肉。",
+        "sentence_zh": "炖得嫩嫩的鸡肉香喷喷，撕成小丝宝宝嚼着最省力。",
         "sentence_en": "Look at the chicken meat.",
-        "fact": "吃鸡肉前要记得先洗干净小手哦！"
+        "fact": "鸡肉脂肪很少蛋白高，能给跑跳玩耍的小身体加满油。"
       }
     }
   },
@@ -2828,8 +2828,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃酸奶前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到酸奶？"
+      "explain": "酸奶能帮助小肚子消化食物，配上一小把蓝莓更好吃。",
+      "prompt": "舔一舔酸奶小盖子的时候，是不是特别满足呀？"
     },
     "art": {
       "subject": "a single cute yogurt, plain background, no text"
@@ -2837,13 +2837,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的酸奶。",
+        "sentence_zh": "酸酸甜甜浓稠的白酸奶，冰箱里拿出来稍等不冰再喝。",
         "sentence_en": "This is yogurt."
       },
       "L3": {
-        "sentence_zh": "香喷喷的酸奶。",
+        "sentence_zh": "酸酸甜甜浓稠的白酸奶，冰箱里拿出来稍等不冰再喝。",
         "sentence_en": "Look at the yogurt.",
-        "fact": "吃酸奶前要记得先洗干净小手哦！"
+        "fact": "酸奶是牛奶请来有益的乳酸菌宝宝发酵变出来的。"
       }
     }
   },
@@ -2860,8 +2860,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃豆浆前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到豆浆？"
+      "explain": "黄豆磨成汁，和牛奶一样能提供满满营养。",
+      "prompt": "猜一猜白白的豆浆是用哪种圆圆小豆子磨出来的？"
     },
     "art": {
       "subject": "a single cute soy milk, plain background, no text"
@@ -2869,13 +2869,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的豆浆。",
+        "sentence_zh": "热腾腾香浓的黄豆浆，是小黄豆泡水磨煮出来的。",
         "sentence_en": "This is soy milk."
       },
       "L3": {
-        "sentence_zh": "香喷喷的豆浆。",
+        "sentence_zh": "热腾腾香浓的黄豆浆，是小黄豆泡水磨煮出来的。",
         "sentence_en": "Look at the soy milk.",
-        "fact": "吃豆浆前要记得先洗干净小手哦！"
+        "fact": "豆浆一定要彻底煮开透彻才能放心喝，香气扑鼻。"
       }
     }
   },
@@ -2892,8 +2892,8 @@
     "palette": "var(--pa-pal-cream)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "吃花生前要记得先洗干净小手哦！",
-      "prompt": "在家里或出门找一找，有没有看到花生？"
+      "explain": "三岁左右小宝宝吃整颗花生要注意坐稳细嚼，别跑跳呛到！",
+      "prompt": "猜对谜语了吗：麻屋子，红帐子，里面住着白胖子！"
     },
     "art": {
       "subject": "a single cute peanut, plain background, no text"
@@ -2901,13 +2901,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "香喷喷的花生。",
+        "sentence_zh": "麻屋子红帐子里面住个白胖子，剥开壳是香花生。",
         "sentence_en": "This is peanut."
       },
       "L3": {
-        "sentence_zh": "香喷喷的花生。",
+        "sentence_zh": "麻屋子红帐子里面住个白胖子，剥开壳是香花生。",
         "sentence_en": "Look at the peanut.",
-        "fact": "吃花生前要记得先洗干净小手哦！"
+        "fact": "花生开花后把花柄钻进泥土里，果子竟然在土里长大！"
       }
     }
   },
@@ -3530,7 +3530,7 @@
     "pinyin": "shuǐ lóng tóu",
     "emoji": "🚰",
     "palette": "var(--pa-pal-warm)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
       "explain": "水龙头常在厨房和餐桌上帮忙，用完要放回原位。",
       "prompt": "去厨房或餐桌指一指，真的水龙头在哪里呀？"
@@ -3628,8 +3628,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "椅子每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个椅子？"
+      "explain": "看书画画时找适合自己身高的小椅子，桌子高度正好到胸口最护眼！",
+      "prompt": "坐下试一试：小背脊挺直像棵小白杨，脚底稳稳踏在地上！"
     },
     "art": {
       "subject": "a single cute chair, plain background, no text"
@@ -3637,13 +3637,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是椅子。",
+        "sentence_zh": "四条腿稳稳立着的小椅子，坐下时双脚平踩地上、背靠椅背才端正。",
         "sentence_en": "This is chair."
       },
       "L3": {
-        "sentence_zh": "这是椅子。",
+        "sentence_zh": "四条腿稳稳立着的小椅子，坐下时双脚平踩地上、背靠椅背才端正。",
         "sentence_en": "Look at the chair.",
-        "fact": "椅子每天都在家里陪着我们生活。"
+        "fact": "不要坐着把椅子前腿翘起来摇晃，万一往后翻倒会摔疼后脑勺！"
       }
     }
   },
@@ -3660,8 +3660,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "床每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个床？"
+      "explain": "早晨醒来学着自己拉平小薄被，放正小枕头，真是个独立小宝宝！",
+      "prompt": "拍拍枕头和暖被子，每天睡在晒过太阳的小床上香不香？"
     },
     "art": {
       "subject": "a single cute bed, plain background, no text"
@@ -3669,13 +3669,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是床。",
+        "sentence_zh": "铺着软枕头和暖棉被的小床是每晚最安全的小窝，闭眼进入甜甜梦乡！",
         "sentence_en": "This is bed."
       },
       "L3": {
-        "sentence_zh": "这是床。",
+        "sentence_zh": "铺着软枕头和暖棉被的小床是每晚最安全的小窝，闭眼进入甜甜梦乡！",
         "sentence_en": "Look at the bed.",
-        "fact": "床每天都在家里陪着我们生活。"
+        "fact": "不在大人高高的床沿边又蹦又跳，小心翻身踩空摔到床底下。"
       }
     }
   },
@@ -3692,8 +3692,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "门每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个门？"
+      "explain": "走进别人房间或关门前，先敲敲门、看一看后面有没有站着小宠物。",
+      "prompt": "记住啦：远离门缝不夹手，进屋出门轻轻带上门！"
     },
     "art": {
       "subject": "a single cute door, plain background, no text"
@@ -3701,13 +3701,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是门。",
+        "sentence_zh": "房门开开关关挡住冷风和灰尘，进出时轻轻握住门把手推开！",
         "sentence_en": "This is door."
       },
       "L3": {
-        "sentence_zh": "这是门。",
+        "sentence_zh": "房门开开关关挡住冷风和灰尘，进出时轻轻握住门把手推开！",
         "sentence_en": "Look at the door.",
-        "fact": "门每天都在家里陪着我们生活。"
+        "fact": "开关门时绝对不能把手伸进门缝和门框边，被门夹住会特别疼！"
       }
     }
   },
@@ -3724,8 +3724,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "窗户每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个窗户？"
+      "explain": "透过擦得亮亮的玻璃窗，看一看远处云朵变化和绿绿大树歇歇眼！",
+      "prompt": "安全约定：不爬窗台、不把玩具朝窗外扔，高高望远最棒！"
     },
     "art": {
       "subject": "a single cute window, plain background, no text"
@@ -3733,13 +3733,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是窗户。",
+        "sentence_zh": "玻璃大窗户让阳光天天照进屋子，拉开还能吹进新鲜自然风。",
         "sentence_en": "This is window."
       },
       "L3": {
-        "sentence_zh": "这是窗户。",
+        "sentence_zh": "玻璃大窗户让阳光天天照进屋子，拉开还能吹进新鲜自然风。",
         "sentence_en": "Look at the window.",
-        "fact": "窗户每天都在家里陪着我们生活。"
+        "fact": "高楼窗户一定要装上安全限位锁或防护网，绝对不能搬小凳爬窗台！"
       }
     }
   },
@@ -3754,10 +3754,10 @@
     "pinyin": "zhōng biǎo",
     "emoji": "🕐",
     "palette": "var(--pa-pal-stone)",
-    "sound": "pop",
+    "sound": "bell",
     "parentGuide": {
-      "explain": "钟表每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个钟表？"
+      "explain": "到了晚饭时间、洗漱时间或八点半睡觉时间，小钟表都会提醒我们。",
+      "prompt": "看一看家里墙上的挂钟，长针和短针此刻指着数字几？"
     },
     "art": {
       "subject": "a single cute clock, plain background, no text"
@@ -3765,13 +3765,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是钟表。",
+        "sentence_zh": "圆钟表上长针和短针嘀嗒嘀嗒转圈圈，告诉我们现在几点啦。",
         "sentence_en": "This is clock."
       },
       "L3": {
-        "sentence_zh": "这是钟表。",
+        "sentence_zh": "圆钟表上长针和短针嘀嗒嘀嗒转圈圈，告诉我们现在几点啦。",
         "sentence_en": "Look at the clock.",
-        "fact": "钟表每天都在家里陪着我们生活。"
+        "fact": "短针走得慢是指小时的时针，长针走得快是指分钟的分针！"
       }
     }
   },
@@ -3788,8 +3788,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "牙刷每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个牙刷？"
+      "explain": "牙刷用完把刷毛冲净，刷头朝上插进小杯子里晾干！",
+      "prompt": "用过三个月如果刷毛炸开了，就要请妈妈换一把新牙刷啦。"
     },
     "art": {
       "subject": "a single cute toothbrush, plain background, no text"
@@ -3797,13 +3797,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是牙刷。",
+        "sentence_zh": "软毛小牙刷每天早晚住进泡泡派对，上刷刷下刷刷赶走牙齿上的糖渣！",
         "sentence_en": "This is toothbrush."
       },
       "L3": {
-        "sentence_zh": "这是牙刷。",
+        "sentence_zh": "软毛小牙刷每天早晚住进泡泡派对，上刷刷下刷刷赶走牙齿上的糖渣！",
         "sentence_en": "Look at the toothbrush.",
-        "fact": "牙刷每天都在家里陪着我们生活。"
+        "fact": "刷牙别横向猛锯，顺着牙缝上排往下刷、下排往上刷才会又亮又干净。"
       }
     }
   },
@@ -3820,8 +3820,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "杯子每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个杯子？"
+      "explain": "端着水杯走动时两只小手一起抱稳，热开水杯先请大人摸摸温度！",
+      "prompt": "数数你今天咕嘟咕嘟喝了几小杯清甜温开水？"
     },
     "art": {
       "subject": "a single cute cup, plain background, no text"
@@ -3829,13 +3829,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是杯子。",
+        "sentence_zh": "小巧防摔小水杯每天装着温白开水，口渴了就抱起来喝两口！",
         "sentence_en": "This is cup."
       },
       "L3": {
-        "sentence_zh": "这是杯子。",
+        "sentence_zh": "小巧防摔小水杯每天装着温白开水，口渴了就抱起来喝两口！",
         "sentence_en": "Look at the cup.",
-        "fact": "杯子每天都在家里陪着我们生活。"
+        "fact": "多喝干净白开水能让小嘴巴不干燥，可不能拿甜饮料整天代替水哦。"
       }
     }
   },
@@ -3852,8 +3852,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "勺子每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个勺子？"
+      "explain": "吃过饭拿勺子时不要含着勺柄四处奔跑，坐定乖乖吃完再下来玩！",
+      "prompt": "小勺舀满一小口饭菜，张开大口吃光光真香！"
     },
     "art": {
       "subject": "a single cute spoon, plain background, no text"
@@ -3861,13 +3861,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是勺子。",
+        "sentence_zh": "弯弯小汤匙像把小小挖掘机，舀起米饭和热汤稳稳送进嘴里！",
         "sentence_en": "This is spoon."
       },
       "L3": {
-        "sentence_zh": "这是勺子。",
+        "sentence_zh": "弯弯小汤匙像把小小挖掘机，舀起米饭和热汤稳稳送进嘴里！",
         "sentence_en": "Look at the spoon.",
-        "fact": "勺子每天都在家里陪着我们生活。"
+        "fact": "三岁宝宝先学握好小勺自己独立吃饭，稳住手腕食物就不容易撒。"
       }
     }
   },
@@ -3884,8 +3884,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "碗每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个碗？"
+      "explain": "饭碗里不留剩饭粒，端碗放回洗碗池时小心拿稳不摔碎！",
+      "prompt": "看看你自己的专属小饭碗上面印着什么图案？"
     },
     "art": {
       "subject": "a single cute bowl, plain background, no text"
@@ -3893,13 +3893,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是碗。",
+        "sentence_zh": "圆口小饭碗盛着米饭热菜，选防摔圆润小碗自己端起来真轻巧。",
         "sentence_en": "This is bowl."
       },
       "L3": {
-        "sentence_zh": "这是碗。",
+        "sentence_zh": "圆口小饭碗盛着米饭热菜，选防摔圆润小碗自己端起来真轻巧。",
         "sentence_en": "Look at the bowl.",
-        "fact": "碗每天都在家里陪着我们生活。"
+        "fact": "一手轻轻扶住小碗边缘、一手拿小勺舀饭，食物乖乖全吃进肚。"
       }
     }
   },
@@ -3916,8 +3916,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "雨伞每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个雨伞？"
+      "explain": "收伞时避开别人小手再卡扣合拢，进门把湿雨伞插进伞桶滴水。",
+      "prompt": "晴天太阳特别毒时，也有漂亮的防晒太阳伞帮我们遮荫！"
     },
     "art": {
       "subject": "a single cute umbrella, plain background, no text"
@@ -3925,13 +3925,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是雨伞。",
+        "sentence_zh": "下雨天撑起一把亮色小雨伞，滴答雨水滑落伞面溅起一圈水花。",
         "sentence_en": "This is umbrella."
       },
       "L3": {
-        "sentence_zh": "这是雨伞。",
+        "sentence_zh": "下雨天撑起一把亮色小雨伞，滴答雨水滑落伞面溅起一圈水花。",
         "sentence_en": "Look at the umbrella.",
-        "fact": "雨伞每天都在家里陪着我们生活。"
+        "fact": "在外面人群中撑伞举高高看路，尖尖的伞骨边缘注意别戳到旁边小朋友！"
       }
     }
   },
@@ -3948,8 +3948,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "钥匙每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个钥匙？"
+      "explain": "爸爸妈妈出门拿好钥匙放兜里，没有大人的钥匙进不了门哦。",
+      "prompt": "观察一下家门钥匙边缘是不是刻着锯齿一样高低不一的花纹？"
     },
     "art": {
       "subject": "a single cute key, plain background, no text"
@@ -3957,13 +3957,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是钥匙。",
+        "sentence_zh": "亮闪闪的小钥匙齿痕各不相同，只有对准自家门锁齿才能拧开大门！",
         "sentence_en": "This is key."
       },
       "L3": {
-        "sentence_zh": "这是钥匙。",
+        "sentence_zh": "亮闪闪的小钥匙齿痕各不相同，只有对准自家门锁齿才能拧开大门！",
         "sentence_en": "Look at the key.",
-        "fact": "钥匙每天都在家里陪着我们生活。"
+        "fact": "每把钥匙的凹凸牙印都是专属密码，不能随便插进插座孔——那是危险！"
       }
     }
   },
@@ -3980,8 +3980,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "扫帚每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个扫帚？"
+      "explain": "小宝宝也可以用轻便小扫帚帮忙扫一角客厅，做个爱劳动的小帮手！",
+      "prompt": "扫地时动作轻一点慢慢推，就不会把灰尘扫得满屋飞啦。"
     },
     "art": {
       "subject": "a straw broom leaning against a wall, no person"
@@ -3989,13 +3989,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是扫帚。",
+        "sentence_zh": "长柄大扫帚和簸箕是一对好搭档，刷刷刷把地上的饼干渣扫回家！",
         "sentence_en": "This is broom."
       },
       "L3": {
-        "sentence_zh": "这是扫帚。",
+        "sentence_zh": "长柄大扫帚和簸箕是一对好搭档，刷刷刷把地上的饼干渣扫回家！",
         "sentence_en": "Look at the broom.",
-        "fact": "扫帚每天都在家里陪着我们生活。"
+        "fact": "灰尘碎纸扫进小簸箕倒进垃圾桶，家里地面立刻变得亮晶晶。"
       }
     }
   },
@@ -4012,8 +4012,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "毛巾每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个毛巾？"
+      "explain": "用完毛巾摊平挂到通风架子上晒一晒，才不会湿湿的发味哦。",
+      "prompt": "摸一摸你的专属小毛巾，它是什么颜色什么图案的呀？"
     },
     "art": {
       "subject": "a single cute towel, plain background, no text"
@@ -4021,13 +4021,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是毛巾。",
+        "sentence_zh": "软绵绵干净小毛巾吸饱水分，洗完脸擦手轻轻按干柔柔的。",
         "sentence_en": "This is towel."
       },
       "L3": {
-        "sentence_zh": "这是毛巾。",
+        "sentence_zh": "软绵绵干净小毛巾吸饱水分，洗完脸擦手轻轻按干柔柔的。",
         "sentence_en": "Look at the towel.",
-        "fact": "毛巾每天都在家里陪着我们生活。"
+        "fact": "每个家庭成员用自己固定颜色的小毛巾，不混用才更加讲卫生！"
       }
     }
   },
@@ -4044,8 +4044,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "镜子每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个镜子？"
+      "explain": "起床照镜子看看衣服穿没穿歪、嘴角有没有米饭粒，仪表真整洁！",
+      "prompt": "对着小镜子挤个鬼脸或者笑一笑，镜子里的你也会立刻笑起来！"
     },
     "art": {
       "subject": "a single cute mirror, plain background, no text"
@@ -4053,13 +4053,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是镜子。",
+        "sentence_zh": "亮晶晶镜子把光反射回来，照一照就能看清自己的小笑脸！",
         "sentence_en": "This is mirror."
       },
       "L3": {
-        "sentence_zh": "这是镜子。",
+        "sentence_zh": "亮晶晶镜子把光反射回来，照一照就能看清自己的小笑脸！",
         "sentence_en": "Look at the mirror.",
-        "fact": "镜子每天都在家里陪着我们生活。"
+        "fact": "我们在镜子里举起右手，镜子里的小伙伴举的却是面向你的那一边呢！"
       }
     }
   },
@@ -4076,8 +4076,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "肥皂每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个肥皂？"
+      "explain": "拿稳小肥皂别让它滑进洗手池下水口，洗完放回带沥水洞的小肥皂盒。",
+      "prompt": "会唱洗手歌吗？搓出白泡泡手心手背全揉揉！"
     },
     "art": {
       "subject": "a single cute soap, plain background, no text"
@@ -4085,13 +4085,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是肥皂。",
+        "sentence_zh": "香喷喷滑溜溜小肥皂遇水搓出雪白大泡泡，把看不见的细菌冲走！",
         "sentence_en": "This is soap."
       },
       "L3": {
-        "sentence_zh": "这是肥皂。",
+        "sentence_zh": "香喷喷滑溜溜小肥皂遇水搓出雪白大泡泡，把看不见的细菌冲走！",
         "sentence_en": "Look at the soap.",
-        "fact": "肥皂每天都在家里陪着我们生活。"
+        "fact": "用肥皂或洗手液搓手心、手背和指缝满二十秒，清水冲净小手香极了！"
       }
     }
   },
@@ -4108,8 +4108,8 @@
     "palette": "var(--pa-pal-stone)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "篮子每天都在家里陪着我们生活。",
-      "prompt": "环顾房间，看看家里有几个篮子？"
+      "explain": "玩过东西养成“哪儿拿的放回哪儿去”的好习惯，妈妈开心宝宝也省心！",
+      "prompt": "看看家里哪个小篮子专门装着你心爱的积木和小火车？"
     },
     "art": {
       "subject": "a single cute basket, plain background, no text"
@@ -4117,13 +4117,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是篮子。",
+        "sentence_zh": "圆圆小篮子装满积木、玩偶或新鲜果蔬，拎着提手就能稳稳带走！",
         "sentence_en": "This is basket."
       },
       "L3": {
-        "sentence_zh": "这是篮子。",
+        "sentence_zh": "圆圆小篮子装满积木、玩偶或新鲜果蔬，拎着提手就能稳稳带走！",
         "sentence_en": "Look at the basket.",
-        "fact": "篮子每天都在家里陪着我们生活。"
+        "fact": "把同一类小物件放进对应的收纳篮，房间立马井井有条不乱糟糟！"
       }
     }
   },
@@ -5130,7 +5130,7 @@
     "pinyin": "xǐ yī jī",
     "emoji": "🧺",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
       "explain": "洗衣机插电才能工作，小朋友千万不要自己摸插头哦。",
       "prompt": "指一指家里的洗衣机在哪儿？提醒宝宝不能碰电源哦。"
@@ -6026,10 +6026,10 @@
     "pinyin": "qì chē",
     "emoji": "🚗",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "看见汽车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆汽车！"
+      "explain": "上车坐进宝宝安全座椅、扣紧安全卡扣才算小勇士！",
+      "prompt": "坐在车里时，千万不能把头和手伸出窗外哦。"
     },
     "art": {
       "subject": "a single cute car, plain background, no text"
@@ -6037,13 +6037,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是汽车。",
+        "sentence_zh": "四轮小汽车嘀嘀响，系好安全带乖乖坐在安全座椅里。",
         "sentence_en": "This is car."
       },
       "L3": {
-        "sentence_zh": "这是汽车。",
+        "sentence_zh": "四轮小汽车嘀嘀响，系好安全带乖乖坐在安全座椅里。",
         "sentence_en": "Look at the car.",
-        "fact": "看见汽车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "小汽车有四个圆轮子和方向盘，雨天雪天都能稳稳出行。"
       }
     }
   },
@@ -6058,10 +6058,10 @@
     "pinyin": "gōng jiāo chē",
     "emoji": "🚌",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "看见公交车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆公交车！"
+      "explain": "投币刷卡有礼貌，拉紧扶手站稳或找座位坐好。",
+      "prompt": "下车要从后门排队，看清左右再下台阶哦。"
     },
     "art": {
       "subject": "a single cute bus, plain background, no text"
@@ -6069,13 +6069,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是公交车。",
+        "sentence_zh": "长长的大公交车靠站停稳，大家排好队从前门上车。",
         "sentence_en": "This is bus."
       },
       "L3": {
-        "sentence_zh": "这是公交车。",
+        "sentence_zh": "长长的大公交车靠站停稳，大家排好队从前门上车。",
         "sentence_en": "Look at the bus.",
-        "fact": "看见公交车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "公交车肚子里装好多排座位，可以一起带几十位乘客出行。"
       }
     }
   },
@@ -6090,10 +6090,10 @@
     "pinyin": "huǒ chē",
     "emoji": "🚂",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "train",
     "parentGuide": {
-      "explain": "看见火车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆火车！"
+      "explain": "火车走在专门的两条钢铁轨道上，不会轻易跑偏。",
+      "prompt": "学一学小火车拉起汽笛：呜——哐当哐当哐当！"
     },
     "art": {
       "subject": "a single cute train, plain background, no text"
@@ -6101,13 +6101,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是火车。",
+        "sentence_zh": "长长的绿皮火车像一条大长龙，呜——哐当哐当铁轨跑。",
         "sentence_en": "This is train."
       },
       "L3": {
-        "sentence_zh": "这是火车。",
+        "sentence_zh": "长长的绿皮火车像一条大长龙，呜——哐当哐当铁轨跑。",
         "sentence_en": "Look at the train.",
-        "fact": "看见火车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "火车一节连着一节，拉着旅客和好多货箱跑去遥远城市。"
       }
     }
   },
@@ -6122,10 +6122,10 @@
     "pinyin": "fēi jī",
     "emoji": "✈️",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "airplane",
     "parentGuide": {
-      "explain": "看见飞机走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆飞机！"
+      "explain": "坐在飞机窗口往下看，大地上的房子和小汽车变得像蚂蚁。",
+      "prompt": "张开双臂当成机翼，呼——向着云朵起飞吧！"
     },
     "art": {
       "subject": "a single cute airplane, plain background, no text"
@@ -6133,13 +6133,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是飞机。",
+        "sentence_zh": "大飞机展开银色大翅膀，轰隆加速冲上蓝天穿过云朵！",
         "sentence_en": "This is airplane."
       },
       "L3": {
-        "sentence_zh": "这是飞机。",
+        "sentence_zh": "大飞机展开银色大翅膀，轰隆加速冲上蓝天穿过云朵！",
         "sentence_en": "Look at the airplane.",
-        "fact": "看见飞机走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "飞机靠机翼上下流速差产生升力，能飞越海洋和高山。"
       }
     }
   },
@@ -6154,10 +6154,10 @@
     "pinyin": "lún chuán",
     "emoji": "🚢",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "看见轮船走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆轮船！"
+      "explain": "甲板上不能攀爬栏杆，听船员叔叔的话注意安全。",
+      "prompt": "折一艘小纸船放进水盆里，吹吹气让它滑行吧！"
     },
     "art": {
       "subject": "a single cute ship, plain background, no text"
@@ -6165,13 +6165,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是轮船。",
+        "sentence_zh": "大轮船拉响汽笛浮在水面上，载着集装箱乘风破浪。",
         "sentence_en": "This is ship."
       },
       "L3": {
-        "sentence_zh": "这是轮船。",
+        "sentence_zh": "大轮船拉响汽笛浮在水面上，载着集装箱乘风破浪。",
         "sentence_en": "Look at the ship.",
-        "fact": "看见轮船走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "钢铁大轮船内部装满空气，排水量够大所以稳稳浮在海上。"
       }
     }
   },
@@ -6188,8 +6188,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见自行车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆自行车！"
+      "explain": "脚踩踏板通过链条带动后轮转动，不用汽油真环保。",
+      "prompt": "你还记得自己骑滑步车或小三轮车时的样子吗？"
     },
     "art": {
       "subject": "a single cute bicycle, plain background, no text"
@@ -6197,13 +6197,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是自行车。",
+        "sentence_zh": "两轮自行车叮铃铃响，小脚踩踏板转起来就能往前跑。",
         "sentence_en": "This is bicycle."
       },
       "L3": {
-        "sentence_zh": "这是自行车。",
+        "sentence_zh": "两轮自行车叮铃铃响，小脚踩踏板转起来就能往前跑。",
         "sentence_en": "Look at the bicycle.",
-        "fact": "看见自行车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "骑小车车不仅要平衡好身体，还要戴紧安全小头盔和护膝。"
       }
     }
   },
@@ -6220,8 +6220,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见摩托车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆摩托车！"
+      "explain": "乘坐摩托车一定要紧紧抱住前面大人，双脚踩稳踏脚。",
+      "prompt": "在路上看到摩托车叔叔，注意他们车头戴着什么？"
     },
     "art": {
       "subject": "a single cute motorcycle, plain background, no text"
@@ -6229,13 +6229,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是摩托车。",
+        "sentence_zh": "两轮摩托车引擎突突响，骑行时大人小孩都要戴好头盔。",
         "sentence_en": "This is motorcycle."
       },
       "L3": {
-        "sentence_zh": "这是摩托车。",
+        "sentence_zh": "两轮摩托车引擎突突响，骑行时大人小孩都要戴好头盔。",
         "sentence_en": "Look at the motorcycle.",
-        "fact": "看见摩托车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "摩托车体型小巧灵活性好，穿过小街道非常方便。"
       }
     }
   },
@@ -6250,10 +6250,10 @@
     "pinyin": "jiù hù chē",
     "emoji": "🚑",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "siren",
     "parentGuide": {
-      "explain": "看见救护车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆救护车！"
+      "explain": "路上听到救护车鸣笛时，所有小车都会马上靠边让开道！",
+      "prompt": "看见救护车闪灯响起，记得告诉家人要让出生命通道。"
     },
     "art": {
       "subject": "a single cute ambulance, plain background, no text"
@@ -6261,13 +6261,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是救护车。",
+        "sentence_zh": "白车红十字救护车呜嘟呜嘟闪灯，急忙去救生病的人。",
         "sentence_en": "This is ambulance."
       },
       "L3": {
-        "sentence_zh": "这是救护车。",
+        "sentence_zh": "白车红十字救护车呜嘟呜嘟闪灯，急忙去救生病的人。",
         "sentence_en": "Look at the ambulance.",
-        "fact": "看见救护车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "救护车就像移动小病房，里面装着抢救仪器和担架床。"
       }
     }
   },
@@ -6282,10 +6282,10 @@
     "pinyin": "xiāo fáng chē",
     "emoji": "🚒",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "siren",
     "parentGuide": {
-      "explain": "看见消防车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆消防车！"
+      "explain": "消防员叔叔听到警铃几十秒就能穿戴整齐冲向车库。",
+      "prompt": "如果发现起火冒烟，大人可以拨打哪三个数字求助？"
     },
     "art": {
       "subject": "a single cute fire truck, plain background, no text"
@@ -6293,13 +6293,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是消防车。",
+        "sentence_zh": "火红的消防车顶着长云梯，装满水赶去扑灭大火。",
         "sentence_en": "This is fire truck."
       },
       "L3": {
-        "sentence_zh": "这是消防车。",
+        "sentence_zh": "火红的消防车顶着长云梯，装满水赶去扑灭大火。",
         "sentence_en": "Look at the fire truck.",
-        "fact": "看见消防车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "消防车水箱能喷出超长水柱，还会带上破拆救援工具。"
       }
     }
   },
@@ -6314,10 +6314,10 @@
     "pinyin": "jǐng chē",
     "emoji": "🚓",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "siren",
     "parentGuide": {
-      "explain": "看见警车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆警车！"
+      "explain": "记住爸爸妈妈电话，在商场迷路了就站原地找穿制服的警察。",
+      "prompt": "看一看警车车顶上闪亮的红蓝警灯吧！"
     },
     "art": {
       "subject": "a single cute police car, plain background, no text"
@@ -6325,13 +6325,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是警车。",
+        "sentence_zh": "蓝白相间的警车闪着红蓝灯巡逻，默默守护大家的安全。",
         "sentence_en": "This is police car."
       },
       "L3": {
-        "sentence_zh": "这是警车。",
+        "sentence_zh": "蓝白相间的警车闪着红蓝灯巡逻，默默守护大家的安全。",
         "sentence_en": "Look at the police car.",
-        "fact": "看见警车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "警车在路口巡逻指挥交通，走丢了也能找警察叔叔帮忙！"
       }
     }
   },
@@ -6348,8 +6348,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见挖掘机走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆挖掘机！"
+      "explain": "工地大机器工作时转来转去，小朋友要站到黄线外面看！",
+      "prompt": "伸出小手臂往前一捞，学一学大挖掘机挖沙土！"
     },
     "art": {
       "subject": "a single cute excavator, plain background, no text"
@@ -6357,13 +6357,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是挖掘机。",
+        "sentence_zh": "黄色的挖掘机伸出长长铁手臂，一铲挖起一大堆泥土！",
         "sentence_en": "This is excavator."
       },
       "L3": {
-        "sentence_zh": "这是挖掘机。",
+        "sentence_zh": "黄色的挖掘机伸出长长铁手臂，一铲挖起一大堆泥土！",
         "sentence_en": "Look at the excavator.",
-        "fact": "看见挖掘机走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "挖掘机靠履带走路，就算坑坑洼洼的泥土地也不会打滑。"
       }
     }
   },
@@ -6378,10 +6378,10 @@
     "pinyin": "sǎ shuǐ chē",
     "emoji": "🚛",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "看见洒水车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆洒水车！"
+      "explain": "听到洒水车熟悉的音乐声从远处传来，记得往人行道站一站！",
+      "prompt": "下次听见洒水车唱歌时，数数水花往哪边喷？"
     },
     "art": {
       "subject": "a single cute tanker, plain background, no text"
@@ -6389,13 +6389,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是洒水车。",
+        "sentence_zh": "洒水车唱着悦耳音乐慢慢开过，两侧喷出凉凉细水花。",
         "sentence_en": "This is tanker."
       },
       "L3": {
-        "sentence_zh": "这是洒水车。",
+        "sentence_zh": "洒水车唱着悦耳音乐慢慢开过，两侧喷出凉凉细水花。",
         "sentence_en": "Look at the tanker.",
-        "fact": "看见洒水车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "洒水车给干热的马路降温，把灰尘都冲进路边水沟里。"
       }
     }
   },
@@ -6412,8 +6412,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见热气球走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆热气球！"
+      "explain": "人们坐在下面编织的竹篮里，像鸟儿一样欣赏下面的小树和房子。",
+      "prompt": "热气球在天空飘得高高的，底下看大地一定像玩具城吧！"
     },
     "art": {
       "subject": "a colourful striped hot air balloon floating in the sky with a small wicker basket hanging below it, no text"
@@ -6421,13 +6421,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是热气球。",
+        "sentence_zh": "五彩热气球肚子里装满热空气，轻飘飘升上蓝蓝天空。",
         "sentence_en": "This is balloon."
       },
       "L3": {
-        "sentence_zh": "这是热气球。",
+        "sentence_zh": "五彩热气球肚子里装满热空气，轻飘飘升上蓝蓝天空。",
         "sentence_en": "Look at the balloon.",
-        "fact": "看见热气球走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "热空气比周围冷空气更轻，所以把大球篮稳稳托上云端。"
       }
     }
   },
@@ -6442,10 +6442,10 @@
     "pinyin": "huǒ jiàn",
     "emoji": "🚀",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "airplane",
     "parentGuide": {
-      "explain": "看见火箭走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆火箭！"
+      "explain": "飞船脱离地球引力后，宇航员在太空舱里会像羽毛一样飘起来！",
+      "prompt": "一起倒数三、二、一，发射火箭咻——飞上天！"
     },
     "art": {
       "subject": "a single cute rocket, plain background, no text"
@@ -6453,13 +6453,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是火箭。",
+        "sentence_zh": "轰隆隆！白色大火箭喷出火光，直直飞向遥远的太空。",
         "sentence_en": "This is rocket."
       },
       "L3": {
-        "sentence_zh": "这是火箭。",
+        "sentence_zh": "轰隆隆！白色大火箭喷出火光，直直飞向遥远的太空。",
         "sentence_en": "Look at the rocket.",
-        "fact": "看见火箭走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "火箭自带燃料和助推器，冲出大气层把卫星和宇航员送上天。"
       }
     }
   },
@@ -6474,10 +6474,10 @@
     "pinyin": "zhí shēng jī",
     "emoji": "🚁",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "airplane",
     "parentGuide": {
-      "explain": "看见直升机走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆直升机！"
+      "explain": "机身后面的小尾巴桨能稳住机身，不让飞机跟着转晕圈。",
+      "prompt": "把手指头举在头顶当螺旋桨，嗡嗡飞起来吧！"
     },
     "art": {
       "subject": "a single cute helicopter, plain background, no text"
@@ -6485,13 +6485,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是直升机。",
+        "sentence_zh": "直升机头顶转起大螺旋桨，嗡嗡地能直接从原地起飞。",
         "sentence_en": "This is helicopter."
       },
       "L3": {
-        "sentence_zh": "这是直升机。",
+        "sentence_zh": "直升机头顶转起大螺旋桨，嗡嗡地能直接从原地起飞。",
         "sentence_en": "Look at the helicopter.",
-        "fact": "看见直升机走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "直升机不用长长跑道就能起降，还能悬在半空中做山林救援！"
       }
     }
   },
@@ -6508,8 +6508,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见滑板车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆滑板车！"
+      "explain": "滑前检查刹车顺不顺手，戴好护腕护膝摔倒也不怕疼。",
+      "prompt": "滑动时两只眼睛看向前方，遇到小坑轻轻提提车头！"
     },
     "art": {
       "subject": "a single cute scooter, plain background, no text"
@@ -6517,13 +6517,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是滑板车。",
+        "sentence_zh": "小滑板车一只脚踩板、另一只脚蹬地，哧溜滑得好远。",
         "sentence_en": "This is scooter."
       },
       "L3": {
-        "sentence_zh": "这是滑板车。",
+        "sentence_zh": "小滑板车一只脚踩板、另一只脚蹬地，哧溜滑得好远。",
         "sentence_en": "Look at the scooter.",
-        "fact": "看见滑板车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "玩滑板车只在公园平地和广场上滑，绝对不滑到马路去。"
       }
     }
   },
@@ -6538,10 +6538,10 @@
     "pinyin": "chū zū chē",
     "emoji": "🚕",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "看见出租车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆出租车！"
+      "explain": "下车前一定要回过头看看座椅，别把心爱水壶落车上！",
+      "prompt": "打车下车后，也要从靠人行道那一侧门下来最安全。"
     },
     "art": {
       "subject": "a single cute taxi, plain background, no text"
@@ -6549,13 +6549,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是出租车。",
+        "sentence_zh": "亮色小出租车车顶亮着空车灯，挥挥手就能坐上它去远方。",
         "sentence_en": "This is taxi."
       },
       "L3": {
-        "sentence_zh": "这是出租车。",
+        "sentence_zh": "亮色小出租车车顶亮着空车灯，挥挥手就能坐上它去远方。",
         "sentence_en": "Look at the taxi.",
-        "fact": "看见出租车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "出租车装有计价器，能按跑过的距离清清楚楚算车费。"
       }
     }
   },
@@ -6570,10 +6570,10 @@
     "pinyin": "dì tiě",
     "emoji": "🚇",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "train",
     "parentGuide": {
-      "explain": "看见地铁走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆地铁！"
+      "explain": "乘手扶电梯要牵好爸爸妈妈的手，小脚踩在黄框框里站稳。",
+      "prompt": "到站时广播会响起提示音，注意看好脚下小缝隙！"
     },
     "art": {
       "subject": "a single cute subway, plain background, no text"
@@ -6581,13 +6581,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是地铁。",
+        "sentence_zh": "钻在地下隧道里跑的地铁快又稳，一点都不堵车。",
         "sentence_en": "This is subway."
       },
       "L3": {
-        "sentence_zh": "这是地铁。",
+        "sentence_zh": "钻在地下隧道里跑的地铁快又稳，一点都不堵车。",
         "sentence_en": "Look at the subway.",
-        "fact": "看见地铁走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "地铁站在地下深处，黄线外面排队，先让里面的人出来再上车。"
       }
     }
   },
@@ -6602,10 +6602,10 @@
     "pinyin": "gāo tiě",
     "emoji": "🚄",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "train",
     "parentGuide": {
-      "explain": "看见高铁走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆高铁！"
+      "explain": "这么快的高铁在车厢里非常平稳，窗台放一杯水都不容易晃洒。",
+      "prompt": "坐高铁去旅游看过窗外一闪而过的小山和田野吗？"
     },
     "art": {
       "subject": "a single cute high-speed train, plain background, no text"
@@ -6613,13 +6613,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是高铁。",
+        "sentence_zh": "银白流线型子弹头高铁呼啸飞驰，几个小时就能跨越好几个省。",
         "sentence_en": "This is high-speed train."
       },
       "L3": {
-        "sentence_zh": "这是高铁。",
+        "sentence_zh": "银白流线型子弹头高铁呼啸飞驰，几个小时就能跨越好几个省。",
         "sentence_en": "Look at the high-speed train.",
-        "fact": "看见高铁走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "高铁车头做得像海豚一样尖尖滑滑，专门为了减少风的阻力！"
       }
     }
   },
@@ -6634,10 +6634,10 @@
     "pinyin": "xiào chē",
     "emoji": "🚌",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "看见校车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆校车！"
+      "explain": "坐上校车听老师安排系安全带，下车时跟着队伍清点人数。",
+      "prompt": "明黄色特别显眼，大老远就能看见校车驶来啦。"
     },
     "art": {
       "subject": "a single cute school bus, plain background, no text"
@@ -6645,13 +6645,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是校车。",
+        "sentence_zh": "明黄色大鼻子校车每天稳稳接送小朋友上学放学。",
         "sentence_en": "This is school bus."
       },
       "L3": {
-        "sentence_zh": "这是校车。",
+        "sentence_zh": "明黄色大鼻子校车每天稳稳接送小朋友上学放学。",
         "sentence_en": "Look at the school bus.",
-        "fact": "看见校车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "校车停下时侧面会伸出红色停牌，后方的汽车必须停住等待！"
       }
     }
   },
@@ -6666,10 +6666,10 @@
     "pinyin": "dà kǎ chē",
     "emoji": "🚚",
     "palette": "var(--pa-pal-sky)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "看见大卡车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆大卡车！"
+      "explain": "走在马路上看见大卡车转弯时，要和妈妈离它远远的。",
+      "prompt": "记住大卡车周围有盲区，千万不要躲在它旁边玩捉迷藏。"
     },
     "art": {
       "subject": "a single cute truck, plain background, no text"
@@ -6677,13 +6677,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是大卡车。",
+        "sentence_zh": "大卡车后面拖着大货箱，帮超市运来水果、牛奶和玩具。",
         "sentence_en": "This is truck."
       },
       "L3": {
-        "sentence_zh": "这是大卡车。",
+        "sentence_zh": "大卡车后面拖着大货箱，帮超市运来水果、牛奶和玩具。",
         "sentence_en": "Look at the truck.",
-        "fact": "看见大卡车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "大卡车车身特别高大，司机叔叔在驾驶室看不到车子正下方和侧面盲区！"
       }
     }
   },
@@ -6700,8 +6700,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见吊车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆吊车！"
+      "explain": "工地吊车干活时头顶有重物经过，路过一定要快步绕开走安全区。",
+      "prompt": "看看马路边建高楼的工地上，是不是耸立着高高大吊车？"
     },
     "art": {
       "subject": "a single cute crane, plain background, no text"
@@ -6709,13 +6709,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是吊车。",
+        "sentence_zh": "高高的大吊车伸出钢铁长臂，稳稳把重石块吊到高楼顶。",
         "sentence_en": "This is crane."
       },
       "L3": {
-        "sentence_zh": "这是吊车。",
+        "sentence_zh": "高高的大吊车伸出钢铁长臂，稳稳把重石块吊到高楼顶。",
         "sentence_en": "Look at the crane.",
-        "fact": "看见吊车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "吊车底下靠大配重块压住身体，才不会因为东西太重而翻倒。"
       }
     }
   },
@@ -6732,8 +6732,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见推土机走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆推土机！"
+      "explain": "和挖土机一样，看大机器干活时只能远远欣赏不靠近。",
+      "prompt": "推土机在前面推平泥土，压路机就会来压得平平整整！"
     },
     "art": {
       "subject": "a single cute bulldozer, plain background, no text"
@@ -6741,13 +6741,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是推土机。",
+        "sentence_zh": "前面挂着大铁铲的推土机力量极大，一推就把土丘推平整。",
         "sentence_en": "This is bulldozer."
       },
       "L3": {
-        "sentence_zh": "这是推土机。",
+        "sentence_zh": "前面挂着大铁铲的推土机力量极大，一推就把土丘推平整。",
         "sentence_en": "Look at the bulldozer.",
-        "fact": "看见推土机走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "推土机履带抓地又牢又稳，整平工地路面少不了它帮忙。"
       }
     }
   },
@@ -6764,8 +6764,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见搅拌车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆搅拌车！"
+      "explain": "到达工地再反方向一转，就能把混匀的灰浆倒进地基里。",
+      "prompt": "路过搅拌车时看看它背上的大圆桶是不是一直在慢悠悠转？"
     },
     "art": {
       "subject": "a single cute mixer truck, plain background, no text"
@@ -6773,13 +6773,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是搅拌车。",
+        "sentence_zh": "背着大圆滚筒的搅拌车边走边转，把里面湿水泥拌均匀。",
         "sentence_en": "This is mixer truck."
       },
       "L3": {
-        "sentence_zh": "这是搅拌车。",
+        "sentence_zh": "背着大圆滚筒的搅拌车边走边转，把里面湿水泥拌均匀。",
         "sentence_en": "Look at the mixer truck.",
-        "fact": "看见搅拌车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "滚筒里藏着螺旋叶片，一直转圈圈才不会让水泥半路变硬块！"
       }
     }
   },
@@ -6796,8 +6796,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见垃圾车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆垃圾车！"
+      "explain": "见到清洁工人和环卫车叔叔，记得对他们微微笑说谢谢！",
+      "prompt": "把果皮纸屑扔进垃圾桶，就是在帮垃圾车大忙呢！"
     },
     "art": {
       "subject": "a single cute garbage truck, plain background, no text"
@@ -6805,13 +6805,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是垃圾车。",
+        "sentence_zh": "环卫垃圾车每天把分类好的生活垃圾装走，让街道变清爽。",
         "sentence_en": "This is garbage truck."
       },
       "L3": {
-        "sentence_zh": "这是垃圾车。",
+        "sentence_zh": "环卫垃圾车每天把分类好的生活垃圾装走，让街道变清爽。",
         "sentence_en": "Look at the garbage truck.",
-        "fact": "看见垃圾车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "厨余垃圾、可回收物和其他垃圾分装好，环卫叔叔整理更快！"
       }
     }
   },
@@ -6828,8 +6828,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见婴儿车走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆婴儿车！"
+      "explain": "车篷挡住刺眼太阳光，下面小篮子还能放奶瓶和湿巾。",
+      "prompt": "停稳小推车别忘了检查一下刹车是不是锁住啦！"
     },
     "art": {
       "subject": "a single cute stroller, plain background, no text"
@@ -6837,13 +6837,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是婴儿车。",
+        "sentence_zh": "轻轻稳稳的婴儿车推着小宝宝，晒着温暖阳光去公园散步。",
         "sentence_en": "This is stroller."
       },
       "L3": {
-        "sentence_zh": "这是婴儿车。",
+        "sentence_zh": "轻轻稳稳的婴儿车推着小宝宝，晒着温暖阳光去公园散步。",
         "sentence_en": "Look at the stroller.",
-        "fact": "看见婴儿车走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "推车停下时，爸爸妈妈一定要先踩下轮子后面的小刹车卡扣！"
       }
     }
   },
@@ -6860,8 +6860,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见红绿灯走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆红绿灯！"
+      "explain": "看见行人小绿人亮起来，先左看右看再牵着大人手走过去。",
+      "prompt": "一起念顺口溜：红灯停，绿灯行，黄灯亮了等一等！"
     },
     "art": {
       "subject": "a single cute traffic light, plain background, no text"
@@ -6869,13 +6869,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是红绿灯。",
+        "sentence_zh": "红灯停，绿灯行，黄灯亮了等一等，小灯指挥大马路。",
         "sentence_en": "This is traffic light."
       },
       "L3": {
-        "sentence_zh": "这是红绿灯。",
+        "sentence_zh": "红灯停，绿灯行，黄灯亮了等一等，小灯指挥大马路。",
         "sentence_en": "Look at the traffic light.",
-        "fact": "看见红绿灯走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "交通信号灯保护着行人也保护着车辆，让路口大家都不撞车。"
       }
     }
   },
@@ -6892,8 +6892,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见斑马线走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆斑马线！"
+      "explain": "就算走在斑马线上也不要突然猛跑，一直牵紧大人的手。",
+      "prompt": "数数画里这几道斑马线是不是像小斑马身上的白条纹？"
     },
     "art": {
       "subject": "a single cute crosswalk, plain background, no text"
@@ -6901,13 +6901,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是斑马线。",
+        "sentence_zh": "白黑相间一条条斑马线铺在路面上，提醒司机减速让行人。",
         "sentence_en": "This is crosswalk."
       },
       "L3": {
-        "sentence_zh": "这是斑马线。",
+        "sentence_zh": "白黑相间一条条斑马线铺在路面上，提醒司机减速让行人。",
         "sentence_en": "Look at the crosswalk.",
-        "fact": "看见斑马线走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "斑马线就像安全跑道，只有沿着白色线条过马路才显眼安全。"
       }
     }
   },
@@ -6924,8 +6924,8 @@
     "palette": "var(--pa-pal-sky)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "看见安全头盔走在马路上，我们要走斑马线、牵好大人的手。",
-      "prompt": "下次出门在马路上，一起数数能看到几辆安全头盔！"
+      "explain": "不光小孩子玩轮滑骑车要戴头盔，骑电动车的家长也要戴！",
+      "prompt": "试着用两根手指看看头盔系带是不是松紧刚刚好？"
     },
     "art": {
       "subject": "a single cute helmet, plain background, no text"
@@ -6933,13 +6933,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是安全头盔。",
+        "sentence_zh": "圆滚滚坚固的小头盔，骑滑步车和自行车时护住小脑袋。",
         "sentence_en": "This is helmet."
       },
       "L3": {
-        "sentence_zh": "这是安全头盔。",
+        "sentence_zh": "圆滚滚坚固的小头盔，骑滑步车和自行车时护住小脑袋。",
         "sentence_en": "Look at the helmet.",
-        "fact": "看见安全头盔走在马路上，我们要走斑马线、牵好大人的手。"
+        "fact": "头盔外硬内软能吸收磕碰力量，戴时要水平套正扣好下巴扣带！"
       }
     }
   },
@@ -6956,8 +6956,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "积木很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个积木，玩完一起收好吧！"
+      "explain": "玩完积木后数着放回小盒子里，下次想找哪块一眼就找到！",
+      "prompt": "试试用三块积木在地上搭起一座小拱门让小车穿过去！"
     },
     "art": {
       "subject": "a single cute blocks, plain background, no text"
@@ -6965,13 +6965,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是积木。",
+        "sentence_zh": "五颜六色的木头小积木，搭起高高城堡和长长小桥。",
         "sentence_en": "This is blocks."
       },
       "L3": {
-        "sentence_zh": "这是积木。",
+        "sentence_zh": "五颜六色的木头小积木，搭起高高城堡和长长小桥。",
         "sentence_en": "Look at the blocks.",
-        "fact": "积木很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "玩积木最考小手稳和平衡力，底座宽宽的才能把高楼搭稳！"
       }
     }
   },
@@ -6988,8 +6988,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "气球很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个气球，玩完一起收好吧！"
+      "explain": "玩完放气小气球碎皮不能放进嘴巴里吹啃，以免误吸卡住。",
+      "prompt": "轻轻托拍小气球别让它落地，数数能连拍几下呀？"
     },
     "art": {
       "subject": "a single cute balloon, plain background, no text"
@@ -6997,13 +6997,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是气球。",
+        "sentence_zh": "圆滚滚的彩气球轻轻往上一拍，就在空中慢悠悠浮起来！",
         "sentence_en": "This is balloon."
       },
       "L3": {
-        "sentence_zh": "这是气球。",
+        "sentence_zh": "圆滚滚的彩气球轻轻往上一拍，就在空中慢悠悠浮起来！",
         "sentence_en": "Look at the balloon.",
-        "fact": "气球很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "充气气球里面装了空气比水轻，在手里晃一晃会发出轻轻静电吸头发。"
       }
     }
   },
@@ -7020,8 +7020,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "皮球很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个皮球，玩完一起收好吧！"
+      "explain": "在客厅拍球记得远离花瓶和玻璃窗，到宽敞小区草地玩更痛快！",
+      "prompt": "坐在地上和妈妈面对面互相滚一滚小皮球吧！"
     },
     "art": {
       "subject": "a bright rubber play ball with red yellow and blue stripes, no face"
@@ -7029,13 +7029,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是皮球。",
+        "sentence_zh": "圆溜溜的花皮球拍一拍蹦老高，踢一脚滚过长长草地。",
         "sentence_en": "This is ball."
       },
       "L3": {
-        "sentence_zh": "这是皮球。",
+        "sentence_zh": "圆溜溜的花皮球拍一拍蹦老高，踢一脚滚过长长草地。",
         "sentence_en": "Look at the ball.",
-        "fact": "皮球很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "皮球里打满了气，拍下去变形又马上弹回原样才跳得高！"
       }
     }
   },
@@ -7050,10 +7050,10 @@
     "pinyin": "xiǎo qì chē",
     "emoji": "🚗",
     "palette": "var(--pa-pal-rose)",
-    "sound": "pop",
+    "sound": "didi",
     "parentGuide": {
-      "explain": "小汽车很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个小汽车，玩完一起收好吧！"
+      "explain": "玩过小汽车要收回车库小箱子，不然大人夜晚走路不小心会踩滑！",
+      "prompt": "排一队小汽车，比一比红车车和蓝车车哪个更大？"
     },
     "art": {
       "subject": "a single cute toy car, plain background, no text"
@@ -7061,13 +7061,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是小汽车。",
+        "sentence_zh": "小汽车玩具轮子滴溜溜转，推一把咻地滑过地板！",
         "sentence_en": "This is toy car."
       },
       "L3": {
-        "sentence_zh": "这是小汽车。",
+        "sentence_zh": "小汽车玩具轮子滴溜溜转，推一把咻地滑过地板！",
         "sentence_en": "Look at the toy car.",
-        "fact": "小汽车很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "有些小玩具车往后拉一下松开就自己往前跑，那是里面藏了发条弹簧。"
       }
     }
   },
@@ -7084,8 +7084,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "娃娃很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个娃娃，玩完一起收好吧！"
+      "explain": "布娃娃脏了可以放进洗衣袋洗香香晒晒太阳，抱起来更干净。",
+      "prompt": "给布娃娃取个好听的名字，给它讲一个睡前小故事吧！"
     },
     "art": {
       "subject": "a single cute doll, plain background, no text"
@@ -7093,13 +7093,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是娃娃。",
+        "sentence_zh": "软乎乎的布娃娃穿漂亮裙子，小宝宝最喜欢抱着讲悄悄话。",
         "sentence_en": "This is doll."
       },
       "L3": {
-        "sentence_zh": "这是娃娃。",
+        "sentence_zh": "软乎乎的布娃娃穿漂亮裙子，小宝宝最喜欢抱着讲悄悄话。",
         "sentence_en": "Look at the doll.",
-        "fact": "娃娃很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "抱着布娃娃哄它睡觉、盖小被子，就像爸爸妈妈照顾我们一样！"
       }
     }
   },
@@ -7116,8 +7116,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "拼图很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个拼图，玩完一起收好吧！"
+      "explain": "拼图能锻炼眼睛细心观察和小手指旋转对齐的好本领！",
+      "prompt": "卡不住时先转转方向试试看，拼出来那一刻真有成就感！"
     },
     "art": {
       "subject": "a single cute puzzle, plain background, no text"
@@ -7125,13 +7125,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是拼图。",
+        "sentence_zh": "一块块散开的小拼图认真看边边和图案，拼成完整大画卷。",
         "sentence_en": "This is puzzle."
       },
       "L3": {
-        "sentence_zh": "这是拼图。",
+        "sentence_zh": "一块块散开的小拼图认真看边边和图案，拼成完整大画卷。",
         "sentence_en": "Look at the puzzle.",
-        "fact": "拼图很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "先找平平直直的边框四条边，再按颜色慢慢把中间块放进去。"
       }
     }
   },
@@ -7148,8 +7148,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "风筝很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个风筝，玩完一起收好吧！"
+      "explain": "放风筝要在空旷的公园草坪，千万要远离高压电线和马路！",
+      "prompt": "看画里风筝的尾巴长长的，风吹时在空中扭来扭去呢！"
     },
     "art": {
       "subject": "a single cute kite, plain background, no text"
@@ -7157,13 +7157,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是风筝。",
+        "sentence_zh": "漂亮的大风筝拖着长尾巴，拉紧线在春风里飞得好高好高。",
         "sentence_en": "This is kite."
       },
       "L3": {
-        "sentence_zh": "这是风筝。",
+        "sentence_zh": "漂亮的大风筝拖着长尾巴，拉紧线在春风里飞得好高好高。",
         "sentence_en": "Look at the kite.",
-        "fact": "风筝很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "风吹斜着托起风筝面，线拉住风筝才不会飘走，风越大飞越稳。"
       }
     }
   },
@@ -7178,10 +7178,10 @@
     "pinyin": "xiǎo gǔ",
     "emoji": "🥁",
     "palette": "var(--pa-pal-rose)",
-    "sound": "pop",
+    "sound": "drum",
     "parentGuide": {
-      "explain": "小鼓很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个小鼓，玩完一起收好吧！"
+      "explain": "敲敲停停跟着数拍子，咚-咚-咚，像不像小士兵在踏步？",
+      "prompt": "拿小手拍拍大腿，试试一二三、一二三敲出节奏！"
     },
     "art": {
       "subject": "a single cute drum, plain background, no text"
@@ -7189,13 +7189,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是小鼓。",
+        "sentence_zh": "花面小鼓咚咚咚响，左手右手轮流敲出热闹小节奏！",
         "sentence_en": "This is drum."
       },
       "L3": {
-        "sentence_zh": "这是小鼓。",
+        "sentence_zh": "花面小鼓咚咚咚响，左手右手轮流敲出热闹小节奏！",
         "sentence_en": "Look at the drum.",
-        "fact": "小鼓很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "鼓面绷得紧，敲下去空气跟着一起颤动就会发出清脆鼓声。"
       }
     }
   },
@@ -7210,10 +7210,10 @@
     "pinyin": "fēng chē",
     "emoji": "🎡",
     "palette": "var(--pa-pal-rose)",
-    "sound": "pop",
+    "sound": "wind",
     "parentGuide": {
-      "explain": "风车很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个风车，玩完一起收好吧！"
+      "explain": "对着小风车深深吹一口长气，看看它转了多少圈？",
+      "prompt": "猜一猜风停下来的时候，风车还会自己一直转吗？"
     },
     "art": {
       "subject": "a single cute pinwheel, plain background, no text"
@@ -7221,13 +7221,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是风车。",
+        "sentence_zh": "四叶彩风车朝风跑一跑，呼啦啦转成一朵彩色的花！",
         "sentence_en": "This is pinwheel."
       },
       "L3": {
-        "sentence_zh": "这是风车。",
+        "sentence_zh": "四叶彩风车朝风跑一跑，呼啦啦转成一朵彩色的花！",
         "sentence_en": "Look at the pinwheel.",
-        "fact": "风车很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "风吹到斜斜的小风叶上推着它转，跑得越快风车转得越欢！"
       }
     }
   },
@@ -7244,8 +7244,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "沙滩桶很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个沙滩桶，玩完一起收好吧！"
+      "explain": "装完沙子记得把小铲子小水桶冲干净一起带回家！",
+      "prompt": "除了堆沙子，小桶还能帮你提水去给院子花朵浇水呢。"
     },
     "art": {
       "subject": "a single cute bucket, plain background, no text"
@@ -7253,13 +7253,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是沙滩桶。",
+        "sentence_zh": "提着塑料小沙滩桶去海边或沙池，挖沙堆出一座高城堡！",
         "sentence_en": "This is bucket."
       },
       "L3": {
-        "sentence_zh": "这是沙滩桶。",
+        "sentence_zh": "提着塑料小沙滩桶去海边或沙池，挖沙堆出一座高城堡！",
         "sentence_en": "Look at the bucket.",
-        "fact": "沙滩桶很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "把湿湿软软的沙子压满小桶再倒扣过来，轻轻拔起就是小堡垒。"
       }
     }
   },
@@ -7274,10 +7274,10 @@
     "pinyin": "jī mù huǒ chē",
     "emoji": "🚂",
     "palette": "var(--pa-pal-rose)",
-    "sound": "pop",
+    "sound": "train",
     "parentGuide": {
-      "explain": "积木火车很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个积木火车，玩完一起收好吧！"
+      "explain": "先搭起弯弯铁轨再推着小火车过小山洞，呜——开动啦！",
+      "prompt": "数数这列小火车有几节彩色车厢呀？"
     },
     "art": {
       "subject": "a single cute toy train, plain background, no text"
@@ -7285,13 +7285,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是积木火车。",
+        "sentence_zh": "彩色小木头积木火车用小磁铁一节连一节，拉长长开过地板！",
         "sentence_en": "This is toy train."
       },
       "L3": {
-        "sentence_zh": "这是积木火车。",
+        "sentence_zh": "彩色小木头积木火车用小磁铁一节连一节，拉长长开过地板！",
         "sentence_en": "Look at the toy train.",
-        "fact": "积木火车很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "有些木头小火车靠两头小小的吸铁石相吸，方向反了还会互相推开！"
       }
     }
   },
@@ -7308,8 +7308,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "溜溜球很好玩，玩完记得自己收进玩具箱哦！",
-      "prompt": "数一数你的房间里有几个溜溜球，玩完一起收好吧！"
+      "explain": "甩溜溜球时看看周围有没有小伙伴站得太近，小心别磕到哦！",
+      "prompt": "甩出去收回来，手和眼睛一起配合反应真快！"
     },
     "art": {
       "subject": "a single cute yo-yo, plain background, no text"
@@ -7317,13 +7317,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是溜溜球。",
+        "sentence_zh": "溜溜球绕着细绳一甩到底，手腕轻轻一提又嗖地卷回手里！",
         "sentence_en": "This is yo-yo."
       },
       "L3": {
-        "sentence_zh": "这是溜溜球。",
+        "sentence_zh": "溜溜球绕着细绳一甩到底，手腕轻轻一提又嗖地卷回手里！",
         "sentence_en": "Look at the yo-yo.",
-        "fact": "溜溜球很好玩，玩完记得自己收进玩具箱哦！"
+        "fact": "溜溜球往下滚时越转越快，靠着旋转劲儿又能顺着线爬回来。"
       }
     }
   },
@@ -7340,8 +7340,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "眼睛是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的眼睛在哪里！"
+      "explain": "看绘本或屏幕一段时间，记得去窗口看看远处绿树歇一歇！",
+      "prompt": "双手放在面前伸直，看看屏幕有没有离眼睛这么远呀？"
     },
     "art": {
       "subject": "a single cute eye, plain background, no text"
@@ -7349,13 +7349,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是眼睛。",
+        "sentence_zh": "亮晶晶两只小眼睛像葡萄，帮我们看见五颜六色大世界。",
         "sentence_en": "This is eye."
       },
       "L3": {
-        "sentence_zh": "这是眼睛。",
+        "sentence_zh": "亮晶晶两只小眼睛像葡萄，帮我们看见五颜六色大世界。",
         "sentence_en": "Look at the eye.",
-        "fact": "眼睛是我们身体的一部分，要好好保护它。"
+        "fact": "眼皮轻轻一眨一眨，能涂抹泪水让眼球一直湿润不干涩。"
       }
     }
   },
@@ -7372,8 +7372,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "鼻子是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的鼻子在哪里！"
+      "explain": "如果鼻子里痒痒想挖，要拿干净小纸巾轻轻擤，别扣伤鼻子！",
+      "prompt": "深吸一口气再慢慢呼出来，感受小鼻子在悄悄帮忙！"
     },
     "art": {
       "subject": "a single cute nose, plain background, no text"
@@ -7381,13 +7381,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是鼻子。",
+        "sentence_zh": "小鼻子稳稳立在脸中间，吸进新鲜空气闻出花香和饭香。",
         "sentence_en": "This is nose."
       },
       "L3": {
-        "sentence_zh": "这是鼻子。",
+        "sentence_zh": "小鼻子稳稳立在脸中间，吸进新鲜空气闻出花香和饭香。",
         "sentence_en": "Look at the nose.",
-        "fact": "鼻子是我们身体的一部分，要好好保护它。"
+        "fact": "鼻子里有细细鼻毛和粘液，就像小口罩先拦住空气里的灰尘。"
       }
     }
   },
@@ -7404,8 +7404,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "嘴巴是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的嘴巴在哪里！"
+      "explain": "吃饭时小嘴巴闭起来细嚼慢咽，就不会掉米粒啦！",
+      "prompt": "张大嘴巴念个“啊——”，饭后用温水咕噜漱漱口吧！"
     },
     "art": {
       "subject": "a single cute mouth, plain background, no text"
@@ -7413,13 +7413,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是嘴巴。",
+        "sentence_zh": "小嘴巴又能吃香甜美食，又能笑哈哈唱起好听的歌！",
         "sentence_en": "This is mouth."
       },
       "L3": {
-        "sentence_zh": "这是嘴巴。",
+        "sentence_zh": "小嘴巴又能吃香甜美食，又能笑哈哈唱起好听的歌！",
         "sentence_en": "Look at the mouth.",
-        "fact": "嘴巴是我们身体的一部分，要好好保护它。"
+        "fact": "嘴唇和舌头合作发出各种声音，每天喝温水保持嘴唇润润的。"
       }
     }
   },
@@ -7436,8 +7436,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "耳朵是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的耳朵在哪里！"
+      "explain": "听耳机或看动画片声音调到刚听清就好，好好爱护小听力。",
+      "prompt": "闭上眼睛安静十秒，听听家里现在有什么微小的声音？"
     },
     "art": {
       "subject": "a single cute ear, plain background, no text"
@@ -7445,13 +7445,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是耳朵。",
+        "sentence_zh": "脸两边弯弯的小耳朵，帮我们听见妈妈的声音和小鸟唱歌。",
         "sentence_en": "This is ear."
       },
       "L3": {
-        "sentence_zh": "这是耳朵。",
+        "sentence_zh": "脸两边弯弯的小耳朵，帮我们听见妈妈的声音和小鸟唱歌。",
         "sentence_en": "Look at the ear.",
-        "fact": "耳朵是我们身体的一部分，要好好保护它。"
+        "fact": "耳朵最怕又尖又响的大噪音，也不能拿小棉签或小豆子往里塞！"
       }
     }
   },
@@ -7468,8 +7468,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "手是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的手在哪里！"
+      "explain": "伸出两只小手掌比一比，左一只右一只正好十根手指头！",
+      "prompt": "把小手比作剪刀、石头、布，和爸爸妈妈猜一回拳吧！"
     },
     "art": {
       "subject": "a single cute hand, plain background, no text"
@@ -7477,13 +7477,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是手。",
+        "sentence_zh": "一双灵活小手有五根手指头，能抓握玩具、画画和穿衣服。",
         "sentence_en": "This is hand."
       },
       "L3": {
-        "sentence_zh": "这是手。",
+        "sentence_zh": "一双灵活小手有五根手指头，能抓握玩具、画画和穿衣服。",
         "sentence_en": "Look at the hand.",
-        "fact": "手是我们身体的一部分，要好好保护它。"
+        "fact": "手指甲下面最容易藏看不见的小灰尘，饭前便后要用肥皂搓泡泡！"
       }
     }
   },
@@ -7500,8 +7500,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "脚是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的脚在哪里！"
+      "explain": "每天穿透气合脚的小鞋袜，晚上洗完小脚丫香香暖暖去睡觉。",
+      "prompt": "坐下来伸直小腿，轻轻转动一下两只小脚踝吧！"
     },
     "art": {
       "subject": "a single cute foot, plain background, no text"
@@ -7509,13 +7509,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是脚。",
+        "sentence_zh": "两只小脚丫稳稳踩在地上，支撑着小身体跑呀跳呀去探险。",
         "sentence_en": "This is foot."
       },
       "L3": {
-        "sentence_zh": "这是脚。",
+        "sentence_zh": "两只小脚丫稳稳踩在地上，支撑着小身体跑呀跳呀去探险。",
         "sentence_en": "Look at the foot.",
-        "fact": "脚是我们身体的一部分，要好好保护它。"
+        "fact": "脚底弯弯的足弓像小弹簧，帮我们在跑步跳跃时缓冲力道。"
       }
     }
   },
@@ -7532,8 +7532,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "头发是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的头发在哪里！"
+      "explain": "每天早起用圆齿小梳子轻轻梳一梳，头发就顺顺滑滑不打结！",
+      "prompt": "摸摸爸爸妈妈和自己的头发，是不是一样软软的？"
     },
     "art": {
       "subject": "a single cute hair, plain background, no text"
@@ -7541,13 +7541,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是头发。",
+        "sentence_zh": "黑亮亮的头发像小帽子护着小脑袋，夏天挡晒冬天保暖。",
         "sentence_en": "This is hair."
       },
       "L3": {
-        "sentence_zh": "这是头发。",
+        "sentence_zh": "黑亮亮的头发像小帽子护着小脑袋，夏天挡晒冬天保暖。",
         "sentence_en": "Look at the hair.",
-        "fact": "头发是我们身体的一部分，要好好保护它。"
+        "fact": "头发一根根从头皮里慢慢长出来，洗完澡记得吹干再进被窝。"
       }
     }
   },
@@ -7564,8 +7564,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "牙齿是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的牙齿在哪里！"
+      "explain": "早晚跟着儿歌上刷刷下刷刷三分钟，小牙齿才能一直白白亮亮！",
+      "prompt": "对着镜子咧开嘴笑一笑，看看上下两排洁白的小牙齿！"
     },
     "art": {
       "subject": "a single cute tooth, plain background, no text"
@@ -7573,13 +7573,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是牙齿。",
+        "sentence_zh": "一排小白牙齿整整齐齐，帮我们咬碎苹果和青菜好消化。",
         "sentence_en": "This is tooth."
       },
       "L3": {
-        "sentence_zh": "这是牙齿。",
+        "sentence_zh": "一排小白牙齿整整齐齐，帮我们咬碎苹果和青菜好消化。",
         "sentence_en": "Look at the tooth.",
-        "fact": "牙齿是我们身体的一部分，要好好保护它。"
+        "fact": "宝宝二十颗小乳牙特别娇嫩，最怕糖果残渣留在牙缝里变蛀牙！"
       }
     }
   },
@@ -7596,8 +7596,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "舌头是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的舌头在哪里！"
+      "explain": "喝热汤吃滚烫丸子前吹凉再入口，别烫伤灵巧的小舌头！",
+      "prompt": "试着伸出小舌头左右点一点嘴角，是不是特别好玩？"
     },
     "art": {
       "subject": "a single cute tongue, plain background, no text"
@@ -7605,13 +7605,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是舌头。",
+        "sentence_zh": "粉嫩嫩小舌头住在嘴巴里，不仅尝酸甜苦辣，还帮我们说话。",
         "sentence_en": "This is tongue."
       },
       "L3": {
-        "sentence_zh": "这是舌头。",
+        "sentence_zh": "粉嫩嫩小舌头住在嘴巴里，不仅尝酸甜苦辣，还帮我们说话。",
         "sentence_en": "Look at the tongue.",
-        "fact": "舌头是我们身体的一部分，要好好保护它。"
+        "fact": "舌头上密密麻麻的小乳头就像味蕾侦探，尝一口就知道酸还是甜！"
       }
     }
   },
@@ -7628,8 +7628,8 @@
     "palette": "var(--pa-pal-rose)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "脸蛋是我们身体的一部分，要好好保护它。",
-      "prompt": "用小手指一指自己的脸蛋在哪里！"
+      "explain": "亲亲爸爸妈妈的脸蛋，感受一下温暖拥抱的幸福感！",
+      "prompt": "深吸一口气鼓起圆圆的腮帮子，像一只可爱小河豚吧！"
     },
     "art": {
       "subject": "a single cute cheek, plain background, no text"
@@ -7637,13 +7637,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是脸蛋。",
+        "sentence_zh": "红扑扑软绵绵的小脸蛋，开心笑起来还会鼓起两个小苹果。",
         "sentence_en": "This is cheek."
       },
       "L3": {
-        "sentence_zh": "这是脸蛋。",
+        "sentence_zh": "红扑扑软绵绵的小脸蛋，开心笑起来还会鼓起两个小苹果。",
         "sentence_en": "Look at the cheek.",
-        "fact": "脸蛋是我们身体的一部分，要好好保护它。"
+        "fact": "冬天冷风吹时涂点宝宝润肤霜，小脸蛋就不容易干燥红红啦。"
       }
     }
   },
@@ -7980,8 +7980,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "太阳是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到太阳？"
+      "explain": "太阳光特别刺眼，千万不要用眼睛直接盯着太阳看哦！",
+      "prompt": "早上起床拉开窗帘，看看太阳照进来是不是特别明媚？"
     },
     "art": {
       "subject": "a round warm yellow sun with soft rays in a pale blue sky, simple illustration",
@@ -7990,13 +7990,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是太阳。",
+        "sentence_zh": "金灿灿的太阳早上从东边升起，把大地照得暖洋洋。",
         "sentence_en": "This is sun."
       },
       "L3": {
-        "sentence_zh": "这是太阳。",
+        "sentence_zh": "金灿灿的太阳早上从东边升起，把大地照得暖洋洋。",
         "sentence_en": "Look at the sun.",
-        "fact": "太阳是大自然里最神奇的礼物。"
+        "fact": "太阳照着地球给我们光和温暖，植物有了阳光才能长高开花。"
       }
     }
   },
@@ -8013,8 +8013,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "月亮是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到月亮？"
+      "explain": "从初一细牙到十五圆月再慢慢变细，大概一个月走完一圈。",
+      "prompt": "今晚睡前看看窗外月亮是圆圆的还是弯弯的小船？"
     },
     "art": {
       "subject": "a round yellow full moon in the night sky with a few stars, simple illustration",
@@ -8023,13 +8023,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是月亮。",
+        "sentence_zh": "弯弯银月亮挂在黑夜空，有时像小船，到了十五圆得像玉盘。",
         "sentence_en": "This is moon."
       },
       "L3": {
-        "sentence_zh": "这是月亮。",
+        "sentence_zh": "弯弯银月亮挂在黑夜空，有时像小船，到了十五圆得像玉盘。",
         "sentence_en": "Look at the moon.",
-        "fact": "月亮是大自然里最神奇的礼物。"
+        "fact": "月亮自己其实不发光，它是像大镜子一样反射太阳照过去的光！"
       }
     }
   },
@@ -8046,8 +8046,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "星星是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到星星？"
+      "explain": "城市里晚上灯光亮，去郊外或山顶才容易看清满天闪亮的银河。",
+      "prompt": "还会唱那首“一闪一闪亮晶晶，满天都是小星星”吗？"
     },
     "art": {
       "subject": "five yellow five-pointed stars in the night sky, simple illustration",
@@ -8056,13 +8056,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是星星。",
+        "sentence_zh": "满天小星星在夜晚一眨一眨，像撒在黑丝绒上的碎钻石。",
         "sentence_en": "This is star."
       },
       "L3": {
-        "sentence_zh": "这是星星。",
+        "sentence_zh": "满天小星星在夜晚一眨一眨，像撒在黑丝绒上的碎钻石。",
         "sentence_en": "Look at the star.",
-        "fact": "星星是大自然里最神奇的礼物。"
+        "fact": "夜空中那些闪烁的恒星，其实就像太阳一样是很远很远的发光大火球！"
       }
     }
   },
@@ -8079,8 +8079,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "云是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到云？"
+      "explain": "云朵飘呀飘装太重水滴变大，就会落下来变成雨水浇大地啦！",
+      "prompt": "今天窗外天上的云朵看着像什么可爱的小动物？"
     },
     "art": {
       "subject": "two fluffy white clouds in a blue sky, simple illustration",
@@ -8089,13 +8089,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是云。",
+        "sentence_zh": "软绵绵的白云朵飘在天上，一会变小羊，一会变大棉花糖！",
         "sentence_en": "This is cloud."
       },
       "L3": {
-        "sentence_zh": "这是云。",
+        "sentence_zh": "软绵绵的白云朵飘在天上，一会变小羊，一会变大棉花糖！",
         "sentence_en": "Look at the cloud.",
-        "fact": "云是大自然里最神奇的礼物。"
+        "fact": "地上的水晒热变成水蒸气升上高空，遇冷聚成小小水滴浮着就是云。"
       }
     }
   },
@@ -8110,10 +8110,10 @@
     "pinyin": "yǔ",
     "emoji": "🌧️",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "rain",
     "parentGuide": {
-      "explain": "雨是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到雨？"
+      "explain": "下雨出门踩水要穿上漂亮小雨鞋、撑起彩伞才不会湿脚丫。",
+      "prompt": "伸手接一接屋檐滴下的雨声，听听是不是“滴答滴答”？"
     },
     "art": {
       "subject": "rain drops falling from a small grey cloud, simple illustration",
@@ -8122,13 +8122,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是雨。",
+        "sentence_zh": "滴答滴答小雨点落下来，青蛙呱呱乐开花，小草也喝饱水。",
         "sentence_en": "This is rain."
       },
       "L3": {
-        "sentence_zh": "这是雨。",
+        "sentence_zh": "滴答滴答小雨点落下来，青蛙呱呱乐开花，小草也喝饱水。",
         "sentence_en": "Look at the rain.",
-        "fact": "雨是大自然里最神奇的礼物。"
+        "fact": "大雨点帮空气洗了个澡，雨后的树叶和天空都变得格外亮！"
       }
     }
   },
@@ -8145,8 +8145,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "雪是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到雪？"
+      "explain": "每一片雪花放大看差不多都有六条漂亮对称的小花瓣呢！",
+      "prompt": "冬天堆过胖乎乎还插着胡萝卜鼻子的小雪人吗？"
     },
     "art": {
       "subject": "a snowflake pattern with small white snowflakes falling, simple illustration",
@@ -8155,13 +8155,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是雪。",
+        "sentence_zh": "六角形小白雪花轻飘飘落下，给麦苗和大地盖上厚棉被。",
         "sentence_en": "This is snow."
       },
       "L3": {
-        "sentence_zh": "这是雪。",
+        "sentence_zh": "六角形小白雪花轻飘飘落下，给麦苗和大地盖上厚棉被。",
         "sentence_en": "Look at the snow.",
-        "fact": "雪是大自然里最神奇的礼物。"
+        "fact": "高空温度降到零度以下时，云里的小水汽冻成晶莹小冰晶就是雪花。"
       }
     }
   },
@@ -8178,8 +8178,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "彩虹是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到彩虹？"
+      "explain": "想看到彩虹要背对着太阳望向刚下过雨的另一边天空！",
+      "prompt": "你能按顺序数出彩虹一共有哪七种美丽颜色吗？"
     },
     "art": {
       "subject": "a seven colour rainbow arching over a small green hill, simple illustration",
@@ -8188,13 +8188,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是彩虹。",
+        "sentence_zh": "太阳公公和雨婆婆一起出现时，天空常架起红橙黄绿蓝靛紫彩虹桥！",
         "sentence_en": "This is rainbow."
       },
       "L3": {
-        "sentence_zh": "这是彩虹。",
+        "sentence_zh": "太阳公公和雨婆婆一起出现时，天空常架起红橙黄绿蓝靛紫彩虹桥！",
         "sentence_en": "Look at the rainbow.",
-        "fact": "彩虹是大自然里最神奇的礼物。"
+        "fact": "阳光穿过空中残留的小雨滴，被折射散开成七彩漂亮光谱。"
       }
     }
   },
@@ -8209,10 +8209,10 @@
     "pinyin": "fēng",
     "emoji": "🌬️",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "wind",
     "parentGuide": {
-      "explain": "风是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到风？"
+      "explain": "微风夏天吹在脸上好凉快，大风天气在家里收好阳台小花盆！",
+      "prompt": "风虽然看不见，可是通过飘动的树叶和红旗就能找到它！"
     },
     "art": {
       "subject": "curved swirls of wind blowing autumn leaves, simple illustration, no person",
@@ -8221,13 +8221,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是风。",
+        "sentence_zh": "看不见的风婆婆呼呼吹过，树枝摇摇晃晃，风筝飞得高高。",
         "sentence_en": "This is wind."
       },
       "L3": {
-        "sentence_zh": "这是风。",
+        "sentence_zh": "看不见的风婆婆呼呼吹过，树枝摇摇晃晃，风筝飞得高高。",
         "sentence_en": "Look at the wind.",
-        "fact": "风是大自然里最神奇的礼物。"
+        "fact": "空气有的地方热有的地方冷，流动起来就变成了风。"
       }
     }
   },
@@ -8242,10 +8242,10 @@
     "pinyin": "léi diàn",
     "emoji": "⚡",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "thunder",
     "parentGuide": {
-      "explain": "雷电是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到雷电？"
+      "explain": "雷雨闪电时乖乖待在安全室内，不躲到大树下面，也关好窗户！",
+      "prompt": "打雷轰隆隆像老天爷在敲大鼓，在家有爸爸妈妈陪一点不怕！"
     },
     "art": {
       "subject": "a bright yellow lightning bolt in a dark cloud, simple illustration",
@@ -8254,13 +8254,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是雷电。",
+        "sentence_zh": "乌云碰撞时先闪出一道明亮闪电，接着轰隆响起雷声！",
         "sentence_en": "This is lightning."
       },
       "L3": {
-        "sentence_zh": "这是雷电。",
+        "sentence_zh": "乌云碰撞时先闪出一道明亮闪电，接着轰隆响起雷声！",
         "sentence_en": "Look at the lightning.",
-        "fact": "雷电是大自然里最神奇的礼物。"
+        "fact": "其实光跑得比声音快好多倍，所以总是先看到亮闪闪再听见打雷。"
       }
     }
   },
@@ -8275,10 +8275,10 @@
     "pinyin": "dà hǎi",
     "emoji": "🌊",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "大海是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到大海？"
+      "explain": "夏天去海边戏水，一定要穿上救生圈、全程站在大人伸手能够到的地方！",
+      "prompt": "捡起大海边漂亮的贝壳凑到耳边，听听是不是有哗哗浪声？"
     },
     "art": {
       "subject": "blue ocean waves meeting a sandy beach with a small sailboat far away, simple illustration",
@@ -8287,13 +8287,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是大海。",
+        "sentence_zh": "一望无际的蔚蓝大海哗啦啦拍着浪花，海风吹来咸咸的。",
         "sentence_en": "This is sea."
       },
       "L3": {
-        "sentence_zh": "这是大海。",
+        "sentence_zh": "一望无际的蔚蓝大海哗啦啦拍着浪花，海风吹来咸咸的。",
         "sentence_en": "Look at the sea.",
-        "fact": "大海是大自然里最神奇的礼物。"
+        "fact": "大海特别宽广深厚，里面住着鲸鱼、海豚、彩色小鱼和珊瑚。"
       }
     }
   },
@@ -8310,8 +8310,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "山是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到山？"
+      "explain": "爬山累了歇一歇喝口温水，垃圾装回自己随身背包带下山！",
+      "prompt": "站在山顶往下看，是不是觉得小房子变成一块块小积木？"
     },
     "art": {
       "subject": "a tall blue-grey mountain with snow on top and green foothills, simple illustration",
@@ -8320,13 +8320,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是山。",
+        "sentence_zh": "高高的大山一层叠一层耸向云里，满山长满绿绿的树林。",
         "sentence_en": "This is mountain."
       },
       "L3": {
-        "sentence_zh": "这是山。",
+        "sentence_zh": "高高的大山一层叠一层耸向云里，满山长满绿绿的树林。",
         "sentence_en": "Look at the mountain.",
-        "fact": "山是大自然里最神奇的礼物。"
+        "fact": "大山里空气特别清新，爬山能锻炼强壮小腿还能发现野花和小松鼠。"
       }
     }
   },
@@ -8343,8 +8343,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "石头是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到石头？"
+      "explain": "路边小石头看看玩玩就行，不拿石块扔高处也别往水面乱丢砸别人。",
+      "prompt": "摸摸小石子是不是凉凉的硬硬的？有的上面还藏着白条纹！"
     },
     "art": {
       "subject": "a little pile of smooth pebbles stacked together, grey and brown, simple illustration, no face",
@@ -8353,13 +8353,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是石头。",
+        "sentence_zh": "圆圆硬硬的小石头静静躺在溪水边或山坡上，有的带好看花纹。",
         "sentence_en": "This is stone."
       },
       "L3": {
-        "sentence_zh": "这是石头。",
+        "sentence_zh": "圆圆硬硬的小石头静静躺在溪水边或山坡上，有的带好看花纹。",
         "sentence_en": "Look at the stone.",
-        "fact": "石头是大自然里最神奇的礼物。"
+        "fact": "圆滚滚的鹅卵石是被河水冲刷滚动了好几百年才打磨圆的。"
       }
     }
   },
@@ -8374,10 +8374,10 @@
     "pinyin": "shā tān",
     "emoji": "🏖️",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "沙滩是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到沙滩？"
+      "explain": "用小铲子在沙滩挖条小水沟引海浪流进来，搭座城堡真好玩！",
+      "prompt": "如果天热太阳毒，站在沙滩踩沙前大人要摸摸沙子烫不烫脚哦！"
     },
     "art": {
       "subject": "a sandy beach with gentle waves, a seashell and a starfish, simple illustration",
@@ -8386,13 +8386,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是沙滩。",
+        "sentence_zh": "金黄松软的海边大沙滩，赤脚踩上去软软痒痒真舒服！",
         "sentence_en": "This is beach."
       },
       "L3": {
-        "sentence_zh": "这是沙滩。",
+        "sentence_zh": "金黄松软的海边大沙滩，赤脚踩上去软软痒痒真舒服！",
         "sentence_en": "Look at the beach.",
-        "fact": "沙滩是大自然里最神奇的礼物。"
+        "fact": "沙滩上的细沙是大石头经过海浪千万次拍打磨损变碎形成的。"
       }
     }
   },
@@ -8409,8 +8409,8 @@
     "palette": "var(--pa-pal-mint)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "火是大自然里最神奇的礼物。",
-      "prompt": "在家里或出门找一找，有没有看到火？"
+      "explain": "打火机和火柴不是玩具，小朋友绝不自己去点着玩，看见火情快叫大人！",
+      "prompt": "安全守则要记牢：离炉火远远的，永远不玩打火机！"
     },
     "art": {
       "subject": "a small campfire with orange flames and logs, on a paper background",
@@ -8419,13 +8419,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "这是火。",
+        "sentence_zh": "跳动的红色火苗暖暖亮亮的，妈妈用燃气灶的火苗把饭菜煮熟。",
         "sentence_en": "This is fire."
       },
       "L3": {
-        "sentence_zh": "这是火。",
+        "sentence_zh": "跳动的红色火苗暖暖亮亮的，妈妈用燃气灶的火苗把饭菜煮熟。",
         "sentence_en": "Look at the fire.",
-        "fact": "火是大自然里最神奇的礼物。"
+        "fact": "火能带来温暖也能用来做美食，可是它很烫，碰到东西会着火！"
       }
     }
   },
@@ -8442,8 +8442,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好帽子。",
-      "prompt": "去衣柜或鞋柜找一找，你的帽子是什么颜色的？"
+      "explain": "回家进门第一件事，把帽子轻轻摘下来挂到自己的小挂钩上！",
+      "prompt": "选一顶自己最喜欢的帽子，对着镜子戴戴正吧！"
     },
     "art": {
       "subject": "a straw sun hat with a pink ribbon, no person, isolated"
@@ -8451,13 +8451,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的帽子。",
+        "sentence_zh": "圆圆的小帽子戴在头上，夏天挡大太阳，冬天挡住冷风吹！",
         "sentence_en": "This is hat."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的帽子。",
+        "sentence_zh": "圆圆的小帽子戴在头上，夏天挡大太阳，冬天挡住冷风吹！",
         "sentence_en": "Look at the hat.",
-        "fact": "出门或睡觉要根据冷暖穿好帽子。"
+        "fact": "出门玩戴好带防风绳的遮阳帽，小脑袋才不容易晒晕或吹着凉。"
       }
     }
   },
@@ -8474,8 +8474,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好鞋子。",
-      "prompt": "去衣柜或鞋柜找一找，你的鞋子是什么颜色的？"
+      "explain": "踩稳后跟再站起来走，鞋带散了马上蹲下系好才不会被绊倒！",
+      "prompt": "学着小熊自己动手摆正鞋子，左脚右脚不穿反！"
     },
     "art": {
       "subject": "a single cute shoes, plain background, no text"
@@ -8483,13 +8483,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的鞋子。",
+        "sentence_zh": "一双软底小鞋子护住小脚丫，哒哒跑步爬山不怕扎到石子！",
         "sentence_en": "This is shoes."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的鞋子。",
+        "sentence_zh": "一双软底小鞋子护住小脚丫，哒哒跑步爬山不怕扎到石子！",
         "sentence_en": "Look at the shoes.",
-        "fact": "出门或睡觉要根据冷暖穿好鞋子。"
+        "fact": "穿鞋记得分清左右脚：把两只鞋贴紧，鞋尖对准“亲亲”就对啦！"
       }
     }
   },
@@ -8506,8 +8506,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好袜子。",
-      "prompt": "去衣柜或鞋柜找一找，你的袜子是什么颜色的？"
+      "explain": "两只袜子颜色花纹是一对双胞胎，脱下来卷在一起下次找得快！",
+      "prompt": "伸出两只脚比一比，今天穿的袜子上面是什么图案呀？"
     },
     "art": {
       "subject": "a single cute socks, plain background, no text"
@@ -8515,13 +8515,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的袜子。",
+        "sentence_zh": "软绵绵的小袜子包住十根小脚趾，既吸汗又护着脚踝暖暖的。",
         "sentence_en": "This is socks."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的袜子。",
+        "sentence_zh": "软绵绵的小袜子包住十根小脚趾，既吸汗又护着脚踝暖暖的。",
         "sentence_en": "Look at the socks.",
-        "fact": "出门或睡觉要根据冷暖穿好袜子。"
+        "fact": "穿袜子先卷起袜筒套进脚尖，再往后拉过脚后跟顺顺贴好。"
       }
     }
   },
@@ -8538,8 +8538,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好外套。",
-      "prompt": "去衣柜或鞋柜找一找，你的外套是什么颜色的？"
+      "explain": "脱下的外套抖平搭在椅背或衣架上，衣服就不会皱巴巴的。",
+      "prompt": "试着自己把两只小胳膊穿进袖子，让妈妈拉好拉链！"
     },
     "art": {
       "subject": "a small blue children winter coat on a hanger, no person"
@@ -8547,13 +8547,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的外套。",
+        "sentence_zh": "厚实暖和的小外套套在外面，拉上拉链立刻把风挡在门外！",
         "sentence_en": "This is coat."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的外套。",
+        "sentence_zh": "厚实暖和的小外套套在外面，拉上拉链立刻把风挡在门外！",
         "sentence_en": "Look at the coat.",
-        "fact": "出门或睡觉要根据冷暖穿好外套。"
+        "fact": "早晚凉、中午玩出汗时随时增减外套，不容易着凉感冒。"
       }
     }
   },
@@ -8570,8 +8570,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好裙子。",
-      "prompt": "去衣柜或鞋柜找一找，你的裙子是什么颜色的？"
+      "explain": "有些纱裙上面别着小蝴蝶结别针，洗衣服时要仔细检查有没有小装饰。",
+      "prompt": "转一个小圈圈，看看小裙子的裙摆是不是飞起来像花朵？"
     },
     "art": {
       "subject": "a pink children dress on a hanger, no person"
@@ -8579,13 +8579,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的裙子。",
+        "sentence_zh": "漂亮的小裙子裙摆一转像开花，轻快透气最适合暖暖天穿。",
         "sentence_en": "This is dress."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的裙子。",
+        "sentence_zh": "漂亮的小裙子裙摆一转像开花，轻快透气最适合暖暖天穿。",
         "sentence_en": "Look at the dress.",
-        "fact": "出门或睡觉要根据冷暖穿好裙子。"
+        "fact": "穿裙子跑跳时注意别被长裙角绊到，去滑梯玩时配条小打底裤更自在！"
       }
     }
   },
@@ -8602,8 +8602,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好裤子。",
-      "prompt": "去衣柜或鞋柜找一找，你的裤子是什么颜色的？"
+      "explain": "早晨穿裤子坐稳小板凳，两条小腿分别钻进两个长洞洞再站起来提好。",
+      "prompt": "数数长裤子上有几个小口袋，可以装小手绢吗？"
     },
     "art": {
       "subject": "a single cute pants, plain background, no text"
@@ -8611,13 +8611,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的裤子。",
+        "sentence_zh": "长长的裤腿护住两条小腿和膝盖，摔个跟头也能少擦破皮！",
         "sentence_en": "This is pants."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的裤子。",
+        "sentence_zh": "长长的裤腿护住两条小腿和膝盖，摔个跟头也能少擦破皮！",
         "sentence_en": "Look at the pants.",
-        "fact": "出门或睡觉要根据冷暖穿好裤子。"
+        "fact": "选松紧腰舒服的长裤，小朋友跑跳蹲起不会勒着小肚子。"
       }
     }
   },
@@ -8634,8 +8634,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好围巾。",
-      "prompt": "去衣柜或鞋柜找一找，你的围巾是什么颜色的？"
+      "explain": "在幼儿园玩滑梯爬攀爬架时，为了安全千万不要拖着长围巾玩！",
+      "prompt": "摸摸毛茸茸的围巾，是不是像小猫背上的软毛一样舒服？"
     },
     "art": {
       "subject": "a knitted woollen scarf on a wooden hook, no person, isolated"
@@ -8643,13 +8643,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的围巾。",
+        "sentence_zh": "软绒绒的围巾绕在脖子上，像一条温暖小蛇紧紧锁住热量。",
         "sentence_en": "This is scarf."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的围巾。",
+        "sentence_zh": "软绒绒的围巾绕在脖子上，像一条温暖小蛇紧紧锁住热量。",
         "sentence_en": "Look at the scarf.",
-        "fact": "出门或睡觉要根据冷暖穿好围巾。"
+        "fact": "风大天气围上小围巾护住后颈，寒风就钻不进衣领啦。"
       }
     }
   },
@@ -8666,8 +8666,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好手套。",
-      "prompt": "去衣柜或鞋柜找一找，你的手套是什么颜色的？"
+      "explain": "进屋热了摘下手套时，两只手一起塞进衣兜里就不容易弄丢一只啦！",
+      "prompt": "数数大拇指住进哪个小房子？五指手套每根手指都有自己家。"
     },
     "art": {
       "subject": "a single cute gloves, plain background, no text"
@@ -8675,13 +8675,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的手套。",
+        "sentence_zh": "毛绒小手套护住十根小手指，冬天抓雪球玩都不冻手！",
         "sentence_en": "This is gloves."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的手套。",
+        "sentence_zh": "毛绒小手套护住十根小手指，冬天抓雪球玩都不冻手！",
         "sentence_en": "Look at the gloves.",
-        "fact": "出门或睡觉要根据冷暖穿好手套。"
+        "fact": "有的手套是五指分开好抓东西，有的像小包囊只有大拇指单住一间。"
       }
     }
   },
@@ -8698,8 +8698,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好书包。",
-      "prompt": "去衣柜或鞋柜找一找，你的书包是什么颜色的？"
+      "explain": "每天睡前和妈妈一起把水壶盖拧紧放进去，明早出发不用慌张！",
+      "prompt": "拍拍小书包，看看里面还能装下哪本好听的故事书？"
     },
     "art": {
       "subject": "a single cute backpack, plain background, no text"
@@ -8707,13 +8707,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的书包。",
+        "sentence_zh": "小巧双肩小书包背在背后，装着小水壶、手绢和最爱的绘本。",
         "sentence_en": "This is backpack."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的书包。",
+        "sentence_zh": "小巧双肩小书包背在背后，装着小水壶、手绢和最爱的绘本。",
         "sentence_en": "Look at the backpack.",
-        "fact": "出门或睡觉要根据冷暖穿好书包。"
+        "fact": "书包两条宽肩带背好能把重量分摊在两边肩膀上，护着脊柱挺直。"
       }
     }
   },
@@ -8730,8 +8730,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好眼镜。",
-      "prompt": "去衣柜或鞋柜找一找，你的眼镜是什么颜色的？"
+      "explain": "我们从小坚持坐端正看书多望远方，就不需要早早戴眼镜啦！",
+      "prompt": "千万不能随便拿大人或别人的眼镜戴着玩，度数不同会头晕！"
     },
     "art": {
       "subject": "a pair of round eyeglasses, no person"
@@ -8739,13 +8739,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的眼镜。",
+        "sentence_zh": "鼻梁上的小眼镜能帮视力模糊的人把远处字和树看清楚。",
         "sentence_en": "This is glasses."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的眼镜。",
+        "sentence_zh": "鼻梁上的小眼镜能帮视力模糊的人把远处字和树看清楚。",
         "sentence_en": "Look at the glasses.",
-        "fact": "出门或睡觉要根据冷暖穿好眼镜。"
+        "fact": "眼镜片娇贵，平时摘下眼镜必须镜片朝上或放进硬盒子里保存。"
       }
     }
   },
@@ -8762,8 +8762,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好T恤。",
-      "prompt": "去衣柜或鞋柜找一找，你的T恤是什么颜色的？"
+      "explain": "棉布天然亲肤，流汗湿了及时换上一件干爽 T 恤舒服极了。",
+      "prompt": "找找自己最喜欢的 T 恤上画着小恐龙还是小汽车？"
     },
     "art": {
       "subject": "a single cute t-shirt, plain background, no text"
@@ -8771,13 +8771,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的T恤。",
+        "sentence_zh": "透气的棉质短袖 T 恤吸汗软和，夏天跑出一身汗穿着也自在。",
         "sentence_en": "This is t-shirt."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的T恤。",
+        "sentence_zh": "透气的棉质短袖 T 恤吸汗软和，夏天跑出一身汗穿着也自在。",
         "sentence_en": "Look at the t-shirt.",
-        "fact": "出门或睡觉要根据冷暖穿好T恤。"
+        "fact": "领口印着图案的那面朝前穿，小小商标藏在衣领后面不会弄错！"
       }
     }
   },
@@ -8794,8 +8794,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好毛衣。",
-      "prompt": "去衣柜或鞋柜找一找，你的毛衣是什么颜色的？"
+      "explain": "穿套头毛衣时先伸出小脑袋露脸，再伸两只胳膊就不怕卡住！",
+      "prompt": "小心毛衣线勾住树枝或门把手，轻轻拉脱才不脱线哦。"
     },
     "art": {
       "subject": "a single cute sweater, plain background, no text"
@@ -8803,13 +8803,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的毛衣。",
+        "sentence_zh": "毛线织就的暖毛衣一圈圈小孔藏着暖空气，穿在中间层最保暖！",
         "sentence_en": "This is sweater."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的毛衣。",
+        "sentence_zh": "毛线织就的暖毛衣一圈圈小孔藏着暖空气，穿在中间层最保暖！",
         "sentence_en": "Look at the sweater.",
-        "fact": "出门或睡觉要根据冷暖穿好毛衣。"
+        "fact": "羊毛或棉线织出的纹理柔软有弹性，摸起来暖暖蓬蓬的。"
       }
     }
   },
@@ -8826,8 +8826,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好睡衣。",
-      "prompt": "去衣柜或鞋柜找一找，你的睡衣是什么颜色的？"
+      "explain": "每天洗完澡换好干爽睡衣，身体就知道：到乖乖睡觉的时间啦！",
+      "prompt": "选一件印满星星月亮的小睡衣，一闭眼就像睡在星空中！"
     },
     "art": {
       "subject": "a single cute pajamas, plain background, no text"
@@ -8835,13 +8835,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的睡衣。",
+        "sentence_zh": "柔软宽松的小睡衣只在卧室陪着做香甜美梦，不穿过街外出。",
         "sentence_en": "This is pajamas."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的睡衣。",
+        "sentence_zh": "柔软宽松的小睡衣只在卧室陪着做香甜美梦，不穿过街外出。",
         "sentence_en": "Look at the pajamas.",
-        "fact": "出门或睡觉要根据冷暖穿好睡衣。"
+        "fact": "睡衣领口柔和没有硬拉链扣子，翻来覆去睡觉怎么压着都不硌人。"
       }
     }
   },
@@ -8858,8 +8858,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好雨衣。",
-      "prompt": "去衣柜或鞋柜找一找，你的雨衣是什么颜色的？"
+      "explain": "雨衣穿进门抖掉表面水珠，挂在阳台通风处很快就能晾干！",
+      "prompt": "听一听雨点啪嗒啪嗒打在雨衣帽子上的清脆声音吧！"
     },
     "art": {
       "subject": "a single cute raincoat, plain background, no text"
@@ -8867,13 +8867,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的雨衣。",
+        "sentence_zh": "不透水的彩雨衣套在衣服外面，雨水滴上去立刻顺着滑落下来！",
         "sentence_en": "This is raincoat."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的雨衣。",
+        "sentence_zh": "不透水的彩雨衣套在衣服外面，雨水滴上去立刻顺着滑落下来！",
         "sentence_en": "Look at the raincoat.",
-        "fact": "出门或睡觉要根据冷暖穿好雨衣。"
+        "fact": "下雨天小风大时穿连帽雨衣比打伞更挡风遮雨，双手还空着牵妈妈。"
       }
     }
   },
@@ -8890,8 +8890,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好雨靴。",
-      "prompt": "去衣柜或鞋柜找一找，你的雨靴是什么颜色的？"
+      "explain": "穿过水坑后记得踩实干地面，不特意把水花溅到路过小伙伴身上！",
+      "prompt": "下过雨穿着彩虹色雨靴出去散步，心情都变得亮堂堂！"
     },
     "art": {
       "subject": "a single cute rain boots, plain background, no text"
@@ -8899,13 +8899,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的雨靴。",
+        "sentence_zh": "防水橡胶小雨鞋把小脚和袜子全护住，踩进浅水坑也不渗水！",
         "sentence_en": "This is rain boots."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的雨靴。",
+        "sentence_zh": "防水橡胶小雨鞋把小脚和袜子全护住，踩进浅水坑也不渗水！",
         "sentence_en": "Look at the rain boots.",
-        "fact": "出门或睡觉要根据冷暖穿好雨靴。"
+        "fact": "雨天路滑，选底部纹路深的小雨靴防滑不容易摔跤。"
       }
     }
   },
@@ -8922,8 +8922,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好凉鞋。",
-      "prompt": "去衣柜或鞋柜找一找，你的凉鞋是什么颜色的？"
+      "explain": "粘好魔术贴系带让脚稳稳贴着鞋底，跑起来才不会甩掉鞋子。",
+      "prompt": "检查一下你的小凉鞋前面是不是把大脚趾好好护起来了？"
     },
     "art": {
       "subject": "a single cute sandals, plain background, no text"
@@ -8931,13 +8931,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的凉鞋。",
+        "sentence_zh": "开口透风的小凉鞋夏天穿最凉快，脚汗马上风干不捂脚。",
         "sentence_en": "This is sandals."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的凉鞋。",
+        "sentence_zh": "开口透风的小凉鞋夏天穿最凉快，脚汗马上风干不捂脚。",
         "sentence_en": "Look at the sandals.",
-        "fact": "出门或睡觉要根据冷暖穿好凉鞋。"
+        "fact": "给 3–5 岁宝宝挑前面包住脚趾头的小凉鞋，踢到小台阶也不怕疼！"
       }
     }
   },
@@ -8954,8 +8954,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好运动鞋。",
-      "prompt": "去衣柜或鞋柜找一找，你的运动鞋是什么颜色的？"
+      "explain": "魔术贴对准咔嚓一粘就能穿牢，比细细的鞋带对幼儿更方便安全。",
+      "prompt": "穿上帅气运动鞋原地轻快跑一跑，感觉是不是充满力量？"
     },
     "art": {
       "subject": "a single cute sneakers, plain background, no text"
@@ -8963,13 +8963,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的运动鞋。",
+        "sentence_zh": "轻便抓地的运动鞋陪我们奔跑跳跃，鞋底弹弹的保护小脚掌！",
         "sentence_en": "This is sneakers."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的运动鞋。",
+        "sentence_zh": "轻便抓地的运动鞋陪我们奔跑跳跃，鞋底弹弹的保护小脚掌！",
         "sentence_en": "Look at the sneakers.",
-        "fact": "出门或睡觉要根据冷暖穿好运动鞋。"
+        "fact": "去公园、游乐场跑跳一定要换上合脚轻巧的运动鞋才安全。"
       }
     }
   },
@@ -8986,8 +8986,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好口罩。",
-      "prompt": "去衣柜或鞋柜找一找，你的口罩是什么颜色的？"
+      "explain": "口罩湿了或脏了就要换新的，外面那层别随便拿小手去摸哦。",
+      "prompt": "如果感冒流鼻涕去医院时，乖乖戴上小口罩保护自己也保护别人！"
     },
     "art": {
       "subject": "a single cute face mask, plain background, no text"
@@ -8995,13 +8995,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的口罩。",
+        "sentence_zh": "小口罩盖住鼻子和嘴巴，在人多的医院或大风扬沙天当健康小盾牌！",
         "sentence_en": "This is face mask."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的口罩。",
+        "sentence_zh": "小口罩盖住鼻子和嘴巴，在人多的医院或大风扬沙天当健康小盾牌！",
         "sentence_en": "Look at the face mask.",
-        "fact": "出门或睡觉要根据冷暖穿好口罩。"
+        "fact": "戴口罩要先捏紧鼻梁软条贴合脸颊，再把下巴包稳才算戴标准。"
       }
     }
   },
@@ -9018,8 +9018,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好纽扣。",
-      "prompt": "去衣柜或鞋柜找一找，你的纽扣是什么颜色的？"
+      "explain": "小心散落的小纽扣别拿进嘴里含着玩，掉地上马上捡起来交给妈妈！",
+      "prompt": "练习帮妈妈自己的外套扣上两颗大纽扣，小手越来越能干啦！"
     },
     "art": {
       "subject": "a single cute button, plain background, no text"
@@ -9027,13 +9027,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的纽扣。",
+        "sentence_zh": "小小圆纽扣穿过布上的小洞洞，把两边衣服紧紧牵在一起！",
         "sentence_en": "This is button."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的纽扣。",
+        "sentence_zh": "小小圆纽扣穿过布上的小洞洞，把两边衣服紧紧牵在一起！",
         "sentence_en": "Look at the button.",
-        "fact": "出门或睡觉要根据冷暖穿好纽扣。"
+        "fact": "扣纽扣特别锻炼小手指灵活度，从最下面第一颗慢慢往上对准！"
       }
     }
   },
@@ -9050,8 +9050,8 @@
     "palette": "var(--pa-pal-lilac)",
     "sound": "pop",
     "parentGuide": {
-      "explain": "出门或睡觉要根据冷暖穿好拉链。",
-      "prompt": "去衣柜或鞋柜找一找，你的拉链是什么颜色的？"
+      "explain": "拉到底时把小金属插销插牢再往上推，一下子就能拉起一整排！",
+      "prompt": "听一听拉起小书包拉链时发出的“嘶啦”声音吧！"
     },
     "art": {
       "subject": "a single cute zipper, plain background, no text"
@@ -9059,13 +9059,13 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "穿上漂亮的拉链。",
+        "sentence_zh": "长拉链上下一拉，两排小牙齿“刷”地一声全咬合在一起！",
         "sentence_en": "This is zipper."
       },
       "L3": {
-        "sentence_zh": "穿上漂亮的拉链。",
+        "sentence_zh": "长拉链上下一拉，两排小牙齿“刷”地一声全咬合在一起！",
         "sentence_en": "Look at the zipper.",
-        "fact": "出门或睡觉要根据冷暖穿好拉链。"
+        "fact": "拉拉链时注意让拉头把两片布拉平，千万别把下巴皮肤或里衬夹进去！"
       }
     }
   },

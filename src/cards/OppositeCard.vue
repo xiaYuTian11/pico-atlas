@@ -1,14 +1,17 @@
 <script setup lang="ts">
 /**
- * 对比卡 —— 左右双格，直观视觉差 + 点读 + 对比小检验。
- * 全部 9 组反义词都有直观视觉差异（尺寸/长度/位置/冷热/快慢/明暗/表情/数量）。
+ * 对比卡 —— 左右双格，直观视觉差 + 点读 + 真正交替考察 A/B 的对比小检验。
  */
 import type { Card } from '@/content/types';
 import { computed, ref, watch } from 'vue';
+import { awardStar } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
 import { newSession, playSfx, speak } from '@/audio/engine';
+import { playEncourageRetry, playPraise } from '@/audio/praise';
 import CardText from './parts/CardText.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const sideVisual = computed(() => {
   const id = props.card.id;
@@ -23,7 +26,6 @@ const sideVisual = computed(() => {
   return { aClass: 'is-happy', bClass: 'is-sad', extraA: '', extraB: '' };
 });
 
-/** 考考你：随机一侧的标签（例如点一点哪个「大」/「快」） */
 const words = computed(() => {
   const parts = props.card.zh.split('与').map((s) => s.trim());
   return {
@@ -34,18 +36,24 @@ const words = computed(() => {
 
 const quizTarget = ref<'A' | 'B' | null>(null);
 const quizWin = ref(false);
+const wrongSide = ref<'A' | 'B' | null>(null);
+const quizActive = computed(() => quizTarget.value !== null && !quizWin.value);
 
 watch(
   () => props.card.id,
   () => {
     quizTarget.value = null;
     quizWin.value = false;
+    wrongSide.value = null;
   },
 );
 
 function startQuiz(): void {
   quizWin.value = false;
-  quizTarget.value = props.card.id.length % 2 === 0 ? 'A' : 'B';
+  wrongSide.value = null;
+  if (quizTarget.value === 'A') quizTarget.value = 'B';
+  else if (quizTarget.value === 'B') quizTarget.value = 'A';
+  else quizTarget.value = Math.random() < 0.5 ? 'A' : 'B';
   const targetWord = quizTarget.value === 'A' ? words.value.a : words.value.b;
   playSfx('pop');
   const t = newSession();
@@ -58,14 +66,23 @@ function tapSide(side: 'A' | 'B'): void {
   if (quizTarget.value && !quizWin.value) {
     if (side === quizTarget.value) {
       quizWin.value = true;
-      playSfx('chime');
-      const t = newSession();
-      void speak({ url: undefined, text: `对啦，这就是${word}！`, lang: 'zh', ticket: t, rateKey: 'object' });
+      const reward = awardStar(1, props.card.id);
+      emit('completeCard', props.card.id);
+      triggerCelebration({
+        kind: reward.newSticker ? 'sticker' : 'star',
+        text: `答对啦，这就是${word}！`,
+        emoji: item?.emoji,
+        starsAdded: reward.starsAdded,
+        sticker: reward.newSticker,
+      });
+      void playPraise({ text: `对啦，这就是${word}！` });
     } else {
-      playSfx('soft');
-      const t = newSession();
+      wrongSide.value = side;
+      setTimeout(() => {
+        if (wrongSide.value === side) wrongSide.value = null;
+      }, 360);
       const targetWord = quizTarget.value === 'A' ? words.value.a : words.value.b;
-      void speak({ url: undefined, text: `再看看，哪个才是${targetWord}呀？`, lang: 'zh', ticket: t, rateKey: 'object' });
+      void playEncourageRetry(`再看看两边的图案，哪个才是${targetWord}呀？`);
     }
     return;
   }
@@ -86,30 +103,36 @@ function tapSide(side: 'A' | 'B'): void {
     <div class="pa-opp__visual">
       <button
         type="button"
-        class="pa-opp__side pa-hit"
-        :class="[sideVisual.aClass, { 'is-win': quizWin && quizTarget === 'A' }]"
+        class="pa-opp__side"
+        :class="[
+          sideVisual.aClass,
+          { 'is-win': quizWin && quizTarget === 'A', 'is-wrong': wrongSide === 'A' },
+        ]"
         :aria-label="card.pairA?.zh"
         @click.stop="tapSide('A')"
       >
         <span v-if="sideVisual.extraA && sideVisual.aClass === 'is-many'" class="pa-opp__many">{{ sideVisual.extraA }}</span>
         <span v-else class="pa-opp__emoji">{{ card.pairA?.emoji }}<sup v-if="sideVisual.extraA">{{ sideVisual.extraA }}</sup></span>
-        <span class="pa-opp__label">{{ card.pairA?.zh }}</span>
-        <span class="pa-opp__tag">{{ words.a }}</span>
+        <span class="pa-opp__label">{{ quizActive ? '？' : card.pairA?.zh }}</span>
+        <span v-if="!quizActive" class="pa-opp__tag">{{ words.a }}</span>
       </button>
 
       <div class="pa-opp__vs" aria-hidden="true">·</div>
 
       <button
         type="button"
-        class="pa-opp__side pa-hit"
-        :class="[sideVisual.bClass, { 'is-win': quizWin && quizTarget === 'B' }]"
+        class="pa-opp__side"
+        :class="[
+          sideVisual.bClass,
+          { 'is-win': quizWin && quizTarget === 'B', 'is-wrong': wrongSide === 'B' },
+        ]"
         :aria-label="card.pairB?.zh"
         @click.stop="tapSide('B')"
       >
         <span v-if="sideVisual.extraB && sideVisual.bClass === 'is-few'" class="pa-opp__many">{{ sideVisual.extraB }}</span>
         <span v-else class="pa-opp__emoji">{{ card.pairB?.emoji }}<sup v-if="sideVisual.extraB">{{ sideVisual.extraB }}</sup></span>
-        <span class="pa-opp__label">{{ card.pairB?.zh }}</span>
-        <span class="pa-opp__tag">{{ words.b }}</span>
+        <span class="pa-opp__label">{{ quizActive ? '？' : card.pairB?.zh }}</span>
+        <span v-if="!quizActive" class="pa-opp__tag">{{ words.b }}</span>
       </button>
     </div>
 
@@ -118,11 +141,14 @@ function tapSide(side: 'A' | 'B'): void {
         <button type="button" class="pa-opp__quiz-btn" @click.stop="startQuiz">
           {{
             quizWin
-              ? `答对啦，是${quizTarget === 'A' ? words.a : words.b}！再考一次`
+              ? `答对啦，是${quizTarget === 'A' ? words.a : words.b}！换一边再考`
               : quizTarget
                 ? `请点出：${quizTarget === 'A' ? words.a : words.b}`
-                : '考考你：点一点'
+                : '🎯 考考你：点一点'
           }}
+        </button>
+        <button v-if="quizWin" type="button" class="pa-opp__next-btn" @click.stop="emit('nextCard')">
+          下一关 →
         </button>
       </div>
 
@@ -156,9 +182,11 @@ function tapSide(side: 'A' | 'B'): void {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 10px 8px;
+  padding: 12px 10px;
   border-radius: var(--pa-r-lg);
-  min-width: 40%;
+  min-width: 42%;
+  min-height: 110px;
+  justify-content: center;
   transition: transform var(--pa-dur-fast) var(--pa-ease-spring);
 }
 .pa-opp__side:active {
@@ -168,6 +196,22 @@ function tapSide(side: 'A' | 'B'): void {
   background: var(--pa-green-soft);
   box-shadow: 0 0 0 3px var(--pa-green);
 }
+.pa-opp__side.is-wrong {
+  animation: paOppJelly 0.34s var(--pa-ease-in-out);
+}
+@keyframes paOppJelly {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+
 .pa-opp__side.is-big .pa-opp__emoji {
   font-size: clamp(58px, 17vw, 96px);
 }
@@ -241,17 +285,30 @@ function tapSide(side: 'A' | 'B'): void {
   flex: 0 0 auto;
   display: flex;
   justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
   padding: 2px var(--pa-gutter);
 }
 
 .pa-opp__quiz-btn {
-  min-height: 44px;
-  padding: 6px 18px;
+  min-height: 46px;
+  padding: 8px 18px;
   border-radius: var(--pa-r-pill);
   background: var(--pa-accent-soft);
   color: var(--pa-accent-deep);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
+}
+
+.pa-opp__next-btn {
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: var(--pa-shadow-accent);
 }
 
 .pa-opp__emoji {
@@ -268,13 +325,6 @@ function tapSide(side: 'A' | 'B'): void {
   letter-spacing: 1px;
 }
 
-.pa-opp__en {
-  font-size: var(--pa-fs-fact);
-  font-weight: 600;
-  color: var(--pa-blue);
-}
-
-/* 大 / 小 这类单字对比标签 */
 .pa-opp__tag {
   font-size: clamp(20px, 6vw, 28px);
   font-weight: 900;

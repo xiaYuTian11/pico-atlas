@@ -2,21 +2,27 @@
 /**
  * 分类归位 —— 上方收纳篮，下方待分类物品。
  *
- * 交互双通道：
- *   1. 支持直接手指拖拽到上方篮子；
- *   2. 同时保留「先点物品 → 再点篮子」两步点选，低龄儿童同样友好。
- * 修复：大小分类题按 item.size 真正呈现大/小视觉差异；点错温和语音引导；支持水彩图。
+ * 修复：
+ *   1. 统一 ID 查图，恢复后 7 题全部 26 张水彩插画；
+ *   2. 物品池随机洗牌，不总是规律交替；
+ *   3. 交互区阻止 touchstart/touchmove 冒泡，防止拖拽误翻页；
+ *   4. 全部放对颁星、撒花鼓励并展示「下一关 →」。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, QuizSortPayload, SortItem, SortBucket } from '@/content/types';
-import { newSession, playSfx, speak } from '@/audio/engine';
-import { cardImage } from '@/content/media';
+import { awardStar } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
+import { playSfx } from '@/audio/engine';
+import { playEncourageRetry, playPraise } from '@/audio/praise';
 import HandGuide from '@/ui/HandGuide.vue';
+import { resolveQuizOptionImage, shuffleArray } from './quizUtils';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const payload = computed(() => props.card.quizPayload as QuizSortPayload);
 
+const shuffledItems = ref<SortItem[]>([]);
 const selected = ref<SortItem | null>(null);
 const placed = ref<Record<string, string>>({});
 const shaking = ref<string | null>(null);
@@ -38,8 +44,12 @@ function setBucketRef(id: string, el: unknown): void {
   if (el instanceof HTMLElement) bucketRefs.value[id] = el;
 }
 
-const remaining = computed(() => payload.value.items.filter((it) => !placed.value[it.id]));
-const allDone = computed(() => remaining.value.length === 0);
+function refreshItems(): void {
+  shuffledItems.value = shuffleArray(payload.value.items);
+}
+
+const remaining = computed(() => shuffledItems.value.filter((it) => !placed.value[it.id]));
+const allDone = computed(() => shuffledItems.value.length > 0 && remaining.value.length === 0);
 
 function armGuide(): void {
   if (guideTimer) clearTimeout(guideTimer);
@@ -64,7 +74,10 @@ function clearTimers(): void {
   }
 }
 
-onMounted(armGuide);
+onMounted(() => {
+  refreshItems();
+  armGuide();
+});
 onUnmounted(clearTimers);
 
 watch(
@@ -75,13 +88,13 @@ watch(
     selected.value = null;
     dragItem.value = null;
     shaking.value = null;
+    refreshItems();
     armGuide();
   },
 );
 
 function itemImage(it: SortItem): string | undefined {
-  const base = it.id.replace(/^(big|small|red|yellow|blue)-/, '').replace(/-\d+$/, '');
-  return cardImage(base);
+  return resolveQuizOptionImage(it.id, it.label);
 }
 
 function selectItem(it: SortItem): void {
@@ -104,25 +117,25 @@ function dropTo(bucket: SortBucket, itemOverride?: SortItem): void {
     selected.value = null;
     playSfx('chime');
     if (remaining.value.length === 0) {
+      const reward = awardStar(1, props.card.id);
+      emit('completeCard', props.card.id);
+      triggerCelebration({
+        kind: reward.newSticker ? 'sticker' : 'star',
+        text: '全部分好啦！',
+        emoji: bucket.emoji,
+        starsAdded: reward.starsAdded,
+        sticker: reward.newSticker,
+      });
       if (sparkleTimer) clearTimeout(sparkleTimer);
       sparkleTimer = setTimeout(() => playSfx('sparkle'), 240);
-      const t = newSession();
-      void speak({ url: undefined, text: '太棒啦，全部分好啦！', lang: 'zh', ticket: t, rateKey: 'number' });
+      void playPraise({ text: '太棒啦，全部分好啦！', silentSfx: true });
     }
   } else {
     shaking.value = it.id;
-    playSfx('soft');
     if (wrongTimer) clearTimeout(wrongTimer);
     wrongTimer = setTimeout(() => (shaking.value = null), 340);
     const rightBucket = payload.value.buckets.find((b) => b.id === it.targetBucketId);
-    const t = newSession();
-    void speak({
-      url: undefined,
-      text: `${it.label}应该放进${rightBucket?.label ?? '另一个篮子'}里哦`,
-      lang: 'zh',
-      ticket: t,
-      rateKey: 'number',
-    });
+    void playEncourageRetry(`${it.label}应该放进${rightBucket?.label ?? '另一个篮子'}里哦`);
   }
 }
 
@@ -165,29 +178,29 @@ function onItemPointerUp(e: PointerEvent): void {
     const el = bucketRefs.value[b.id];
     if (!el) continue;
     const rect = el.getBoundingClientRect();
-    if (cx >= rect.left - 12 && cx <= rect.right + 12 && cy >= rect.top - 12 && cy <= rect.bottom + 12) {
+    if (cx >= rect.left - 16 && cx <= rect.right + 16 && cy >= rect.top - 16 && cy <= rect.bottom + 16) {
       dropTo(b, it);
       return;
     }
   }
-  // 没拖到篮子上则视为选中，方便接着点篮子
   selectItem(it);
 }
 
 function replay(): void {
   placed.value = {};
   selected.value = null;
+  refreshItems();
   playSfx('soft');
   armGuide();
 }
 
 function itemsInBucket(bucketId: string): SortItem[] {
-  return payload.value.items.filter((it) => placed.value[it.id] === bucketId);
+  return shuffledItems.value.filter((it) => placed.value[it.id] === bucketId);
 }
 </script>
 
 <template>
-  <div class="pa-quiz-sort">
+  <div class="pa-quiz-sort" @pointerdown.capture="showGuide = false" @touchstart.stop @touchmove.stop>
     <div class="pa-quiz-sort__buckets">
       <button
         v-for="b in payload.buckets"
@@ -210,8 +223,8 @@ function itemsInBucket(bucketId: string): SortItem[] {
     </div>
 
     <div v-if="!allDone" class="pa-quiz-sort__hint" :class="{ 'is-pick': !!selected }">
-      <template v-if="selected">已选中「{{ selected.label }}」，点或拖进篮子</template>
-      <template v-else>拖一拖，或点一点放进上面的篮子</template>
+      <template v-if="selected">已选中「{{ selected.label }}」，点或拖进上面篮子</template>
+      <template v-else>点一个物品，再点上面的篮子（也可以直接拖进去）</template>
     </div>
 
     <div class="pa-quiz-sort__pool">
@@ -244,21 +257,22 @@ function itemsInBucket(bucketId: string): SortItem[] {
       </button>
 
       <div v-if="allDone" class="pa-quiz-sort__done">全部分好啦！⭐</div>
-      <HandGuide :visible="showGuide" mode="move" label="放进对应篮子" />
+      <HandGuide :visible="showGuide" mode="move" placement="center" label="点或拖进篮子" />
     </div>
 
     <div class="pa-quiz-sort__content">
       <button
         type="button"
-        class="pa-quiz-sort__prompt pa-hit"
+        class="pa-quiz-sort__prompt"
         :class="{ 'is-speaking': highlight === 'zh' }"
         data-part="zh"
       >
         {{ card.zh }}
       </button>
-      <button v-if="allDone" type="button" class="pa-quiz-sort__replay pa-hit" @click.stop="replay">
-        再玩一次
-      </button>
+      <div v-if="allDone" class="pa-quiz-sort__actions">
+        <button type="button" class="pa-quiz-sort__replay" @click.stop="replay">再玩一次</button>
+        <button type="button" class="pa-quiz-sort__next" @click.stop="emit('nextCard')">下一关 →</button>
+      </div>
     </div>
   </div>
 </template>
@@ -272,6 +286,7 @@ function itemsInBucket(bucketId: string): SortItem[] {
   min-height: 0;
   gap: 8px;
   padding: 8px 0 0;
+  touch-action: none;
 }
 
 /* ---------- 收纳篮 ---------- */
@@ -360,12 +375,12 @@ function itemsInBucket(bucketId: string): SortItem[] {
 }
 
 .pa-quiz-sort__item {
-  width: clamp(66px, 19vw, 88px);
-  height: clamp(66px, 19vw, 88px);
+  width: clamp(70px, 20vw, 92px);
+  height: clamp(70px, 20vw, 92px);
   border-radius: var(--pa-r-md);
   background: var(--pa-surface-btn);
   box-shadow: var(--pa-shadow-md);
-  font-size: clamp(30px, 8.5vw, 44px);
+  font-size: clamp(32px, 8.8vw, 44px);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -376,14 +391,14 @@ function itemsInBucket(bucketId: string): SortItem[] {
     box-shadow var(--pa-dur-base);
 }
 .pa-quiz-sort__item.is-large {
-  width: clamp(80px, 22vw, 102px);
-  height: clamp(80px, 22vw, 102px);
+  width: clamp(84px, 23vw, 106px);
+  height: clamp(84px, 23vw, 106px);
   font-size: clamp(44px, 12vw, 58px);
 }
 .pa-quiz-sort__item.is-small {
-  width: clamp(56px, 15vw, 72px);
-  height: clamp(56px, 15vw, 72px);
-  font-size: clamp(20px, 6vw, 28px);
+  width: clamp(64px, 17vw, 76px);
+  height: clamp(64px, 17vw, 76px);
+  font-size: clamp(22px, 6vw, 28px);
 }
 .pa-quiz-sort__item-img {
   width: 78%;
@@ -405,11 +420,10 @@ function itemsInBucket(bucketId: string): SortItem[] {
   color: var(--pa-accent-deep);
 }
 
-/* ① ② 步骤引导：孩子不识字，但家长读一遍就懂怎么玩 */
 .pa-quiz-sort__hint {
   flex: 0 0 auto;
   text-align: center;
-  font-size: var(--pa-fs-fact);
+  font-size: 16px;
   font-weight: 700;
   color: var(--pa-ink-muted);
   padding: 0 var(--pa-gutter) 2px;
@@ -465,16 +479,36 @@ function itemsInBucket(bucketId: string): SortItem[] {
   font-weight: 800;
   color: var(--pa-ink);
   text-align: center;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+
+.pa-quiz-sort__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .pa-quiz-sort__replay {
-  font-size: var(--pa-fs-quiz);
+  font-size: 16px;
   font-weight: 800;
   color: var(--pa-accent-deep);
   background: var(--pa-accent-soft);
-  padding: 10px 24px;
+  padding: 10px 20px;
   border-radius: var(--pa-r-pill);
-  min-height: 52px;
+  min-height: 48px;
+}
+
+.pa-quiz-sort__next {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--pa-accent);
+  padding: 10px 22px;
+  border-radius: var(--pa-r-pill);
+  box-shadow: var(--pa-shadow-accent);
+  min-height: 48px;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
@@ -509,16 +543,16 @@ function itemsInBucket(bucketId: string): SortItem[] {
     padding: 4px;
   }
   .pa-quiz-sort__item {
-    width: clamp(52px, 14vh, 68px);
-    height: clamp(52px, 14vh, 68px);
+    width: clamp(56px, 15vh, 72px);
+    height: clamp(56px, 15vh, 72px);
   }
   .pa-quiz-sort__item.is-large {
-    width: clamp(62px, 17vh, 80px);
-    height: clamp(62px, 17vh, 80px);
+    width: clamp(64px, 18vh, 84px);
+    height: clamp(64px, 18vh, 84px);
   }
   .pa-quiz-sort__item.is-small {
-    width: clamp(44px, 12vh, 58px);
-    height: clamp(44px, 12vh, 58px);
+    width: clamp(48px, 13vh, 62px);
+    height: clamp(48px, 13vh, 62px);
   }
 }
 </style>

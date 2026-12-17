@@ -2,20 +2,20 @@
 /**
  * 舞台壳 —— 卡片流的核心。
  *
- * 职责：
- *   1. 渲染卡片（通过注册表，无 if-else）
- *   2. 手势（弧形低门槛滑动 + 掌压过滤 + 滑动后抑制 click）
- *   3. 五种播放模式的编排
- *   4. 强打断（翻页/返回/暂停/切模式/切后台）
- *   5. 收藏、亲子抽屉入口
- *
- * 横屏时自动变成左右分栏（左图右文）。
+ * 修复与升级：
+ *   1. autoReadVersion 防竞态：翻页落定前孩子先点卡片时自动作废延迟朗读，不再回头打断；
+ *   2. suppressClick 残留修复（320ms 自动复位 + 切卡/卸载清零）；
+ *   3. maybeGuide 跳过 number 卡，消除重复两遍引导语；
+ *   4. 区分「看过 markSeen」与「完成/掌握 markDailyDone + 颁星鼓励」；
+ *   5. 认东西连续浏览每 4 张自动穿插 1 道轻量迷你小考（可跳过）；
+ *   6. 移除死代码 showNextHint。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, Lane } from '@/content/types';
 import { CARD_RENDERERS, GESTURE_LOCKED_TYPES } from '@/cards';
 import {
   state,
+  awardStar,
   toggleFavorite,
   markSeen,
   markDailyDone,
@@ -34,11 +34,15 @@ import {
   speak,
   preload,
 } from '@/audio/engine';
+import { playPraise } from '@/audio/praise';
 import { engageListen, releaseListen, onStopRequested } from '@/audio/keepawake';
 import {
+  autoReadVersion,
   reading,
   playerStatus,
   followPromptActive,
+  sessionReadRewarded,
+  triggerCelebration,
   beginReading,
   endReading,
   waitModeAnnounceIfAny,
@@ -52,18 +56,17 @@ import {
   type HighlightTarget,
 } from '@/audio/playback';
 import { audioGuide, audioPoemFull, audioStory, audioZh, audioEn } from '@/content/media';
-import { getSection } from '@/content';
+import { getSection, storyGroup } from '@/content';
 import BottomBar from '@/ui/BottomBar.vue';
 import PaIcon from '@/ui/PaIcon.vue';
 import ParentDrawer from '@/ui/ParentDrawer.vue';
+import QuickChallengeModal from '@/ui/QuickChallengeModal.vue';
 
 const props = defineProps<{
   cards: Card[];
   startIndex: number;
   lane: 'look' | 'read' | 'play' | 'favorites' | 'recent';
-  /** 从哪个分区进来（用于返回） */
   sectionId?: string;
-  /** true = 返回首页；false = 返回分类网格 */
   returnToHome?: boolean;
 }>();
 
@@ -78,14 +81,12 @@ const index = ref(props.startIndex);
 
 const card = computed<Card | undefined>(() => props.cards[index.value]);
 const section = computed(() => (props.sectionId ? getSection(props.sectionId) : undefined));
-/** 收藏/最近看过 不属于任何 lane，进度记到 look */
 const progressLane: Lane = props.lane === 'favorites' || props.lane === 'recent' ? 'look' : props.lane;
 const renderer = computed(() => (card.value ? CARD_RENDERERS[card.value.type] : null));
 
 const highlight = ref<HighlightTarget>(null);
 const poemLineIndex = ref<number | null>(null);
 const drawerOpen = ref(false);
-const showNextHint = ref(false);
 
 const canPrev = computed(() => index.value > 0);
 const canNext = computed(() => index.value < props.cards.length - 1);
@@ -95,7 +96,27 @@ const gestureLocked = computed(
 );
 const isStoryFlow = computed(() => card.value?.type === 'story' && props.cards.every((c) => c.type === 'story'));
 
-/* ---------------- 预加载相邻卡音频（消灭切页切句断层） ---------------- */
+/* ---------------- 识物连续浏览穿插迷你小考 ---------------- */
+const recentViewedLook = ref<Card[]>([]);
+const inlineQuizPool = ref<Card[]>([]);
+const inlineQuizOpen = ref(false);
+const quizzedBatches = new Set<number>();
+
+function recordLookBrowse(c: Card): void {
+  if (props.lane !== 'look' || props.returnToHome || props.cards.length < 4 || c.type !== 'object') return;
+  if (!recentViewedLook.value.some((x) => x.id === c.id)) {
+    recentViewedLook.value = [...recentViewedLook.value, c];
+  }
+  const n = recentViewedLook.value.length;
+  if (state.prefs.autoChallenge && n >= 4 && n % 4 === 0 && !quizzedBatches.has(n)) {
+    quizzedBatches.add(n);
+    inlineQuizPool.value = recentViewedLook.value.slice(-4);
+    stopPlayback();
+    inlineQuizOpen.value = true;
+  }
+}
+
+/* ---------------- 预加载相邻卡音频 ---------------- */
 
 function preloadAdjacent(idx: number): void {
   const urls: Array<string | undefined> = [];
@@ -114,12 +135,25 @@ function preloadAdjacent(idx: number): void {
   preload(urls);
 }
 
-/* ---------------- 单一播放状态机（无重入冲突、无裸定时器） ---------------- */
+/* ---------------- 单一播放状态机 ---------------- */
 
 let flipTimer: ReturnType<typeof setTimeout> | null = null;
+let muteDoneTimer: ReturnType<typeof setTimeout> | null = null;
+let suppressTimer: ReturnType<typeof setTimeout> | null = null;
 let manualSeq = 0;
 let autoSeq = 0;
 let stageAlive = true;
+
+const INTERACTIVE_TYPES = new Set([
+  'number',
+  'quiz_shadow',
+  'quiz_sound',
+  'quiz_sort',
+  'tracing',
+  'part_to_whole',
+  'cause_habit',
+  'drawing',
+]);
 
 function takeOverManual(): void {
   manualSeq++;
@@ -145,6 +179,8 @@ const GUIDE_TEXT: Record<RateKey, string> = {
 };
 
 async function maybeGuide(c: Card, ticket: number): Promise<void> {
+  // 数数卡自身由 readNumberPrompt 播报引导语，避免连播两遍
+  if (c.type === 'number') return;
   const key = rateKeyOf(c);
   if (state.prefs.guidedTypes?.includes(key)) return;
   const done = await speak({
@@ -160,11 +196,61 @@ async function maybeGuide(c: Card, ticket: number): Promise<void> {
   }
 }
 
+/** 完成一张卡片的学习/阅读并记入今日任务 */
+function onCardComplete(completedId: string): void {
+  if (!completedId) return;
+  markDailyDone(completedId);
+}
+
+/** 被动阅读卡完成朗读后，记录完成并在古诗/故事终章给予温柔星星鼓励 */
+function handlePassiveReadFinish(c: Card, allowReward: boolean): void {
+  if (INTERACTIVE_TYPES.has(c.type)) return;
+  if (c.type === 'story') {
+    const grp = c.storyId ? storyGroup(c.storyId) : [];
+    const coverId = grp[0]?.id ?? c.id;
+    const isFinalPage = !c.pageCount || c.page === c.pageCount;
+    if (isFinalPage) {
+      markDailyDone(coverId);
+      if (allowReward && !sessionReadRewarded.has(coverId)) {
+        sessionReadRewarded.add(coverId);
+        const reward = awardStar(1, coverId);
+        triggerCelebration({
+          kind: reward.newSticker ? 'sticker' : 'star',
+          text: '听完一整本故事啦！',
+          emoji: c.emoji,
+          starsAdded: reward.starsAdded,
+          sticker: reward.newSticker,
+        });
+        void playPraise({ kind: 'story' });
+      }
+    }
+    return;
+  }
+
+  markDailyDone(c.id);
+  if (c.type === 'poem' && allowReward && !sessionReadRewarded.has(c.id)) {
+    sessionReadRewarded.add(c.id);
+    const reward = awardStar(1, c.id);
+    triggerCelebration({
+      kind: reward.newSticker ? 'sticker' : 'star',
+      text: `读完《${c.zh}》啦！`,
+      emoji: c.emoji,
+      starsAdded: reward.starsAdded,
+      sticker: reward.newSticker,
+    });
+    void playPraise({ kind: 'poem' });
+  }
+}
+
 /** 原子停止所有播放并复位状态机 */
 function stopPlayback(): void {
   if (flipTimer) {
     clearTimeout(flipTimer);
     flipTimer = null;
+  }
+  if (muteDoneTimer) {
+    clearTimeout(muteDoneTimer);
+    muteDoneTimer = null;
   }
   autoSeq++;
   takeOverManual();
@@ -179,17 +265,34 @@ function scheduleAutoRead(delayMs: number = TIMING.flipSettleMs): void {
     clearTimeout(flipTimer);
     flipTimer = null;
   }
-  if (!stageAlive) return;
+  if (muteDoneTimer) {
+    clearTimeout(muteDoneTimer);
+    muteDoneTimer = null;
+  }
+  if (!stageAlive || inlineQuizOpen.value) return;
   if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
   const myAuto = ++autoSeq;
+  const myVersion = autoReadVersion.value;
+
+  // 静音模式下，看静态图 1.5s 后同样点亮今日探索
+  if (state.prefs.playMode === 'quiet_mute' && card.value && !INTERACTIVE_TYPES.has(card.value.type)) {
+    const muteTarget = card.value;
+    muteDoneTimer = setTimeout(() => {
+      muteDoneTimer = null;
+      if (stageAlive && myAuto === autoSeq && card.value?.id === muteTarget.id) {
+        handlePassiveReadFinish(muteTarget, false);
+      }
+    }, 1500);
+  }
 
   flipTimer = setTimeout(() => {
     flipTimer = null;
     void (async () => {
-      if (!stageAlive || myAuto !== autoSeq) return;
-      // 若正在播切换模式确认语，耐心等它说完再接管，不再自杀掐断！
+      if (!stageAlive || myAuto !== autoSeq || inlineQuizOpen.value) return;
+      if (myVersion !== autoReadVersion.value) return;
       await waitModeAnnounceIfAny();
-      if (!stageAlive || myAuto !== autoSeq || !card.value) return;
+      if (!stageAlive || myAuto !== autoSeq || !card.value || inlineQuizOpen.value) return;
+      if (myVersion !== autoReadVersion.value) return;
       const c = card.value;
       const currentMode = state.prefs.playMode;
       if (playerStatus.value === 'cruising' || playerStatus.value === 'story_auto') return;
@@ -211,7 +314,6 @@ function scheduleAutoRead(delayMs: number = TIMING.flipSettleMs): void {
         return;
       }
 
-      // 整本故事：翻页即读模式下自动连播本故事后续页直到终章！
       if (isStoryFlow.value) {
         await runStoryBook(ticket);
         return;
@@ -220,21 +322,22 @@ function scheduleAutoRead(delayMs: number = TIMING.flipSettleMs): void {
       beginReading('auto');
       await maybeGuide(c, ticket);
       if (!stageAlive || !alive(ticket)) return;
-      await readCard(c, ticket, hooks);
+      const ok = await readCard(c, ticket, hooks);
       if (!stageAlive || !alive(ticket)) return;
       clearHighlight();
       endReading();
+      if (ok) handlePassiveReadFinish(c, true);
     })();
   }, delayMs);
 }
 
-/** 诗卡内切换「整首 / 跟读 / 讲诗」时立刻重播当前卡，绝不和上一条撞车 */
+/** 诗卡内切换模式时立刻重播当前卡 */
 function replayCurrentCard(): void {
   stopPlayback();
   scheduleAutoRead(80);
 }
 
-/** 单卡循环：仅通过会话安全的 sleep 循环，无裸定时器 */
+/** 单卡循环 */
 async function runLoop(ticket: number): Promise<void> {
   beginReading('loop');
   if (card.value) {
@@ -243,15 +346,16 @@ async function runLoop(ticket: number): Promise<void> {
   }
   while (alive(ticket) && state.prefs.playMode === 'single_loop') {
     if (!card.value) break;
-    await readCard(card.value, ticket, hooks);
+    const ok = await readCard(card.value, ticket, hooks);
     clearHighlight();
     if (!alive(ticket)) break;
+    if (ok && card.value) handlePassiveReadFinish(card.value, false);
     if (!(await sleep(TIMING.loopGapMs, ticket))) break;
   }
   if (alive(ticket)) endReading();
 }
 
-/** 整本故事连续翻页朗读（到终章自然停住并提示互动问题） */
+/** 整本故事连续翻页朗读 */
 async function runStoryBook(ticket: number): Promise<void> {
   beginReading('story_auto');
   if (card.value) {
@@ -263,6 +367,7 @@ async function runStoryBook(ticket: number): Promise<void> {
     const ok = await readCard(c, ticket, hooks);
     clearHighlight();
     if (!alive(ticket) || !ok) break;
+    handlePassiveReadFinish(c, !canNext.value);
 
     if (canNext.value && state.prefs.playMode !== 'single_loop') {
       if (!(await sleep(TIMING.storyPageGapMs, ticket))) break;
@@ -276,7 +381,7 @@ async function runStoryBook(ticket: number): Promise<void> {
   if (alive(ticket)) endReading();
 }
 
-/** 底栏中心主播放键：根据当前模式与运行态执行最直觉的动作 */
+/** 底栏中心主播放键 */
 async function togglePlayPrimary(): Promise<void> {
   unlockAudio();
   if (reading.value) {
@@ -289,39 +394,40 @@ async function togglePlayPrimary(): Promise<void> {
   const ticket = newSession();
   preloadAdjacent(index.value);
 
-  // 点读模式下点主 ▶：只完整读一遍当前页（不把页面自动翻走）
   if (mode === 'tap_to_read') {
     beginReading('manual');
-    await readCard(card.value, ticket, hooks);
+    const c = card.value;
+    const ok = await readCard(c, ticket, hooks);
     if (alive(ticket)) {
       clearHighlight();
       endReading();
+      if (ok) handlePassiveReadFinish(c, true);
     }
     return;
   }
 
-  // 单页循环模式下点主 ▶：恢复循环朗读这一页
   if (mode === 'single_loop') {
     await runLoop(ticket);
     return;
   }
 
-  // 翻页即读下的故事卡：从当前页连读完本故事
   if (isStoryFlow.value && mode !== 'quiet_mute') {
     await runStoryBook(ticket);
     return;
   }
 
-  // 其他情况：自动巡航（或静音自动翻页看图）
   beginReading('cruise');
   while (alive(ticket) && playerStatus.value === 'cruising') {
     if (!card.value) break;
+    const c = card.value;
     if (mode === 'quiet_mute') {
       if (!(await sleep(TIMING.muteCruiseHoldMs, ticket))) break;
+      handlePassiveReadFinish(c, false);
     } else {
-      const ok = await readCard(card.value, ticket, hooks);
+      const ok = await readCard(c, ticket, hooks);
       clearHighlight();
       if (!alive(ticket) || !ok) break;
+      handlePassiveReadFinish(c, false);
       if (!(await sleep(state.prefs.cruiseHoldMs, ticket))) break;
     }
     if (!alive(ticket)) break;
@@ -342,11 +448,28 @@ interface GoOpts {
   silent?: boolean;
 }
 
+function clearSuppressClick(): void {
+  suppressClick = false;
+  if (suppressTimer) {
+    clearTimeout(suppressTimer);
+    suppressTimer = null;
+  }
+}
+
+function armSuppressClick(): void {
+  clearSuppressClick();
+  suppressClick = true;
+  suppressTimer = setTimeout(() => {
+    suppressClick = false;
+    suppressTimer = null;
+  }, 320);
+}
+
 function goTo(next: number, opts: GoOpts = {}): void {
   if (next < 0 || next >= props.cards.length) return;
-  showNextHint.value = false;
   if (!opts.silent) {
     stopPlayback();
+    clearSuppressClick();
   } else {
     clearHighlight();
   }
@@ -354,21 +477,21 @@ function goTo(next: number, opts: GoOpts = {}): void {
   const c = props.cards[next];
   if (c) {
     markSeen(progressLane, c.id);
-    markDailyDone(c.id);
     setLastId(props.lane, c.id, next);
     if (props.sectionId) saveSectionCard(props.sectionId, c.id);
     emit('cardChange', c.id);
+    if (!opts.silent) recordLookBrowse(c);
   }
-  if (!opts.silent) scheduleAutoRead();
+  if (!opts.silent && !inlineQuizOpen.value) scheduleAutoRead();
 }
 
 function step(delta: number): void {
   playSfx('pop');
-  showNextHint.value = false;
   goTo(index.value + delta);
 }
 
 function back(): void {
+  clearSuppressClick();
   stopPlayback();
   emit('back', card.value?.id);
 }
@@ -381,15 +504,13 @@ function onCardTap(e: MouseEvent): void {
   const target = e.target as HTMLElement | null;
   if (!target || !card.value) return;
 
-  // 滑动刚结束时抑制 click（避免"翻完就乱响"）
   if (suppressClick) {
-    suppressClick = false;
+    clearSuppressClick();
     return;
   }
 
-  // 节流：狂点场景 260ms 最小间隔
   const now = Date.now();
-  if (now - lastTapAt < 260) return;
+  if (now - lastTapAt < 240) return;
   lastTapAt = now;
 
   unlockAudio();
@@ -397,14 +518,15 @@ function onCardTap(e: MouseEvent): void {
   const partEl = target.closest('[data-part]') as HTMLElement | null;
   const part = partEl?.dataset.part;
 
-  // 静音态：只给视觉反馈，绝不静默
   if (state.prefs.playMode === 'quiet_mute') {
     playSfx('soft');
     pulse(target);
+    if (!INTERACTIVE_TYPES.has(card.value.type)) handlePassiveReadFinish(card.value, false);
     return;
   }
 
   if (part) {
+    const c = card.value;
     stopPlayback();
     takeOverManual();
     const seq = manualSeq;
@@ -413,25 +535,28 @@ function onCardTap(e: MouseEvent): void {
       poemLineIndex.value = i;
       highlight.value = 'poemLine';
       beginReading('manual');
-      void readPart(card.value!, 'poemLine', i).then(() => {
+      void readPart(c, 'poemLine', i).then(() => {
         if (seq !== manualSeq) return;
         clearHighlight();
         endReading();
+        handlePassiveReadFinish(c, false);
       });
       return;
     }
     highlight.value = part as HighlightTarget;
     beginReading('manual');
-    void readPart(card.value!, part as HighlightTarget).then(() => {
+    void readPart(c, part as HighlightTarget).then((ok) => {
       if (seq !== manualSeq) return;
       clearHighlight();
       endReading();
+      if (ok && (part === 'zh' || part === 'storyText')) {
+        handlePassiveReadFinish(c, part === 'storyText');
+      }
     });
     pulse(target);
     return;
   }
 
-  // 点主图：若非 pop 拟声则先播拟声，并读中文词（古诗/故事点图则重读整首/本页正文）
   if (target.closest('.pa-card-visual') || target.closest('.pa-hero')) {
     const c = card.value;
     stopPlayback();
@@ -444,10 +569,11 @@ function onCardTap(e: MouseEvent): void {
     if (c.type === 'poem' || c.type === 'story') {
       const t = newSession();
       beginReading('manual');
-      void readCard(c, t, hooks).then(() => {
+      void readCard(c, t, hooks).then((ok) => {
         if (seq !== manualSeq || !alive(t)) return;
         clearHighlight();
         endReading();
+        if (ok) handlePassiveReadFinish(c, true);
       });
     } else if (c.type === 'object') {
       const delay = sfx !== 'pop' ? 420 : 80;
@@ -456,16 +582,16 @@ function onCardTap(e: MouseEvent): void {
       void (async () => {
         if (!(await sleep(delay, t))) return;
         highlight.value = 'zh';
-        await speak({ url: audioZh(c.id), text: c.zh, lang: 'zh', ticket: t, rateKey: rateKeyOf(c) });
+        const ok = await speak({ url: audioZh(c.id), text: c.zh, lang: 'zh', ticket: t, rateKey: rateKeyOf(c) });
         if (seq !== manualSeq || !alive(t)) return;
         clearHighlight();
         endReading();
+        if (ok) handlePassiveReadFinish(c, false);
       })();
     }
     return;
   }
 
-  // 点空白：轻反馈，不沉默
   playSfx('soft');
 }
 
@@ -502,13 +628,11 @@ function onTouchStart(e: TouchEvent): void {
     return;
   }
   const t = e.touches[0];
-  // 掌压过滤：触点半径过大
   const anyT = t as Touch & { radiusX?: number; radiusY?: number };
   if ((anyT.radiusX && anyT.radiusX > PALM_RADIUS) || (anyT.radiusY && anyT.radiusY > PALM_RADIUS)) {
     tracking = false;
     return;
   }
-  // 贴边握持过滤
   if (t.clientX < EDGE_MARGIN || t.clientX > window.innerWidth - EDGE_MARGIN) {
     tracking = false;
     return;
@@ -545,12 +669,17 @@ function onTouchEnd(e: TouchEvent): void {
     Math.abs(dx) >= SWIPE_MIN_DX && Math.abs(dx) > Math.abs(dy) * SWIPE_ANGLE_RATIO && dt < SWIPE_MAX_MS;
 
   if (isSwipe) {
-    suppressClick = true;
     stopPlayback();
     playSfx('pop');
-    if (dx < 0 && canNext.value) goTo(index.value + 1);
-    else if (dx > 0 && canPrev.value) goTo(index.value - 1);
-    else dragX.value = 0;
+    if (dx < 0 && canNext.value) {
+      armSuppressClick();
+      goTo(index.value + 1);
+    } else if (dx > 0 && canPrev.value) {
+      armSuppressClick();
+      goTo(index.value - 1);
+    } else {
+      dragX.value = 0;
+    }
   } else {
     dragX.value = 0;
   }
@@ -565,7 +694,6 @@ function onToggleFav(): void {
     playSfx('chime');
     emit('toast', '加入我的最爱 ❤️');
   } else {
-    // 取消收藏用"消解音"，不是 pop（语义要对）
     playSfx('soft');
     emit('toast', '已从最爱中移除');
   }
@@ -575,7 +703,6 @@ function onToggleFav(): void {
 
 function onVisibility(): void {
   if (document.hidden) {
-    // 息屏时正在读 → 进入听书态：唤醒锁让 WebView 计时器与音频继续跑
     if (reading.value) {
       void engageListen();
       return;
@@ -591,6 +718,10 @@ function onKey(e: KeyboardEvent): void {
     if (e.key === 'Escape') drawerOpen.value = false;
     return;
   }
+  if (inlineQuizOpen.value) {
+    if (e.key === 'Escape') inlineQuizOpen.value = false;
+    return;
+  }
   if (e.key === 'ArrowRight') step(1);
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === ' ') {
@@ -600,7 +731,6 @@ function onKey(e: KeyboardEvent): void {
   if (e.key === 'Escape') back();
 }
 
-/** 双指上滑打开亲子抽屉（家长用） */
 let twoFingerY = 0;
 function onTwoFingerStart(e: TouchEvent): void {
   if (e.touches.length === 2) twoFingerY = e.touches[0].clientY;
@@ -616,7 +746,6 @@ function onTwoFingerMove(e: TouchEvent): void {
 
 let stopSub: { remove: () => void } | null = null;
 
-// 息屏态下，如果播放完毕，自动释放前台服务和 WakeLock
 watch(reading, (r) => {
   if (!r && document.hidden) {
     void releaseListen();
@@ -628,10 +757,10 @@ onMounted(() => {
   unlockAudio();
   if (card.value) {
     markSeen(progressLane, card.value.id);
-    markDailyDone(card.value.id);
     setLastId(props.lane, card.value.id, index.value);
     if (props.sectionId) saveSectionCard(props.sectionId, card.value.id);
     emit('cardChange', card.value.id);
+    if (card.value.type === 'object') recentViewedLook.value = [card.value];
   }
   preloadAdjacent(index.value);
   scheduleAutoRead();
@@ -648,6 +777,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   stageAlive = false;
+  clearSuppressClick();
   stopPlayback();
   document.removeEventListener('visibilitychange', onVisibility);
   document.removeEventListener('keydown', onKey);
@@ -658,10 +788,10 @@ watch(
   () => props.cards,
   (nextCards) => {
     index.value = Math.min(Math.max(0, props.startIndex), Math.max(0, nextCards.length - 1));
+    clearSuppressClick();
     stopPlayback();
     if (card.value) {
       markSeen(progressLane, card.value.id);
-      markDailyDone(card.value.id);
       setLastId(props.lane, card.value.id, index.value);
       if (props.sectionId) saveSectionCard(props.sectionId, card.value.id);
       emit('cardChange', card.value.id);
@@ -671,13 +801,16 @@ watch(
   },
 );
 
-/* 模式切换后协调执行：先清空待触发流程，等模式确认音播完再启动新模式 */
 watch(
   () => state.prefs.playMode,
   (m) => {
     if (flipTimer) {
       clearTimeout(flipTimer);
       flipTimer = null;
+    }
+    if (muteDoneTimer) {
+      clearTimeout(muteDoneTimer);
+      muteDoneTimer = null;
     }
     autoSeq++;
     takeOverManual();
@@ -733,19 +866,20 @@ watch(
       <div
         v-if="card"
         class="pa-stage__card"
-        :class="{ 'is-locked': gestureLocked, 'has-next': showNextHint }"
+        :class="{ 'is-locked': gestureLocked }"
         :style="{
           background: card.palette ?? 'var(--pa-card)',
           transform: `translateX(${dragX}px)`,
           transition: dragX ? 'none' : 'transform 0.22s cubic-bezier(.34,1.56,.64,1)',
         }"
       >
-        <!-- 流式卡片头部条：角标 + 跟读提示，正常占流绝不悬浮遮挡插画/文字 -->
+        <!-- 流式卡片头部条 -->
         <div v-if="card.type !== 'story' || followPromptActive" class="pa-stage__card-bar">
           <div v-if="card.type !== 'story'" class="pa-card-badge">
             <span v-if="card.type === 'poem' && card.dynasty && card.author">{{ card.dynasty }} · {{ card.author }}</span>
             <span v-else-if="card.type === 'poem'">童谣 · {{ card.zh }}</span>
-            <span v-else-if="card.gestureLock" class="pa-card-badge-lock">✋ 手绘卡片</span>
+            <span v-else-if="card.type === 'drawing'" class="pa-card-badge-lock">✋ 手绘卡片</span>
+            <span v-else-if="gestureLocked" class="pa-card-badge-lock">✋ 互动卡片</span>
             <span v-else-if="section?.zh">{{ section.zh }}</span>
           </div>
           <span v-else />
@@ -768,6 +902,8 @@ watch(
             :highlight="highlight"
             :poem-line-index="poemLineIndex"
             @replay-poem="replayCurrentCard"
+            @next-card="step(1)"
+            @complete-card="onCardComplete"
             @next-story="() => emit('nextStory', card?.storyId)"
             @jump-to-story-page="
               (p: number) => {
@@ -777,12 +913,6 @@ watch(
             "
           />
         </div>
-        <!-- 故事翻页提示 -->
-        <Transition name="pa-next-hint">
-          <button v-if="showNextHint" type="button" class="pa-stage__next pa-hit" @click.stop="step(1)">
-            下一页 →
-          </button>
-        </Transition>
       </div>
     </div>
 
@@ -802,6 +932,16 @@ watch(
 
     <!-- 亲子抽屉 -->
     <ParentDrawer :open="drawerOpen" :card="card ?? null" @close="drawerOpen = false" />
+
+    <!-- 认东西每看 4 张自动穿插的 1 题迷你小考 -->
+    <QuickChallengeModal
+      :open="inlineQuizOpen"
+      :pool="inlineQuizPool"
+      title="🌟 小挑战：刚才看过哪个呀？"
+      :question-count="1"
+      :allow-skip="true"
+      @close="inlineQuizOpen = false"
+    />
   </div>
 </template>
 
@@ -895,51 +1035,12 @@ watch(
   flex-direction: column;
   position: relative;
   will-change: transform;
-  /* 上下结构：头部流式条 + 卡片主体 */
 }
 
-/* 手势锁定卡片：给个视觉暗示 */
 .pa-stage__card.is-locked {
   box-shadow:
     0 0 0 3px var(--pa-accent-soft),
     var(--pa-shadow-lg);
-}
-
-/* ---------- 卡片角标 ---------- */
-/* ---------- 故事翻页提示 ---------- */
-.pa-stage__next {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  z-index: 5;
-  padding: 12px 22px;
-  border-radius: var(--pa-r-pill);
-  background: var(--pa-accent);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  box-shadow: var(--pa-shadow-accent);
-  animation: paNextBob 1.6s var(--pa-ease-in-out) infinite;
-}
-.pa-stage__next:active {
-  transform: translateX(-50%) scale(0.94);
-}
-
-/* 提示出现时给正文腾位置，避免盖住文字 */
-.pa-stage__card.has-next :deep(.pa-story__content) {
-  padding-bottom: 74px;
-}
-
-@keyframes paNextBob {
-  0%,
-  100% {
-    transform: translateX(-50%) translateX(0);
-  }
-  50% {
-    transform: translateX(-50%) translateX(6px);
-  }
 }
 
 .pa-next-hint-enter-active,
@@ -951,7 +1052,7 @@ watch(
 .pa-next-hint-enter-from,
 .pa-next-hint-leave-to {
   opacity: 0;
-  transform: translateX(-50%) translateY(10px);
+  transform: translateY(-6px);
 }
 
 .pa-stage__card-bar {
@@ -1020,7 +1121,6 @@ watch(
     min-height: 30px;
   }
 
-  /* 横屏时覆盖卡片双栏布局（Number / Sort 在各自组件内单独适配多区域布局） */
   .pa-stage__body > :deep(.pa-object),
   .pa-stage__body > :deep(.pa-poem),
   .pa-stage__body > :deep(.pa-shape),

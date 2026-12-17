@@ -3,15 +3,14 @@
  * 家长闸门 —— 长按 3 秒解锁。
  *
  * 3 岁孩子做不出"持续按住 3 秒"，家长一学就会。
- * 环进度条给出明确视觉反馈。
+ * 绑定 setPointerCapture + contextmenu.prevent，防止手抖移出或系统菜单打断长按。
  */
-import { ref, onUnmounted } from 'vue';
+import { ref, watch, onUnmounted } from 'vue';
 import { playSfx } from '@/audio/engine';
 import PaIcon from './PaIcon.vue';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ unlock: []; close: [] }>();
-void props;
 
 const HOLD_MS = 3000;
 const RING_LEN = 2 * Math.PI * 44;
@@ -26,6 +25,7 @@ function tick(): void {
   progress.value = Math.min(1, elapsed / HOLD_MS);
   if (progress.value >= 1) {
     stop();
+    progress.value = 0;
     playSfx('chime');
     emit('unlock');
     return;
@@ -35,6 +35,7 @@ function tick(): void {
 
 function start(e: PointerEvent): void {
   e.preventDefault();
+  (e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId);
   holding.value = true;
   startAt = Date.now();
   progress.value = 0;
@@ -48,14 +49,23 @@ function stop(): void {
   if (progress.value < 1) progress.value = 0;
 }
 
+watch(
+  () => props.open,
+  () => {
+    holding.value = false;
+    progress.value = 0;
+    cancelAnimationFrame(raf);
+  },
+);
+
 onUnmounted(() => cancelAnimationFrame(raf));
 </script>
 
 <template>
-  <div v-if="open" class="pa-gate" role="dialog" aria-modal="true" aria-label="家长确认">
+  <div v-if="open" class="pa-gate" role="dialog" aria-modal="true" aria-label="家长确认" @click.self="emit('close')">
     <div class="pa-gate__box">
       <div class="pa-gate__title">家长确认</div>
-      <div class="pa-gate__desc">请<b>长按下方小锁 3 秒</b>，进入家长设置</div>
+      <div class="pa-gate__desc">请<b>按住下方小锁 3 秒</b>，进入家长设置</div>
 
       <button
         type="button"
@@ -64,8 +74,9 @@ onUnmounted(() => cancelAnimationFrame(raf));
         aria-label="长按 3 秒解锁"
         @pointerdown="start"
         @pointerup="stop"
-        @pointerleave="stop"
         @pointercancel="stop"
+        @lostpointercapture="stop"
+        @contextmenu.prevent
       >
         <PaIcon name="lock" />
         <svg class="pa-gate__ring" viewBox="0 0 96 96" aria-hidden="true">
@@ -136,6 +147,8 @@ onUnmounted(() => cancelAnimationFrame(raf));
   justify-content: center;
   padding: 20px;
   touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   transition: transform var(--pa-dur-fast) var(--pa-ease-out);
 }
 .pa-gate__hold.is-holding {

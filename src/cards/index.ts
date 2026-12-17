@@ -42,5 +42,10 @@ export const CARD_RENDERERS: Record<CardType, Component> = {
   cause_habit: HabitQuiz,
 };
 
-/** 这些类型锁定滑动手势（画板、轨迹），翻页只能走底栏 */
-export const GESTURE_LOCKED_TYPES: ReadonlySet<CardType> = new Set<CardType>(['drawing', 'tracing']);
+/** 这些类型锁定滑动手势（画板、轨迹、擦拭帮帮忙、拖拽分类），翻页只能走底栏 */
+export const GESTURE_LOCKED_TYPES: ReadonlySet<CardType> = new Set<CardType>([
+  'drawing',
+  'tracing',
+  'cause_habit',
+  'quiz_sort',
+]);

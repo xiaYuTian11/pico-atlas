@@ -169,6 +169,21 @@ export function audioGuide(key: 'object' | 'poem' | 'story' | 'number'): string 
   return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/ui/guide_${key}.${ext}`));
 }
 
+/** 通用 UI 语音（夸奖 / 鼓励 / 小测提示等） */
+export function audioUi(key: string): string | undefined {
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/ui/${key}.${ext}`));
+}
+
+/** 正向夸奖随机池（1..8） */
+export function audioPraise(index: number): string | undefined {
+  return audioUi(`praise_${index}`);
+}
+
+/** 温和鼓励再试（1..3） */
+export function audioEncourage(index: number): string | undefined {
+  return audioUi(`encourage_${index}`);
+}
+
 /** 是否有任何媒体资源（用于开发期提示） */
 export function hasAnyMedia(): boolean {
   return imageSet.size > 0 || audioSet.size > 0;

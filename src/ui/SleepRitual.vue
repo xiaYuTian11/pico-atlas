@@ -2,7 +2,7 @@
 /**
  * 温柔晚安仪式 —— 达到时长上限时自动进入。
  *
- * 关闭必须长按 3 秒（文案与行为一致，防止孩子自行退出）。
+ * 关闭必须长按 3 秒（绑定 setPointerCapture + contextmenu.prevent，防止误中断）。
  */
 import { ref, watch, onUnmounted } from 'vue';
 import { playSfx } from '@/audio/engine';
@@ -20,6 +20,7 @@ function tick(): void {
   progress.value = Math.min(1, (Date.now() - startAt) / HOLD_MS);
   if (progress.value >= 1) {
     stop();
+    progress.value = 0;
     playSfx('chime');
     emit('close');
     return;
@@ -29,6 +30,7 @@ function tick(): void {
 
 function start(e: PointerEvent): void {
   e.preventDefault();
+  (e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId);
   holding.value = true;
   startAt = Date.now();
   progress.value = 0;
@@ -69,11 +71,12 @@ onUnmounted(() => cancelAnimationFrame(raf));
       aria-label="家长长按 3 秒解锁"
       @pointerdown="start"
       @pointerup="stop"
-      @pointerleave="stop"
       @pointercancel="stop"
+      @lostpointercapture="stop"
+      @contextmenu.prevent
     >
       <span class="pa-sleep__hold-fill" :style="{ width: `${progress * 100}%` }" />
-      <span class="pa-sleep__hold-text">家长长按 3 秒解锁（重新计时）</span>
+      <span class="pa-sleep__hold-text">家长按住 3 秒解锁（重新计时）</span>
     </button>
   </div>
 </template>
@@ -135,8 +138,10 @@ onUnmounted(() => cancelAnimationFrame(raf));
   padding: 14px 30px;
   border-radius: var(--pa-r-pill);
   min-height: 56px;
-  min-width: 220px;
+  min-width: 240px;
   touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   transition: transform var(--pa-dur-fast) var(--pa-ease-out);
 }
 .pa-sleep__hold.is-holding {
@@ -148,7 +153,7 @@ onUnmounted(() => cancelAnimationFrame(raf));
   left: 0;
   top: 0;
   bottom: 0;
-  background: rgba(245, 144, 74, 0.4);
+  background: rgba(245, 144, 74, 0.45);
   transition: width 0.06s linear;
 }
 

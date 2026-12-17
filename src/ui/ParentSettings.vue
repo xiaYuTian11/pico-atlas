@@ -1,10 +1,6 @@
 <script setup lang="ts">
 /**
- * 家长设置面板 —— 长按闸门后进入。
- *
- * 这是 B1（保留 4 态循环）方案的必要配套：
- * 孩子端只有"点一下换模式"，家长端才能精确设定，
- * 还能锁定模式防止孩子改掉。
+ * 家长设置面板 —— 分三大 Tab 清晰收纳，支持遮罩点击关闭、两步清空确认与真实语速试听。
  */
 import { computed, ref, watch } from 'vue';
 import type { AgeBand, Card } from '@/content/types';
@@ -14,25 +10,30 @@ import {
   PLAY_MODE_META,
   RATE_GROUPS,
   SPEECH_RATES,
+  STICKER_CATALOG,
   rateFor,
   state,
   sessionMinutes,
   resetSession,
+  resetGuidedTypes,
   removeFromGallery,
   type RateKey,
   type EyeCareMode,
 } from '@/state/store';
 import { playSfx, speak, newSession } from '@/audio/engine';
-import { audioZh, cardImage } from '@/content/media';
+import { audioCountTotal, audioPoemLine, audioStory, audioZh, cardImage } from '@/content/media';
 import UpdatePanel from './UpdatePanel.vue';
 import BackupPanel from './BackupPanel.vue';
 import PaIcon from './PaIcon.vue';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: []; openCard: [sectionId: string, cardId: string] }>();
-void props;
 
-/** 今日推荐：每次打开面板重算一次 —— 跨午夜或刚看完几张时能跟上 */
+type TabId = 'basic' | 'audio' | 'data';
+const activeTab = ref<TabId>('basic');
+const confirmClearFav = ref(false);
+const guideResetTip = ref(false);
+
 const daily = ref<Record<'look' | 'read' | 'play', Card[]>>({ look: [], read: [], play: [] });
 function refreshDaily(): void {
   daily.value = {
@@ -41,10 +42,15 @@ function refreshDaily(): void {
     play: dailyPicks('play'),
   };
 }
+
 watch(
   () => props.open,
   (open) => {
-    if (open) refreshDaily();
+    if (open) {
+      refreshDaily();
+      confirmClearFav.value = false;
+      guideResetTip.value = false;
+    }
   },
   { immediate: true },
 );
@@ -55,13 +61,18 @@ function openDaily(c: Card): void {
 }
 
 const AGE_OPTIONS: Array<{ id: AgeBand; zh: string; desc: string }> = [
-  { id: 'L1', zh: '3–4 岁', desc: '纯大图 + 拟声 + 简短中英' },
-  { id: 'L2', zh: '4–5 岁', desc: '加拼音 + 生活短句' },
-  { id: 'L3', zh: '5–6 岁', desc: '加小知识 + 完整诗句' },
+  { id: 'L1', zh: '3–4 岁', desc: '精选日常词 + 基础数数 1–5 + 经典童谣' },
+  { id: 'L2', zh: '4–5 岁', desc: '加拼音短句 + 数数 1–8 + 更多图形与故事' },
+  { id: 'L3', zh: '5–6 岁', desc: '完整词库 + 小知识 + 全诗鉴赏与挑战' },
 ];
 
 const usedMin = computed(() => sessionMinutes());
 const limitMin = computed(() => state.prefs.limitMinutes);
+
+function setTab(t: TabId): void {
+  activeTab.value = t;
+  playSfx('soft');
+}
 
 function setAge(id: AgeBand): void {
   state.ageBand = id;
@@ -85,32 +96,57 @@ function setLimit(v: number): void {
 
 function toggleSound(): void {
   const turningOff = state.prefs.soundFx;
-  // 先响再关：否则关掉的那一下就“点了没反应”，违背“每个点击都要有反馈”
   playSfx('soft');
   state.prefs.soundFx = !turningOff;
 }
 
 function setRate(key: RateKey, v: number): void {
   state.prefs.speechRates = { ...state.prefs.speechRates, [key]: v };
+  // 同步更新全局兜底语速，保证导航/模式提示音保持同等舒适节奏
+  state.prefs.speechRate = v;
   playSfx('soft');
 }
 
-/** 试听：用真卡片音频 + 该类别的档位，听到的就是孩子听到的 */
+/** 试听：用对应内容类型的真实音频试听，静音模式下也允许家长试听 */
 function previewRate(key: RateKey): void {
   const ticket = newSession();
+  const band = state.ageBand ?? 'L1';
+  const map: Record<RateKey, { url?: string; text: string }> = {
+    object: { url: audioZh('apple'), text: '苹果' },
+    poem: { url: audioPoemLine('yonge', 1) ?? audioZh('yonge'), text: '鹅，鹅，鹅' },
+    story: {
+      url: audioStory('rabbit-1', band) ?? audioZh('rabbit'),
+      text: '太阳升起来了，小兔子醒了。',
+    },
+    number: { url: audioCountTotal(3) ?? audioZh('count-3'), text: '一共有三个' },
+  };
+  const sample = map[key];
   void speak({
-    url: audioZh('apple'),
-    text: '苹果',
+    url: sample.url,
+    text: sample.text,
     lang: 'zh',
     ticket,
-    timeoutMs: 4000,
+    timeoutMs: 6000,
     rate: rateFor(key),
+    allowWhenMuted: true,
   });
 }
 
-function clearFavorites(): void {
+function onClearFavClick(): void {
+  if (!confirmClearFav.value) {
+    confirmClearFav.value = true;
+    playSfx('soft');
+    return;
+  }
   state.favorites.splice(0, state.favorites.length);
+  confirmClearFav.value = false;
   playSfx('pop');
+}
+
+function onResetGuides(): void {
+  resetGuidedTypes();
+  guideResetTip.value = true;
+  playSfx('soft');
 }
 
 function resetTimer(): void {
@@ -150,6 +186,21 @@ function toggleFollowPause(): void {
   playSfx('soft');
 }
 
+function toggleHandGuide(): void {
+  state.prefs.showHandGuide = !state.prefs.showHandGuide;
+  playSfx('soft');
+}
+
+function toggleAgeFilter(): void {
+  state.prefs.ageFilterStrict = !state.prefs.ageFilterStrict;
+  playSfx('soft');
+}
+
+function toggleAutoChallenge(): void {
+  state.prefs.autoChallenge = !state.prefs.autoChallenge;
+  playSfx('soft');
+}
+
 function deletePainting(id: string): void {
   removeFromGallery(id);
   playSfx('soft');
@@ -157,7 +208,7 @@ function deletePainting(id: string): void {
 </script>
 
 <template>
-  <div v-if="open" class="pa-settings" role="dialog" aria-modal="true" aria-label="家长设置">
+  <div v-if="open" class="pa-settings" role="dialog" aria-modal="true" aria-label="家长设置" @click.self="emit('close')">
     <div class="pa-settings__sheet">
       <div class="pa-settings__header">
         <div class="pa-settings__title">家长设置</div>
@@ -166,258 +217,359 @@ function deletePainting(id: string): void {
         </button>
       </div>
 
+      <!-- 三大分区 Tab -->
+      <div class="pa-settings__tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="pa-settings__tab"
+          :class="{ 'is-active': activeTab === 'basic' }"
+          @click="setTab('basic')"
+        >
+          基础与护眼
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="pa-settings__tab"
+          :class="{ 'is-active': activeTab === 'audio' }"
+          @click="setTab('audio')"
+        >
+          朗读与互动
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="pa-settings__tab"
+          :class="{ 'is-active': activeTab === 'data' }"
+          @click="setTab('data')"
+        >
+          今日与数据
+        </button>
+      </div>
+
       <div class="pa-settings__body">
-        <!-- 年龄档 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">年龄档</div>
-          <div class="pa-settings__ages">
-            <button
-              v-for="a in AGE_OPTIONS"
-              :key="a.id"
-              type="button"
-              class="pa-settings__age"
-              :class="{ 'is-active': state.ageBand === a.id }"
-              @click="setAge(a.id)"
-            >
-              <span class="pa-settings__age-zh">{{ a.zh }}</span>
-              <span class="pa-settings__age-desc">{{ a.desc }}</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 播放模式 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">
-            播放模式
-            <span class="pa-settings__hint">（孩子端底栏点一下会按顺序切换）</span>
-          </div>
-          <div class="pa-settings__modes">
-            <button
-              v-for="m in PLAY_MODES"
-              :key="m"
-              type="button"
-              class="pa-settings__mode"
-              :class="{ 'is-active': state.prefs.playMode === m }"
-              @click="setMode(m)"
-            >
-              {{ PLAY_MODE_META[m].zh }}
-            </button>
-          </div>
-          <button
-            type="button"
-            class="pa-settings__switch"
-            :class="{ 'is-on': state.prefs.modeLocked }"
-            @click="toggleLock"
-          >
-            <span class="pa-settings__switch-dot" />
-            锁定当前模式（孩子不能改）
-          </button>
-        </section>
-
-        <!-- 时长 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">每次时长上限</div>
-          <div class="pa-settings__limits">
-            <button
-              v-for="v in [10, 15, 20, 30, 0]"
-              :key="v"
-              type="button"
-              class="pa-settings__limit"
-              :class="{ 'is-active': limitMin === v }"
-              @click="setLimit(v)"
-            >
-              {{ v === 0 ? '不限' : `${v} 分钟` }}
-            </button>
-          </div>
-          <div class="pa-settings__stat">
-            本次看屏 <b>{{ usedMin }}</b> 分钟 · 累计看屏
-            <b>{{ Math.floor(state.stats.totalSeconds / 60) }}</b> 分钟 · 闭眼听书
-            <b>{{ Math.floor((state.stats.listenSeconds ?? 0) / 60) }}</b> 分钟
-            <button type="button" class="pa-settings__link" @click="resetTimer">重置本次</button>
-          </div>
-        </section>
-
-        <!-- 护眼与习惯养成 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">
-            护眼与习惯养成
-            <span class="pa-settings__hint">（保护视力、养成远眺与跟读好习惯）</span>
-          </div>
-
-          <div class="pa-settings__limits">
-            <button
-              v-for="e in EYE_CARE_MODES"
-              :key="e.id"
-              type="button"
-              class="pa-settings__limit"
-              :class="{ 'is-active': state.prefs.eyeCare === e.id }"
-              @click="setEyeCare(e.id)"
-            >
-              {{ e.zh }}
-            </button>
-          </div>
-
-          <button
-            type="button"
-            class="pa-settings__switch"
-            :class="{ 'is-on': state.prefs.eyeCareAutoNight }"
-            @click="toggleEyeAutoNight"
-          >
-            <span class="pa-settings__switch-dot" />
-            晚间（19:30–07:00）自动柔暖低蓝光
-          </button>
-
-          <div class="pa-settings__rate-row">
-            <div class="pa-settings__rate-name">
-              远眺微休息
-              <span class="pa-settings__hint">每隔一段时间提醒看远方 20 秒</span>
+        <!-- Tab 1：基础与护眼 -->
+        <template v-if="activeTab === 'basic'">
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">年龄档</div>
+            <div class="pa-settings__ages">
+              <button
+                v-for="a in AGE_OPTIONS"
+                :key="a.id"
+                type="button"
+                class="pa-settings__age"
+                :class="{ 'is-active': state.ageBand === a.id }"
+                @click="setAge(a.id)"
+              >
+                <span class="pa-settings__age-zh">{{ a.zh }}</span>
+                <span class="pa-settings__age-desc">{{ a.desc }}</span>
+              </button>
             </div>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.ageFilterStrict }"
+              @click="toggleAgeFilter"
+            >
+              <span class="pa-settings__switch-dot" />
+              按年龄自动精选合适难度内容（可在分类页随时展开全部）
+            </button>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">每次时长上限</div>
             <div class="pa-settings__limits">
               <button
-                v-for="m in [10, 15, 20, 0]"
-                :key="m"
+                v-for="v in [10, 15, 20, 30, 0]"
+                :key="v"
                 type="button"
                 class="pa-settings__limit"
-                :class="{ 'is-active': (state.prefs.restIntervalMinutes ?? 15) === m }"
-                @click="setRestInterval(m)"
+                :class="{ 'is-active': limitMin === v }"
+                @click="setLimit(v)"
               >
-                {{ m === 0 ? '关闭' : `${m} 分钟` }}
+                {{ v === 0 ? '不限' : `${v} 分钟` }}
               </button>
             </div>
-          </div>
-
-          <button
-            type="button"
-            class="pa-settings__switch"
-            :class="{ 'is-on': state.prefs.postureReminder }"
-            @click="togglePosture"
-          >
-            <span class="pa-settings__switch-dot" />
-            开场坐姿与视距轻提醒
-          </button>
-
-          <button
-            type="button"
-            class="pa-settings__switch"
-            :class="{ 'is-on': state.prefs.followReadPause }"
-            @click="toggleFollowPause"
-          >
-            <span class="pa-settings__switch-dot" />
-            识物读完留白 1.7 秒鼓励宝宝跟读
-          </button>
-        </section>
-
-        <!-- 语速：按内容类型分开设，古诗/故事通常要比识物慢 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">
-            朗读语速
-            <span class="pa-settings__hint">（按内容分别调，不变调）</span>
-          </div>
-          <div v-for="g in RATE_GROUPS" :key="g.key" class="pa-settings__rate-row">
-            <div class="pa-settings__rate-name">
-              {{ g.zh }}
-              <span class="pa-settings__hint">{{ g.desc }}</span>
+            <div class="pa-settings__stat">
+              本次看屏 <b>{{ usedMin }}</b> 分钟 · 累计看屏
+              <b>{{ Math.floor(state.stats.totalSeconds / 60) }}</b> 分钟 · 闭眼听书
+              <b>{{ Math.floor((state.stats.listenSeconds ?? 0) / 60) }}</b> 分钟
+              <button type="button" class="pa-settings__link" @click="resetTimer">重置本次</button>
             </div>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              护眼与习惯养成
+              <span class="pa-settings__hint">（保护视力、养成远眺好习惯）</span>
+            </div>
+
             <div class="pa-settings__limits">
               <button
-                v-for="r in SPEECH_RATES"
-                :key="r.v"
+                v-for="e in EYE_CARE_MODES"
+                :key="e.id"
                 type="button"
                 class="pa-settings__limit"
-                :class="{ 'is-active': rateFor(g.key) === r.v }"
-                @click="setRate(g.key, r.v)"
+                :class="{ 'is-active': state.prefs.eyeCare === e.id }"
+                @click="setEyeCare(e.id)"
               >
-                {{ r.zh }}
-              </button>
-              <button type="button" class="pa-settings__link" @click="previewRate(g.key)">试听</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 今日推荐 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">
-            今日推荐
-            <span class="pa-settings__hint">（每类三张，点一下直接打开）</span>
-          </div>
-          <div v-for="l in DAILY_LANES" :key="l.id" class="pa-settings__rate-row">
-            <div class="pa-settings__rate-name">{{ l.zh }}</div>
-            <div class="pa-settings__daily">
-              <button
-                v-for="c in daily[l.id]"
-                :key="c.id"
-                type="button"
-                class="pa-settings__daily-item"
-                @click="openDaily(c)"
-              >
-                <span class="pa-settings__daily-emoji">
-                  <img v-if="cardImage(c.id)" :src="cardImage(c.id)" alt="" />
-                  <template v-else>{{ c.emoji }}</template>
-                </span>
-                <span class="pa-settings__daily-zh">{{ c.zh }}</span>
+                {{ e.zh }}
               </button>
             </div>
-          </div>
-        </section>
 
-        <!-- 其他 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">其他</div>
-          <button
-            type="button"
-            class="pa-settings__switch"
-            :class="{ 'is-on': state.prefs.soundFx }"
-            @click="toggleSound"
-          >
-            <span class="pa-settings__switch-dot" />
-            点击音效
-          </button>
-          <button type="button" class="pa-settings__danger" @click="clearFavorites">
-            清空「我的最爱」（当前 {{ state.favorites.length }} 张）
-          </button>
-        </section>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.eyeCareAutoNight }"
+              @click="toggleEyeAutoNight"
+            >
+              <span class="pa-settings__switch-dot" />
+              晚间（19:30–07:00）自动柔暖低蓝光
+            </button>
 
-        <!-- 宝宝画廊 -->
-        <section v-if="state.gallery.length" class="pa-settings__group">
-          <div class="pa-settings__label">
-            宝宝画廊
-            <span class="pa-settings__hint">（最近保存 {{ state.gallery.length }} 幅作品）</span>
-          </div>
-          <div class="pa-settings__gallery">
-            <div v-for="g in state.gallery" :key="g.id" class="pa-settings__art">
-              <img :src="g.dataUrl" :alt="g.title" />
-              <div class="pa-settings__art-foot">
-                <span>{{ g.title }}</span>
-                <button type="button" class="pa-settings__art-del" @click="deletePainting(g.id)">删</button>
+            <div class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">
+                远眺微休息
+                <span class="pa-settings__hint">每隔一段时间提醒看远方 20 秒</span>
+              </div>
+              <div class="pa-settings__limits">
+                <button
+                  v-for="m in [10, 15, 20, 0]"
+                  :key="m"
+                  type="button"
+                  class="pa-settings__limit"
+                  :class="{ 'is-active': (state.prefs.restIntervalMinutes ?? 10) === m }"
+                  @click="setRestInterval(m)"
+                >
+                  {{ m === 0 ? '关闭' : `${m} 分钟` }}
+                </button>
               </div>
             </div>
-          </div>
-        </section>
 
-        <!-- 备份与恢复 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">
-            存档备份
-            <span class="pa-settings__hint">（换手机时用：收藏、进度、家长设置）</span>
-          </div>
-          <BackupPanel />
-        </section>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.postureReminder }"
+              @click="togglePosture"
+            >
+              <span class="pa-settings__switch-dot" />
+              开场坐姿与视距轻提醒
+            </button>
+          </section>
+        </template>
 
-        <!-- 关于与更新 -->
-        <section class="pa-settings__group">
-          <div class="pa-settings__label">关于与更新</div>
-          <UpdatePanel />
-        </section>
+        <!-- Tab 2：朗读与互动 -->
+        <template v-else-if="activeTab === 'audio'">
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              播放模式
+              <span class="pa-settings__hint">（孩子端底栏点一下会按顺序切换）</span>
+            </div>
+            <div class="pa-settings__modes">
+              <button
+                v-for="m in PLAY_MODES"
+                :key="m"
+                type="button"
+                class="pa-settings__mode"
+                :class="{ 'is-active': state.prefs.playMode === m }"
+                @click="setMode(m)"
+              >
+                {{ PLAY_MODE_META[m].zh }}
+              </button>
+            </div>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.modeLocked }"
+              @click="toggleLock"
+            >
+              <span class="pa-settings__switch-dot" />
+              锁定当前模式（孩子不能改）
+            </button>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">互动与考验设置</div>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.autoChallenge }"
+              @click="toggleAutoChallenge"
+            >
+              <span class="pa-settings__switch-dot" />
+              识物连续看 4 张后自动穿插 1 道趣味小考
+            </button>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.showHandGuide }"
+              @click="toggleHandGuide"
+            >
+              <span class="pa-settings__switch-dot" />
+              显示动态小手势操作示范
+            </button>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.followReadPause }"
+              @click="toggleFollowPause"
+            >
+              <span class="pa-settings__switch-dot" />
+              识物读完留白 1.7 秒鼓励宝宝跟读
+            </button>
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.soundFx }"
+              @click="toggleSound"
+            >
+              <span class="pa-settings__switch-dot" />
+              点击反馈音效
+            </button>
+            <button type="button" class="pa-settings__subbtn" @click="onResetGuides">
+              {{ guideResetTip ? '已重置，下次进卡会重新播引导语 ✓' : '重新开启各模块首次语音引导' }}
+            </button>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              朗读语速
+              <span class="pa-settings__hint">（按内容分别调，不变调）</span>
+            </div>
+            <div v-for="g in RATE_GROUPS" :key="g.key" class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">
+                {{ g.zh }}
+                <span class="pa-settings__hint">{{ g.desc }}</span>
+              </div>
+              <div class="pa-settings__limits">
+                <button
+                  v-for="r in SPEECH_RATES"
+                  :key="r.v"
+                  type="button"
+                  class="pa-settings__limit"
+                  :class="{ 'is-active': rateFor(g.key) === r.v }"
+                  @click="setRate(g.key, r.v)"
+                >
+                  {{ r.zh }}
+                </button>
+                <button type="button" class="pa-settings__link" @click="previewRate(g.key)">试听</button>
+              </div>
+            </div>
+          </section>
+        </template>
+
+        <!-- Tab 3：今日与数据 -->
+        <template v-else>
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">学习成就概况</div>
+            <div class="pa-settings__stat-grid">
+              <div class="pa-settings__stat-card">
+                <b>⭐ {{ state.rewards.stars }}</b>
+                <span>累计小星星</span>
+              </div>
+              <div class="pa-settings__stat-card">
+                <b>🏅 {{ state.rewards.stickers.length }}/{{ STICKER_CATALOG.length }}</b>
+                <span>解锁贴纸</span>
+              </div>
+              <div class="pa-settings__stat-card">
+                <b>🎯 {{ state.rewards.mastered.length }}</b>
+                <span>已掌握卡片</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              今日推荐
+              <span class="pa-settings__hint">（每类三张，点一下直接打开）</span>
+            </div>
+            <div v-for="l in DAILY_LANES" :key="l.id" class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">{{ l.zh }}</div>
+              <div class="pa-settings__daily">
+                <button
+                  v-for="c in daily[l.id]"
+                  :key="c.id"
+                  type="button"
+                  class="pa-settings__daily-item"
+                  @click="openDaily(c)"
+                >
+                  <span class="pa-settings__daily-emoji">
+                    <img v-if="cardImage(c.id)" :src="cardImage(c.id)" alt="" />
+                    <template v-else>{{ c.emoji }}</template>
+                  </span>
+                  <span class="pa-settings__daily-zh">{{ c.zh }}</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section v-if="state.gallery.length" class="pa-settings__group">
+            <div class="pa-settings__label">
+              宝宝画廊
+              <span class="pa-settings__hint">（最近保存 {{ state.gallery.length }} 幅作品）</span>
+            </div>
+            <div class="pa-settings__gallery">
+              <div v-for="g in state.gallery" :key="g.id" class="pa-settings__art">
+                <img :src="g.dataUrl" :alt="g.title" />
+                <div class="pa-settings__art-foot">
+                  <span>{{ g.title }}</span>
+                  <button type="button" class="pa-settings__art-del" @click="deletePainting(g.id)">删</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">最爱管理</div>
+            <div class="pa-settings__danger-row">
+              <button
+                type="button"
+                class="pa-settings__danger"
+                :class="{ 'is-confirm': confirmClearFav }"
+                :disabled="state.favorites.length === 0"
+                @click="onClearFavClick"
+              >
+                {{
+                  confirmClearFav
+                    ? `确认清空全部 ${state.favorites.length} 张最爱？（再点一次）`
+                    : `清空「我的最爱」（当前 ${state.favorites.length} 张）`
+                }}
+              </button>
+              <button
+                v-if="confirmClearFav"
+                type="button"
+                class="pa-settings__subbtn"
+                @click="confirmClearFav = false"
+              >
+                取消
+              </button>
+            </div>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              存档备份
+              <span class="pa-settings__hint">（换手机时用：收藏、进度、贴纸与设置）</span>
+            </div>
+            <BackupPanel />
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">关于与更新</div>
+            <UpdatePanel />
+          </section>
+        </template>
 
         <div class="pa-settings__footer">
           <div class="pa-settings__meta">
-            卡片
+            卡片已看过
             {{
               state.progress.look.seen.length +
               state.progress.read.seen.length +
               state.progress.play.seen.length
             }}
-            张已看过
+            张 · 已掌握 {{ state.rewards.mastered.length }} 张
           </div>
         </div>
       </div>
@@ -454,8 +606,7 @@ function deletePainting(id: string): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px 10px;
-  border-bottom: 1px solid var(--pa-line);
+  padding: 16px 20px 10px;
 }
 
 .pa-settings__title {
@@ -471,13 +622,37 @@ function deletePainting(id: string): void {
   padding: 10px;
 }
 
+.pa-settings__tabs {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 20px 12px;
+  border-bottom: 1px solid var(--pa-line);
+}
+
+.pa-settings__tab {
+  min-height: 40px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-surface-muted);
+  color: var(--pa-ink-muted);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  transition: background var(--pa-dur-fast), color var(--pa-dur-fast);
+}
+.pa-settings__tab.is-active {
+  background: var(--pa-accent);
+  color: #fff;
+}
+
 .pa-settings__body {
   flex: 1 1 auto;
   overflow-y: auto;
   padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -552,6 +727,7 @@ function deletePainting(id: string): void {
   color: var(--pa-ink);
   border: 2px solid transparent;
   min-height: 52px;
+  text-align: center;
 }
 .pa-settings__mode.is-active {
   border-color: var(--pa-accent);
@@ -571,7 +747,7 @@ function deletePainting(id: string): void {
   font-size: var(--pa-fs-parent);
   font-weight: 700;
   color: var(--pa-ink);
-  min-height: 52px;
+  min-height: 50px;
   text-align: left;
 }
 
@@ -586,6 +762,17 @@ function deletePainting(id: string): void {
 .pa-settings__switch.is-on .pa-settings__switch-dot {
   background: var(--pa-green);
   box-shadow: 0 0 0 4px var(--pa-green-soft);
+}
+
+.pa-settings__subbtn {
+  padding: 10px 14px;
+  border-radius: var(--pa-r-md);
+  background: var(--pa-surface-pill);
+  color: var(--pa-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 44px;
 }
 
 /* ---------- 时长 ---------- */
@@ -630,6 +817,33 @@ function deletePainting(id: string): void {
   font-size: var(--pa-fs-parent);
   font-weight: 800;
   color: var(--pa-ink);
+}
+
+/* ---------- 成就概况 ---------- */
+.pa-settings__stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pa-settings__stat-card {
+  background: var(--pa-card);
+  border-radius: var(--pa-r-md);
+  padding: 10px 8px;
+  box-shadow: var(--pa-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pa-settings__stat-card b {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--pa-ink);
+}
+.pa-settings__stat-card span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pa-ink-muted);
 }
 
 /* ---------- 今日推荐 ---------- */
@@ -720,14 +934,30 @@ function deletePainting(id: string): void {
   padding: 2px 6px;
 }
 
+.pa-settings__danger-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 .pa-settings__danger {
+  flex: 1 1 auto;
   padding: 12px 16px;
   border-radius: var(--pa-r-md);
   background: var(--pa-surface-danger);
   color: var(--pa-red);
   font-size: var(--pa-fs-parent);
   font-weight: 800;
-  min-height: 52px;
+  min-height: 50px;
+  text-align: center;
+}
+.pa-settings__danger.is-confirm {
+  background: var(--pa-red);
+  color: #fff;
+}
+.pa-settings__danger:disabled {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .pa-settings__footer {

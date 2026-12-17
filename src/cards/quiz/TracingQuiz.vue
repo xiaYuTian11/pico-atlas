@@ -3,15 +3,22 @@
  * 轨迹描绘 —— 沿虚线描出路径。
  * gestureLock: true，全屏滑动翻页被禁用，触摸由画布独占。
  *
- * 完成判定：手指走过的路径覆盖率达到阈值即算完成，
- * 不做"必须精确描边"的苛刻判定（3 岁做不到）。
+ * 改进：
+ *   1. 按年龄档放宽容差与完成阈值（L1: 0.115 / 68%，L2: 0.10 / 74%，L3: 0.09 / 78%）；
+ *   2. 画布实时标出下一处未描绿点，漏一段也不迷路；
+ *   3. HandGuide 精确锚定在起点 `startPt`（不再糊在空圆心）；
+ *   4. 完成后颁星、撒花、语音夸奖并给出「下一关 →」。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, TracingPayload } from '@/content/types';
-import { newSession, playSfx, speak } from '@/audio/engine';
+import { awardStar, state } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
+import { playSfx } from '@/audio/engine';
+import { playPraise } from '@/audio/praise';
 import HandGuide from '@/ui/HandGuide.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const payload = computed(() => props.card.quizPayload as TracingPayload);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -22,6 +29,10 @@ let guideTimer: ReturnType<typeof setTimeout> | null = null;
 let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
 let drawTimer: ReturnType<typeof setTimeout> | null = null;
 let lastNoteStep = -1;
+
+const band = computed(() => state.ageBand ?? 'L1');
+const tolerance = computed(() => (band.value === 'L1' ? 0.115 : band.value === 'L2' ? 0.1 : 0.09));
+const winThreshold = computed(() => (band.value === 'L1' ? 0.68 : band.value === 'L2' ? 0.74 : 0.78));
 
 /** 路径点（0~1 归一化坐标），按形状生成 */
 function pathPoints(shape: string): Array<{ x: number; y: number }> {
@@ -72,7 +83,6 @@ const POINTS = computed(() => pathPoints(payload.value.pathShape));
 const startPt = computed(() => POINTS.value[0] ?? { x: 0.5, y: 0.14 });
 const endPt = computed(() => POINTS.value[POINTS.value.length - 1] ?? { x: 0.5, y: 0.86 });
 
-/** 已覆盖的路径点索引（用于进度判定） */
 const covered = new Set<number>();
 
 function draw(): void {
@@ -90,7 +100,7 @@ function draw(): void {
 
   // 虚线轨迹
   ctx.strokeStyle = 'rgba(245, 144, 74, 0.38)';
-  ctx.lineWidth = 16;
+  ctx.lineWidth = 18;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.setLineDash([12, 10]);
@@ -104,10 +114,10 @@ function draw(): void {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // 起点高亮光环（让 3 岁孩子一眼看见从哪儿开始描）
+  // 起点高亮光环
   const sx = startPt.value.x * rect.width;
   const sy = startPt.value.y * rect.height;
-  ctx.fillStyle = 'rgba(63, 155, 95, 0.2)';
+  ctx.fillStyle = 'rgba(63, 155, 95, 0.22)';
   ctx.beginPath();
   ctx.arc(sx, sy, 22, 0, Math.PI * 2);
   ctx.fill();
@@ -128,7 +138,7 @@ function draw(): void {
   // 已完成部分：实线覆盖
   if (covered.size > 0) {
     ctx.strokeStyle = '#F5904A';
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 15;
     ctx.beginPath();
     let started = false;
     POINTS.value.forEach((p, i) => {
@@ -144,6 +154,22 @@ function draw(): void {
       } else ctx.lineTo(x, y);
     });
     ctx.stroke();
+
+    // 下一处未描绿点提示（帮小朋友找漏掉的路段）
+    if (!done.value) {
+      const nextIdx = POINTS.value.findIndex((_, i) => !covered.has(i));
+      if (nextIdx >= 0) {
+        const np = POINTS.value[nextIdx]!;
+        ctx.fillStyle = 'rgba(63, 155, 95, 0.28)';
+        ctx.beginPath();
+        ctx.arc(np.x * rect.width, np.y * rect.height, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#3f9b5f';
+        ctx.beginPath();
+        ctx.arc(np.x * rect.width, np.y * rect.height, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
   }
 }
 
@@ -156,11 +182,11 @@ function pos(e: PointerEvent): { x: number; y: number } {
 }
 
 function markNear(p: { x: number; y: number }): void {
-  const TOL = 0.09;
+  const tol = tolerance.value;
   POINTS.value.forEach((pt, i) => {
     if (covered.has(i)) return;
     const d = Math.hypot(pt.x - p.x, pt.y - p.y);
-    if (d < TOL) covered.add(i);
+    if (d < tol) covered.add(i);
   });
   progress.value = covered.size / POINTS.value.length;
   const step = Math.floor(progress.value * 5);
@@ -168,13 +194,21 @@ function markNear(p: { x: number; y: number }): void {
     lastNoteStep = step;
     playSfx('soft');
   }
-  if (progress.value >= 0.82 && !done.value) {
+  if (progress.value >= winThreshold.value && !done.value) {
     done.value = true;
+    const reward = awardStar(1, props.card.id);
+    emit('completeCard', props.card.id);
+    triggerCelebration({
+      kind: reward.newSticker ? 'sticker' : 'star',
+      text: '描得真棒！',
+      emoji: payload.value.endPoint.emoji,
+      starsAdded: reward.starsAdded,
+      sticker: reward.newSticker,
+    });
     playSfx('chime');
     if (sparkleTimer) clearTimeout(sparkleTimer);
     sparkleTimer = setTimeout(() => playSfx('sparkle'), 200);
-    const t = newSession();
-    void speak({ url: undefined, text: '描得真棒！', lang: 'zh', ticket: t, rateKey: 'number' });
+    void playPraise({ text: '描得真棒！', silentSfx: true });
   }
   draw();
 }
@@ -253,7 +287,7 @@ watch(
 </script>
 
 <template>
-  <div class="pa-tracing">
+  <div class="pa-tracing" @pointerdown.capture="showGuide = false" @touchstart.stop @touchmove.stop>
     <div class="pa-tracing__visual">
       <div class="pa-tracing__endpoints">
         <span class="pa-tracing__ep">{{ payload.startPoint.emoji }}</span>
@@ -269,7 +303,6 @@ watch(
           @pointerup.stop="onUp"
           @pointercancel.stop="onUp"
         />
-        <!-- 画布内真实起终点标 -->
         <span
           class="pa-tracing__pin pa-tracing__pin--start"
           :style="{ left: `${startPt.x * 100}%`, top: `${startPt.y * 100}%` }"
@@ -284,20 +317,30 @@ watch(
         >
           {{ payload.endPoint.emoji }}
         </span>
-        <HandGuide :visible="showGuide" mode="move" label="顺着虚线描一描" />
+        <HandGuide
+          :visible="showGuide"
+          mode="move"
+          placement="point"
+          :x="startPt.x * 100"
+          :y="startPt.y * 100"
+          label="从这里描"
+        />
       </div>
     </div>
 
     <div class="pa-tracing__content">
       <button
         type="button"
-        class="pa-tracing__prompt pa-hit"
+        class="pa-tracing__prompt"
         :class="{ 'is-speaking': highlight === 'zh' }"
         data-part="zh"
       >
         {{ done ? '描好啦！真棒 ⭐' : card.zh }}
       </button>
-      <button type="button" class="pa-tracing__reset pa-hit" @click.stop="reset">重新描</button>
+      <div class="pa-tracing__actions">
+        <button type="button" class="pa-tracing__reset" @click.stop="reset">重新描</button>
+        <button v-if="done" type="button" class="pa-tracing__next" @click.stop="emit('nextCard')">下一关 →</button>
+      </div>
     </div>
   </div>
 </template>
@@ -309,6 +352,7 @@ watch(
   width: 100%;
   height: 100%;
   min-height: 0;
+  touch-action: none;
 }
 
 .pa-tracing__visual {
@@ -387,15 +431,35 @@ watch(
   font-weight: 800;
   color: var(--pa-ink);
   text-align: center;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+
+.pa-tracing__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .pa-tracing__reset {
-  font-size: var(--pa-fs-fact);
+  font-size: 16px;
   font-weight: 800;
   color: var(--pa-accent-deep);
   background: var(--pa-accent-soft);
+  padding: 10px 20px;
+  border-radius: var(--pa-r-pill);
+  min-height: 48px;
+}
+
+.pa-tracing__next {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--pa-accent);
   padding: 10px 22px;
   border-radius: var(--pa-r-pill);
-  min-height: 52px;
+  box-shadow: var(--pa-shadow-accent);
+  min-height: 48px;
 }
 </style>

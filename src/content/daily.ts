@@ -1,10 +1,20 @@
 /**
- * 今日小探索 —— 每天固定精选 4 张组合（1 识物 + 1 诗/童谣 + 1 故事封面 + 1 数数/益智），
- * 既能让家长从设置打开，也在首页以低干扰形式让孩子完成今日有限闭环（无打卡/无惩罚）。
+ * 今日小探索 —— 每天固定精选 4 张组合（1 识物 + 1 诗/童谣 + 1 故事封面 + 1 数数/益智）。
+ *
+ * 修复：
+ *   - 按本地自然日将当天的 4 张卡 ID 锁定在 state.dailyDone.questIds；
+ *   - 孩子看完第 1 张返回首页时，不会再因为 seen 过滤而把卡替换掉，确保 4 颗星稳定点亮；
+ *   - 结合年龄档（L1/L2/L3）精选合适难度的探索内容。
  */
-import type { Card, Lane } from './types';
-import { cardsOfLane, cardsOfSection } from './index';
-import { state } from '@/state/store';
+import type { AgeBand, Card, Lane } from './types';
+import { cardsOfLane, cardsOfSection, getCard } from './index';
+import { filterCardsByAge, isSectionCoreForAge } from './difficulty';
+import { setDailyQuestIds, state } from '@/state/store';
+
+function localDayStr(d = new Date()): string {
+  const p = (n: number): string => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
 
 /** 日期种子：同一天同一序列 */
 function daySeed(d = new Date()): number {
@@ -26,49 +36,106 @@ function shuffleStable<T>(arr: T[], seed: number): T[] {
 }
 
 export function dailyPicks(lane: Lane, n = 3): Card[] {
-  const raw = cardsOfLane(lane);
+  const band: AgeBand = state.ageBand ?? 'L1';
+  const strict = state.prefs.ageFilterStrict ?? true;
+  const raw = filterCardsByAge(cardsOfLane(lane), band, strict);
   const all =
     lane === 'read'
       ? raw.filter((c, i, arr) => c.type !== 'story' || arr.findIndex((x) => x.storyId === c.storyId) === i)
-      : raw;
-  if (all.length === 0) return [];
+      : lane === 'look' && strict && band !== 'L3'
+        ? raw.filter((c) => isSectionCoreForAge(c.section, 'look', band))
+        : raw;
+
+  const pool = all.length > 0 ? all : raw;
+  if (pool.length === 0) return [];
   const seen = new Set(state.progress[lane]?.seen ?? []);
-  const fresh = all.filter((c) => !seen.has(c.id));
+  const fresh = pool.filter((c) => !seen.has(c.id));
   const seed = daySeed() + laneSeed(lane);
 
   const picked = shuffleStable(fresh, seed).slice(0, n);
   if (picked.length >= n) return picked;
 
   const rest = shuffleStable(
-    all.filter((c) => !picked.some((p) => p.id === c.id)),
+    pool.filter((c) => !picked.some((p) => p.id === c.id)),
     seed + 7919,
   );
   return [...picked, ...rest.slice(0, n - picked.length)];
 }
 
-/** 首页「今日小探索」4 张均衡组合：1 识物 + 1 诗/童谣 + 1 故事封面 + 1 数数/益智 */
-export function dailyQuestCards(): Card[] {
+function buildTodayQuestCards(preferFresh: boolean): Card[] {
   const seed = daySeed();
+  const band: AgeBand = state.ageBand ?? 'L1';
+  const strict = state.prefs.ageFilterStrict ?? true;
+  const seen = new Set([
+    ...state.progress.look.seen,
+    ...state.progress.read.seen,
+    ...state.progress.play.seen,
+  ]);
+
   const pickOne = (pool: Card[], salt: number): Card | undefined => {
     if (pool.length === 0) return undefined;
-    const seen = new Set([
-      ...state.progress.look.seen,
-      ...state.progress.read.seen,
-      ...state.progress.play.seen,
-    ]);
-    const fresh = pool.filter((c) => !seen.has(c.id));
-    const arr = fresh.length ? fresh : pool;
-    return shuffleStable(arr, seed + salt)[0];
+    if (preferFresh) {
+      const fresh = pool.filter((c) => !seen.has(c.id));
+      if (fresh.length > 0) return shuffleStable(fresh, seed + salt)[0];
+    }
+    return shuffleStable(pool, seed + salt)[0];
   };
 
-  const lookCard = pickOne(cardsOfLane('look'), 101);
-  const poemPool = [...cardsOfSection('poems'), ...cardsOfSection('rhymes')];
+  const lookPoolRaw = cardsOfLane('look');
+  const lookPool =
+    strict && band !== 'L3'
+      ? lookPoolRaw.filter((c) => isSectionCoreForAge(c.section, 'look', band))
+      : lookPoolRaw;
+  const lookCard = pickOne(lookPool.length ? lookPool : lookPoolRaw, 101);
+
+  const poemPool = filterCardsByAge(
+    [...cardsOfSection('poems'), ...cardsOfSection('rhymes')],
+    band,
+    strict,
+  );
   const poemCard = pickOne(poemPool, 202);
+
   const storyCovers = cardsOfSection('stories').filter((c) => c.page === 1);
   const storyCard = pickOne(storyCovers, 303);
-  const playCard = pickOne(cardsOfLane('play'), 404);
+
+  const playPool = filterCardsByAge(cardsOfLane('play'), band, strict);
+  const playCard = pickOne(playPool, 404);
 
   return [lookCard, poemCard, storyCard, playCard].filter((c): c is Card => !!c);
+}
+
+/**
+ * 锁定今天挑选的 4 张探索卡（在应用启动、日切或年龄切档时调用）。
+ * 一旦今天锁定了 4 张卡，当天内不会因 seen 变化而换卡。
+ */
+export function ensureTodayQuest(forceRefresh = false): Card[] {
+  const today = localDayStr();
+  if (
+    !forceRefresh &&
+    state.dailyDone.day === today &&
+    Array.isArray(state.dailyDone.questIds) &&
+    state.dailyDone.questIds.length === 4
+  ) {
+    const resolved = state.dailyDone.questIds.map((id) => getCard(id)).filter((c): c is Card => !!c);
+    if (resolved.length === 4) return resolved;
+  }
+  const picked = buildTodayQuestCards(true);
+  setDailyQuestIds(picked.map((c) => c.id));
+  return picked;
+}
+
+/** 首页「今日小探索」4 张均衡组合（只读无副作用，安全供 computed 使用） */
+export function dailyQuestCards(): Card[] {
+  const today = localDayStr();
+  if (
+    state.dailyDone.day === today &&
+    Array.isArray(state.dailyDone.questIds) &&
+    state.dailyDone.questIds.length > 0
+  ) {
+    const resolved = state.dailyDone.questIds.map((id) => getCard(id)).filter((c): c is Card => !!c);
+    if (resolved.length > 0) return resolved;
+  }
+  return buildTodayQuestCards(false);
 }
 
 /** 每个入口一个独立 seed，否则三个入口会挑出同一批位置的卡片 */

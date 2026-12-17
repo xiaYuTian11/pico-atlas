@@ -9,7 +9,7 @@
     "pinyin": "píng guǒ",
     "emoji": "🍎",
     "palette": "var(--pa-pal-warm)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
       "explain": "苹果红红的，长在苹果树上，咬一口又甜又脆。",
       "prompt": "问问宝宝：苹果是什么颜色的？摸起来是滑滑的还是糙糙的？"
@@ -105,7 +105,7 @@
     "pinyin": "hú luó bo",
     "emoji": "🥕",
     "palette": "var(--pa-pal-warm)",
-    "sound": "pop",
+    "sound": "eat",
     "parentGuide": {
       "explain": "胡萝卜埋在泥土里，橙橙的，小兔子最爱吃。",
       "prompt": "是谁最喜欢吃胡萝卜呀？胡萝卜长在树上还是土里？"
@@ -1284,7 +1284,8 @@
           "emoji": "🍎"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-color",
@@ -1345,7 +1346,8 @@
           "emoji": "🌽"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-fruit-veg",
@@ -1400,7 +1402,8 @@
           "emoji": "🌽"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "trace-line",
@@ -1662,7 +1665,8 @@
       },
       "requiredPasses": 6,
       "interaction": "scrub"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "habit-muddy-dog",
@@ -1693,7 +1697,8 @@
       },
       "requiredPasses": 6,
       "interaction": "scrub"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "habit-flower",
@@ -1724,7 +1729,8 @@
       },
       "requiredPasses": 6,
       "interaction": "pour"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "draw-free",
@@ -2472,7 +2478,8 @@
           "kind": "vehicle"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-eat-play",
@@ -2531,7 +2538,8 @@
           "kind": "play"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-day-night",
@@ -2590,7 +2598,8 @@
           "time": "day"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-sky-water",
@@ -2649,7 +2658,8 @@
           "place": "water"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-red-blue",
@@ -2708,7 +2718,8 @@
           "colorKey": "blue"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "quiz-sort-big-small2",
@@ -2769,7 +2780,8 @@
           "size": "small"
         }
       ]
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "trace-horizontal",
@@ -3418,7 +3430,8 @@
       },
       "requiredPasses": 6,
       "interaction": "scrub"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "habit-hair",
@@ -3449,13 +3462,15 @@
       },
       "requiredPasses": 5,
       "interaction": "scrub"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "habit-feed-fish",
     "lane": "play",
     "type": "cause_habit",
     "section": "habit",
+    "gestureLock": true,
     "zh": "帮帮忙：喂小鱼",
     "en": "Feed the Fish",
     "emoji": "🐠",
@@ -3479,7 +3494,7 @@
         "sound": "chime"
       },
       "requiredPasses": 5,
-      "interaction": "scrub"
+      "interaction": "pour"
     }
   },
   {
@@ -3487,6 +3502,7 @@
     "lane": "play",
     "type": "cause_habit",
     "section": "habit",
+    "gestureLock": true,
     "zh": "帮帮忙：收玩具",
     "en": "Tidy Up Toys",
     "emoji": "🧸",
@@ -3509,8 +3525,8 @@
         "emoji": "✨",
         "sound": "chime"
       },
-      "requiredPasses": 6,
-      "interaction": "scrub"
+      "requiredPasses": 5,
+      "interaction": "drop"
     }
   },
   {
@@ -3542,7 +3558,8 @@
       },
       "requiredPasses": 5,
       "interaction": "pour"
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "draw-fish",
@@ -4582,7 +4599,7 @@
     },
     "levels": {
       "L1": {
-        "text": "鸭妈妈。"
+        "text": "鸭妈妈带着小鸭去池塘边。"
       },
       "L2": {
         "text": "鸭妈妈带着小鸭子来到池塘边。"
@@ -4617,7 +4634,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小鸭子怕水。"
+        "text": "池塘水凉凉的，小鸭子有点怕。"
       },
       "L2": {
         "text": "小鸭子看着水，有点害怕。"
@@ -4652,7 +4669,7 @@
     },
     "levels": {
       "L1": {
-        "text": "妈妈等一等它。"
+        "text": "鸭妈妈拉着小鸭慢慢下水。"
       },
       "L2": {
         "text": "小鸭子先伸出一只脚试试。"
@@ -4722,7 +4739,7 @@
     },
     "levels": {
       "L1": {
-        "text": "大苹果。"
+        "text": "小刺猬发现一个红红的大苹果。"
       },
       "L2": {
         "text": "小刺猬看见一个大苹果。"
@@ -4757,7 +4774,7 @@
     },
     "levels": {
       "L1": {
-        "text": "背不动呀。"
+        "text": "苹果圆圆的，小刺猬抱不动呀。"
       },
       "L2": {
         "text": "苹果太大，小刺猬背不动。"
@@ -4792,7 +4809,7 @@
     },
     "levels": {
       "L1": {
-        "text": "打个滚试试。"
+        "text": "小刺猬想了个办法，打个滚试试。"
       },
       "L2": {
         "text": "小刺猬在苹果旁边打了个滚。"
@@ -4862,7 +4879,7 @@
     },
     "levels": {
       "L1": {
-        "text": "香香甜甜的。"
+        "text": "小熊闻到一股香香甜甜的味道。"
       },
       "L2": {
         "text": "小熊闻到甜甜的味道。"
@@ -4897,7 +4914,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小蜜蜂飞呀飞。"
+        "text": "小蜜蜂嗡嗡飞，前面带路啦。"
       },
       "L2": {
         "text": "小蜜蜂带着小熊往前飞。"
@@ -5142,7 +5159,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小蜗牛慢慢爬。"
+        "text": "小蜗牛背着圆房子慢慢往前爬。"
       },
       "L2": {
         "text": "小蜗牛背着壳慢慢爬。"
@@ -5177,7 +5194,7 @@
     },
     "levels": {
       "L1": {
-        "text": "雨点打在壳上。"
+        "text": "滴答滴答，小雨点打在壳上啦。"
       },
       "L2": {
         "text": "壳壳是它的小房子。"
@@ -5282,7 +5299,7 @@
     },
     "levels": {
       "L1": {
-        "text": "天黑啦。"
+        "text": "太阳睡着啦，弯弯的月亮出来啦。"
       },
       "L2": {
         "text": "天黑啦，月亮出来了。"
@@ -5317,7 +5334,7 @@
     },
     "levels": {
       "L1": {
-        "text": "星星眨眨眼。"
+        "text": "好多小星星在天上一眨一眨。"
       },
       "L2": {
         "text": "小星星陪着月亮。"
@@ -5352,7 +5369,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小动物都睡了。"
+        "text": "森林里的小动物都闭上眼睛睡啦。"
       },
       "L2": {
         "text": "小动物们都睡着了。"
@@ -5422,7 +5439,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小鸟住在窝里。"
+        "text": "小蓝鸟住在高高的大树窝里。"
       },
       "L2": {
         "text": "小鸟住在高高的窝里。"
@@ -5492,7 +5509,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小鸟飞起来啦！"
+        "text": "呼啦一下，小鸟真的飞起来啦！"
       },
       "L2": {
         "text": "小鸟飞到天上啦！"
@@ -5562,7 +5579,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小金鱼吐泡泡。"
+        "text": "小金鱼在水里吐出一串亮泡泡。"
       },
       "L2": {
         "text": "小金鱼会吐泡泡。"
@@ -5807,7 +5824,7 @@
     },
     "levels": {
       "L1": {
-        "text": "豆豆搬回家啦！"
+        "text": "大家齐心协力把豆豆搬回家啦！"
       },
       "L2": {
         "text": "大家一起把豆豆搬回了家。"
@@ -5877,7 +5894,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小雨点跳下去。"
+        "text": "小雨点呼啦啦从云朵上跳下去。"
       },
       "L2": {
         "text": "小雨点从云上跳下来。"
@@ -5982,7 +5999,7 @@
     },
     "levels": {
       "L1": {
-        "text": "冬天到啦。"
+        "text": "冬天来啦，风呼呼吹得好冷呀。"
       },
       "L2": {
         "text": "冬天到，天上冷啦。"
@@ -6017,7 +6034,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小雪花飘下来。"
+        "text": "白白的小雪花转着圈飘下来。"
       },
       "L2": {
         "text": "小雪花转圈圈飘下来。"
@@ -6192,7 +6209,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小芽芽钻出土。"
+        "text": "小种子使劲钻出一棵绿绿小芽芽。"
       },
       "L2": {
         "text": "小种子钻出小绿芽。"
@@ -6262,7 +6279,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小汽车开呀开。"
+        "text": "红色小汽车嘀嘀嘀在马路上开呀开。"
       },
       "L2": {
         "text": "小汽车在马路上开。"
@@ -6297,7 +6314,7 @@
     },
     "levels": {
       "L1": {
-        "text": "前面有小鸭子。"
+        "text": "呀，前面排着队走过来几只小鸭子。"
       },
       "L2": {
         "text": "小鸭子挡住了路。"
@@ -6332,7 +6349,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小汽车等一等。"
+        "text": "小汽车乖乖停下来，等鸭子先过去。"
       },
       "L2": {
         "text": "小汽车耐心等鸭子过完。"
@@ -6402,7 +6419,7 @@
     },
     "levels": {
       "L1": {
-        "text": "红气球。"
+        "text": "小猫咪手里牵着一个红气球。"
       },
       "L2": {
         "text": "小猫拿着一个红气球。"
@@ -6472,7 +6489,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小鸟来帮忙。"
+        "text": "小鸟飞来帮忙，可是气球太高啦。"
       },
       "L2": {
         "text": "小鸟帮不上，气球太高啦。"
@@ -6577,7 +6594,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小星星眨眨眼。"
+        "text": "黑黑的夜空里，小星星一眨一眨。"
       },
       "L2": {
         "text": "小星星一闪一闪的。"
@@ -6682,7 +6699,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小猫有长尾巴。"
+        "text": "小橘猫身后翘着一条长长的尾巴。"
       },
       "L2": {
         "text": "小猫的尾巴长长的。"
@@ -6752,7 +6769,7 @@
     },
     "levels": {
       "L1": {
-        "text": "小猫转晕啦。"
+        "text": "转呀转，小猫自己先转晕啦！"
       },
       "L2": {
         "text": "转呀转，小猫头晕啦。"
@@ -6818,6 +6835,7 @@
     },
     "quizPayload": {
       "soundCue": "duck",
+      "soundLabel": "嘎嘎嘎",
       "options": [
         {
           "id": "opt-小鸭子",
@@ -6859,6 +6877,7 @@
     },
     "quizPayload": {
       "soundCue": "rooster",
+      "soundLabel": "喔喔喔",
       "options": [
         {
           "id": "opt-大公鸡",
@@ -6900,6 +6919,7 @@
     },
     "quizPayload": {
       "soundCue": "rain",
+      "soundLabel": "哗啦啦",
       "options": [
         {
           "id": "opt-下雨了",
@@ -6941,6 +6961,7 @@
     },
     "quizPayload": {
       "soundCue": "sheep",
+      "soundLabel": "咩——咩——",
       "options": [
         {
           "id": "opt-小羊",
@@ -6982,6 +7003,7 @@
     },
     "quizPayload": {
       "soundCue": "bird",
+      "soundLabel": "叽叽喳喳",
       "options": [
         {
           "id": "opt-小鸟",
@@ -8270,34 +8292,36 @@
         "sound": "chime"
       },
       "requiredPasses": 4
-    }
+    },
+    "gestureLock": true
   },
   {
     "id": "habit-eye",
     "lane": "play",
     "type": "cause_habit",
     "section": "habit",
-    "zh": "帮帮忙：给小熊擦亮护眼绿树",
+    "gestureLock": true,
+    "zh": "帮帮忙：给小树浇水歇歇眼",
     "en": "Rest Eyes",
     "emoji": "🌳",
     "palette": "var(--pa-pal-mint)",
-    "sound": "pop",
+    "sound": "water",
     "parentGuide": {
-      "explain": "用绿树和小水滴让小熊疲惫的眼睛休息清爽起来。",
+      "explain": "给护眼小绿树浇浇水，看一看远处绿意，让眼睛休息清爽起来。",
       "prompt": "看久了屏幕记得看看窗外绿色的树哦！"
     },
     "quizPayload": {
       "tool": "watering-can",
-      "toolLabel": "清凉绿意",
-      "toolEmoji": "🌿",
+      "toolLabel": "小水壶",
+      "toolEmoji": "🚿",
       "interaction": "pour",
       "beforeState": {
         "text": "看太久眼睛累累的",
         "emoji": "😵‍💫"
       },
       "afterState": {
-        "text": "远眺休息后亮晶晶！",
-        "emoji": "🤩",
+        "text": "看看绿树眼睛亮晶晶！",
+        "emoji": "🌳",
         "sound": "chime"
       },
       "requiredPasses": 4

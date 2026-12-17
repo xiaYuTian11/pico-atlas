@@ -2,9 +2,7 @@
 /**
  * 20-20-20 幼儿护眼微休息弹窗。
  *
- * 到间隔时间温柔淡入：绿草远山 + 眨眼小动物 + 20 秒远眺倒计时，
- * 引导孩子把视线移到窗外远方，保护睫状肌。
- * 倒计时结束后可点「眼睛休息好啦」恢复，家长也可长按右上角 2 秒跳过。
+ * 家长按住右上角 1.8 秒可跳过（带进度填充条 + setPointerCapture）。
  */
 import { onUnmounted, ref, watch } from 'vue';
 import { audioEyeUi } from '@/content/media';
@@ -14,19 +12,24 @@ const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ done: [] }>();
 
 const REST_SECONDS = 20;
+const SKIP_HOLD_MS = 1800;
+
 const leftSec = ref(REST_SECONDS);
+const skipHolding = ref(false);
+const skipProgress = ref(0);
+
 let timer: ReturnType<typeof setInterval> | null = null;
-let skipHoldTimer: ReturnType<typeof setTimeout> | null = null;
+let skipStartAt = 0;
+let skipRaf = 0;
 
 function clearTimers(): void {
   if (timer) {
     clearInterval(timer);
     timer = null;
   }
-  if (skipHoldTimer) {
-    clearTimeout(skipHoldTimer);
-    skipHoldTimer = null;
-  }
+  cancelAnimationFrame(skipRaf);
+  skipHolding.value = false;
+  skipProgress.value = 0;
 }
 
 watch(
@@ -73,19 +76,30 @@ function finish(): void {
   emit('done');
 }
 
-function startParentSkip(): void {
-  if (skipHoldTimer) clearTimeout(skipHoldTimer);
-  skipHoldTimer = setTimeout(() => {
+function tickSkip(): void {
+  skipProgress.value = Math.min(1, (Date.now() - skipStartAt) / SKIP_HOLD_MS);
+  if (skipProgress.value >= 1) {
+    cancelParentSkip();
     playSfx('soft');
     emit('done');
-  }, 1800);
+    return;
+  }
+  skipRaf = requestAnimationFrame(tickSkip);
+}
+
+function startParentSkip(e: PointerEvent): void {
+  e.preventDefault();
+  (e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId);
+  skipHolding.value = true;
+  skipStartAt = Date.now();
+  skipProgress.value = 0;
+  skipRaf = requestAnimationFrame(tickSkip);
 }
 
 function cancelParentSkip(): void {
-  if (skipHoldTimer) {
-    clearTimeout(skipHoldTimer);
-    skipHoldTimer = null;
-  }
+  skipHolding.value = false;
+  cancelAnimationFrame(skipRaf);
+  skipProgress.value = 0;
 }
 </script>
 
@@ -94,12 +108,15 @@ function cancelParentSkip(): void {
     <button
       type="button"
       class="pa-eye-rest__skip"
+      :class="{ 'is-holding': skipHolding }"
       @pointerdown="startParentSkip"
       @pointerup="cancelParentSkip"
-      @pointerleave="cancelParentSkip"
       @pointercancel="cancelParentSkip"
+      @lostpointercapture="cancelParentSkip"
+      @contextmenu.prevent
     >
-      家长长按跳过
+      <span class="pa-eye-rest__skip-fill" :style="{ width: `${skipProgress * 100}%` }" />
+      <span class="pa-eye-rest__skip-text">家长长按跳过</span>
     </button>
 
     <div class="pa-eye-rest__scene" aria-hidden="true">
@@ -146,13 +163,32 @@ function cancelParentSkip(): void {
   position: absolute;
   top: calc(14px + env(safe-area-inset-top));
   right: 16px;
-  font-size: 12px;
+  overflow: hidden;
+  font-size: 13px;
   font-weight: 700;
-  color: rgba(31, 59, 44, 0.58);
-  padding: 8px 12px;
+  color: rgba(31, 59, 44, 0.72);
+  padding: 10px 14px;
+  min-height: 44px;
   border-radius: var(--pa-r-pill);
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.56);
   touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.14s ease;
+}
+.pa-eye-rest__skip.is-holding {
+  transform: scale(0.96);
+}
+.pa-eye-rest__skip-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(63, 155, 95, 0.35);
+}
+.pa-eye-rest__skip-text {
+  position: relative;
+  z-index: 1;
 }
 
 .pa-eye-rest__scene {

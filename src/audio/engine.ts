@@ -16,6 +16,7 @@
  */
 
 import { audioSfx } from '@/content/media';
+import { invalidateAutoRead } from '@/state/runtime';
 import { rateFor, state, type RateKey } from '@/state/store';
 
 let sessionId = 0;
@@ -131,6 +132,7 @@ export function stopAll(): void {
 export function newSession(): number {
   sessionId++;
   speakSeq++;
+  invalidateAutoRead();
   cancelCurrentTrack();
   return sessionId;
 }
@@ -403,7 +405,21 @@ type SfxName =
   | 'rooster'
   | 'rain'
   | 'sheep'
-  | 'bird';
+  | 'bird'
+  | 'cow'
+  | 'pig'
+  | 'frog'
+  | 'lion'
+  | 'elephant'
+  | 'siren'
+  | 'airplane'
+  | 'wind'
+  | 'thunder'
+  | 'drum'
+  | 'bell'
+  | 'eat'
+  | 'applause'
+  | 'fanfare';
 
 /**
  * 播一个音效。
@@ -588,36 +604,131 @@ function synth(name: SfxName): void {
       break;
 
     case 'duck':
-      // 嘎嘎：两声短促的哑嗓音，频带比猫低
-      voice(320, 560, 380, 0.14, 0.2, 9);
-      voice(300, 540, 360, 0.14, 0.18, 9, 0.18);
+      // 嘎嘎：三声短促的哑嗓音，带鼻腔共振峰
+      voice(310, 520, 350, 0.14, 0.22, 11);
+      voice(295, 500, 340, 0.14, 0.2, 11, 0.18);
+      voice(305, 515, 345, 0.16, 0.18, 11, 0.36);
       break;
 
     case 'rooster':
-      // 喔喔喔：三段上行滑音，嗓音明亮
-      voice(400, 620, 520, 0.22, 0.16, 5);
-      voice(520, 880, 760, 0.3, 0.15, 5, 0.24);
-      voice(480, 700, 420, 0.34, 0.13, 5, 0.56);
+      // 喔喔喔：四段明亮打鸣（喔-喔-喔-喔~~）
+      voice(430, 660, 540, 0.16, 0.18, 6);
+      voice(520, 820, 720, 0.2, 0.18, 6, 0.2);
+      voice(560, 940, 780, 0.26, 0.17, 6, 0.44);
+      voice(540, 760, 420, 0.42, 0.15, 5, 0.74);
       break;
 
     case 'rain':
-      // 哗哗：宽频噪声从高空洒下，高频渐软
+      // 哗哗：宽频噪声从高空洒下，高频渐软 + 轻水滴
       noise(1.3, 'highpass', 1800, 0.4, 0.16, 0, 900);
       noise(1.3, 'bandpass', 700, 0.5, 0.12);
+      [0.12, 0.38, 0.68].forEach((d) => tone(920, 'sine', 0.08, 0.06, d, 1380));
       break;
 
     case 'sheep':
-      // 咩：颤音明显的鼻音嗓，两头滑落
-      voice(520, 430, 330, 0.55, 0.17, 7);
-      noise(0.5, 'bandpass', 900, 1.2, 0.03, 0.05);
+      // 咩：颤音明显的鼻音嗓，抖动感更强
+      voice(520, 450, 340, 0.62, 0.19, 14);
+      noise(0.55, 'bandpass', 950, 1.2, 0.035, 0.05);
       break;
 
     case 'bird':
-      // 叽叽喳喳：高频短音三连，像雀鸟枝头蹦跳
-      tone(2600, 'sine', 0.07, 0.1, 0, 3200);
-      tone(2900, 'sine', 0.06, 0.09, 0.1, 2400);
-      tone(2500, 'sine', 0.07, 0.08, 0.19, 3300);
-      tone(3100, 'sine', 0.05, 0.07, 0.28, 2600);
+      // 叽叽喳喳：高频短音多连跳跃
+      tone(2500, 'sine', 0.07, 0.11, 0, 3250);
+      tone(2850, 'sine', 0.06, 0.1, 0.1, 2400);
+      tone(2550, 'sine', 0.07, 0.09, 0.19, 3350);
+      tone(3100, 'sine', 0.06, 0.08, 0.28, 2600);
+      tone(2700, 'sine', 0.08, 0.09, 0.39, 3400);
+      break;
+
+    case 'cow':
+      // 哞：低沉厚实的长音
+      voice(125, 165, 118, 0.72, 0.22, 4);
+      noise(0.45, 'lowpass', 380, 0.8, 0.05, 0.08);
+      break;
+
+    case 'pig':
+      // 哼哼：两声短促鼻音呼噜
+      noise(0.14, 'bandpass', 420, 2.2, 0.24, 0, 260);
+      tone(145, 'sawtooth', 0.13, 0.12, 0, 115);
+      noise(0.16, 'bandpass', 440, 2.2, 0.22, 0.2, 270);
+      tone(155, 'sawtooth', 0.15, 0.11, 0.2, 120);
+      break;
+
+    case 'frog':
+      // 呱呱：两声清脆弹跳咕呱
+      voice(260, 460, 280, 0.12, 0.2, 18);
+      voice(280, 510, 300, 0.13, 0.19, 18, 0.2);
+      break;
+
+    case 'lion':
+      // 吼呜：低频嘶吼带气声
+      noise(0.55, 'bandpass', 480, 0.7, 0.26, 0, 220);
+      voice(190, 240, 130, 0.52, 0.18, 9);
+      break;
+
+    case 'elephant':
+      // 嘟——帕：上扬小号般的象鸣
+      voice(320, 680, 540, 0.56, 0.19, 6);
+      noise(0.35, 'bandpass', 1100, 0.9, 0.07, 0.05);
+      break;
+
+    case 'siren':
+      // 嘀嘟嘀嘟：警车/救护车温和双音
+      tone(660, 'sine', 0.22, 0.14, 0, 820);
+      tone(520, 'sine', 0.22, 0.14, 0.24, 480);
+      tone(660, 'sine', 0.22, 0.12, 0.48, 820);
+      break;
+
+    case 'airplane':
+      // 呼呼飞行滑过
+      noise(0.75, 'bandpass', 520, 0.7, 0.14, 0, 260);
+      tone(160, 'triangle', 0.65, 0.09, 0, 110);
+      break;
+
+    case 'wind':
+      // 呼呼风声
+      noise(0.95, 'bandpass', 620, 1.5, 0.15, 0, 340);
+      break;
+
+    case 'thunder':
+      // 轰隆隆
+      noise(0.85, 'lowpass', 260, 0.6, 0.28, 0, 90);
+      tone(72, 'sine', 0.45, 0.16, 0.05, 42);
+      break;
+
+    case 'drum':
+      // 咚咚敲小鼓
+      tone(150, 'sine', 0.16, 0.28, 0, 68);
+      noise(0.08, 'lowpass', 600, 0.8, 0.14, 0);
+      tone(155, 'sine', 0.16, 0.24, 0.2, 70);
+      break;
+
+    case 'bell':
+      // 叮铃铃
+      tone(1046, 'sine', 0.25, 0.15, 0);
+      tone(1318, 'sine', 0.25, 0.13, 0.09);
+      tone(1568, 'sine', 0.35, 0.12, 0.18);
+      break;
+
+    case 'eat':
+      // 咔嚓咔嚓咬一口
+      noise(0.09, 'bandpass', 1700, 1.2, 0.22, 0, 800);
+      noise(0.09, 'bandpass', 1900, 1.2, 0.2, 0.14, 900);
+      break;
+
+    case 'applause':
+      // 轻轻鼓掌拍手（6 次清脆掌声）
+      [0, 0.08, 0.16, 0.24, 0.33, 0.42].forEach((d) =>
+        noise(0.07, 'bandpass', 1800, 0.8, 0.16, d, 900),
+      );
+      break;
+
+    case 'fanfare':
+      // 过关小号四连音
+      tone(523.25, 'triangle', 0.14, 0.16, 0);
+      tone(659.25, 'triangle', 0.14, 0.16, 0.11);
+      tone(783.99, 'triangle', 0.16, 0.17, 0.22);
+      tone(1046.5, 'triangle', 0.42, 0.19, 0.34);
       break;
 
     case 'pop':

@@ -17,7 +17,9 @@ const emit = defineEmits<{ close: [] }>();
     <div class="pa-drawer__mask" @click="emit('close')" />
 
     <div class="pa-drawer__sheet">
-      <button type="button" class="pa-drawer__handle pa-hit" aria-label="收起" @click="emit('close')" />
+      <button type="button" class="pa-drawer__handle-wrap" aria-label="收起" @click="emit('close')">
+        <span class="pa-drawer__handle" />
+      </button>
 
       <div class="pa-drawer__title">
         <PaIcon name="bulb" class="pa-drawer__icon" />
@@ -76,14 +78,21 @@ const emit = defineEmits<{ close: [] }>();
   }
 }
 
+.pa-drawer__handle-wrap {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
 .pa-drawer__handle {
   width: 44px;
   height: 5px;
   border-radius: 999px;
   background: var(--pa-line-strong);
-  margin: 4px auto 14px;
   display: block;
-  flex: 0 0 auto;
 }
 
 .pa-drawer__title {

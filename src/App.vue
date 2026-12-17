@@ -1,17 +1,18 @@
 <script setup lang="ts">
 /**
- * 应用根组件 —— 三壳路由 + 全局浮层。
- *
- * 路由状态很轻：就一个 screen 字符串 + 上下文。
- * 不用 vue-router（只有三个屏，没必要）。
+ * 应用根组件 —— 三壳路由 + 全局浮层 + 庆祝/贴纸/复习闯关。
  */
 import { onMounted, onUnmounted, ref, computed, watch, onErrorCaptured } from 'vue';
 import { App as CapApp } from '@capacitor/app';
 import type { AgeBand, Card, Lane } from '@/content/types';
-import { cardsOfSection, cardsOfScene, getCard, populatedSections, storyGroup } from '@/content';
+import { cardsOfSection, cardsOfScene, getCard, storyGroup } from '@/content';
+import { filterCardsByAge, sectionsForAge } from '@/content/difficulty';
+import { dailyQuestCards, ensureTodayQuest } from '@/content/daily';
 import {
   initState,
   state,
+  awardStar,
+  markDailyRewarded,
   setAgeBand,
   startSessionTimer,
   stopSessionTimer,
@@ -23,7 +24,9 @@ import {
   saveSectionCard,
   effectiveEyeCare,
 } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
 import { newSession, speak, stopAll, unlockAudio } from '@/audio/engine';
+import { playPraise } from '@/audio/praise';
 import { audioEyeUi } from '@/content/media';
 import AgeScreen from '@/shell/AgeScreen.vue';
 import HomeShell from '@/shell/HomeShell.vue';
@@ -36,6 +39,9 @@ import SleepRitual from '@/ui/SleepRitual.vue';
 import EyeRestModal from '@/ui/EyeRestModal.vue';
 import PostureToast from '@/ui/PostureToast.vue';
 import PaToast from '@/ui/PaToast.vue';
+import CelebrationOverlay from '@/ui/CelebrationOverlay.vue';
+import StickerBookModal from '@/ui/StickerBookModal.vue';
+import QuickChallengeModal from '@/ui/QuickChallengeModal.vue';
 
 type Screen = 'age' | 'home' | 'grid' | 'stage' | 'listen';
 
@@ -52,9 +58,8 @@ const stageCards = ref<Card[]>([]);
 const stageIndex = ref(0);
 const stageLane = ref<Lane | 'favorites' | 'recent'>('look');
 const stageSection = ref<string | undefined>(undefined);
-/** 从「今日推荐」直接打开的：退出时回首页，不要把孩子撂在网格页 */
+/** 从「今日推荐」或「今日冒险」直接打开的：退出时回首页 */
 const stageFromDaily = ref(false);
-/** 舞台当前正在看的卡 id（用于退出回网格时精确落回所在页） */
 const currentStageCardId = ref<string | undefined>(undefined);
 
 /* 护眼状态同步到 html[data-eyecare] */
@@ -65,8 +70,12 @@ const gateOpen = ref(false);
 const settingsOpen = ref(false);
 const sleepOpen = ref(false);
 const eyeRestOpen = ref(false);
+const stickerOpen = ref(false);
+const recentQuizOpen = ref(false);
 const postureVisible = ref(false);
 let postureTimer: ReturnType<typeof setTimeout> | null = null;
+
+const recentCards = computed(() => state.recent.map((id) => getCard(id)).filter((c): c is Card => !!c));
 
 function showPostureHint(): void {
   if (!state.prefs.postureReminder) return;
@@ -92,10 +101,13 @@ let backListener: { remove: () => Promise<void> } | null = null;
 function openLane(lane: Lane): void {
   stageFromDaily.value = false;
   gridLane.value = lane;
-  const secs = populatedSections(lane);
+  const band = state.ageBand ?? 'L1';
+  const strict = state.prefs.ageFilterStrict ?? true;
+  const secs = sectionsForAge(lane, band, strict, true);
+  const coreSecs = sectionsForAge(lane, band, strict, false);
   const saved = getSavedSection(lane);
-  const cleanSec = saved && saved.startsWith('scene:') ? secs[0]?.id : saved;
-  const resolved = secs.find((s) => s.id === cleanSec)?.id ?? secs[0]?.id;
+  const cleanSec = saved && saved.startsWith('scene:') ? coreSecs[0]?.id : saved;
+  const resolved = secs.find((s) => s.id === cleanSec)?.id ?? coreSecs[0]?.id ?? secs[0]?.id;
   gridSection.value = resolved;
   gridFocusCardId.value = resolved ? getSavedCard(saved ?? resolved) : undefined;
   screen.value = 'grid';
@@ -104,9 +116,14 @@ function openLane(lane: Lane): void {
 function openCard(sectionId: string, cardId: string): void {
   const lane = gridLane.value;
   const target = getCard(cardId);
-  const sectionCards = sectionId.startsWith('scene:')
+  const band = state.ageBand ?? 'L1';
+  const strict = state.prefs.ageFilterStrict ?? true;
+  const rawSectionCards = sectionId.startsWith('scene:')
     ? cardsOfScene(sectionId.slice(6))
     : cardsOfSection(sectionId);
+  const filteredSectionCards = filterCardsByAge(rawSectionCards, band, strict);
+  const sectionCards = filteredSectionCards.some((c) => c.id === cardId) ? filteredSectionCards : rawSectionCards;
+
   if (target?.type === 'story' && target.storyId) {
     stageCards.value = storyGroup(target.storyId);
     stageIndex.value = 0;
@@ -122,6 +139,21 @@ function openCard(sectionId: string, cardId: string): void {
   currentStageCardId.value = stageCards.value[stageIndex.value]?.id ?? cardId;
   saveGridState(lane, sectionId, Math.floor(Math.max(0, sectionCards.findIndex((c) => c.id === cardId)) / 6));
   saveSectionCard(sectionId, currentStageCardId.value);
+  screen.value = 'stage';
+}
+
+function openAdventure(): void {
+  const quest = dailyQuestCards();
+  if (quest.length === 0) return;
+  const doneSet = new Set(state.dailyDone?.ids ?? []);
+  const firstPending = quest.findIndex((c) => !doneSet.has(c.id));
+  stageFromDaily.value = true;
+  stageCards.value = quest;
+  stageIndex.value = firstPending >= 0 ? firstPending : 0;
+  stageLane.value = quest[stageIndex.value]?.lane ?? 'look';
+  stageSection.value = undefined;
+  currentStageCardId.value = quest[stageIndex.value]?.id;
+  stopAll();
   screen.value = 'stage';
 }
 
@@ -143,7 +175,7 @@ function openFavorites(): void {
 /** 最近看过：按时间倒序复习 */
 function openRecent(): void {
   stageFromDaily.value = false;
-  stageCards.value = state.recent.map((id) => getCard(id)).filter((c): c is Card => !!c);
+  stageCards.value = recentCards.value;
   if (stageCards.value.length === 0) {
     toast('还没有看过的卡片');
     return;
@@ -154,6 +186,14 @@ function openRecent(): void {
   stageSection.value = undefined;
   currentStageCardId.value = stageCards.value[stageIndex.value]?.id;
   screen.value = 'stage';
+}
+
+function openRecentQuiz(): void {
+  if (recentCards.value.length < 2) {
+    toast('先多看几张卡片再来考一考哦');
+    return;
+  }
+  recentQuizOpen.value = true;
 }
 
 function backFromGrid(): void {
@@ -202,7 +242,6 @@ function openContinue(): void {
   openCard(card.section, card.id);
 }
 
-/** 家长从「今日推荐」或首页「今日小探索」直接打开某张卡 */
 function openDailyCard(sectionId: string, cardId: string): void {
   settingsOpen.value = false;
   const card = getCard(cardId);
@@ -221,7 +260,6 @@ function backFromStage(activeCardId?: string): void {
     screen.value = 'home';
     return;
   }
-  // 从最爱 / 最近看过进 → 回首页；从分区进 → 回网格并精确落回对应页
   if (stageLane.value === 'favorites' || stageLane.value === 'recent') {
     screen.value = 'home';
   } else {
@@ -240,8 +278,43 @@ function backFromStage(activeCardId?: string): void {
 
 function pickAge(band: AgeBand): void {
   setAgeBand(band);
+  ensureTodayQuest(true);
   screen.value = 'home';
 }
+
+/* ---------------- 今日探索全达成奖励 ---------------- */
+
+watch(
+  () => state.dailyDone.ids.length,
+  () => {
+    if (!ready.value || state.dailyDone.rewarded) return;
+    const quest = dailyQuestCards();
+    if (quest.length === 0) return;
+    const doneSet = new Set(state.dailyDone.ids);
+    const allDone = quest.every((c) => doneSet.has(c.id));
+    if (allDone) {
+      markDailyRewarded();
+      const res = awardStar(3);
+      triggerCelebration({
+        kind: 'big',
+        text: '今日 4 关全部完成！',
+        emoji: '🏆',
+        starsAdded: res.starsAdded,
+        sticker: res.newSticker,
+      });
+      void playPraise({ kind: 'quest' });
+    }
+  },
+);
+
+watch(
+  () => state.ageBand,
+  (next, prev) => {
+    if (ready.value && next && prev && next !== prev && state.dailyDone.ids.length === 0) {
+      ensureTodayQuest(true);
+    }
+  },
+);
 
 /* ---------------- 家长层 ---------------- */
 
@@ -289,7 +362,6 @@ function onEyeRestDone(): void {
 
 function onSleepClose(): void {
   sleepOpen.value = false;
-  // 家长解锁后开启新一轮计时，否则 15 秒后还会再锁屏
   resetSession();
   screen.value = 'home';
 }
@@ -312,6 +384,7 @@ watch(
 
 onMounted(async () => {
   await initState();
+  ensureTodayQuest();
   ready.value = true;
   screen.value = state.ageBand ? 'home' : 'age';
   if (state.ageBand) showPostureHint();
@@ -321,13 +394,19 @@ onMounted(async () => {
     onLimitSoon,
     onRestNeeded,
     isListening: () => screen.value === 'listen',
-    isPaused: () => gateOpen.value || settingsOpen.value || eyeRestOpen.value || sleepOpen.value || screen.value === 'age',
+    isPaused: () =>
+      gateOpen.value ||
+      settingsOpen.value ||
+      eyeRestOpen.value ||
+      sleepOpen.value ||
+      stickerOpen.value ||
+      recentQuizOpen.value ||
+      screen.value === 'age',
   });
 
   window.addEventListener('pointerdown', onFirstGesture, { once: true });
   window.addEventListener('touchstart', onFirstGesture, { once: true });
 
-  // 安卓物理返回键：优先关浮层，其次退一层壳，最后才最小化（不直接退出）
   try {
     backListener = await CapApp.addListener('backButton', () => {
       if (sleepOpen.value || eyeRestOpen.value) return;
@@ -337,6 +416,14 @@ onMounted(async () => {
       }
       if (gateOpen.value) {
         gateOpen.value = false;
+        return;
+      }
+      if (stickerOpen.value) {
+        stickerOpen.value = false;
+        return;
+      }
+      if (recentQuizOpen.value) {
+        recentQuizOpen.value = false;
         return;
       }
       if (screen.value === 'listen') {
@@ -359,7 +446,6 @@ onMounted(async () => {
   }
 });
 
-/* 任何组件抛错都不要白屏：退回首页 + 提示，孩子还能继续玩 */
 onErrorCaptured((err) => {
   console.error('[pico-atlas] 组件异常', err);
   toast('这一页打不开，换一张试试');
@@ -385,8 +471,11 @@ onUnmounted(() => {
         @open-lane="openLane"
         @open-favorites="openFavorites"
         @open-recent="openRecent"
+        @open-recent-quiz="openRecentQuiz"
         @open-listen="openListen"
         @open-continue="openContinue"
+        @open-adventure="openAdventure"
+        @open-stickers="stickerOpen = true"
         @open-card="openDailyCard"
         @open-gate="openGate"
       />
@@ -419,6 +508,14 @@ onUnmounted(() => {
       <div class="pa-eyecare-veil" :data-eyecare="eyeCareAttr" aria-hidden="true" />
 
       <!-- 浮层 -->
+      <StickerBookModal :open="stickerOpen" @close="stickerOpen = false" />
+      <QuickChallengeModal
+        :open="recentQuizOpen"
+        :pool="recentCards"
+        title="🎯 最近看过 · 复习小闯关"
+        :question-count="Math.min(4, recentCards.length)"
+        @close="recentQuizOpen = false"
+      />
       <ParentGate :open="gateOpen" @unlock="onGateUnlock" @close="gateOpen = false" />
       <ParentSettings
         :open="settingsOpen"
@@ -428,6 +525,7 @@ onUnmounted(() => {
       <EyeRestModal :open="eyeRestOpen" @done="onEyeRestDone" />
       <SleepRitual :open="sleepOpen" @close="onSleepClose" />
       <PostureToast :visible="postureVisible" />
+      <CelebrationOverlay />
       <PaToast :message="toastMsg" :trigger="toastTrigger" />
     </template>
   </div>

@@ -1,25 +1,26 @@
 <script setup lang="ts">
 /**
- * 分类网格壳 —— 530 词规模下唯一能撑住的导航层。
- *
- * 顶部：分区胶囊条（横向滚动，带图标 + 语音报读）
- * 主体：网格，一格一卡
- * 底部：分区内分页圆点
- *
- * 点格子 → 进入 Stage，且 currentList = 该分区全部卡片，索引精确对位。
+ * 分类网格壳 —— 支持按年龄精选过滤 + 「🎯 考考你」听音小考 + 掌握星标 ★。
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, Lane, SectionDef } from '@/content/types';
-import { populatedSections, cardsOfSection, cardsOfScene, getSection } from '@/content';
+import { cardsOfSection, cardsOfScene, getSection } from '@/content';
+import { filterCardsByAge, hiddenLookSectionsCount, sectionsForAge } from '@/content/difficulty';
 import { HOME_SCENES } from '@/content/sections';
-import { getSavedPage, saveGridState, state } from '@/state/store';
+import { getSavedPage, isMastered, saveGridState, state } from '@/state/store';
 import { playSfx, speak, newSession } from '@/audio/engine';
 import { sectionImage, audioSection, shadowImage } from '@/content/media';
 import CardImage from '@/cards/parts/CardImage.vue';
 import PaIcon from '@/ui/PaIcon.vue';
+import QuickChallengeModal from '@/ui/QuickChallengeModal.vue';
 
 const props = defineProps<{ lane: Lane; initialSection?: string; focusCardId?: string }>();
 const emit = defineEmits<{ openCard: [sectionId: string, cardId: string]; back: [] }>();
+
+const band = computed(() => state.ageBand ?? 'L1');
+const strictAge = computed(() => state.prefs.ageFilterStrict ?? true);
+const showAllLookSections = ref(false);
+const challengeOpen = ref(false);
 
 const isLook = computed(() => props.lane === 'look');
 const viewMode = computed<'section' | 'scene'>(() =>
@@ -27,8 +28,19 @@ const viewMode = computed<'section' | 'scene'>(() =>
 );
 const activeSceneId = ref<string>(state.nav.activeScene || HOME_SCENES[0].id);
 
-const sections = computed(() => populatedSections(props.lane));
+const sections = computed(() =>
+  sectionsForAge(props.lane, band.value, strictAge.value, showAllLookSections.value),
+);
+const hiddenLookCount = computed(() =>
+  isLook.value && !showAllLookSections.value ? hiddenLookSectionsCount(band.value, strictAge.value) : 0,
+);
+
 const activeSectionId = ref<string>(props.initialSection ?? sections.value[0]?.id ?? '');
+// 若传入初始分区属于高龄隐藏分区，自动展开避免选项卡空白
+if (props.initialSection && !sections.value.some((s) => s.id === props.initialSection)) {
+  showAllLookSections.value = true;
+}
+
 const page = ref(0);
 const tabsRef = ref<HTMLElement | null>(null);
 
@@ -42,8 +54,8 @@ const cards = computed<Card[]>(() => {
   if (viewMode.value === 'scene') {
     return cardsOfScene(activeSceneId.value);
   }
-  const list = cardsOfSection(activeSectionId.value);
-  // 故事分区按「整本绘本封面」聚合：只展示每本故事第 1 页，不把同一故事打碎成 4 格
+  const rawList = cardsOfSection(activeSectionId.value);
+  const list = filterCardsByAge(rawList, band.value, strictAge.value);
   if (activeSectionId.value === 'stories') {
     const seenStory = new Set<string>();
     return list.filter((c) => {
@@ -55,6 +67,14 @@ const cards = computed<Card[]>(() => {
   }
   return list;
 });
+
+const canChallengeSection = computed(
+  () =>
+    cards.value.length >= 2 &&
+    (props.lane === 'look' || activeSectionId.value === 'shapes' || activeSectionId.value === 'colors'),
+);
+
+const masteredInView = computed(() => cards.value.filter((c) => isMastered(c.id)).length);
 
 /** 每屏格子数：竖屏 6（2×3），横屏 9（3×3） */
 const perPage = ref(6);
@@ -71,7 +91,7 @@ function clampPage(raw: number, total: number, size: number): number {
 
 function listForKey(key: string): Card[] {
   if (key.startsWith('scene:')) return cardsOfScene(key.slice(6));
-  const rawList = cardsOfSection(key);
+  const rawList = filterCardsByAge(cardsOfSection(key), band.value, strictAge.value);
   return key === 'stories'
     ? rawList.filter((c, i, arr) => !c.storyId || arr.findIndex((x) => x.storyId === c.storyId) === i)
     : rawList;
@@ -123,6 +143,7 @@ watch(
   () => props.initialSection,
   (sec) => {
     if (sec && sec !== activeSectionId.value) {
+      if (!sections.value.some((s) => s.id === sec)) showAllLookSections.value = true;
       activeSectionId.value = sec;
       restorePage(activeTabKey.value, props.focusCardId);
       scrollActiveTabIntoView();
@@ -139,6 +160,12 @@ function toggleViewMode(): void {
   playSfx('pop');
   state.nav.gridViewMode = viewMode.value === 'section' ? 'scene' : 'section';
   restorePage(activeTabKey.value);
+  scrollActiveTabIntoView();
+}
+
+function expandMoreSections(): void {
+  playSfx('pop');
+  showAllLookSections.value = true;
   scrollActiveTabIntoView();
 }
 
@@ -164,7 +191,6 @@ function pickSection(id: string): void {
   saveGridState(props.lane, id, page.value);
   scrollActiveTabIntoView();
   playSfx('pop');
-  // 分区名语音报读（孩子不识字，靠听）
   const sec = getSection(id);
   if (sec) {
     const ticket = newSession();
@@ -183,6 +209,11 @@ function openCard(card: Card): void {
   saveGridState(props.lane, activeTabKey.value, page.value);
   playSfx('pop');
   emit('openCard', viewMode.value === 'scene' ? `scene:${activeSceneId.value}` : activeSectionId.value, card.id);
+}
+
+function startSectionQuiz(): void {
+  playSfx('pop');
+  challengeOpen.value = true;
 }
 
 function nextPage(d: number): void {
@@ -245,6 +276,15 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         {{ viewMode === 'scene' ? activeScene.zh : activeSection?.zh ?? '' }}
       </div>
       <button
+        v-if="canChallengeSection"
+        type="button"
+        class="pa-grid__quiz-btn"
+        aria-label="本组小测验"
+        @click="startSectionQuiz"
+      >
+        🎯 考考你
+      </button>
+      <button
         v-if="isLook"
         type="button"
         class="pa-grid__mode-toggle"
@@ -252,9 +292,11 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         @click="toggleViewMode"
       >
         <PaIcon name="grid" class="pa-grid__mode-icon" />
-        <span>{{ viewMode === 'scene' ? '按分类' : '按房间' }}</span>
+        <span>{{ viewMode === 'scene' ? '分类' : '房间' }}</span>
       </button>
-      <div class="pa-grid__count">{{ cards.length }} {{ activeSectionId === 'stories' ? '本' : '张' }}</div>
+      <div class="pa-grid__count">
+        <template v-if="masteredInView > 0">★{{ masteredInView }}/</template>{{ cards.length }}
+      </div>
     </header>
 
     <!-- 分区/场景胶囊条 -->
@@ -295,6 +337,14 @@ function sectionIcon(id: string, fallback: string): string | undefined {
           </span>
           <span class="pa-grid__tab-zh">{{ s.zh }}</span>
         </button>
+        <button
+          v-if="hiddenLookCount > 0"
+          type="button"
+          class="pa-grid__tab pa-grid__tab--more"
+          @click="expandMoreSections"
+        >
+          <span>+{{ hiddenLookCount }} 更多</span>
+        </button>
       </template>
     </div>
 
@@ -305,7 +355,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         :key="c.id"
         type="button"
         class="pa-grid__cell"
-        :class="{ 'is-seen': seenOf(c.id) }"
+        :class="{ 'is-seen': seenOf(c.id), 'is-mastered': isMastered(c.id) }"
         :data-card="c.id"
         :style="{ background: c.palette ?? 'var(--pa-card)' }"
         :aria-label="cellTitle(c, idx)"
@@ -323,7 +373,8 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         </span>
         <span class="pa-grid__cell-zh">{{ cellTitle(c, idx) }}</span>
         <span v-if="cellSub(c)" class="pa-grid__cell-en">{{ cellSub(c) }}</span>
-        <span v-if="seenOf(c.id)" class="pa-grid__cell-seen" aria-hidden="true">✓</span>
+        <span v-if="isMastered(c.id)" class="pa-grid__cell-star" aria-hidden="true">★</span>
+        <span v-else-if="seenOf(c.id)" class="pa-grid__cell-seen" aria-hidden="true">✓</span>
       </button>
     </div>
 
@@ -361,6 +412,15 @@ function sectionIcon(id: string, fallback: string): string | undefined {
         <PaIcon name="chevron-right" />
       </button>
     </div>
+
+    <!-- 分区趣味小测 -->
+    <QuickChallengeModal
+      :open="challengeOpen"
+      :pool="cards"
+      :title="`🎯 ${viewMode === 'scene' ? activeScene.zh : activeSection?.zh ?? ''}小测验`"
+      :question-count="Math.min(4, cards.length)"
+      @close="challengeOpen = false"
+    />
   </div>
 </template>
 
@@ -375,7 +435,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   height: 52px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 0 var(--pa-gutter);
 }
 
@@ -396,11 +456,24 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   color: var(--pa-ink);
-  text-align: center;
+  text-align: left;
+}
+
+.pa-grid__quiz-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: var(--pa-shadow-accent);
+  white-space: nowrap;
 }
 
 .pa-grid__count {
@@ -409,8 +482,9 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   font-weight: 800;
   color: var(--pa-ink-muted);
   background: var(--pa-surface-pill);
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: var(--pa-r-sm);
+  white-space: nowrap;
 }
 
 .pa-grid__mode-toggle {
@@ -418,8 +492,8 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 36px;
-  padding: 5px 11px;
+  min-height: 40px;
+  padding: 5px 10px;
   border-radius: var(--pa-r-pill);
   background: var(--pa-surface-btn);
   color: var(--pa-ink);
@@ -477,6 +551,12 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 }
 .pa-grid__tab.is-active .pa-grid__tab-zh {
   color: #fff;
+}
+.pa-grid__tab--more {
+  border: 2px dashed var(--pa-accent);
+  color: var(--pa-accent-deep);
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .pa-grid__tab-icon {
@@ -552,7 +632,6 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   border-radius: var(--pa-r-md);
 }
 
-/* 数数卡在网格里直接显示阿拉伯数字，比一个苹果图标好认 */
 .pa-grid__cell-num {
   font-size: clamp(42px, 13vw, 64px);
   font-weight: 900;
@@ -587,8 +666,18 @@ function sectionIcon(id: string, fallback: string): string | undefined {
   opacity: 0.85;
 }
 
-.pa-grid__cell.is-seen {
-  opacity: 0.96;
+.pa-grid__cell-star {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-size: 15px;
+  color: var(--pa-accent);
+}
+
+.pa-grid__cell.is-mastered {
+  box-shadow:
+    inset 0 0 0 2px rgba(245, 144, 74, 0.45),
+    var(--pa-shadow-sm);
 }
 
 /* ---------- 分页 ---------- */
@@ -637,5 +726,44 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 .pa-grid__dots :deep(.pa-hit::before) {
   width: 36px;
   height: 44px;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .pa-grid__tabs {
+    padding: 2px var(--pa-gutter) 6px;
+  }
+  .pa-grid__cells {
+    gap: 8px;
+  }
+  .pa-grid__cell {
+    min-height: 92px;
+    padding: 6px 6px 5px;
+  }
+  .pa-grid__cell-visual {
+    height: 64px;
+    max-height: 64px;
+    overflow: hidden;
+  }
+  .pa-grid__cell-visual :deep(.pa-hero) {
+    width: 100%;
+    height: 100%;
+    max-height: 64px;
+  }
+  .pa-grid__cell-visual :deep(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .pa-grid__cell-zh {
+    font-size: 14px;
+  }
+  .pa-grid__cell-en {
+    font-size: 11px;
+  }
+  .pa-grid__pager {
+    padding: 4px var(--pa-gutter) 0;
+  }
 }
 </style>

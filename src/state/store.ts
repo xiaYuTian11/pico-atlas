@@ -1,5 +1,6 @@
 import { reactive, watch } from 'vue';
 import type { AgeBand, Lane } from '@/content/types';
+import type { StickerInfo } from '@/state/runtime';
 
 /**
  * 全局状态 + 本地持久化。
@@ -86,6 +87,30 @@ export interface NavState {
   lastOpenedCardId: string | null;
 }
 
+/** 18 枚萌趣贴纸图鉴（每攒 5 颗小星星自动解锁一枚，无惩罚无排行） */
+export const STICKER_CATALOG: StickerInfo[] = [
+  { id: 'bee', zh: '勤劳小蜜蜂', emoji: '🐝' },
+  { id: 'star', zh: '闪亮小星星', emoji: '🌟' },
+  { id: 'panda', zh: '乖巧小熊猫', emoji: '🐼' },
+  { id: 'strawberry', zh: '甜心小草莓', emoji: '🍓' },
+  { id: 'sun', zh: '暖暖小太阳', emoji: '☀️' },
+  { id: 'cat', zh: '好奇小橘猫', emoji: '🐱' },
+  { id: 'flower', zh: '微笑向日葵', emoji: '🌻' },
+  { id: 'balloon', zh: '七彩热气球', emoji: '🎈' },
+  { id: 'train', zh: '嘀嘀小火车', emoji: '🚂' },
+  { id: 'butterfly', zh: '翩翩花蝴蝶', emoji: '🦋' },
+  { id: 'whale', zh: '喷水小鲸鱼', emoji: '🐳' },
+  { id: 'rainbow', zh: '雨后小彩虹', emoji: '🌈' },
+  { id: 'dino', zh: '开心小恐龙', emoji: '🦕' },
+  { id: 'rocket', zh: '探索小火箭', emoji: '🚀' },
+  { id: 'owl', zh: '聪明猫头鹰', emoji: '🦉' },
+  { id: 'unicorn', zh: '梦幻独角兽', emoji: '🦄' },
+  { id: 'crown', zh: '小小探险冠', emoji: '👑' },
+  { id: 'trophy', zh: '图鉴大满贯', emoji: '🏆' },
+];
+
+export const STARS_PER_STICKER = 5;
+
 export const RATE_GROUPS: Array<{ key: RateKey; zh: string; desc: string }> = [
   { key: 'object', zh: '识物短词', desc: '单词 + 短句' },
   { key: 'poem', zh: '古诗词', desc: '建议偏慢' },
@@ -118,10 +143,20 @@ export interface AppState {
   recent: string[];
   /** 导航与网格上下文记忆 */
   nav: NavState;
-  /** 今日小探索完成记录（按本地自然日存当天已完成的卡片 id） */
+  /** 今日小探索完成记录（按本地自然日锁定当天 4 张探索卡与完成状态） */
   dailyDone: {
     day: string;
     ids: string[];
+    questIds: string[];
+    rewarded?: boolean;
+  };
+  /** 宝宝激励与掌握度（纯正向累计，无扣分） */
+  rewards: {
+    stars: number;
+    stickers: string[];
+    mastered: string[];
+    todayStars: number;
+    todayDay: string;
   };
   /** 宝宝画廊（最多保留 16 幅） */
   gallery: GalleryItem[];
@@ -135,7 +170,7 @@ export interface AppState {
     limitMinutes: number;
     /** 音效开关 */
     soundFx: boolean;
-    /** 朗读语速倍率：孩子们听不清就调慢（全局兑底值） */
+    /** 朗读语速倍率：孩子们听不清就调慢（全局兜底值） */
     speechRate: number;
     /** 按内容类型分别设的语速，缺省则用 speechRate */
     speechRates: Partial<Record<RateKey, number>>;
@@ -153,6 +188,12 @@ export interface AppState {
     postureReminder: boolean;
     /** 识物/古诗跟读拍子留白 */
     followReadPause: boolean;
+    /** 是否显示动态小手势示范 */
+    showHandGuide: boolean;
+    /** 是否按年龄档精选过滤高难度内容 */
+    ageFilterStrict: boolean;
+    /** 识物连续浏览时自动穿插趣味小考 */
+    autoChallenge: boolean;
   };
   session: {
     /** 本次已用秒数 */
@@ -173,6 +214,7 @@ export interface AppState {
 }
 
 function defaultState(): AppState {
+  const today = localDay();
   return {
     v: 2,
     ageBand: null,
@@ -195,8 +237,17 @@ function defaultState(): AppState {
       lastOpenedCardId: null,
     },
     dailyDone: {
-      day: localDay(),
+      day: today,
       ids: [],
+      questIds: [],
+      rewarded: false,
+    },
+    rewards: {
+      stars: 0,
+      stickers: [],
+      mastered: [],
+      todayStars: 0,
+      todayDay: today,
     },
     gallery: [],
     prefs: {
@@ -211,9 +262,13 @@ function defaultState(): AppState {
       poemReadMode: 'full',
       eyeCare: 'warm',
       eyeCareAutoNight: true,
-      restIntervalMinutes: 15,
+      // 默认 10 分钟远眺休息，与 15 分钟时长上限错开，避免 nearSleep<=3min 屏蔽
+      restIntervalMinutes: 10,
       postureReminder: true,
       followReadPause: false,
+      showHandGuide: true,
+      ageFilterStrict: true,
+      autoChallenge: true,
     },
     session: { currentSessionSeconds: 0, sinceRestSeconds: 0, warnedLimitSoon: false, isSleeping: false },
     stats: { totalSeconds: 0, listenSeconds: 0, lastOpenAt: null, lastActiveAt: null },
@@ -223,9 +278,12 @@ function defaultState(): AppState {
 /** 深合并，保证旧存档升级后不缺字段 */
 function mergeState(base: AppState, loaded: Partial<AppState>): AppState {
   const mergedPrefs = { ...base.prefs, ...(loaded.prefs ?? {}) };
-  // 旧版默认 8 分钟微休息过频，升级到 15 分钟
-  if (mergedPrefs.restIntervalMinutes === 8) {
-    mergedPrefs.restIntervalMinutes = 15;
+  // 修复旧版默认 15 分钟远眺与 15 分钟上限重合导致永不触发的问题
+  if (
+    mergedPrefs.restIntervalMinutes === 8 ||
+    (loaded.prefs?.restIntervalMinutes === 15 && (loaded.prefs?.limitMinutes ?? 15) === 15)
+  ) {
+    mergedPrefs.restIntervalMinutes = 10;
   }
   // 旧存档只有全局 speechRate：用户调过的值平移到四个分类，别让设置"突然变回原速"
   if (!loaded.prefs?.speechRates) {
@@ -252,8 +310,25 @@ function mergeState(base: AppState, loaded: Partial<AppState>): AppState {
   const today = localDay();
   const dailyDone =
     loadedDaily && loadedDaily.day === today && Array.isArray(loadedDaily.ids)
-      ? { day: today, ids: loadedDaily.ids }
-      : { day: today, ids: [] };
+      ? {
+          day: today,
+          ids: loadedDaily.ids,
+          questIds: Array.isArray(loadedDaily.questIds) ? loadedDaily.questIds : [],
+          rewarded: !!loadedDaily.rewarded,
+        }
+      : { day: today, ids: [], questIds: [], rewarded: false };
+
+  const loadedRewards = loaded.rewards;
+  const rewards = {
+    stars: typeof loadedRewards?.stars === 'number' && loadedRewards.stars >= 0 ? loadedRewards.stars : 0,
+    stickers: Array.isArray(loadedRewards?.stickers) ? loadedRewards.stickers : [],
+    mastered: Array.isArray(loadedRewards?.mastered) ? loadedRewards.mastered : [],
+    todayStars:
+      loadedRewards?.todayDay === today && typeof loadedRewards.todayStars === 'number'
+        ? loadedRewards.todayStars
+        : 0,
+    todayDay: today,
+  };
 
   return {
     ...base,
@@ -261,6 +336,7 @@ function mergeState(base: AppState, loaded: Partial<AppState>): AppState {
     progress: { ...base.progress, ...(loaded.progress ?? {}) },
     nav: mergedNav,
     dailyDone,
+    rewards,
     gallery: Array.isArray(loaded.gallery) ? loaded.gallery.slice(0, 16) : [],
     prefs: mergedPrefs,
     session: { ...base.session, ...(loaded.session ?? {}) },
@@ -340,14 +416,15 @@ export async function initState(): Promise<void> {
   if (loaded) Object.assign(state, mergeState(defaultState(), loaded));
 
   // 防沉迷与护眼会话恢复策略：
-  //   1. 跨自然日重置（含今日小探索）；
+  //   1. 跨自然日重置（含今日小探索与今日星星）；
   //   2. 离开 App 超过 5 分钟视为“已休息完毕”，重置单次连续时长；
   //   3. 若上次退出时已达上限/处于晚安态，重开直接开启新一轮，避免 15 秒后立刻再弹锁屏。
   const now = new Date();
+  const today = localDay(now);
   const nowIso = now.toISOString();
   const lastOpen = state.stats.lastOpenAt ? new Date(state.stats.lastOpenAt) : null;
   const lastDay = lastOpen && !Number.isNaN(lastOpen.getTime()) ? localDay(lastOpen) : '';
-  const crossedDay = lastDay !== localDay(now);
+  const crossedDay = lastDay !== today;
 
   const lastActiveRaw = state.stats.lastActiveAt ?? state.stats.lastOpenAt;
   const lastActive = lastActiveRaw ? new Date(lastActiveRaw) : null;
@@ -357,8 +434,12 @@ export async function initState(): Promise<void> {
   const limitSec = (state.prefs.limitMinutes ?? 15) * 60;
   const alreadyHitLimit = limitSec > 0 && state.session.currentSessionSeconds >= limitSec;
 
-  if (crossedDay) {
-    state.dailyDone = { day: localDay(now), ids: [] };
+  if (crossedDay || state.dailyDone.day !== today) {
+    state.dailyDone = { day: today, ids: [], questIds: [], rewarded: false };
+  }
+  if (crossedDay || state.rewards.todayDay !== today) {
+    state.rewards.todayDay = today;
+    state.rewards.todayStars = 0;
   }
   if (crossedDay || restedLongEnough || state.session.isSleeping || alreadyHitLimit) {
     state.session.currentSessionSeconds = 0;
@@ -403,16 +484,74 @@ export function markSeen(lane: Lane, id: string): void {
   pushRecent(id);
 }
 
+export function markMastered(cardId: string): void {
+  if (!cardId) return;
+  if (!state.rewards.mastered.includes(cardId)) {
+    state.rewards.mastered.push(cardId);
+  }
+}
+
+export function isMastered(cardId: string): boolean {
+  return state.rewards.mastered.includes(cardId);
+}
+
+/** 颁发小星星；每满 5 颗自动解锁一枚新贴纸 */
+export function awardStar(
+  amount = 1,
+  cardId?: string,
+): { starsAdded: number; totalStars: number; newSticker?: StickerInfo } {
+  const today = localDay();
+  if (state.rewards.todayDay !== today) {
+    state.rewards.todayDay = today;
+    state.rewards.todayStars = 0;
+  }
+  if (cardId) markMastered(cardId);
+
+  const add = Math.max(1, amount);
+  state.rewards.stars += add;
+  state.rewards.todayStars += add;
+
+  const targetCount = Math.min(STICKER_CATALOG.length, Math.floor(state.rewards.stars / STARS_PER_STICKER));
+  let newSticker: StickerInfo | undefined;
+  if (state.rewards.stickers.length < targetCount) {
+    const candidate = STICKER_CATALOG.find((s) => !state.rewards.stickers.includes(s.id));
+    if (candidate) {
+      state.rewards.stickers.push(candidate.id);
+      newSticker = candidate;
+    }
+  }
+  return { starsAdded: add, totalStars: state.rewards.stars, newSticker };
+}
+
+/** 锁定今天挑选的 4 张探索卡 ID */
+export function setDailyQuestIds(ids: string[]): void {
+  const today = localDay();
+  state.dailyDone = {
+    day: today,
+    ids: state.dailyDone.day === today ? state.dailyDone.ids : [],
+    questIds: ids,
+    rewarded: state.dailyDone.day === today ? state.dailyDone.rewarded : false,
+  };
+}
+
 /** 记录今日小探索已完成某张卡 */
 export function markDailyDone(id: string): void {
   const today = localDay();
   if (state.dailyDone.day !== today) {
-    state.dailyDone = { day: today, ids: [id] };
+    state.dailyDone = { day: today, ids: [id], questIds: [], rewarded: false };
     return;
   }
   if (!state.dailyDone.ids.includes(id)) {
     state.dailyDone.ids.push(id);
   }
+}
+
+export function markDailyRewarded(): void {
+  state.dailyDone.rewarded = true;
+}
+
+export function resetGuidedTypes(): void {
+  state.prefs.guidedTypes = [];
 }
 
 /** 维护"最近看过"：去重 + 新的在前 + 上限 24 */

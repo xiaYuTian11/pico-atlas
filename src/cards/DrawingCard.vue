@@ -6,10 +6,13 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
 import { playSfx } from '@/audio/engine';
-import { saveToGallery } from '@/state/store';
+import { awardStar, saveToGallery } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
+import { playPraise } from '@/audio/praise';
 import PaIcon from '@/ui/PaIcon.vue';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const colors = ['#F5904A', '#E0433F', '#4096FF', '#3F9B5F', '#A87FD4', '#2E2A26'];
@@ -157,7 +160,16 @@ function saveArt(): void {
   octx.drawImage(cvs, 0, 0, 240, 240);
   saveToGallery(props.card.id, props.card.zh, out.toDataURL('image/png'));
   savedNotice.value = true;
-  playSfx('chime');
+  const reward = awardStar(1, props.card.id);
+  emit('completeCard', props.card.id);
+  triggerCelebration({
+    kind: reward.newSticker ? 'sticker' : 'star',
+    text: '小画家真棒！作品已保存',
+    emoji: '🎨',
+    starsAdded: reward.starsAdded,
+    sticker: reward.newSticker,
+  });
+  void playPraise({ kind: 'draw' });
 }
 
 function pickColor(c: string): void {
@@ -307,6 +319,14 @@ watch(
           >
             {{ savedNotice ? '已存画廊 ✓' : '存画廊' }}
           </button>
+          <button
+            v-if="savedNotice"
+            type="button"
+            class="pa-draw__btn pa-draw__btn--next"
+            @click.stop="emit('nextCard')"
+          >
+            下一幅 →
+          </button>
         </div>
       </div>
     </div>
@@ -452,6 +472,11 @@ watch(
 .pa-draw__btn--save {
   background: var(--pa-green);
   color: #fff;
+}
+.pa-draw__btn--next {
+  background: var(--pa-accent);
+  color: #fff;
+  box-shadow: var(--pa-shadow-accent);
 }
 .pa-draw__btn:disabled {
   opacity: 0.4;

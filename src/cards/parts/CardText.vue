@@ -35,7 +35,7 @@ function hl(part: string): string {
     <button
       v-if="!hideZh"
       type="button"
-      class="pa-text__zh pa-hit"
+      class="pa-text__zh"
       :class="hl('zh')"
       data-part="zh"
       :aria-label="`${card.zh}，点一下听中文`"
@@ -48,7 +48,7 @@ function hl(part: string): string {
     <button
       v-if="card.en"
       type="button"
-      class="pa-text__en pa-hit"
+      class="pa-text__en"
       :class="hl('en')"
       data-part="en"
       :aria-label="`${card.en}，点一下听英文`"
@@ -59,7 +59,7 @@ function hl(part: string): string {
     <button
       v-if="lv.sentence_zh"
       type="button"
-      class="pa-text__sent pa-hit"
+      class="pa-text__sent"
       :class="hl('sentenceZh')"
       data-part="sentenceZh"
     >
@@ -69,7 +69,7 @@ function hl(part: string): string {
     <button
       v-if="lv.sentence_en"
       type="button"
-      class="pa-text__sent pa-text__sent--en pa-hit"
+      class="pa-text__sent pa-text__sent--en"
       :class="hl('sentenceEn')"
       data-part="sentenceEn"
     >
@@ -85,7 +85,7 @@ function hl(part: string): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
   width: 100%;
   text-align: center;
 }
@@ -96,6 +96,8 @@ function hl(part: string): string {
   letter-spacing: 2px;
   line-height: 1.12;
   color: var(--pa-ink);
+  min-height: 48px;
+  padding: 4px 16px;
 }
 
 .pa-text__py {
@@ -103,7 +105,7 @@ function hl(part: string): string {
   font-weight: 600;
   color: var(--pa-ink-muted);
   letter-spacing: 0.5px;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .pa-text__en {
@@ -112,6 +114,8 @@ function hl(part: string): string {
   letter-spacing: 0.4px;
   color: var(--pa-blue);
   line-height: 1.25;
+  min-height: 44px;
+  padding: 4px 16px;
 }
 
 .pa-text__sent {
@@ -119,8 +123,11 @@ function hl(part: string): string {
   font-weight: 600;
   color: var(--pa-ink-muted);
   line-height: 1.4;
-  margin-top: 4px;
-  max-width: 92%;
+  margin-top: 2px;
+  max-width: 94%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--pa-r-md);
 }
 
 .pa-text__sent--en {

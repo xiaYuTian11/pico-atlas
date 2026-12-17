@@ -2,28 +2,37 @@
 /**
  * 视觉捉迷藏 —— 图里只露出一部分，猜整体是什么。
  *
- * 关键：**线索必须看得见**。
- * 旧版用一块不透明的色块盖住整张图，孩子只能读到一行字，等于没线索。
- * 现在直接用卡片插画当谜面（插画本身就是"躲在草后/树后"的构图）。
+ * 修复：
+ *   1. 选项真洗牌；
+ *   2. 统一 ID 查图，恢复后 3 题大写 ID 的水彩选项图；
+ *   3. 点击谜面图片直接朗读线索（@click.stop 防止被 Stage 吞成 pop）；
+ *   4. HandGuide 锚定在下方选项区；
+ *   5. 答对颁星、撒花并展示「下一关 →」。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card, PartToWholePayload, QuizOption } from '@/content/types';
+import { awardStar } from '@/state/store';
+import { triggerCelebration } from '@/state/runtime';
 import { newSession, playSfx, speak } from '@/audio/engine';
-import { cardImage } from '@/content/media';
+import { playEncourageRetry, playPraise } from '@/audio/praise';
 import CardImage from '../parts/CardImage.vue';
 import HandGuide from '@/ui/HandGuide.vue';
+import { resolveQuizOptionImage, shuffleArray } from './quizUtils';
 
 const props = defineProps<{ card: Card; highlight: string | null }>();
+const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
 const payload = computed(() => props.card.quizPayload as PartToWholePayload);
 const solved = ref(false);
 const wrongId = ref<string | null>(null);
 const showGuide = ref(false);
+const shuffledOptions = ref<QuizOption[]>([]);
+
 let guideTimer: ReturnType<typeof setTimeout> | null = null;
 let wrongTimer: ReturnType<typeof setTimeout> | null = null;
 let sparkleTimer: ReturnType<typeof setTimeout> | null = null;
 
-const options = computed<QuizOption[]>(() => {
+function rawOptions(): QuizOption[] {
   if (payload.value.options?.length) return payload.value.options;
   return [
     {
@@ -34,10 +43,14 @@ const options = computed<QuizOption[]>(() => {
       sound: payload.value.wholeItem.sound,
     },
   ];
-});
+}
+
+function refreshOptions(): void {
+  shuffledOptions.value = shuffleArray(rawOptions());
+}
 
 function optImg(opt: QuizOption): string | undefined {
-  return cardImage(opt.id.replace(/^opt-/, ''));
+  return resolveQuizOptionImage(opt.id, opt.zh);
 }
 
 function clearTimers(): void {
@@ -60,11 +73,12 @@ function startGuide(): void {
   showGuide.value = false;
   guideTimer = setTimeout(() => {
     if (!solved.value) showGuide.value = true;
-  }, 3600);
+  }, 3400);
 }
 
 function speakClue(): void {
   if (!payload.value.partialClue) return;
+  showGuide.value = false;
   playSfx('soft');
   const t = newSession();
   void speak({
@@ -76,7 +90,10 @@ function speakClue(): void {
   });
 }
 
-onMounted(startGuide);
+onMounted(() => {
+  refreshOptions();
+  startGuide();
+});
 onUnmounted(clearTimers);
 
 watch(
@@ -85,6 +102,7 @@ watch(
     clearTimers();
     solved.value = false;
     wrongId.value = null;
+    refreshOptions();
     startGuide();
   },
 );
@@ -94,59 +112,54 @@ function choose(opt: QuizOption): void {
   if (solved.value) return;
   if (!opt.isCorrect) {
     wrongId.value = opt.id;
-    playSfx('soft');
     if (wrongTimer) clearTimeout(wrongTimer);
     wrongTimer = setTimeout(() => (wrongId.value = null), 340);
-    const t = newSession();
-    void speak({
-      url: undefined,
-      text: `这不是${opt.zh}哦，再看看${payload.value.partialClue}`,
-      lang: 'zh',
-      ticket: t,
-      rateKey: 'number',
-    });
+    void playEncourageRetry(`这不是${opt.zh}哦，再看看${payload.value.partialClue}`);
     return;
   }
   solved.value = true;
+  const reward = awardStar(1, props.card.id);
+  emit('completeCard', props.card.id);
+  triggerCelebration({
+    kind: reward.newSticker ? 'sticker' : 'star',
+    text: `猜对啦，是${payload.value.wholeItem.zh}！`,
+    emoji: payload.value.wholeItem.emoji,
+    starsAdded: reward.starsAdded,
+    sticker: reward.newSticker,
+  });
   playSfx(opt.sound ?? 'chime');
   if (sparkleTimer) clearTimeout(sparkleTimer);
   sparkleTimer = setTimeout(() => playSfx('sparkle'), 180);
-  const t = newSession();
-  void speak({
-    url: undefined,
-    text: `猜对啦，原来是${payload.value.wholeItem.zh}！`,
-    lang: 'zh',
-    ticket: t,
-    rateKey: 'number',
-  });
+  void playPraise({ text: `猜对啦，原来是${payload.value.wholeItem.zh}！`, silentSfx: true });
 }
 
 function reset(): void {
   solved.value = false;
   wrongId.value = null;
+  refreshOptions();
   playSfx('soft');
   startGuide();
 }
 </script>
 
 <template>
-  <div class="pa-peek">
+  <div class="pa-peek" @pointerdown.capture="showGuide = false">
     <div class="pa-peek__visual">
-      <div class="pa-peek__stage" :class="{ 'is-solved': solved }">
+      <div class="pa-peek__stage" :class="{ 'is-solved': solved }" @click.stop="speakClue">
         <CardImage
           :card-id="solved ? payload.wholeItem.id : card.id"
           :emoji="payload.wholeItem.emoji"
           :alt="card.zh"
         />
-        <button v-if="!solved" type="button" class="pa-peek__clue pa-hit" @click.stop="speakClue">
+        <button v-if="!solved" type="button" class="pa-peek__clue" @click.stop="speakClue">
           {{ payload.partialClue }} 🔊
         </button>
-        <div v-else class="pa-peek__answer">是{{ payload.wholeItem.zh }}呀！</div>
+        <div v-else class="pa-peek__answer">是{{ payload.wholeItem.zh }}呀！⭐</div>
       </div>
 
-      <div v-if="options.length > 1 && !solved" class="pa-peek__options">
+      <div v-if="shuffledOptions.length > 1 && !solved" class="pa-peek__options">
         <button
-          v-for="opt in options"
+          v-for="opt in shuffledOptions"
           :key="opt.id"
           type="button"
           class="pa-peek__opt"
@@ -158,21 +171,23 @@ function reset(): void {
           <span v-else class="pa-peek__opt-emoji">{{ opt.emoji }}</span>
           <span class="pa-peek__opt-zh">{{ opt.zh }}</span>
         </button>
+        <HandGuide :visible="showGuide" mode="tap" placement="center" label="点出躲起来的谁" />
       </div>
-
-      <HandGuide :visible="showGuide" mode="tap" label="选出躲起来的谁" />
     </div>
 
     <div class="pa-peek__content">
       <button
         type="button"
-        class="pa-peek__prompt pa-hit"
+        class="pa-peek__prompt"
         :class="{ 'is-speaking': highlight === 'zh' }"
         data-part="zh"
       >
         {{ card.zh }}
       </button>
-      <button v-if="solved" type="button" class="pa-peek__reset pa-hit" @click.stop="reset">再猜一次</button>
+      <div v-if="solved" class="pa-peek__actions">
+        <button type="button" class="pa-peek__reset" @click.stop="reset">再猜一次</button>
+        <button type="button" class="pa-peek__next" @click.stop="emit('nextCard')">下一关 →</button>
+      </div>
     </div>
   </div>
 </template>
@@ -209,6 +224,7 @@ function reset(): void {
   overflow: hidden;
   background: var(--pa-paper);
   box-shadow: var(--pa-shadow-md);
+  cursor: pointer;
   transition: transform var(--pa-dur-slow) var(--pa-ease-spring);
 }
 .pa-peek__stage.is-solved {
@@ -227,8 +243,9 @@ function reset(): void {
   font-size: var(--pa-fs-fact);
   font-weight: 800;
   color: #fff;
-  background: rgba(46, 42, 38, 0.55);
-  padding: 6px 14px;
+  background: rgba(46, 42, 38, 0.58);
+  padding: 8px 16px;
+  min-height: 44px;
   border-radius: var(--pa-r-pill);
   backdrop-filter: blur(4px);
   white-space: nowrap;
@@ -254,6 +271,7 @@ function reset(): void {
 
 /* ---------- 三选一 ---------- */
 .pa-peek__options {
+  position: relative;
   display: flex;
   gap: clamp(8px, 2.4vw, 16px);
   justify-content: center;
@@ -297,7 +315,7 @@ function reset(): void {
   line-height: 1;
 }
 .pa-peek__opt-zh {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--pa-ink-muted);
 }
@@ -329,16 +347,36 @@ function reset(): void {
   font-weight: 800;
   color: var(--pa-ink);
   text-align: center;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+
+.pa-peek__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .pa-peek__reset {
-  font-size: var(--pa-fs-fact);
+  font-size: 16px;
   font-weight: 800;
   color: var(--pa-accent-deep);
   background: var(--pa-accent-soft);
+  padding: 10px 20px;
+  border-radius: var(--pa-r-pill);
+  min-height: 48px;
+}
+
+.pa-peek__next {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--pa-accent);
   padding: 10px 22px;
   border-radius: var(--pa-r-pill);
-  min-height: 52px;
+  box-shadow: var(--pa-shadow-accent);
+  min-height: 48px;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
@@ -351,7 +389,7 @@ function reset(): void {
     height: 38px;
   }
   .pa-peek__opt-zh {
-    font-size: 16px;
+    font-size: 14px;
   }
 }
 </style>
