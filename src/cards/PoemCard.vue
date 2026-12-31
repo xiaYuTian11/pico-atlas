@@ -5,7 +5,7 @@
 import { computed, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
 import { allCards } from '@/content';
-import { awardStar, state, type PoemReadMode } from '@/state/store';
+import { awardStar, shouldShowPinyin, state, type PoemReadMode } from '@/state/store';
 import { triggerCelebration } from '@/state/runtime';
 import { audioPoemLine } from '@/content/media';
 import { newSession, playSfx, speak } from '@/audio/engine';
@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
 const band = computed(() => state.ageBand ?? 'L1');
 const lines = computed(() => props.card.lines ?? []);
-const pinyinLines = computed(() => (band.value === 'L1' ? [] : (props.card.pinyinLines ?? [])));
+const pinyinLines = computed(() => (shouldShowPinyin(band.value) ? (props.card.pinyinLines ?? []) : []));
 const poemMode = computed(() => state.prefs.poemReadMode ?? 'full');
 
 const quizActive = ref(false);

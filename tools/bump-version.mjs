@@ -25,7 +25,8 @@ function bump(v, kind) {
   return kind.replace(/^v/, '');
 }
 
-const next = bump(pkg.version, arg);
+const prev = pkg.version;
+const next = bump(prev, arg);
 const [maj, min, pat] = next.split('.').map((n) => parseInt(n, 10) || 0);
 const code = maj * 10000 + min * 100 + pat;
 
@@ -50,5 +51,5 @@ if (fs.existsSync(FEED)) {
   fs.writeFileSync(FEED, JSON.stringify(feed, null, 2) + '\n', 'utf8');
 }
 
-console.log(`版本：${pkg.version} → ${next}（versionCode ${code}）`);
+console.log(`版本：${prev} → ${next}（versionCode ${code}）`);
 console.log('已同步 package.json / build.gradle / latest.json');

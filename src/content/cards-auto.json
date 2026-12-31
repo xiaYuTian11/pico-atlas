@@ -22,11 +22,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大西瓜圆滚滚，切开红瓤甜又多汁。",
-        "sentence_en": "This is watermelon."
+        "sentence_en": "A big green watermelon!"
       },
       "L3": {
         "sentence_zh": "大西瓜圆滚滚，切开红瓤甜又多汁。",
-        "sentence_en": "Look at the watermelon.",
+        "sentence_en": "Watermelon is sweet and juicy.",
         "fact": "西瓜九成都是水，夏天吃一口真凉快！"
       }
     }
@@ -54,11 +54,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一串串紫色小葡萄，像闪亮的小玛瑙。",
-        "sentence_en": "This is grapes."
+        "sentence_en": "Sweet purple grapes!"
       },
       "L3": {
         "sentence_zh": "一串串紫色小葡萄，像闪亮的小玛瑙。",
-        "sentence_en": "Look at the grapes.",
+        "sentence_en": "Grapes grow in a bunch.",
         "fact": "葡萄喜欢一粒粒挤在一起变成一串串。"
       }
     }
@@ -86,11 +86,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "橙子穿着橙色的厚外套，香味真浓。",
-        "sentence_en": "This is orange."
+        "sentence_en": "A round orange!"
       },
       "L3": {
         "sentence_zh": "橙子穿着橙色的厚外套，香味真浓。",
-        "sentence_en": "Look at the orange.",
+        "sentence_en": "Oranges taste sweet and sour.",
         "fact": "剥开橙子皮，里面有一瓣一瓣像小月亮。"
       }
     }
@@ -118,11 +118,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "粉嘟嘟的大桃子，上面长着软软小绒毛。",
-        "sentence_en": "This is peach."
+        "sentence_en": "A soft pink peach!"
       },
       "L3": {
         "sentence_zh": "粉嘟嘟的大桃子，上面长着软软小绒毛。",
-        "sentence_en": "Look at the peach.",
+        "sentence_en": "Peaches are fuzzy and sweet.",
         "fact": "桃子中间藏着一颗硬硬的大桃核不能咬。"
       }
     }
@@ -150,11 +150,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "黄澄澄的大鸭梨，吃起来咔嚓咔嚓脆。",
-        "sentence_en": "This is pear."
+        "sentence_en": "A juicy yellow pear!"
       },
       "L3": {
         "sentence_zh": "黄澄澄的大鸭梨，吃起来咔嚓咔嚓脆。",
-        "sentence_en": "Look at the pear.",
+        "sentence_en": "Let's take a crunchy bite of pear.",
         "fact": "鸭梨水分很足，喉咙干时吃一口好舒服。"
       }
     }
@@ -182,11 +182,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "菠萝顶着绿色小王冠，全身是一格一格的。",
-        "sentence_en": "This is pineapple."
+        "sentence_en": "A spiky yellow pineapple!"
       },
       "L3": {
         "sentence_zh": "菠萝顶着绿色小王冠，全身是一格一格的。",
-        "sentence_en": "Look at the pineapple.",
+        "sentence_en": "Pineapple wears a leafy crown.",
         "fact": "菠萝直接吃会有点扎嘴，泡过盐水更甜。"
       }
     }
@@ -214,11 +214,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红彤彤的小樱桃，两颗常手拉手连在一起。",
-        "sentence_en": "This is cherry."
+        "sentence_en": "Little red cherries!"
       },
       "L3": {
         "sentence_zh": "红彤彤的小樱桃，两颗常手拉手连在一起。",
-        "sentence_en": "Look at the cherry.",
+        "sentence_en": "Two cherries hang together.",
         "fact": "樱桃又叫车厘子，成熟时会变成深红色。"
       }
     }
@@ -246,11 +246,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "黄柠檬闻起来好清香，咬一口酸得眯眯眼。",
-        "sentence_en": "This is lemon."
+        "sentence_en": "A sour yellow lemon!"
       },
       "L3": {
         "sentence_zh": "黄柠檬闻起来好清香，咬一口酸得眯眯眼。",
-        "sentence_en": "Look at the lemon.",
+        "sentence_en": "Whoa, lemons make me pucker!",
         "fact": "柠檬太酸啦，常常切一片放进温水里泡着喝。"
       }
     }
@@ -278,11 +278,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "金黄的大芒果，果肉软软滑滑甜进心里。",
-        "sentence_en": "This is mango."
+        "sentence_en": "A sweet golden mango!"
       },
       "L3": {
         "sentence_zh": "金黄的大芒果，果肉软软滑滑甜进心里。",
-        "sentence_en": "Look at the mango.",
+        "sentence_en": "Mangoes smell so yummy.",
         "fact": "芒果中间有一片扁扁长长的大果核。"
       }
     }
@@ -310,11 +310,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "蓝莓小小一颗颗，顶上还有一朵小皇冠。",
-        "sentence_en": "This is blueberry."
+        "sentence_en": "Tiny blue blueberries!"
       },
       "L3": {
         "sentence_zh": "蓝莓小小一颗颗，顶上还有一朵小皇冠。",
-        "sentence_en": "Look at the blueberry.",
+        "sentence_en": "Blueberries are fun to count.",
         "fact": "蓝莓是深紫蓝色的，被称为护眼小浆果。"
       }
     }
@@ -342,11 +342,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "猕猴桃毛茸茸的，切开里面是翠绿色的。",
-        "sentence_en": "This is kiwi."
+        "sentence_en": "A fuzzy green kiwi!"
       },
       "L3": {
         "sentence_zh": "猕猴桃毛茸茸的，切开里面是翠绿色的。",
-        "sentence_en": "Look at the kiwi.",
+        "sentence_en": "Slice a kiwi to see black seeds.",
         "fact": "绿绿的果肉中间围着一圈小黑籽。"
       }
     }
@@ -374,11 +374,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大椰子圆滚滚硬邦邦，里面装着清甜椰子水。",
-        "sentence_en": "This is coconut."
+        "sentence_en": "A hard brown coconut!"
       },
       "L3": {
         "sentence_zh": "大椰子圆滚滚硬邦邦，里面装着清甜椰子水。",
-        "sentence_en": "Look at the coconut.",
+        "sentence_en": "Coconuts grow high on palm trees.",
         "fact": "椰子树喜欢长在海边晒太阳，椰子能漂在水上。"
       }
     }
@@ -406,11 +406,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "哈密瓜切开黄橙橙，瓜皮上有网状花纹。",
-        "sentence_en": "This is melon."
+        "sentence_en": "A sweet round melon!"
       },
       "L3": {
         "sentence_zh": "哈密瓜切开黄橙橙，瓜皮上有网状花纹。",
-        "sentence_en": "Look at the melon.",
+        "sentence_en": "Melon keeps us cool in summer.",
         "fact": "新疆太阳足，种出的哈密瓜特别香甜。"
       }
     }
@@ -438,11 +438,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红石榴掰开来，里面挤满红宝石一样的小籽。",
-        "sentence_en": "This is pomegranate."
+        "sentence_en": "A bright red pomegranate!"
       },
       "L3": {
         "sentence_zh": "红石榴掰开来，里面挤满红宝石一样的小籽。",
-        "sentence_en": "Look at the pomegranate.",
+        "sentence_en": "So many ruby seeds inside!",
         "fact": "石榴像个小灯笼，一颗石榴里有上百颗果粒。"
       }
     }
@@ -470,11 +470,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大白菜一层包着一层，绿叶白帮甜滋滋。",
-        "sentence_en": "This is cabbage."
+        "sentence_en": "A leafy green cabbage!"
       },
       "L3": {
         "sentence_zh": "大白菜一层包着一层，绿叶白帮甜滋滋。",
-        "sentence_en": "Look at the cabbage.",
+        "sentence_en": "Cabbage leaves wrap up tight.",
         "fact": "冬天的大白菜越冻越甜，炖汤炒着吃都香。"
       }
     }
@@ -502,11 +502,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "土豆长在泥土里，圆滚滚的好像小鹅卵石。",
-        "sentence_en": "This is potato."
+        "sentence_en": "A round brown potato!"
       },
       "L3": {
         "sentence_zh": "土豆长在泥土里，圆滚滚的好像小鹅卵石。",
-        "sentence_en": "Look at the potato.",
+        "sentence_en": "Potatoes grow under the ground.",
         "fact": "土豆能做成土豆泥、薯条和香喷喷土豆丝。"
       }
     }
@@ -534,11 +534,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "绿绿的长黄瓜，表皮上还有一粒粒小刺。",
-        "sentence_en": "This is cucumber."
+        "sentence_en": "A long green cucumber!"
       },
       "L3": {
         "sentence_zh": "绿绿的长黄瓜，表皮上还有一粒粒小刺。",
-        "sentence_en": "Look at the cucumber.",
+        "sentence_en": "Cucumbers go crunch, crunch!",
         "fact": "黄瓜九成以上都是水，洗净生吃咔嚓响。"
       }
     }
@@ -566,11 +566,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "紫亮亮的长茄子，头顶戴着一顶绿小帽。",
-        "sentence_en": "This is eggplant."
+        "sentence_en": "A shiny purple eggplant!"
       },
       "L3": {
         "sentence_zh": "紫亮亮的长茄子，头顶戴着一顶绿小帽。",
-        "sentence_en": "Look at the eggplant.",
+        "sentence_en": "Eggplants wear little green hats.",
         "fact": "茄子吸油又入味，蒸着吃软绵绵好下饭。"
       }
     }
@@ -598,11 +598,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "金黄的大南瓜圆鼓鼓，像一只橘色小灯笼。",
-        "sentence_en": "This is pumpkin."
+        "sentence_en": "A big orange pumpkin!"
       },
       "L3": {
         "sentence_zh": "金黄的大南瓜圆鼓鼓，像一只橘色小灯笼。",
-        "sentence_en": "Look at the pumpkin.",
+        "sentence_en": "Pumpkins are round and bumpy.",
         "fact": "南瓜蒸熟后甜丝丝面面的，不用加糖也好吃。"
       }
     }
@@ -630,11 +630,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "紫洋葱一圈包一圈，切开时眼睛会辣得流泪。",
-        "sentence_en": "This is onion."
+        "sentence_en": "A round white onion!"
       },
       "L3": {
         "sentence_zh": "紫洋葱一圈包一圈，切开时眼睛会辣得流泪。",
-        "sentence_en": "Look at the onion.",
+        "sentence_en": "Onions have many papery layers.",
         "fact": "切洋葱流眼泪是因为它释放了保护自己的气味。"
       }
     }
@@ -662,11 +662,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小蘑菇撑着一把圆伞，下雨后爱往外冒。",
-        "sentence_en": "This is mushroom."
+        "sentence_en": "A cute little mushroom!"
       },
       "L3": {
         "sentence_zh": "小蘑菇撑着一把圆伞，下雨后爱往外冒。",
-        "sentence_en": "Look at the mushroom.",
+        "sentence_en": "Mushrooms look like tiny umbrellas.",
         "fact": "蘑菇不是植物也不是动物，它们是菌类宝宝。"
       }
     }
@@ -694,11 +694,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "绿油油的西兰花，长得多像一棵迷你小树！",
-        "sentence_en": "This is broccoli."
+        "sentence_en": "Green tree broccoli!"
       },
       "L3": {
         "sentence_zh": "绿油油的西兰花，长得多像一棵迷你小树！",
-        "sentence_en": "Look at the broccoli.",
+        "sentence_en": "Broccoli looks like a mini tree.",
         "fact": "西兰花由好多好多个还没开的小花苞组成。"
       }
     }
@@ -726,11 +726,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红红的小辣椒辣呼呼，大人炒菜用它来提味。",
-        "sentence_en": "This is chili."
+        "sentence_en": "A spicy red chili!"
       },
       "L3": {
         "sentence_zh": "红红的小辣椒辣呼呼，大人炒菜用它来提味。",
-        "sentence_en": "Look at the chili.",
+        "sentence_en": "Watch out, chili is very hot!",
         "fact": "辣椒里藏着辣椒素，所以吃一口嘴唇会发烫。"
       }
     }
@@ -758,11 +758,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "绿绿的长豆荚像小船，里面坐着圆圆小豌豆。",
-        "sentence_en": "This is pea."
+        "sentence_en": "Little green peas!"
       },
       "L3": {
         "sentence_zh": "绿绿的长豆荚像小船，里面坐着圆圆小豌豆。",
-        "sentence_en": "Look at the pea.",
+        "sentence_en": "Peas sleep snug in a pod.",
         "fact": "剥开一根豌豆荚，常能数出五六颗绿豆豆。"
       }
     }
@@ -790,11 +790,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "烤红薯紫红皮黄心心，捧在手里暖乎乎。",
-        "sentence_en": "This is sweet potato."
+        "sentence_en": "A warm sweet potato!"
       },
       "L3": {
         "sentence_zh": "烤红薯紫红皮黄心心，捧在手里暖乎乎。",
-        "sentence_en": "Look at the sweet potato.",
+        "sentence_en": "Roasted sweet potatoes smell great.",
         "fact": "红薯也是长在土里的块根，越烤越流出蜜糖。"
       }
     }
@@ -822,11 +822,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "脆生生的绿生菜，叶子卷卷的铺在盘子里。",
-        "sentence_en": "This is lettuce."
+        "sentence_en": "Fresh green lettuce!"
       },
       "L3": {
         "sentence_zh": "脆生生的绿生菜，叶子卷卷的铺在盘子里。",
-        "sentence_en": "Look at the lettuce.",
+        "sentence_en": "Lettuce makes yummy crunchy salads.",
         "fact": "生菜洗干净包着烤肉吃，又清爽又解腻。"
       }
     }
@@ -854,11 +854,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大象甩着长鼻子，呼呼卷起树叶送进嘴里。",
-        "sentence_en": "This is elephant."
+        "sentence_en": "A big gray elephant!"
       },
       "L3": {
         "sentence_zh": "大象甩着长鼻子，呼呼卷起树叶送进嘴里。",
-        "sentence_en": "Look at the elephant.",
+        "sentence_en": "Elephants spray water with long trunks.",
         "fact": "大象的大耳朵扇一扇，就能帮自己散热降温。"
       }
     }
@@ -886,11 +886,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "狮子王脖子围着金色鬃毛，吼一声震天响。",
-        "sentence_en": "This is lion."
+        "sentence_en": "Roar! A brave lion!"
       },
       "L3": {
         "sentence_zh": "狮子王脖子围着金色鬃毛，吼一声震天响。",
-        "sentence_en": "Look at the lion.",
+        "sentence_en": "The lion has a fluffy mane.",
         "fact": "雄狮子有厚厚的鬃毛，母狮子负责一起去打猎。"
       }
     }
@@ -918,11 +918,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大老虎披着黄黑条纹大衣，跑得像风一样快。",
-        "sentence_en": "This is tiger."
+        "sentence_en": "A striped orange tiger!"
       },
       "L3": {
         "sentence_zh": "大老虎披着黄黑条纹大衣，跑得像风一样快。",
-        "sentence_en": "Look at the tiger.",
+        "sentence_en": "Tigers creep softly on big paws.",
         "fact": "每只老虎身上的条纹都不一样，就像我们的指纹。"
       }
     }
@@ -950,11 +950,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "调皮小猴子长尾巴卷一卷，荡在树枝上玩。",
-        "sentence_en": "This is monkey."
+        "sentence_en": "Ooh ooh! A silly monkey!"
       },
       "L3": {
         "sentence_zh": "调皮小猴子长尾巴卷一卷，荡在树枝上玩。",
-        "sentence_en": "Look at the monkey.",
+        "sentence_en": "Monkeys swing from tree to tree.",
         "fact": "猴子有灵活的手指和脚趾，最爱剥香蕉吃。"
       }
     }
@@ -982,11 +982,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "国宝大熊猫戴着黑眼圈，最爱咔嚓啃竹子。",
-        "sentence_en": "This is panda."
+        "sentence_en": "A cuddly giant panda!"
       },
       "L3": {
         "sentence_zh": "国宝大熊猫戴着黑眼圈，最爱咔嚓啃竹子。",
-        "sentence_en": "Look at the panda.",
+        "sentence_en": "Pandas love munching green bamboo.",
         "fact": "大熊猫前掌有六根指头，正好抓稳圆圆的竹竿。"
       }
     }
@@ -1014,11 +1014,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长颈鹿伸着长脖子，轻松够到高高树顶的嫩叶。",
-        "sentence_en": "This is giraffe."
+        "sentence_en": "A tall spotted giraffe!"
       },
       "L3": {
         "sentence_zh": "长颈鹿伸着长脖子，轻松够到高高树顶的嫩叶。",
-        "sentence_en": "Look at the giraffe.",
+        "sentence_en": "Giraffes eat leaves from tall trees.",
         "fact": "长颈鹿的舌头又长又蓝，卷树叶时不容易晒伤。"
       }
     }
@@ -1046,11 +1046,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "斑马穿了一身黑白条纹睡衣，在草原上奔跑。",
-        "sentence_en": "This is zebra."
+        "sentence_en": "A black-and-white zebra!"
       },
       "L3": {
         "sentence_zh": "斑马穿了一身黑白条纹睡衣，在草原上奔跑。",
-        "sentence_en": "Look at the zebra.",
+        "sentence_en": "Every zebra has its own stripes.",
         "fact": "黑白条纹聚在一起会让狮子花眼，保护自己。"
       }
     }
@@ -1078,11 +1078,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "胖河马最喜欢泡在水里，只露出眼睛和耳朵。",
-        "sentence_en": "This is hippo."
+        "sentence_en": "A big sleepy hippo!"
       },
       "L3": {
         "sentence_zh": "胖河马最喜欢泡在水里，只露出眼睛和耳朵。",
-        "sentence_en": "Look at the hippo.",
+        "sentence_en": "Hippos love splashing in cool mud.",
         "fact": "河马皮肤怕晒太阳，会自己分泌粉红色防晒汗。"
       }
     }
@@ -1110,11 +1110,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "袋鼠妈妈肚子前有个暖兜兜，装着袋鼠宝宝。",
-        "sentence_en": "This is kangaroo."
+        "sentence_en": "Boing! A hopping kangaroo!"
       },
       "L3": {
         "sentence_zh": "袋鼠妈妈肚子前有个暖兜兜，装着袋鼠宝宝。",
-        "sentence_en": "Look at the kangaroo.",
+        "sentence_en": "Baby kangaroos ride in a pouch.",
         "fact": "袋鼠强壮的后腿一蹬能跳好几米远，不会往后退。"
       }
     }
@@ -1142,11 +1142,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "毛茸茸的大黑熊最爱甜蜂蜜，冬天会躲洞里睡觉。",
-        "sentence_en": "This is bear."
+        "sentence_en": "A big furry bear!"
       },
       "L3": {
         "sentence_zh": "毛茸茸的大黑熊最爱甜蜂蜜，冬天会躲洞里睡觉。",
-        "sentence_en": "Look at the bear.",
+        "sentence_en": "Bears love sweet sticky honey.",
         "fact": "黑熊闻味道特别灵，很远就能发现树洞里的蜂蜜。"
       }
     }
@@ -1174,11 +1174,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红狐狸拖着蓬松大尾巴，机灵又爱在夜里转悠。",
-        "sentence_en": "This is fox."
+        "sentence_en": "A sly orange fox!"
       },
       "L3": {
         "sentence_zh": "红狐狸拖着蓬松大尾巴，机灵又爱在夜里转悠。",
-        "sentence_en": "Look at the fox.",
+        "sentence_en": "The fox has a bushy tail.",
         "fact": "狐狸冷的时候会把毛茸茸的大尾巴当棉被盖在身上。"
       }
     }
@@ -1206,11 +1206,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大灰狼抬头对着月亮呜呜叫，它们常成群行动。",
-        "sentence_en": "This is wolf."
+        "sentence_en": "Awoo! A gray wolf!"
       },
       "L3": {
         "sentence_zh": "大灰狼抬头对着月亮呜呜叫，它们常成群行动。",
-        "sentence_en": "Look at the wolf.",
+        "sentence_en": "Wolves howl under the bright moon.",
         "fact": "狼群很团结，大家互相合作保护狼宝宝和伙伴。"
       }
     }
@@ -1238,11 +1238,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "粉嫩嫩的小猪拱拱鼻子，哼哼哼找好吃的。",
-        "sentence_en": "This is pig."
+        "sentence_en": "Oink oink! A pink pig!"
       },
       "L3": {
         "sentence_zh": "粉嫩嫩的小猪拱拱鼻子，哼哼哼找好吃的。",
-        "sentence_en": "Look at the pig.",
+        "sentence_en": "Pigs love rolling in warm mud.",
         "fact": "小猪爱在泥巴里打滚，其实是为了凉快和防蚊虫！"
       }
     }
@@ -1270,11 +1270,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "花奶牛站在草地上，哞——哞——慢悠悠嚼青草。",
-        "sentence_en": "This is cow."
+        "sentence_en": "Moo! A gentle cow!"
       },
       "L3": {
         "sentence_zh": "花奶牛站在草地上，哞——哞——慢悠悠嚼青草。",
-        "sentence_en": "Look at the cow.",
+        "sentence_en": "Cows give us fresh white milk.",
         "fact": "奶牛有四个胃室，吃下去的草会慢慢反刍消化。"
       }
     }
@@ -1302,11 +1302,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白白卷毛的小羊在山坡上咩咩叫着吃嫩草。",
-        "sentence_en": "This is sheep."
+        "sentence_en": "Baa! A fluffy sheep!"
       },
       "L3": {
         "sentence_zh": "白白卷毛的小羊在山坡上咩咩叫着吃嫩草。",
-        "sentence_en": "Look at the sheep.",
+        "sentence_en": "Sheep wear warm woolly coats.",
         "fact": "小羊的毛又厚又暖，剪下来能织成软软的毛衣。"
       }
     }
@@ -1334,11 +1334,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "高大帅气的小马哒哒跑，站着也能打盹睡觉。",
-        "sentence_en": "This is horse."
+        "sentence_en": "Neigh! A fast horse!"
       },
       "L3": {
         "sentence_zh": "高大帅气的小马哒哒跑，站着也能打盹睡觉。",
-        "sentence_en": "Look at the horse.",
+        "sentence_en": "Horses gallop clip-clop across grass.",
         "fact": "马跑得飞快，脚上只长着一根厚厚硬硬的蹄趾。"
       }
     }
@@ -1366,11 +1366,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大公鸡清晨喔喔叫，母鸡咯咯哒下了热鸡蛋。",
-        "sentence_en": "This is chicken."
+        "sentence_en": "Cluck cluck! A busy chicken!"
       },
       "L3": {
         "sentence_zh": "大公鸡清晨喔喔叫，母鸡咯咯哒下了热鸡蛋。",
-        "sentence_en": "Look at the chicken.",
+        "sentence_en": "Hens lay eggs in the morning.",
         "fact": "小鸡用尖嘴巴啄食，还会吃小沙粒帮肚子磨碎食物。"
       }
     }
@@ -1398,11 +1398,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "扁嘴巴小鸭子摇摇摆摆，扑通跳进水里划呀划。",
-        "sentence_en": "This is duck."
+        "sentence_en": "Quack quack! A yellow duck!"
       },
       "L3": {
         "sentence_zh": "扁嘴巴小鸭子摇摇摆摆，扑通跳进水里划呀划。",
-        "sentence_en": "Look at the duck.",
+        "sentence_en": "Ducks paddle with webbed feet.",
         "fact": "鸭子脚趾连着蹼，像两把自带的小船桨！"
       }
     }
@@ -1430,11 +1430,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长脖子大白鹅昂着头，白毛浮在清清绿水上。",
-        "sentence_en": "This is goose."
+        "sentence_en": "Honk honk! A white goose!"
       },
       "L3": {
         "sentence_zh": "长脖子大白鹅昂着头，白毛浮在清清绿水上。",
-        "sentence_en": "Look at the goose.",
+        "sentence_en": "Geese stretch their long necks high.",
         "fact": "大白鹅其实很勇敢，会拍翅膀帮院子看大门。"
       }
     }
@@ -1462,11 +1462,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小鸟拍拍翅膀飞上蓝天，叽叽喳喳唱起欢快歌。",
-        "sentence_en": "This is bird."
+        "sentence_en": "Tweet tweet! A little bird!"
       },
       "L3": {
         "sentence_zh": "小鸟拍拍翅膀飞上蓝天，叽叽喳喳唱起欢快歌。",
-        "sentence_en": "Look at the bird.",
+        "sentence_en": "Birds flap wings and fly high.",
         "fact": "鸟儿的骨头中间是空心的，又轻又结实才飞得起来。"
       }
     }
@@ -1494,11 +1494,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大眼睛猫头鹰白天睡大觉，夜晚瞪圆眼睛抓老鼠。",
-        "sentence_en": "This is owl."
+        "sentence_en": "Hoo hoo! A wise owl!"
       },
       "L3": {
         "sentence_zh": "大眼睛猫头鹰白天睡大觉，夜晚瞪圆眼睛抓老鼠。",
-        "sentence_en": "Look at the owl.",
+        "sentence_en": "Owls stay awake at night.",
         "fact": "猫头鹰的脖子能往后转大半圈，飞行时几乎没有声音。"
       }
     }
@@ -1526,11 +1526,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "黑背白肚的小企鹅摇摇摆摆，滑着肚子在冰上玩。",
-        "sentence_en": "This is penguin."
+        "sentence_en": "A waddling black penguin!"
       },
       "L3": {
         "sentence_zh": "黑背白肚的小企鹅摇摇摆摆，滑着肚子在冰上玩。",
-        "sentence_en": "Look at the penguin.",
+        "sentence_en": "Penguins slide on icy bellies.",
         "fact": "企鹅虽然也是鸟，但翅膀变成了桨，水里游得飞快！"
       }
     }
@@ -1558,11 +1558,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小鱼摆着尾巴吐泡泡，在水里自由自在地游。",
-        "sentence_en": "This is fish."
+        "sentence_en": "Glub glub! A swimming fish!"
       },
       "L3": {
         "sentence_zh": "小鱼摆着尾巴吐泡泡，在水里自由自在地游。",
-        "sentence_en": "Look at the fish.",
+        "sentence_en": "Fish blow bubbles under water.",
         "fact": "鱼用身体两侧的鳃在水里呼吸，不用探出水面换气。"
       }
     }
@@ -1590,11 +1590,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "聪明的小海豚跃出蓝色大海，在浪花里翻跟头。",
-        "sentence_en": "This is dolphin."
+        "sentence_en": "A friendly jumping dolphin!"
       },
       "L3": {
         "sentence_zh": "聪明的小海豚跃出蓝色大海，在浪花里翻跟头。",
-        "sentence_en": "Look at the dolphin.",
+        "sentence_en": "Dolphins leap over blue waves.",
         "fact": "海豚用头顶的气孔呼吸，还要时不时浮出海面换气。"
       }
     }
@@ -1622,11 +1622,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大蓝鲸是海里最大的宝宝，喷起水柱像小喷泉。",
-        "sentence_en": "This is whale."
+        "sentence_en": "A huge blue whale!"
       },
       "L3": {
         "sentence_zh": "大蓝鲸是海里最大的宝宝，喷起水柱像小喷泉。",
-        "sentence_en": "Look at the whale.",
+        "sentence_en": "Whales spray water high up.",
         "fact": "蓝鲸不是鱼而是哺乳动物，用肺呼吸还会唱歌传好远。"
       }
     }
@@ -1654,11 +1654,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "八爪章鱼长着长长的软触手，在水里像跳舞。",
-        "sentence_en": "This is octopus."
+        "sentence_en": "A wiggly purple octopus!"
       },
       "L3": {
         "sentence_zh": "八爪章鱼长着长长的软触手，在水里像跳舞。",
-        "sentence_en": "Look at the octopus.",
+        "sentence_en": "An octopus has eight long arms.",
         "fact": "章鱼其实有三颗心脏，遇到危险还会喷出黑墨汁逃跑。"
       }
     }
@@ -1686,11 +1686,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红壳大螃蟹举着两只大钳子，横着沙沙沙爬过沙滩。",
-        "sentence_en": "This is crab."
+        "sentence_en": "Snip snip! A red crab!"
       },
       "L3": {
         "sentence_zh": "红壳大螃蟹举着两只大钳子，横着沙沙沙爬过沙滩。",
-        "sentence_en": "Look at the crab.",
+        "sentence_en": "Crabs walk sideways on sand.",
         "fact": "螃蟹的腿关节只适合向左右弯曲，所以横着走最快！"
       }
     }
@@ -1718,11 +1718,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "弯弯身子的小虾在水里一弹一弹，长胡须探路忙。",
-        "sentence_en": "This is shrimp."
+        "sentence_en": "A tiny curved shrimp!"
       },
       "L3": {
         "sentence_zh": "弯弯身子的小虾在水里一弹一弹，长胡须探路忙。",
-        "sentence_en": "Look at the shrimp.",
+        "sentence_en": "Shrimp flick tails in the sea.",
         "fact": "虾遇热变成红彤彤的，那是因为壳里的虾青素露出来了。"
       }
     }
@@ -1750,11 +1750,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "慢吞吞的小乌龟背着硬壳壳，缩进壳里像块小石头。",
-        "sentence_en": "This is turtle."
+        "sentence_en": "A slow green turtle!"
       },
       "L3": {
         "sentence_zh": "慢吞吞的小乌龟背着硬壳壳，缩进壳里像块小石头。",
-        "sentence_en": "Look at the turtle.",
+        "sentence_en": "Turtles carry homes on their backs.",
         "fact": "乌龟的龟壳和它的肋骨长在一起，是甩不掉的小房子。"
       }
     }
@@ -1782,11 +1782,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长长的小青蛇扭着身子，顺着草丛悄悄滑过去。",
-        "sentence_en": "This is snake."
+        "sentence_en": "Hiss hiss! A wiggly snake!"
       },
       "L3": {
         "sentence_zh": "长长的小青蛇扭着身子，顺着草丛悄悄滑过去。",
-        "sentence_en": "Look at the snake.",
+        "sentence_en": "Snakes slither quietly in grass.",
         "fact": "蛇没有耳朵和眼皮，靠吐出小信子闻空气里的气味。"
       }
     }
@@ -1814,11 +1814,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "绿衣裳小青蛙蹲在荷叶上，呱呱叫着捉害虫。",
-        "sentence_en": "This is frog."
+        "sentence_en": "Ribbit! A jumping frog!"
       },
       "L3": {
         "sentence_zh": "绿衣裳小青蛙蹲在荷叶上，呱呱叫着捉害虫。",
-        "sentence_en": "Look at the frog.",
+        "sentence_en": "Frogs hop onto green lily pads.",
         "fact": "青蛙用长长的黏舌头一弹就粘住飞虫，是庄稼的好帮手。"
       }
     }
@@ -1846,11 +1846,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "花蝴蝶扑闪着彩翅膀，飞到香香的花朵上采蜜。",
-        "sentence_en": "This is butterfly."
+        "sentence_en": "Flutter, flutter, butterfly!"
       },
       "L3": {
         "sentence_zh": "花蝴蝶扑闪着彩翅膀，飞到香香的花朵上采蜜。",
-        "sentence_en": "Look at the butterfly.",
+        "sentence_en": "Butterflies dance near pretty flowers.",
         "fact": "蝴蝶小时候其实是毛茸茸的小毛毛虫，吐丝结茧变身。"
       }
     }
@@ -1878,11 +1878,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "勤劳小蜜蜂嗡嗡飞进花丛，把花粉和甜花蜜带回家。",
-        "sentence_en": "This is bee."
+        "sentence_en": "Buzz buzz! A busy bee!"
       },
       "L3": {
         "sentence_zh": "勤劳小蜜蜂嗡嗡飞进花丛，把花粉和甜花蜜带回家。",
-        "sentence_en": "Look at the bee.",
+        "sentence_en": "Bees make sweet golden honey.",
         "fact": "小蜜蜂找到花丛后，会在蜂巢里跳“八字舞”告诉同伴方向。"
       }
     }
@@ -1910,11 +1910,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小小黑蚂蚁排着长队搬粮食，碰碰触角互相打招呼。",
-        "sentence_en": "This is ant."
+        "sentence_en": "A tiny marching ant!"
       },
       "L3": {
         "sentence_zh": "小小黑蚂蚁排着长队搬粮食，碰碰触角互相打招呼。",
-        "sentence_en": "Look at the ant.",
+        "sentence_en": "Ants work together as a team.",
         "fact": "小蚂蚁力量特别大，能举起比自己重好几十倍的食物！"
       }
     }
@@ -1942,11 +1942,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红壳七星瓢虫背上点着小黑点，最爱吃伤害花草的蚜虫。",
-        "sentence_en": "This is ladybug."
+        "sentence_en": "A dotted red ladybug!"
       },
       "L3": {
         "sentence_zh": "红壳七星瓢虫背上点着小黑点，最爱吃伤害花草的蚜虫。",
-        "sentence_en": "Look at the ladybug.",
+        "sentence_en": "Count the black spots on it!",
         "fact": "并不是所有瓢虫都是七颗星，有的是益虫，有的是害虫。"
       }
     }
@@ -1974,11 +1974,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小蜗牛背着螺旋小房子，雨后湿湿的地面最喜欢它。",
-        "sentence_en": "This is snail."
+        "sentence_en": "A slow little snail!"
       },
       "L3": {
         "sentence_zh": "小蜗牛背着螺旋小房子，雨后湿湿的地面最喜欢它。",
-        "sentence_en": "Look at the snail.",
+        "sentence_en": "Snails hide inside spiral shells.",
         "fact": "蜗牛爬过时会留下滑滑的黏液，保护软软的肚子不磨破。"
       }
     }
@@ -2006,11 +2006,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "蓬松大尾巴的小松鼠抱起大松果，咔嚓咔嚓啃得香。",
-        "sentence_en": "This is squirrel."
+        "sentence_en": "A fluffy-tailed squirrel!"
       },
       "L3": {
         "sentence_zh": "蓬松大尾巴的小松鼠抱起大松果，咔嚓咔嚓啃得香。",
-        "sentence_en": "Look at the squirrel.",
+        "sentence_en": "Squirrels hide acorns for winter.",
         "fact": "松鼠的尾巴就像自带的小降落伞，从树上跳下也能站稳。"
       }
     }
@@ -2038,11 +2038,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "背满尖刺的小刺猬缩成刺球，滚呀滚藏起自己。",
-        "sentence_en": "This is hedgehog."
+        "sentence_en": "A prickly little hedgehog!"
       },
       "L3": {
         "sentence_zh": "背满尖刺的小刺猬缩成刺球，滚呀滚藏起自己。",
-        "sentence_en": "Look at the hedgehog.",
+        "sentence_en": "Hedgehogs curl into tiny balls.",
         "fact": "刚出生的小刺猬背上的刺是软绵绵白色的，长大了才变硬。"
       }
     }
@@ -2070,11 +2070,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "高大威猛的大恐龙很久以前住在地球的森林与湖边。",
-        "sentence_en": "This is dinosaur."
+        "sentence_en": "Stomp stomp! A big dinosaur!"
       },
       "L3": {
         "sentence_zh": "高大威猛的大恐龙很久以前住在地球的森林与湖边。",
-        "sentence_en": "Look at the dinosaur.",
+        "sentence_en": "Dinosaurs lived long, long ago.",
         "fact": "恐龙家族有吃草的长颈龙，也有奔跑很快的霸王龙。"
       }
     }
@@ -2102,11 +2102,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "雪白软糯的大米饭，颗颗米粒都来自太阳照耀的稻田。",
-        "sentence_en": "This is rice."
+        "sentence_en": "A bowl of warm rice!"
       },
       "L3": {
         "sentence_zh": "雪白软糯的大米饭，颗颗米粒都来自太阳照耀的稻田。",
-        "sentence_en": "Look at the rice.",
+        "sentence_en": "Fluffy rice gives us energy.",
         "fact": "农民伯伯春种秋收种出稻谷，脱壳煮熟就成香喷喷米饭。"
       }
     }
@@ -2134,11 +2134,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长长的面条滑溜溜，吸溜吸溜吃进肚子里真暖和。",
-        "sentence_en": "This is noodles."
+        "sentence_en": "Slurp! Yummy long noodles!"
       },
       "L3": {
         "sentence_zh": "长长的面条滑溜溜，吸溜吸溜吃进肚子里真暖和。",
-        "sentence_en": "Look at the noodles.",
+        "sentence_en": "Twist the noodles on your fork.",
         "fact": "面条由小麦磨成面粉揉成面团，有的拉出来，有的切出来。"
       }
     }
@@ -2166,11 +2166,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "松软蓬松的小面包烤得金黄，闻起来有麦香和奶香。",
-        "sentence_en": "This is bread."
+        "sentence_en": "Soft and warm bread!"
       },
       "L3": {
         "sentence_zh": "松软蓬松的小面包烤得金黄，闻起来有麦香和奶香。",
-        "sentence_en": "Look at the bread.",
+        "sentence_en": "Fresh bread smells so cozy.",
         "fact": "面包房里加了小酵母，让面团吸饱空气变得胖嘟嘟。"
       }
     }
@@ -2198,11 +2198,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "抹上甜甜奶油的蛋糕，摆满水果真像一座小花园。",
-        "sentence_en": "This is cake."
+        "sentence_en": "Happy birthday cake!"
       },
       "L3": {
         "sentence_zh": "抹上甜甜奶油的蛋糕，摆满水果真像一座小花园。",
-        "sentence_en": "Look at the cake.",
+        "sentence_en": "Cake is sweet with fluffy cream.",
         "fact": "生日吹蜡烛许心愿时，大家都会拍手唱生日快乐歌！"
       }
     }
@@ -2230,11 +2230,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "烤得金黄脆脆的小饼干，咬一口咔嚓掉出香酥渣渣。",
-        "sentence_en": "This is cookie."
+        "sentence_en": "Crunch! A sweet cookie!"
       },
       "L3": {
         "sentence_zh": "烤得金黄脆脆的小饼干，咬一口咔嚓掉出香酥渣渣。",
-        "sentence_en": "Look at the cookie.",
+        "sentence_en": "Cookies taste great with milk.",
         "fact": "面粉加上黄油拌成面团，压出小熊或星星形状放进烤箱。"
       }
     }
@@ -2262,11 +2262,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "甜甜冰冰的冰淇淋，在太阳底下晒久了就会融化掉。",
-        "sentence_en": "This is ice cream."
+        "sentence_en": "Cold yummy ice cream!"
       },
       "L3": {
         "sentence_zh": "甜甜冰冰的冰淇淋，在太阳底下晒久了就会融化掉。",
-        "sentence_en": "Look at the ice cream.",
+        "sentence_en": "Lick your ice cream before it melts!",
         "fact": "牛奶和果汁经过快速搅拌降温，才会变得像云朵一样绵滑。"
       }
     }
@@ -2294,11 +2294,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆溜溜的白鸡蛋，敲开里面藏着黄澄澄的蛋黄。",
-        "sentence_en": "This is egg."
+        "sentence_en": "A round white egg!"
       },
       "L3": {
         "sentence_zh": "圆溜溜的白鸡蛋，敲开里面藏着黄澄澄的蛋黄。",
-        "sentence_en": "Look at the egg.",
+        "sentence_en": "Eggs crack open with a tap.",
         "fact": "鸡蛋煮熟后蛋白变成软白块，里面藏着满满的优质蛋白。"
       }
     }
@@ -2326,11 +2326,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白白温温的纯牛奶，每天早晚喝一杯帮助长高高。",
-        "sentence_en": "This is milk."
+        "sentence_en": "A cup of white milk!"
       },
       "L3": {
         "sentence_zh": "白白温温的纯牛奶，每天早晚喝一杯帮助长高高。",
-        "sentence_en": "Look at the milk.",
+        "sentence_en": "Drink milk to grow strong.",
         "fact": "牛奶里有很多钙质，能让宝宝的小牙齿和骨骼变结实。"
       }
     }
@@ -2358,11 +2358,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白胖胖的热包子捏出好看的褶子，里面包着香香的馅。",
-        "sentence_en": "This is bun."
+        "sentence_en": "A soft steamed bun!"
       },
       "L3": {
         "sentence_zh": "白胖胖的热包子捏出好看的褶子，里面包着香香的馅。",
-        "sentence_en": "Look at the bun.",
+        "sentence_en": "Warm buns puff up big and round.",
         "fact": "蒸笼冒出呼呼白气，热气把皮面蒸得软绵绵又有弹性。"
       }
     }
@@ -2390,11 +2390,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "弯弯的饺子像一只只白元宝，煮熟浮到水面上就能捞。",
-        "sentence_en": "This is dumpling."
+        "sentence_en": "Yummy folded dumplings!"
       },
       "L3": {
         "sentence_zh": "弯弯的饺子像一只只白元宝，煮熟浮到水面上就能捞。",
-        "sentence_en": "Look at the dumpling.",
+        "sentence_en": "Dumplings look like little boats.",
         "fact": "饺子下锅后水开一滚再加点冷水，熟透了皮才筋道不破。"
       }
     }
@@ -2422,11 +2422,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆面包中间夹着嫩肉饼、脆生菜和红红番茄片。",
-        "sentence_en": "This is hamburger."
+        "sentence_en": "A big stacked hamburger!"
       },
       "L3": {
         "sentence_zh": "圆面包中间夹着嫩肉饼、脆生菜和红红番茄片。",
-        "sentence_en": "Look at the hamburger.",
+        "sentence_en": "Cheese and lettuce sit inside.",
         "fact": "汉堡把主食、肉类和蔬菜叠在一起，抓在手里一口咬下。"
       }
     }
@@ -2454,11 +2454,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆圆的烤披萨切成三角形，拉起来还有长长奶酪丝！",
-        "sentence_en": "This is pizza."
+        "sentence_en": "Cheesy hot pizza!"
       },
       "L3": {
         "sentence_zh": "圆圆的烤披萨切成三角形，拉起来还有长长奶酪丝！",
-        "sentence_en": "Look at the pizza.",
+        "sentence_en": "Pizza comes in triangle slices.",
         "fact": "披萨面饼抹上番茄酱，再撒满玉米、青椒和拉丝芝士。"
       }
     }
@@ -2486,11 +2486,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "五颜六色的小糖果亮晶晶，含在嘴里甜滋滋的。",
-        "sentence_en": "This is candy."
+        "sentence_en": "A tiny sweet candy!"
       },
       "L3": {
         "sentence_zh": "五颜六色的小糖果亮晶晶，含在嘴里甜滋滋的。",
-        "sentence_en": "Look at the candy.",
+        "sentence_en": "Brush your teeth after sweets.",
         "fact": "糖果甜度很高，总含着吃糖会让小细菌喜欢上你的牙齿。"
       }
     }
@@ -2518,11 +2518,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "棕褐色的巧克力含在嘴里慢慢化开，浓浓可可香。",
-        "sentence_en": "This is chocolate."
+        "sentence_en": "Rich sweet chocolate!"
       },
       "L3": {
         "sentence_zh": "棕褐色的巧克力含在嘴里慢慢化开，浓浓可可香。",
-        "sentence_en": "Look at the chocolate.",
+        "sentence_en": "Chocolate melts on your tongue.",
         "fact": "巧克力是用热带可可树上的可可豆研磨发酵做出来的。"
       }
     }
@@ -2550,11 +2550,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "金黄粘稠的蜂蜜，是小蜜蜂采集百花酿成的礼物。",
-        "sentence_en": "This is honey."
+        "sentence_en": "Sweet golden honey!"
       },
       "L3": {
         "sentence_zh": "金黄粘稠的蜂蜜，是小蜜蜂采集百花酿成的礼物。",
-        "sentence_en": "Look at the honey.",
+        "sentence_en": "Bees collect nectar to make honey.",
         "fact": "一岁以内的小宝宝肠胃娇嫩还不适合喝蜂蜜哦！"
       }
     }
@@ -2582,11 +2582,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "水果榨出来的橙汁红汁水，颜色亮晶晶又好喝。",
-        "sentence_en": "This is juice."
+        "sentence_en": "Fresh fruity juice!"
       },
       "L3": {
         "sentence_zh": "水果榨出来的橙汁红汁水，颜色亮晶晶又好喝。",
-        "sentence_en": "Look at the juice.",
+        "sentence_en": "Sip cold juice through a straw.",
         "fact": "其实直接吃新鲜水果比喝果汁保留了更多助消化的纤维。"
       }
     }
@@ -2614,11 +2614,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "熬得绵绵糯糯的热米粥，小肚子最容易消化吸收。",
-        "sentence_en": "This is porridge."
+        "sentence_en": "Warm cozy porridge!"
       },
       "L3": {
         "sentence_zh": "熬得绵绵糯糯的热米粥，小肚子最容易消化吸收。",
-        "sentence_en": "Look at the porridge.",
+        "sentence_en": "A bowl of porridge warms tummies.",
         "fact": "大米加水小火慢慢煮到开花，表面会浮起一层米油。"
       }
     }
@@ -2646,11 +2646,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白嫩蓬松的大馒头，越嚼越香甜，填饱小肚子。",
-        "sentence_en": "This is steamed bread."
+        "sentence_en": "Soft white mantou!"
       },
       "L3": {
         "sentence_zh": "白嫩蓬松的大馒头，越嚼越香甜，填饱小肚子。",
-        "sentence_en": "Look at the steamed bread.",
+        "sentence_en": "Steamed bread feels like a cloud.",
         "fact": "发酵好的面团上锅一蒸，吸饱蒸汽涨得圆鼓鼓的。"
       }
     }
@@ -2678,11 +2678,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "两根面条拧在一起炸成金黄大油条，松脆喷香。",
-        "sentence_en": "This is fried dough."
+        "sentence_en": "Crispy golden youtiao!"
       },
       "L3": {
         "sentence_zh": "两根面条拧在一起炸成金黄大油条，松脆喷香。",
-        "sentence_en": "Look at the fried dough.",
+        "sentence_en": "Crunchy sticks go great with soy milk.",
         "fact": "油条外酥里嫩，常常被爸爸妈妈配着热豆浆当早餐。"
       }
     }
@@ -2710,11 +2710,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白嫩嫩的水豆腐切得四四方方，轻轻一拿会晃呀晃。",
-        "sentence_en": "This is tofu."
+        "sentence_en": "Soft white tofu!"
       },
       "L3": {
         "sentence_zh": "白嫩嫩的水豆腐切得四四方方，轻轻一拿会晃呀晃。",
-        "sentence_en": "Look at the tofu.",
+        "sentence_en": "Tofu is silky and gentle.",
         "fact": "豆腐是把黄豆泡发磨成豆浆，再点卤凝固变成的宝贝！"
       }
     }
@@ -2742,11 +2742,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一碗五颜六色的热蔬菜汤，有红萝卜有绿青菜。",
-        "sentence_en": "This is vegetable soup."
+        "sentence_en": "Warm veggie soup!"
       },
       "L3": {
         "sentence_zh": "一碗五颜六色的热蔬菜汤，有红萝卜有绿青菜。",
-        "sentence_en": "Look at the vegetable soup.",
+        "sentence_en": "Sip the soup slowly, blow first.",
         "fact": "热汤暖胃又补充水分，挑食的小朋友喝汤也能尝到鲜味。"
       }
     }
@@ -2774,11 +2774,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "清蒸鱼鲜美嫩滑，刺少又营养，帮小脑袋变得更聪明。",
-        "sentence_en": "This is cooked fish."
+        "sentence_en": "Yummy cooked fish!"
       },
       "L3": {
         "sentence_zh": "清蒸鱼鲜美嫩滑，刺少又营养，帮小脑袋变得更聪明。",
-        "sentence_en": "Look at the cooked fish.",
+        "sentence_en": "Watch out for tiny fish bones.",
         "fact": "鱼肉里含有丰富营养，记得仔细挑掉鱼刺再小口吃。"
       }
     }
@@ -2806,11 +2806,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "炖得嫩嫩的鸡肉香喷喷，撕成小丝宝宝嚼着最省力。",
-        "sentence_en": "This is chicken meat."
+        "sentence_en": "Tasty cooked chicken!"
       },
       "L3": {
         "sentence_zh": "炖得嫩嫩的鸡肉香喷喷，撕成小丝宝宝嚼着最省力。",
-        "sentence_en": "Look at the chicken meat.",
+        "sentence_en": "Chicken helps little muscles grow.",
         "fact": "鸡肉脂肪很少蛋白高，能给跑跳玩耍的小身体加满油。"
       }
     }
@@ -2838,11 +2838,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "酸酸甜甜浓稠的白酸奶，冰箱里拿出来稍等不冰再喝。",
-        "sentence_en": "This is yogurt."
+        "sentence_en": "Creamy cool yogurt!"
       },
       "L3": {
         "sentence_zh": "酸酸甜甜浓稠的白酸奶，冰箱里拿出来稍等不冰再喝。",
-        "sentence_en": "Look at the yogurt.",
+        "sentence_en": "Eat yogurt with a little spoon.",
         "fact": "酸奶是牛奶请来有益的乳酸菌宝宝发酵变出来的。"
       }
     }
@@ -2870,11 +2870,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "热腾腾香浓的黄豆浆，是小黄豆泡水磨煮出来的。",
-        "sentence_en": "This is soy milk."
+        "sentence_en": "Warm sweet soy milk!"
       },
       "L3": {
         "sentence_zh": "热腾腾香浓的黄豆浆，是小黄豆泡水磨煮出来的。",
-        "sentence_en": "Look at the soy milk.",
+        "sentence_en": "Soy milk comes from soybeans.",
         "fact": "豆浆一定要彻底煮开透彻才能放心喝，香气扑鼻。"
       }
     }
@@ -2902,11 +2902,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "麻屋子红帐子里面住个白胖子，剥开壳是香花生。",
-        "sentence_en": "This is peanut."
+        "sentence_en": "Crunchy little peanuts!"
       },
       "L3": {
         "sentence_zh": "麻屋子红帐子里面住个白胖子，剥开壳是香花生。",
-        "sentence_en": "Look at the peanut.",
+        "sentence_en": "Peanuts hide inside bumpy shells.",
         "fact": "花生开花后把花柄钻进泥土里，果子竟然在土里长大！"
       }
     }
@@ -2934,11 +2934,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有炒锅。",
-        "sentence_en": "This is wok."
+        "sentence_en": "Sizzle in the big wok!"
       },
       "L3": {
         "sentence_zh": "厨房里有炒锅。",
-        "sentence_en": "Look at the wok.",
+        "sentence_en": "Mommy stirs veggies in the wok.",
         "fact": "炒锅常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -2966,11 +2966,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有汤锅。",
-        "sentence_en": "This is soup pot."
+        "sentence_en": "A big bubbling soup pot!"
       },
       "L3": {
         "sentence_zh": "厨房里有汤锅。",
-        "sentence_en": "Look at the soup pot.",
+        "sentence_en": "Hot soup simmers inside the pot.",
         "fact": "汤锅常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -2998,11 +2998,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有平底锅。",
-        "sentence_en": "This is frying pan."
+        "sentence_en": "A flat frying pan!"
       },
       "L3": {
         "sentence_zh": "厨房里有平底锅。",
-        "sentence_en": "Look at the frying pan.",
+        "sentence_en": "Eggs sizzle nicely in the pan.",
         "fact": "平底锅常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3030,11 +3030,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有盘子。",
-        "sentence_en": "This is plate."
+        "sentence_en": "A clean round plate!"
       },
       "L3": {
         "sentence_zh": "厨房里有盘子。",
-        "sentence_en": "Look at the plate.",
+        "sentence_en": "Put your yummy snacks on the plate.",
         "fact": "盘子常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3062,11 +3062,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有筷子。",
-        "sentence_en": "This is chopsticks."
+        "sentence_en": "A pair of chopsticks!"
       },
       "L3": {
         "sentence_zh": "厨房里有筷子。",
-        "sentence_en": "Look at the chopsticks.",
+        "sentence_en": "Pinch gently to pick up food.",
         "fact": "筷子常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3094,11 +3094,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有叉子。",
-        "sentence_en": "This is fork."
+        "sentence_en": "A shiny little fork!"
       },
       "L3": {
         "sentence_zh": "厨房里有叉子。",
-        "sentence_en": "Look at the fork.",
+        "sentence_en": "Forks help us pick up fruit.",
         "fact": "叉子常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3126,11 +3126,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有保温杯。",
-        "sentence_en": "This is thermos."
+        "sentence_en": "A warm water thermos!"
       },
       "L3": {
         "sentence_zh": "厨房里有保温杯。",
-        "sentence_en": "Look at the thermos.",
+        "sentence_en": "A thermos keeps drinks warm.",
         "fact": "保温杯常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3158,11 +3158,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有水壶。",
-        "sentence_en": "This is water bottle."
+        "sentence_en": "My handy water bottle!"
       },
       "L3": {
         "sentence_zh": "厨房里有水壶。",
-        "sentence_en": "Look at the water bottle.",
+        "sentence_en": "Take a sip when you are thirsty.",
         "fact": "水壶常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3190,11 +3190,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有案板。",
-        "sentence_en": "This is cutting board."
+        "sentence_en": "A wooden cutting board!"
       },
       "L3": {
         "sentence_zh": "厨房里有案板。",
-        "sentence_en": "Look at the cutting board.",
+        "sentence_en": "Chop veggies safely on the board.",
         "fact": "案板常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3222,11 +3222,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有菜刀。",
-        "sentence_en": "This is kitchen knife."
+        "sentence_en": "Sharp kitchen knife!"
       },
       "L3": {
         "sentence_zh": "厨房里有菜刀。",
-        "sentence_en": "Look at the kitchen knife.",
+        "sentence_en": "Only grown-ups use big knives.",
         "fact": "菜刀常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3254,11 +3254,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有锅铲。",
-        "sentence_en": "This is spatula."
+        "sentence_en": "Flip with the spatula!"
       },
       "L3": {
         "sentence_zh": "厨房里有锅铲。",
-        "sentence_en": "Look at the spatula.",
+        "sentence_en": "Spatulas stir food in hot pans.",
         "fact": "锅铲常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3286,11 +3286,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有洗菜盆。",
-        "sentence_en": "This is kitchen basin."
+        "sentence_en": "Wash veggies in the basin!"
       },
       "L3": {
         "sentence_zh": "厨房里有洗菜盆。",
-        "sentence_en": "Look at the kitchen basin.",
+        "sentence_en": "Splash! Clean greens for dinner.",
         "fact": "洗菜盆常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3318,11 +3318,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有微波炉。",
-        "sentence_en": "This is microwave."
+        "sentence_en": "Beep beep! Microwave!"
       },
       "L3": {
         "sentence_zh": "厨房里有微波炉。",
-        "sentence_en": "Look at the microwave.",
+        "sentence_en": "It warms up food super fast.",
         "fact": "微波炉常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3350,11 +3350,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有烤箱。",
-        "sentence_en": "This is oven."
+        "sentence_en": "A hot baking oven!"
       },
       "L3": {
         "sentence_zh": "厨房里有烤箱。",
-        "sentence_en": "Look at the oven.",
+        "sentence_en": "Cookies bake golden inside the oven.",
         "fact": "烤箱常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3382,11 +3382,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有热水壶。",
-        "sentence_en": "This is kettle."
+        "sentence_en": "A bubbling hot kettle!"
       },
       "L3": {
         "sentence_zh": "厨房里有热水壶。",
-        "sentence_en": "Look at the kettle.",
+        "sentence_en": "Steam puffs out when water boils.",
         "fact": "热水壶常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3414,11 +3414,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有围裙。",
-        "sentence_en": "This is apron."
+        "sentence_en": "Tie on the apron!"
       },
       "L3": {
         "sentence_zh": "厨房里有围裙。",
-        "sentence_en": "Look at the apron.",
+        "sentence_en": "Aprons keep clothes nice and clean.",
         "fact": "围裙常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3446,11 +3446,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有餐巾纸。",
-        "sentence_en": "This is napkin."
+        "sentence_en": "Wipe with a napkin!"
       },
       "L3": {
         "sentence_zh": "厨房里有餐巾纸。",
-        "sentence_en": "Look at the napkin.",
+        "sentence_en": "Use a napkin after messy bites.",
         "fact": "餐巾纸常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3478,11 +3478,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有抹布。",
-        "sentence_en": "This is dishcloth."
+        "sentence_en": "A tidy dishcloth!"
       },
       "L3": {
         "sentence_zh": "厨房里有抹布。",
-        "sentence_en": "Look at the dishcloth.",
+        "sentence_en": "Wipe the table clean and dry.",
         "fact": "抹布常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3510,11 +3510,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有垃圾桶。",
-        "sentence_en": "This is trash bin."
+        "sentence_en": "Drop trash in the bin!"
       },
       "L3": {
         "sentence_zh": "厨房里有垃圾桶。",
-        "sentence_en": "Look at the trash bin.",
+        "sentence_en": "Keep our kitchen neat and clean.",
         "fact": "垃圾桶常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3542,11 +3542,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有水龙头。",
-        "sentence_en": "This is faucet."
+        "sentence_en": "Splash from the faucet!"
       },
       "L3": {
         "sentence_zh": "厨房里有水龙头。",
-        "sentence_en": "Look at the faucet.",
+        "sentence_en": "Turn off the water when done.",
         "fact": "水龙头常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3574,11 +3574,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有餐桌。",
-        "sentence_en": "This is dining table."
+        "sentence_en": "Sit at the dining table!"
       },
       "L3": {
         "sentence_zh": "厨房里有餐桌。",
-        "sentence_en": "Look at the dining table.",
+        "sentence_en": "Families eat together at the table.",
         "fact": "餐桌常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3606,11 +3606,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厨房里有儿童餐椅。",
-        "sentence_en": "This is high chair."
+        "sentence_en": "A snug high chair!"
       },
       "L3": {
         "sentence_zh": "厨房里有儿童餐椅。",
-        "sentence_en": "Look at the high chair.",
+        "sentence_en": "Buckle up safely for snack time.",
         "fact": "儿童餐椅常在厨房和餐桌上帮忙，用完要放回原位。"
       }
     }
@@ -3638,11 +3638,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "四条腿稳稳立着的小椅子，坐下时双脚平踩地上、背靠椅背才端正。",
-        "sentence_en": "This is chair."
+        "sentence_en": "A comfy little chair!"
       },
       "L3": {
         "sentence_zh": "四条腿稳稳立着的小椅子，坐下时双脚平踩地上、背靠椅背才端正。",
-        "sentence_en": "Look at the chair.",
+        "sentence_en": "Sit down nicely on your chair.",
         "fact": "不要坐着把椅子前腿翘起来摇晃，万一往后翻倒会摔疼后脑勺！"
       }
     }
@@ -3670,11 +3670,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "铺着软枕头和暖棉被的小床是每晚最安全的小窝，闭眼进入甜甜梦乡！",
-        "sentence_en": "This is bed."
+        "sentence_en": "A soft cozy bed!"
       },
       "L3": {
         "sentence_zh": "铺着软枕头和暖棉被的小床是每晚最安全的小窝，闭眼进入甜甜梦乡！",
-        "sentence_en": "Look at the bed.",
+        "sentence_en": "Time to cuddle into bed.",
         "fact": "不在大人高高的床沿边又蹦又跳，小心翻身踩空摔到床底下。"
       }
     }
@@ -3702,11 +3702,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房门开开关关挡住冷风和灰尘，进出时轻轻握住门把手推开！",
-        "sentence_en": "This is door."
+        "sentence_en": "Knock knock on the door!"
       },
       "L3": {
         "sentence_zh": "房门开开关关挡住冷风和灰尘，进出时轻轻握住门把手推开！",
-        "sentence_en": "Look at the door.",
+        "sentence_en": "Open the door and say hello.",
         "fact": "开关门时绝对不能把手伸进门缝和门框边，被门夹住会特别疼！"
       }
     }
@@ -3734,11 +3734,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "玻璃大窗户让阳光天天照进屋子，拉开还能吹进新鲜自然风。",
-        "sentence_en": "This is window."
+        "sentence_en": "Look out the window!"
       },
       "L3": {
         "sentence_zh": "玻璃大窗户让阳光天天照进屋子，拉开还能吹进新鲜自然风。",
-        "sentence_en": "Look at the window.",
+        "sentence_en": "Sunny sky shines through the window.",
         "fact": "高楼窗户一定要装上安全限位锁或防护网，绝对不能搬小凳爬窗台！"
       }
     }
@@ -3766,11 +3766,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆钟表上长针和短针嘀嗒嘀嗒转圈圈，告诉我们现在几点啦。",
-        "sentence_en": "This is clock."
+        "sentence_en": "Tick-tock goes the clock!"
       },
       "L3": {
         "sentence_zh": "圆钟表上长针和短针嘀嗒嘀嗒转圈圈，告诉我们现在几点啦。",
-        "sentence_en": "Look at the clock.",
+        "sentence_en": "Clocks tell us what time it is.",
         "fact": "短针走得慢是指小时的时针，长针走得快是指分钟的分针！"
       }
     }
@@ -3798,11 +3798,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软毛小牙刷每天早晚住进泡泡派对，上刷刷下刷刷赶走牙齿上的糖渣！",
-        "sentence_en": "This is toothbrush."
+        "sentence_en": "Brush with a toothbrush!"
       },
       "L3": {
         "sentence_zh": "软毛小牙刷每天早晚住进泡泡派对，上刷刷下刷刷赶走牙齿上的糖渣！",
-        "sentence_en": "Look at the toothbrush.",
+        "sentence_en": "Scrub up and down for shiny teeth.",
         "fact": "刷牙别横向猛锯，顺着牙缝上排往下刷、下排往上刷才会又亮又干净。"
       }
     }
@@ -3830,11 +3830,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小巧防摔小水杯每天装着温白开水，口渴了就抱起来喝两口！",
-        "sentence_en": "This is cup."
+        "sentence_en": "Hold your cup carefully!"
       },
       "L3": {
         "sentence_zh": "小巧防摔小水杯每天装着温白开水，口渴了就抱起来喝两口！",
-        "sentence_en": "Look at the cup.",
+        "sentence_en": "Drink warm water from your cup.",
         "fact": "多喝干净白开水能让小嘴巴不干燥，可不能拿甜饮料整天代替水哦。"
       }
     }
@@ -3862,11 +3862,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "弯弯小汤匙像把小小挖掘机，舀起米饭和热汤稳稳送进嘴里！",
-        "sentence_en": "This is spoon."
+        "sentence_en": "Scoop with a spoon!"
       },
       "L3": {
         "sentence_zh": "弯弯小汤匙像把小小挖掘机，舀起米饭和热汤稳稳送进嘴里！",
-        "sentence_en": "Look at the spoon.",
+        "sentence_en": "Spoons help us eat yummy soup.",
         "fact": "三岁宝宝先学握好小勺自己独立吃饭，稳住手腕食物就不容易撒。"
       }
     }
@@ -3894,11 +3894,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆口小饭碗盛着米饭热菜，选防摔圆润小碗自己端起来真轻巧。",
-        "sentence_en": "This is bowl."
+        "sentence_en": "A round rice bowl!"
       },
       "L3": {
         "sentence_zh": "圆口小饭碗盛着米饭热菜，选防摔圆润小碗自己端起来真轻巧。",
-        "sentence_en": "Look at the bowl.",
+        "sentence_en": "Hold your bowl with both hands.",
         "fact": "一手轻轻扶住小碗边缘、一手拿小勺舀饭，食物乖乖全吃进肚。"
       }
     }
@@ -3926,11 +3926,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "下雨天撑起一把亮色小雨伞，滴答雨水滑落伞面溅起一圈水花。",
-        "sentence_en": "This is umbrella."
+        "sentence_en": "Pop open the umbrella!"
       },
       "L3": {
         "sentence_zh": "下雨天撑起一把亮色小雨伞，滴答雨水滑落伞面溅起一圈水花。",
-        "sentence_en": "Look at the umbrella.",
+        "sentence_en": "Umbrellas keep raindrops off our heads.",
         "fact": "在外面人群中撑伞举高高看路，尖尖的伞骨边缘注意别戳到旁边小朋友！"
       }
     }
@@ -3958,11 +3958,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "亮闪闪的小钥匙齿痕各不相同，只有对准自家门锁齿才能拧开大门！",
-        "sentence_en": "This is key."
+        "sentence_en": "Jingle go the keys!"
       },
       "L3": {
         "sentence_zh": "亮闪闪的小钥匙齿痕各不相同，只有对准自家门锁齿才能拧开大门！",
-        "sentence_en": "Look at the key.",
+        "sentence_en": "A tiny key unlocks the door.",
         "fact": "每把钥匙的凹凸牙印都是专属密码，不能随便插进插座孔——那是危险！"
       }
     }
@@ -3990,11 +3990,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长柄大扫帚和簸箕是一对好搭档，刷刷刷把地上的饼干渣扫回家！",
-        "sentence_en": "This is broom."
+        "sentence_en": "Sweep with the broom!"
       },
       "L3": {
         "sentence_zh": "长柄大扫帚和簸箕是一对好搭档，刷刷刷把地上的饼干渣扫回家！",
-        "sentence_en": "Look at the broom.",
+        "sentence_en": "Swish swish goes the tidy broom.",
         "fact": "灰尘碎纸扫进小簸箕倒进垃圾桶，家里地面立刻变得亮晶晶。"
       }
     }
@@ -4022,11 +4022,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软绵绵干净小毛巾吸饱水分，洗完脸擦手轻轻按干柔柔的。",
-        "sentence_en": "This is towel."
+        "sentence_en": "A soft fluffy towel!"
       },
       "L3": {
         "sentence_zh": "软绵绵干净小毛巾吸饱水分，洗完脸擦手轻轻按干柔柔的。",
-        "sentence_en": "Look at the towel.",
+        "sentence_en": "Pat your face dry after washing.",
         "fact": "每个家庭成员用自己固定颜色的小毛巾，不混用才更加讲卫生！"
       }
     }
@@ -4054,11 +4054,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "亮晶晶镜子把光反射回来，照一照就能看清自己的小笑脸！",
-        "sentence_en": "This is mirror."
+        "sentence_en": "Peek in the mirror!"
       },
       "L3": {
         "sentence_zh": "亮晶晶镜子把光反射回来，照一照就能看清自己的小笑脸！",
-        "sentence_en": "Look at the mirror.",
+        "sentence_en": "Who is that smiling back at me?",
         "fact": "我们在镜子里举起右手，镜子里的小伙伴举的却是面向你的那一边呢！"
       }
     }
@@ -4086,11 +4086,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "香喷喷滑溜溜小肥皂遇水搓出雪白大泡泡，把看不见的细菌冲走！",
-        "sentence_en": "This is soap."
+        "sentence_en": "Bubbly clean soap!"
       },
       "L3": {
         "sentence_zh": "香喷喷滑溜溜小肥皂遇水搓出雪白大泡泡，把看不见的细菌冲走！",
-        "sentence_en": "Look at the soap.",
+        "sentence_en": "Wash away germs with foamy soap.",
         "fact": "用肥皂或洗手液搓手心、手背和指缝满二十秒，清水冲净小手香极了！"
       }
     }
@@ -4118,11 +4118,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆圆小篮子装满积木、玩偶或新鲜果蔬，拎着提手就能稳稳带走！",
-        "sentence_en": "This is basket."
+        "sentence_en": "Fill up the basket!"
       },
       "L3": {
         "sentence_zh": "圆圆小篮子装满积木、玩偶或新鲜果蔬，拎着提手就能稳稳带走！",
-        "sentence_en": "Look at the basket.",
+        "sentence_en": "Carry toys or fruit in a basket.",
         "fact": "把同一类小物件放进对应的收纳篮，房间立马井井有条不乱糟糟！"
       }
     }
@@ -4150,11 +4150,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的沙发。",
-        "sentence_en": "This is sofa."
+        "sentence_en": "A soft living room sofa!"
       },
       "L3": {
         "sentence_zh": "房间里的沙发。",
-        "sentence_en": "Look at the sofa.",
+        "sentence_en": "Let's cuddle and read on the sofa.",
         "fact": "沙发让我们的家变得舒服又整洁。"
       }
     }
@@ -4182,11 +4182,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的茶几。",
-        "sentence_en": "This is coffee table."
+        "sentence_en": "A low coffee table!"
       },
       "L3": {
         "sentence_zh": "房间里的茶几。",
-        "sentence_en": "Look at the coffee table.",
+        "sentence_en": "Put your picture book right here.",
         "fact": "茶几让我们的家变得舒服又整洁。"
       }
     }
@@ -4214,11 +4214,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的书桌。",
-        "sentence_en": "This is desk."
+        "sentence_en": "A neat study desk!"
       },
       "L3": {
         "sentence_zh": "房间里的书桌。",
-        "sentence_en": "Look at the desk.",
+        "sentence_en": "Draw and color at your desk.",
         "fact": "书桌让我们的家变得舒服又整洁。"
       }
     }
@@ -4246,11 +4246,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的衣柜。",
-        "sentence_en": "This is wardrobe."
+        "sentence_en": "A tall clothes wardrobe!"
       },
       "L3": {
         "sentence_zh": "房间里的衣柜。",
-        "sentence_en": "Look at the wardrobe.",
+        "sentence_en": "Hang coats neatly inside the wardrobe.",
         "fact": "衣柜让我们的家变得舒服又整洁。"
       }
     }
@@ -4278,11 +4278,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的书架。",
-        "sentence_en": "This is bookshelf."
+        "sentence_en": "A full bookshelf!"
       },
       "L3": {
         "sentence_zh": "房间里的书架。",
-        "sentence_en": "Look at the bookshelf.",
+        "sentence_en": "Books line up on the shelf.",
         "fact": "书架让我们的家变得舒服又整洁。"
       }
     }
@@ -4310,11 +4310,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的鞋柜。",
-        "sentence_en": "This is shoe cabinet."
+        "sentence_en": "Tidy shoe cabinet!"
       },
       "L3": {
         "sentence_zh": "房间里的鞋柜。",
-        "sentence_en": "Look at the shoe cabinet.",
+        "sentence_en": "Put shoes away when coming home.",
         "fact": "鞋柜让我们的家变得舒服又整洁。"
       }
     }
@@ -4342,11 +4342,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的枕头。",
-        "sentence_en": "This is pillow."
+        "sentence_en": "A fluffy soft pillow!"
       },
       "L3": {
         "sentence_zh": "房间里的枕头。",
-        "sentence_en": "Look at the pillow.",
+        "sentence_en": "Rest your sleepy head right here.",
         "fact": "枕头让我们的家变得舒服又整洁。"
       }
     }
@@ -4374,11 +4374,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的被子。",
-        "sentence_en": "This is quilt."
+        "sentence_en": "A warm cozy quilt!"
       },
       "L3": {
         "sentence_zh": "房间里的被子。",
-        "sentence_en": "Look at the quilt.",
+        "sentence_en": "Snuggle under the quilt at night.",
         "fact": "被子让我们的家变得舒服又整洁。"
       }
     }
@@ -4406,11 +4406,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的毯子。",
-        "sentence_en": "This is blanket."
+        "sentence_en": "A snug soft blanket!"
       },
       "L3": {
         "sentence_zh": "房间里的毯子。",
-        "sentence_en": "Look at the blanket.",
+        "sentence_en": "Wrap up warm like a burrito.",
         "fact": "毯子让我们的家变得舒服又整洁。"
       }
     }
@@ -4438,11 +4438,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的窗帘。",
-        "sentence_en": "This is curtain."
+        "sentence_en": "Draw the soft curtains!"
       },
       "L3": {
         "sentence_zh": "房间里的窗帘。",
-        "sentence_en": "Look at the curtain.",
+        "sentence_en": "Close curtains when it is bedtime.",
         "fact": "窗帘让我们的家变得舒服又整洁。"
       }
     }
@@ -4470,11 +4470,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的地毯。",
-        "sentence_en": "This is carpet."
+        "sentence_en": "A cozy floor carpet!"
       },
       "L3": {
         "sentence_zh": "房间里的地毯。",
-        "sentence_en": "Look at the carpet.",
+        "sentence_en": "Sit and play blocks on the carpet.",
         "fact": "地毯让我们的家变得舒服又整洁。"
       }
     }
@@ -4502,11 +4502,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的衣架。",
-        "sentence_en": "This is hanger."
+        "sentence_en": "A handy clothes hanger!"
       },
       "L3": {
         "sentence_zh": "房间里的衣架。",
-        "sentence_en": "Look at the hanger.",
+        "sentence_en": "Coats hang neatly on hangers.",
         "fact": "衣架让我们的家变得舒服又整洁。"
       }
     }
@@ -4534,11 +4534,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的台历。",
-        "sentence_en": "This is calendar."
+        "sentence_en": "Check our desk calendar!"
       },
       "L3": {
         "sentence_zh": "房间里的台历。",
-        "sentence_en": "Look at the calendar.",
+        "sentence_en": "Calendars show every day and month.",
         "fact": "台历让我们的家变得舒服又整洁。"
       }
     }
@@ -4566,11 +4566,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的插座。",
-        "sentence_en": "This is socket."
+        "sentence_en": "Safety first! Wall socket!"
       },
       "L3": {
         "sentence_zh": "房间里的插座。",
-        "sentence_en": "Look at the socket.",
+        "sentence_en": "Never put fingers in a socket.",
         "fact": "插座让我们的家变得舒服又整洁。"
       }
     }
@@ -4598,11 +4598,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的楼梯。",
-        "sentence_en": "This is stairs."
+        "sentence_en": "Step up the stairs!"
       },
       "L3": {
         "sentence_zh": "房间里的楼梯。",
-        "sentence_en": "Look at the stairs.",
+        "sentence_en": "Hold the rail walking on stairs.",
         "fact": "楼梯让我们的家变得舒服又整洁。"
       }
     }
@@ -4630,11 +4630,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "房间里的电梯。",
-        "sentence_en": "This is elevator."
+        "sentence_en": "Ding! The elevator opens!"
       },
       "L3": {
         "sentence_zh": "房间里的电梯。",
-        "sentence_en": "Look at the elevator.",
+        "sentence_en": "Press the button to go up.",
         "fact": "电梯让我们的家变得舒服又整洁。"
       }
     }
@@ -4662,11 +4662,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的马桶。",
-        "sentence_en": "This is toilet."
+        "sentence_en": "Time for the potty toilet!"
       },
       "L3": {
         "sentence_zh": "卫生间里的马桶。",
-        "sentence_en": "Look at the toilet.",
+        "sentence_en": "Flush and wash your hands after.",
         "fact": "用马桶让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4694,11 +4694,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的花洒。",
-        "sentence_en": "This is showerhead."
+        "sentence_en": "Warm rain showerhead!"
       },
       "L3": {
         "sentence_zh": "卫生间里的花洒。",
-        "sentence_en": "Look at the showerhead.",
+        "sentence_en": "Gentle water sprays from above.",
         "fact": "用花洒让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4726,11 +4726,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的浴盆。",
-        "sentence_en": "This is bathtub."
+        "sentence_en": "Splash in the bathtub!"
       },
       "L3": {
         "sentence_zh": "卫生间里的浴盆。",
-        "sentence_en": "Look at the bathtub.",
+        "sentence_en": "Rubber ducks float in bubble baths.",
         "fact": "用浴盆让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4758,11 +4758,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的洗手台。",
-        "sentence_en": "This is sink."
+        "sentence_en": "Wash at the sink!"
       },
       "L3": {
         "sentence_zh": "卫生间里的洗手台。",
-        "sentence_en": "Look at the sink.",
+        "sentence_en": "Scrub fingers with bubbles right here.",
         "fact": "用洗手台让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4790,11 +4790,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的牙膏。",
-        "sentence_en": "This is toothpaste."
+        "sentence_en": "Squeeze a tiny dab!"
       },
       "L3": {
         "sentence_zh": "卫生间里的牙膏。",
-        "sentence_en": "Look at the toothpaste.",
+        "sentence_en": "Minty toothpaste makes teeth sparkle.",
         "fact": "用牙膏让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4822,11 +4822,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的洗发水。",
-        "sentence_en": "This is shampoo."
+        "sentence_en": "Bubbly hair shampoo!"
       },
       "L3": {
         "sentence_zh": "卫生间里的洗发水。",
-        "sentence_en": "Look at the shampoo.",
+        "sentence_en": "Close your eyes while rinsing hair.",
         "fact": "用洗发水让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4854,11 +4854,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的沐浴露。",
-        "sentence_en": "This is body wash."
+        "sentence_en": "Soapy sweet body wash!"
       },
       "L3": {
         "sentence_zh": "卫生间里的沐浴露。",
-        "sentence_en": "Look at the body wash.",
+        "sentence_en": "Lots of foam makes bath time fun.",
         "fact": "用沐浴露让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4886,11 +4886,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的梳子。",
-        "sentence_en": "This is comb."
+        "sentence_en": "Gently comb your hair!"
       },
       "L3": {
         "sentence_zh": "卫生间里的梳子。",
-        "sentence_en": "Look at the comb.",
+        "sentence_en": "Brush out tangles nice and smooth.",
         "fact": "用梳子让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4918,11 +4918,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的拖鞋。",
-        "sentence_en": "This is slippers."
+        "sentence_en": "Soft indoor slippers!"
       },
       "L3": {
         "sentence_zh": "卫生间里的拖鞋。",
-        "sentence_en": "Look at the slippers.",
+        "sentence_en": "Slip on slippers to keep feet warm.",
         "fact": "用拖鞋让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4950,11 +4950,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的脸盆。",
-        "sentence_en": "This is washbasin."
+        "sentence_en": "A round washbasin!"
       },
       "L3": {
         "sentence_zh": "卫生间里的脸盆。",
-        "sentence_en": "Look at the washbasin.",
+        "sentence_en": "Dip your facecloth in warm water.",
         "fact": "用脸盆让自己干干净净，讲卫生真棒！"
       }
     }
@@ -4982,11 +4982,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的水桶。",
-        "sentence_en": "This is water bucket."
+        "sentence_en": "A big water bucket!"
       },
       "L3": {
         "sentence_zh": "卫生间里的水桶。",
-        "sentence_en": "Look at the water bucket.",
+        "sentence_en": "Carry water carefully without spilling.",
         "fact": "用水桶让自己干干净净，讲卫生真棒！"
       }
     }
@@ -5014,11 +5014,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的晾衣架。",
-        "sentence_en": "This is drying rack."
+        "sentence_en": "Sunny drying rack!"
       },
       "L3": {
         "sentence_zh": "卫生间里的晾衣架。",
-        "sentence_en": "Look at the drying rack.",
+        "sentence_en": "Clean clothes dry in the breeze.",
         "fact": "用晾衣架让自己干干净净，讲卫生真棒！"
       }
     }
@@ -5046,11 +5046,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "卫生间里的拖把。",
-        "sentence_en": "This is mop."
+        "sentence_en": "Swish goes the mop!"
       },
       "L3": {
         "sentence_zh": "卫生间里的拖把。",
-        "sentence_en": "Look at the mop.",
+        "sentence_en": "Mop up puddles on the floor.",
         "fact": "用拖把让自己干干净净，讲卫生真棒！"
       }
     }
@@ -5078,11 +5078,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是电视机。",
-        "sentence_en": "This is television."
+        "sentence_en": "A big flat television!"
       },
       "L3": {
         "sentence_zh": "这是电视机。",
-        "sentence_en": "Look at the television.",
+        "sentence_en": "Let's rest eyes after watching TV.",
         "fact": "电视机插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5110,11 +5110,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是冰箱。",
-        "sentence_en": "This is refrigerator."
+        "sentence_en": "A chilly refrigerator!"
       },
       "L3": {
         "sentence_zh": "这是冰箱。",
-        "sentence_en": "Look at the refrigerator.",
+        "sentence_en": "Keep milk and fruit cold inside.",
         "fact": "冰箱插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5142,11 +5142,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是洗衣机。",
-        "sentence_en": "This is washing machine."
+        "sentence_en": "Spin goes the washer!"
       },
       "L3": {
         "sentence_zh": "这是洗衣机。",
-        "sentence_en": "Look at the washing machine.",
+        "sentence_en": "Tumble clothes round and round.",
         "fact": "洗衣机插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5174,11 +5174,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是电风扇。",
-        "sentence_en": "This is fan."
+        "sentence_en": "Whoosh! A cool fan!"
       },
       "L3": {
         "sentence_zh": "这是电风扇。",
-        "sentence_en": "Look at the fan.",
+        "sentence_en": "Never poke fingers near the fan.",
         "fact": "电风扇插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5206,11 +5206,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是空调。",
-        "sentence_en": "This is air conditioner."
+        "sentence_en": "Cool breeze air conditioner!"
       },
       "L3": {
         "sentence_zh": "这是空调。",
-        "sentence_en": "Look at the air conditioner.",
+        "sentence_en": "It keeps rooms comfy all summer.",
         "fact": "空调插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5238,11 +5238,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是台灯。",
-        "sentence_en": "This is lamp."
+        "sentence_en": "Click! Warm desk lamp!"
       },
       "L3": {
         "sentence_zh": "这是台灯。",
-        "sentence_en": "Look at the lamp.",
+        "sentence_en": "Bright lamps help us read safely.",
         "fact": "台灯插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5270,11 +5270,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是手机。",
-        "sentence_en": "This is phone."
+        "sentence_en": "Ring ring! A phone!"
       },
       "L3": {
         "sentence_zh": "这是手机。",
-        "sentence_en": "Look at the phone.",
+        "sentence_en": "Call Grandma and say hello!",
         "fact": "手机插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5302,11 +5302,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是电脑。",
-        "sentence_en": "This is computer."
+        "sentence_en": "Tap tap! A computer!"
       },
       "L3": {
         "sentence_zh": "这是电脑。",
-        "sentence_en": "Look at the computer.",
+        "sentence_en": "Grown-ups work on the computer.",
         "fact": "电脑插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5334,11 +5334,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是电饭锅。",
-        "sentence_en": "This is rice cooker."
+        "sentence_en": "Warm rice cooker!"
       },
       "L3": {
         "sentence_zh": "这是电饭锅。",
-        "sentence_en": "Look at the rice cooker.",
+        "sentence_en": "Wait for the ding when rice is ready.",
         "fact": "电饭锅插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5366,11 +5366,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是吹风机。",
-        "sentence_en": "This is hair dryer."
+        "sentence_en": "Whoosh! Warm hair dryer!"
       },
       "L3": {
         "sentence_zh": "这是吹风机。",
-        "sentence_en": "Look at the hair dryer.",
+        "sentence_en": "Dry wet hair after bath time.",
         "fact": "吹风机插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5398,11 +5398,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是吸尘器。",
-        "sentence_en": "This is vacuum."
+        "sentence_en": "Vroom! Busy vacuum!"
       },
       "L3": {
         "sentence_zh": "这是吸尘器。",
-        "sentence_en": "Look at the vacuum.",
+        "sentence_en": "It gobbles up dust and crumbs.",
         "fact": "吸尘器插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5414,7 +5414,7 @@
     "section": "appliance",
     "scene": "living",
     "zh": "时钟",
-    "en": "clock",
+    "en": "wall clock",
     "pinyin": "shí zhōng",
     "emoji": "⏰",
     "palette": "var(--pa-pal-sky)",
@@ -5430,11 +5430,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是时钟。",
-        "sentence_en": "This is clock."
+        "sentence_en": "A round wall clock!"
       },
       "L3": {
         "sentence_zh": "这是时钟。",
-        "sentence_en": "Look at the clock.",
+        "sentence_en": "Watch the hands move round.",
         "fact": "时钟插电才能工作，小朋友千万不要自己摸插头哦。"
       }
     }
@@ -5462,11 +5462,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着耳机。",
-        "sentence_en": "This is headphones."
+        "sentence_en": "Soft music headphones!"
       },
       "L3": {
         "sentence_zh": "桌上放着耳机。",
-        "sentence_en": "Look at the headphones.",
+        "sentence_en": "Keep the volume nice and gentle.",
         "fact": "爸爸妈妈常常用耳机工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5494,11 +5494,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着鼠标。",
-        "sentence_en": "This is mouse."
+        "sentence_en": "Click click! Computer mouse!"
       },
       "L3": {
         "sentence_zh": "桌上放着鼠标。",
-        "sentence_en": "Look at the mouse.",
+        "sentence_en": "Move the mouse to steer the arrow.",
         "fact": "爸爸妈妈常常用鼠标工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5526,11 +5526,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着键盘。",
-        "sentence_en": "This is keyboard."
+        "sentence_en": "Tap tap! Busy keyboard!"
       },
       "L3": {
         "sentence_zh": "桌上放着键盘。",
-        "sentence_en": "Look at the keyboard.",
+        "sentence_en": "So many letters sit on keys.",
         "fact": "爸爸妈妈常常用键盘工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5558,11 +5558,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着平板电脑。",
-        "sentence_en": "This is tablet."
+        "sentence_en": "A glowing flat tablet!"
       },
       "L3": {
         "sentence_zh": "桌上放着平板电脑。",
-        "sentence_en": "Look at the tablet.",
+        "sentence_en": "Hold the tablet away from eyes.",
         "fact": "爸爸妈妈常常用平板电脑工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5590,11 +5590,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着智能手表。",
-        "sentence_en": "This is smartwatch."
+        "sentence_en": "Beep! A tiny smartwatch!"
       },
       "L3": {
         "sentence_zh": "桌上放着智能手表。",
-        "sentence_en": "Look at the smartwatch.",
+        "sentence_en": "Check the time on your wrist.",
         "fact": "爸爸妈妈常常用智能手表工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5622,11 +5622,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着相机。",
-        "sentence_en": "This is camera."
+        "sentence_en": "Snap! Say cheese, camera!"
       },
       "L3": {
         "sentence_zh": "桌上放着相机。",
-        "sentence_en": "Look at the camera.",
+        "sentence_en": "Cameras save our happy smiles.",
         "fact": "爸爸妈妈常常用相机工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5654,11 +5654,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着打印机。",
-        "sentence_en": "This is printer."
+        "sentence_en": "Whirr! Busy printer!"
       },
       "L3": {
         "sentence_zh": "桌上放着打印机。",
-        "sentence_en": "Look at the printer.",
+        "sentence_en": "Paper slides right out the printer.",
         "fact": "爸爸妈妈常常用打印机工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5686,11 +5686,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着路由器。",
-        "sentence_en": "This is router."
+        "sentence_en": "Blink blink! Wi-Fi router!"
       },
       "L3": {
         "sentence_zh": "桌上放着路由器。",
-        "sentence_en": "Look at the router.",
+        "sentence_en": "Routers share internet around the house.",
         "fact": "爸爸妈妈常常用路由器工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5718,11 +5718,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着充电器。",
-        "sentence_en": "This is charger."
+        "sentence_en": "Juice up with a charger!"
       },
       "L3": {
         "sentence_zh": "桌上放着充电器。",
-        "sentence_en": "Look at the charger.",
+        "sentence_en": "Only grown-ups plug in chargers.",
         "fact": "爸爸妈妈常常用充电器工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5750,11 +5750,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着铅笔。",
-        "sentence_en": "This is pencil."
+        "sentence_en": "Draw with a pencil!"
       },
       "L3": {
         "sentence_zh": "桌上放着铅笔。",
-        "sentence_en": "Look at the pencil.",
+        "sentence_en": "Hold your pencil nice and steady.",
         "fact": "爸爸妈妈常常用铅笔工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5782,11 +5782,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着蜡笔。",
-        "sentence_en": "This is crayon."
+        "sentence_en": "Bright colorful crayons!"
       },
       "L3": {
         "sentence_zh": "桌上放着蜡笔。",
-        "sentence_en": "Look at the crayon.",
+        "sentence_en": "Let's color a happy rainbow!",
         "fact": "爸爸妈妈常常用蜡笔工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5814,11 +5814,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着橡皮。",
-        "sentence_en": "This is eraser."
+        "sentence_en": "Rub away with an eraser!"
       },
       "L3": {
         "sentence_zh": "桌上放着橡皮。",
-        "sentence_en": "Look at the eraser.",
+        "sentence_en": "Oops? Erase and try again!",
         "fact": "爸爸妈妈常常用橡皮工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5846,11 +5846,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着尺子。",
-        "sentence_en": "This is ruler."
+        "sentence_en": "A straight little ruler!"
       },
       "L3": {
         "sentence_zh": "桌上放着尺子。",
-        "sentence_en": "Look at the ruler.",
+        "sentence_en": "Rulers help us draw neat lines.",
         "fact": "爸爸妈妈常常用尺子工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5878,11 +5878,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着笔记本。",
-        "sentence_en": "This is notebook."
+        "sentence_en": "A blank little notebook!"
       },
       "L3": {
         "sentence_zh": "桌上放着笔记本。",
-        "sentence_en": "Look at the notebook.",
+        "sentence_en": "Write stories or draw fun doodles.",
         "fact": "爸爸妈妈常常用笔记本工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5910,11 +5910,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着绘本。",
-        "sentence_en": "This is picture book."
+        "sentence_en": "A lovely picture book!"
       },
       "L3": {
         "sentence_zh": "桌上放着绘本。",
-        "sentence_en": "Look at the picture book.",
+        "sentence_en": "Turn pages gently, one by one.",
         "fact": "爸爸妈妈常常用绘本工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5942,11 +5942,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着安全剪刀。",
-        "sentence_en": "This is safety scissors."
+        "sentence_en": "Snip snip! Safety scissors!"
       },
       "L3": {
         "sentence_zh": "桌上放着安全剪刀。",
-        "sentence_en": "Look at the safety scissors.",
+        "sentence_en": "Cut paper gently, eyes on hands.",
         "fact": "爸爸妈妈常常用安全剪刀工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -5974,11 +5974,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着地球仪。",
-        "sentence_en": "This is globe."
+        "sentence_en": "Spin the round globe!"
       },
       "L3": {
         "sentence_zh": "桌上放着地球仪。",
-        "sentence_en": "Look at the globe.",
+        "sentence_en": "See blue oceans and green lands.",
         "fact": "爸爸妈妈常常用地球仪工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -6006,11 +6006,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "桌上放着放大镜。",
-        "sentence_en": "This is magnifying glass."
+        "sentence_en": "Zoom in! Magnifying glass!"
       },
       "L3": {
         "sentence_zh": "桌上放着放大镜。",
-        "sentence_en": "Look at the magnifying glass.",
+        "sentence_en": "Tiny bugs look super big!",
         "fact": "爸爸妈妈常常用放大镜工作和学习，用完眼睛要休息一下。"
       }
     }
@@ -6038,11 +6038,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "四轮小汽车嘀嘀响，系好安全带乖乖坐在安全座椅里。",
-        "sentence_en": "This is car."
+        "sentence_en": "Beep beep! A little car!"
       },
       "L3": {
         "sentence_zh": "四轮小汽车嘀嘀响，系好安全带乖乖坐在安全座椅里。",
-        "sentence_en": "Look at the car.",
+        "sentence_en": "Cars drive smoothly on the road.",
         "fact": "小汽车有四个圆轮子和方向盘，雨天雪天都能稳稳出行。"
       }
     }
@@ -6070,11 +6070,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长长的大公交车靠站停稳，大家排好队从前门上车。",
-        "sentence_en": "This is bus."
+        "sentence_en": "The big city bus!"
       },
       "L3": {
         "sentence_zh": "长长的大公交车靠站停稳，大家排好队从前门上车。",
-        "sentence_en": "Look at the bus.",
+        "sentence_en": "The wheels on the bus go round!",
         "fact": "公交车肚子里装好多排座位，可以一起带几十位乘客出行。"
       }
     }
@@ -6102,11 +6102,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长长的绿皮火车像一条大长龙，呜——哐当哐当铁轨跑。",
-        "sentence_en": "This is train."
+        "sentence_en": "Choo choo! Long train!"
       },
       "L3": {
         "sentence_zh": "长长的绿皮火车像一条大长龙，呜——哐当哐当铁轨跑。",
-        "sentence_en": "Look at the train.",
+        "sentence_en": "Trains chug fast along steel tracks.",
         "fact": "火车一节连着一节，拉着旅客和好多货箱跑去遥远城市。"
       }
     }
@@ -6134,11 +6134,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大飞机展开银色大翅膀，轰隆加速冲上蓝天穿过云朵！",
-        "sentence_en": "This is airplane."
+        "sentence_en": "Zoom! High airplane!"
       },
       "L3": {
         "sentence_zh": "大飞机展开银色大翅膀，轰隆加速冲上蓝天穿过云朵！",
-        "sentence_en": "Look at the airplane.",
+        "sentence_en": "Airplanes fly above white clouds.",
         "fact": "飞机靠机翼上下流速差产生升力，能飞越海洋和高山。"
       }
     }
@@ -6166,11 +6166,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大轮船拉响汽笛浮在水面上，载着集装箱乘风破浪。",
-        "sentence_en": "This is ship."
+        "sentence_en": "Toot toot! A big ship!"
       },
       "L3": {
         "sentence_zh": "大轮船拉响汽笛浮在水面上，载着集装箱乘风破浪。",
-        "sentence_en": "Look at the ship.",
+        "sentence_en": "Ships sail across the wide blue sea.",
         "fact": "钢铁大轮船内部装满空气，排水量够大所以稳稳浮在海上。"
       }
     }
@@ -6198,11 +6198,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "两轮自行车叮铃铃响，小脚踩踏板转起来就能往前跑。",
-        "sentence_en": "This is bicycle."
+        "sentence_en": "Ring ring! My bicycle!"
       },
       "L3": {
         "sentence_zh": "两轮自行车叮铃铃响，小脚踩踏板转起来就能往前跑。",
-        "sentence_en": "Look at the bicycle.",
+        "sentence_en": "Pedal fast and wear a helmet!",
         "fact": "骑小车车不仅要平衡好身体，还要戴紧安全小头盔和护膝。"
       }
     }
@@ -6230,11 +6230,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "两轮摩托车引擎突突响，骑行时大人小孩都要戴好头盔。",
-        "sentence_en": "This is motorcycle."
+        "sentence_en": "Vroom! Fast motorcycle!"
       },
       "L3": {
         "sentence_zh": "两轮摩托车引擎突突响，骑行时大人小孩都要戴好头盔。",
-        "sentence_en": "Look at the motorcycle.",
+        "sentence_en": "Riders wear helmets to stay safe.",
         "fact": "摩托车体型小巧灵活性好，穿过小街道非常方便。"
       }
     }
@@ -6262,11 +6262,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白车红十字救护车呜嘟呜嘟闪灯，急忙去救生病的人。",
-        "sentence_en": "This is ambulance."
+        "sentence_en": "Wee-woo! Fast ambulance!"
       },
       "L3": {
         "sentence_zh": "白车红十字救护车呜嘟呜嘟闪灯，急忙去救生病的人。",
-        "sentence_en": "Look at the ambulance.",
+        "sentence_en": "Ambulances rush to help sick people.",
         "fact": "救护车就像移动小病房，里面装着抢救仪器和担架床。"
       }
     }
@@ -6294,11 +6294,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "火红的消防车顶着长云梯，装满水赶去扑灭大火。",
-        "sentence_en": "This is fire truck."
+        "sentence_en": "Clang clang! Red fire truck!"
       },
       "L3": {
         "sentence_zh": "火红的消防车顶着长云梯，装满水赶去扑灭大火。",
-        "sentence_en": "Look at the fire truck.",
+        "sentence_en": "Fire trucks spray water on fires.",
         "fact": "消防车水箱能喷出超长水柱，还会带上破拆救援工具。"
       }
     }
@@ -6326,11 +6326,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "蓝白相间的警车闪着红蓝灯巡逻，默默守护大家的安全。",
-        "sentence_en": "This is police car."
+        "sentence_en": "Wee-woo! Police car!"
       },
       "L3": {
         "sentence_zh": "蓝白相间的警车闪着红蓝灯巡逻，默默守护大家的安全。",
-        "sentence_en": "Look at the police car.",
+        "sentence_en": "Police officers keep our town safe.",
         "fact": "警车在路口巡逻指挥交通，走丢了也能找警察叔叔帮忙！"
       }
     }
@@ -6358,11 +6358,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "黄色的挖掘机伸出长长铁手臂，一铲挖起一大堆泥土！",
-        "sentence_en": "This is excavator."
+        "sentence_en": "Dig dig! Yellow excavator!"
       },
       "L3": {
         "sentence_zh": "黄色的挖掘机伸出长长铁手臂，一铲挖起一大堆泥土！",
-        "sentence_en": "Look at the excavator.",
+        "sentence_en": "Its big arm scoops up heavy dirt.",
         "fact": "挖掘机靠履带走路，就算坑坑洼洼的泥土地也不会打滑。"
       }
     }
@@ -6374,7 +6374,7 @@
     "section": "vehicle",
     "scene": "outdoor",
     "zh": "洒水车",
-    "en": "tanker",
+    "en": "water truck",
     "pinyin": "sǎ shuǐ chē",
     "emoji": "🚛",
     "palette": "var(--pa-pal-sky)",
@@ -6390,11 +6390,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "洒水车唱着悦耳音乐慢慢开过，两侧喷出凉凉细水花。",
-        "sentence_en": "This is tanker."
+        "sentence_en": "Spray spray! Water truck!"
       },
       "L3": {
         "sentence_zh": "洒水车唱着悦耳音乐慢慢开过，两侧喷出凉凉细水花。",
-        "sentence_en": "Look at the tanker.",
+        "sentence_en": "Water trucks wash dusty city roads.",
         "fact": "洒水车给干热的马路降温，把灰尘都冲进路边水沟里。"
       }
     }
@@ -6406,7 +6406,7 @@
     "section": "vehicle",
     "scene": "outdoor",
     "zh": "热气球",
-    "en": "balloon",
+    "en": "hot air balloon",
     "pinyin": "rè qì qiú",
     "emoji": "🎈",
     "palette": "var(--pa-pal-sky)",
@@ -6422,11 +6422,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "五彩热气球肚子里装满热空气，轻飘飘升上蓝蓝天空。",
-        "sentence_en": "This is balloon."
+        "sentence_en": "Float up, hot air balloon!"
       },
       "L3": {
         "sentence_zh": "五彩热气球肚子里装满热空气，轻飘飘升上蓝蓝天空。",
-        "sentence_en": "Look at the balloon.",
+        "sentence_en": "Colorful balloons drift in the sky.",
         "fact": "热空气比周围冷空气更轻，所以把大球篮稳稳托上云端。"
       }
     }
@@ -6454,11 +6454,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "轰隆隆！白色大火箭喷出火光，直直飞向遥远的太空。",
-        "sentence_en": "This is rocket."
+        "sentence_en": "Blast off! Space rocket!"
       },
       "L3": {
         "sentence_zh": "轰隆隆！白色大火箭喷出火光，直直飞向遥远的太空。",
-        "sentence_en": "Look at the rocket.",
+        "sentence_en": "Rockets zoom up toward the stars!",
         "fact": "火箭自带燃料和助推器，冲出大气层把卫星和宇航员送上天。"
       }
     }
@@ -6486,11 +6486,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "直升机头顶转起大螺旋桨，嗡嗡地能直接从原地起飞。",
-        "sentence_en": "This is helicopter."
+        "sentence_en": "Whirr whirr! Helicopter!"
       },
       "L3": {
         "sentence_zh": "直升机头顶转起大螺旋桨，嗡嗡地能直接从原地起飞。",
-        "sentence_en": "Look at the helicopter.",
+        "sentence_en": "Spinning blades lift it straight up.",
         "fact": "直升机不用长长跑道就能起降，还能悬在半空中做山林救援！"
       }
     }
@@ -6518,11 +6518,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小滑板车一只脚踩板、另一只脚蹬地，哧溜滑得好远。",
-        "sentence_en": "This is scooter."
+        "sentence_en": "Zip along on a scooter!"
       },
       "L3": {
         "sentence_zh": "小滑板车一只脚踩板、另一只脚蹬地，哧溜滑得好远。",
-        "sentence_en": "Look at the scooter.",
+        "sentence_en": "Kick one foot and glide ahead!",
         "fact": "玩滑板车只在公园平地和广场上滑，绝对不滑到马路去。"
       }
     }
@@ -6550,11 +6550,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "亮色小出租车车顶亮着空车灯，挥挥手就能坐上它去远方。",
-        "sentence_en": "This is taxi."
+        "sentence_en": "Beep! A yellow taxi!"
       },
       "L3": {
         "sentence_zh": "亮色小出租车车顶亮着空车灯，挥挥手就能坐上它去远方。",
-        "sentence_en": "Look at the taxi.",
+        "sentence_en": "Taxis take us where we go.",
         "fact": "出租车装有计价器，能按跑过的距离清清楚楚算车费。"
       }
     }
@@ -6582,11 +6582,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "钻在地下隧道里跑的地铁快又稳，一点都不堵车。",
-        "sentence_en": "This is subway."
+        "sentence_en": "Whoosh! Underground subway!"
       },
       "L3": {
         "sentence_zh": "钻在地下隧道里跑的地铁快又稳，一点都不堵车。",
-        "sentence_en": "Look at the subway.",
+        "sentence_en": "Subways zoom beneath busy streets.",
         "fact": "地铁站在地下深处，黄线外面排队，先让里面的人出来再上车。"
       }
     }
@@ -6614,11 +6614,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "银白流线型子弹头高铁呼啸飞驰，几个小时就能跨越好几个省。",
-        "sentence_en": "This is high-speed train."
+        "sentence_en": "Zip! Bullet train!"
       },
       "L3": {
         "sentence_zh": "银白流线型子弹头高铁呼啸飞驰，几个小时就能跨越好几个省。",
-        "sentence_en": "Look at the high-speed train.",
+        "sentence_en": "High-speed trains glide super fast.",
         "fact": "高铁车头做得像海豚一样尖尖滑滑，专门为了减少风的阻力！"
       }
     }
@@ -6646,11 +6646,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "明黄色大鼻子校车每天稳稳接送小朋友上学放学。",
-        "sentence_en": "This is school bus."
+        "sentence_en": "Bright yellow school bus!"
       },
       "L3": {
         "sentence_zh": "明黄色大鼻子校车每天稳稳接送小朋友上学放学。",
-        "sentence_en": "Look at the school bus.",
+        "sentence_en": "Wave goodbye on the school bus.",
         "fact": "校车停下时侧面会伸出红色停牌，后方的汽车必须停住等待！"
       }
     }
@@ -6678,11 +6678,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "大卡车后面拖着大货箱，帮超市运来水果、牛奶和玩具。",
-        "sentence_en": "This is truck."
+        "sentence_en": "Honk honk! Big truck!"
       },
       "L3": {
         "sentence_zh": "大卡车后面拖着大货箱，帮超市运来水果、牛奶和玩具。",
-        "sentence_en": "Look at the truck.",
+        "sentence_en": "Trucks carry boxes far away.",
         "fact": "大卡车车身特别高大，司机叔叔在驾驶室看不到车子正下方和侧面盲区！"
       }
     }
@@ -6710,11 +6710,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "高高的大吊车伸出钢铁长臂，稳稳把重石块吊到高楼顶。",
-        "sentence_en": "This is crane."
+        "sentence_en": "Lift high! Tall crane!"
       },
       "L3": {
         "sentence_zh": "高高的大吊车伸出钢铁长臂，稳稳把重石块吊到高楼顶。",
-        "sentence_en": "Look at the crane.",
+        "sentence_en": "Cranes raise heavy beams up high.",
         "fact": "吊车底下靠大配重块压住身体，才不会因为东西太重而翻倒。"
       }
     }
@@ -6742,11 +6742,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "前面挂着大铁铲的推土机力量极大，一推就把土丘推平整。",
-        "sentence_en": "This is bulldozer."
+        "sentence_en": "Push push! Strong bulldozer!"
       },
       "L3": {
         "sentence_zh": "前面挂着大铁铲的推土机力量极大，一推就把土丘推平整。",
-        "sentence_en": "Look at the bulldozer.",
+        "sentence_en": "Bulldozers push big piles of sand.",
         "fact": "推土机履带抓地又牢又稳，整平工地路面少不了它帮忙。"
       }
     }
@@ -6774,11 +6774,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "背着大圆滚筒的搅拌车边走边转，把里面湿水泥拌均匀。",
-        "sentence_en": "This is mixer truck."
+        "sentence_en": "Spin spin! Mixer truck!"
       },
       "L3": {
         "sentence_zh": "背着大圆滚筒的搅拌车边走边转，把里面湿水泥拌均匀。",
-        "sentence_en": "Look at the mixer truck.",
+        "sentence_en": "Its drum keeps wet cement turning.",
         "fact": "滚筒里藏着螺旋叶片，一直转圈圈才不会让水泥半路变硬块！"
       }
     }
@@ -6806,11 +6806,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "环卫垃圾车每天把分类好的生活垃圾装走，让街道变清爽。",
-        "sentence_en": "This is garbage truck."
+        "sentence_en": "Rumble! Garbage truck!"
       },
       "L3": {
         "sentence_zh": "环卫垃圾车每天把分类好的生活垃圾装走，让街道变清爽。",
-        "sentence_en": "Look at the garbage truck.",
+        "sentence_en": "It helps keep our streets clean.",
         "fact": "厨余垃圾、可回收物和其他垃圾分装好，环卫叔叔整理更快！"
       }
     }
@@ -6838,11 +6838,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "轻轻稳稳的婴儿车推着小宝宝，晒着温暖阳光去公园散步。",
-        "sentence_en": "This is stroller."
+        "sentence_en": "Roll the baby stroller!"
       },
       "L3": {
         "sentence_zh": "轻轻稳稳的婴儿车推着小宝宝，晒着温暖阳光去公园散步。",
-        "sentence_en": "Look at the stroller.",
+        "sentence_en": "Babies ride snug in their stroller.",
         "fact": "推车停下时，爸爸妈妈一定要先踩下轮子后面的小刹车卡扣！"
       }
     }
@@ -6870,11 +6870,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红灯停，绿灯行，黄灯亮了等一等，小灯指挥大马路。",
-        "sentence_en": "This is traffic light."
+        "sentence_en": "Stop, wait, and go!"
       },
       "L3": {
         "sentence_zh": "红灯停，绿灯行，黄灯亮了等一等，小灯指挥大马路。",
-        "sentence_en": "Look at the traffic light.",
+        "sentence_en": "Red means stop, green means go!",
         "fact": "交通信号灯保护着行人也保护着车辆，让路口大家都不撞车。"
       }
     }
@@ -6902,11 +6902,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "白黑相间一条条斑马线铺在路面上，提醒司机减速让行人。",
-        "sentence_en": "This is crosswalk."
+        "sentence_en": "Walk on the crosswalk!"
       },
       "L3": {
         "sentence_zh": "白黑相间一条条斑马线铺在路面上，提醒司机减速让行人。",
-        "sentence_en": "Look at the crosswalk.",
+        "sentence_en": "Hold a grown-up's hand crossing.",
         "fact": "斑马线就像安全跑道，只有沿着白色线条过马路才显眼安全。"
       }
     }
@@ -6934,11 +6934,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆滚滚坚固的小头盔，骑滑步车和自行车时护住小脑袋。",
-        "sentence_en": "This is helmet."
+        "sentence_en": "Click on your helmet!"
       },
       "L3": {
         "sentence_zh": "圆滚滚坚固的小头盔，骑滑步车和自行车时护住小脑袋。",
-        "sentence_en": "Look at the helmet.",
+        "sentence_en": "Helmets keep our heads super safe.",
         "fact": "头盔外硬内软能吸收磕碰力量，戴时要水平套正扣好下巴扣带！"
       }
     }
@@ -6966,11 +6966,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "五颜六色的木头小积木，搭起高高城堡和长长小桥。",
-        "sentence_en": "This is blocks."
+        "sentence_en": "Stack the wooden blocks!"
       },
       "L3": {
         "sentence_zh": "五颜六色的木头小积木，搭起高高城堡和长长小桥。",
-        "sentence_en": "Look at the blocks.",
+        "sentence_en": "Build a tall tower together.",
         "fact": "玩积木最考小手稳和平衡力，底座宽宽的才能把高楼搭稳！"
       }
     }
@@ -6998,11 +6998,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆滚滚的彩气球轻轻往上一拍，就在空中慢悠悠浮起来！",
-        "sentence_en": "This is balloon."
+        "sentence_en": "Float up, shiny balloon!"
       },
       "L3": {
         "sentence_zh": "圆滚滚的彩气球轻轻往上一拍，就在空中慢悠悠浮起来！",
-        "sentence_en": "Look at the balloon.",
+        "sentence_en": "Don't let the balloon fly away!",
         "fact": "充气气球里面装了空气比水轻，在手里晃一晃会发出轻轻静电吸头发。"
       }
     }
@@ -7030,11 +7030,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆溜溜的花皮球拍一拍蹦老高，踢一脚滚过长长草地。",
-        "sentence_en": "This is ball."
+        "sentence_en": "Bounce, bounce, bouncy ball!"
       },
       "L3": {
         "sentence_zh": "圆溜溜的花皮球拍一拍蹦老高，踢一脚滚过长长草地。",
-        "sentence_en": "Look at the ball.",
+        "sentence_en": "Kick or roll the round ball.",
         "fact": "皮球里打满了气，拍下去变形又马上弹回原样才跳得高！"
       }
     }
@@ -7062,11 +7062,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小汽车玩具轮子滴溜溜转，推一把咻地滑过地板！",
-        "sentence_en": "This is toy car."
+        "sentence_en": "Vroom! Little toy car!"
       },
       "L3": {
         "sentence_zh": "小汽车玩具轮子滴溜溜转，推一把咻地滑过地板！",
-        "sentence_en": "Look at the toy car.",
+        "sentence_en": "Zoom it across the living room.",
         "fact": "有些小玩具车往后拉一下松开就自己往前跑，那是里面藏了发条弹簧。"
       }
     }
@@ -7094,11 +7094,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软乎乎的布娃娃穿漂亮裙子，小宝宝最喜欢抱着讲悄悄话。",
-        "sentence_en": "This is doll."
+        "sentence_en": "Give the doll a hug!"
       },
       "L3": {
         "sentence_zh": "软乎乎的布娃娃穿漂亮裙子，小宝宝最喜欢抱着讲悄悄话。",
-        "sentence_en": "Look at the doll.",
+        "sentence_en": "Dress up your cuddly little doll.",
         "fact": "抱着布娃娃哄它睡觉、盖小被子，就像爸爸妈妈照顾我们一样！"
       }
     }
@@ -7126,11 +7126,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一块块散开的小拼图认真看边边和图案，拼成完整大画卷。",
-        "sentence_en": "This is puzzle."
+        "sentence_en": "Fit the puzzle piece!"
       },
       "L3": {
         "sentence_zh": "一块块散开的小拼图认真看边边和图案，拼成完整大画卷。",
-        "sentence_en": "Look at the puzzle.",
+        "sentence_en": "Match every piece into its spot.",
         "fact": "先找平平直直的边框四条边，再按颜色慢慢把中间块放进去。"
       }
     }
@@ -7158,11 +7158,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "漂亮的大风筝拖着长尾巴，拉紧线在春风里飞得好高好高。",
-        "sentence_en": "This is kite."
+        "sentence_en": "Fly high, pretty kite!"
       },
       "L3": {
         "sentence_zh": "漂亮的大风筝拖着长尾巴，拉紧线在春风里飞得好高好高。",
-        "sentence_en": "Look at the kite.",
+        "sentence_en": "Wind lifts kites into the clouds.",
         "fact": "风吹斜着托起风筝面，线拉住风筝才不会飘走，风越大飞越稳。"
       }
     }
@@ -7190,11 +7190,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "花面小鼓咚咚咚响，左手右手轮流敲出热闹小节奏！",
-        "sentence_en": "This is drum."
+        "sentence_en": "Boom boom! Beat the drum!"
       },
       "L3": {
         "sentence_zh": "花面小鼓咚咚咚响，左手右手轮流敲出热闹小节奏！",
-        "sentence_en": "Look at the drum.",
+        "sentence_en": "Tap a happy beat on the drum.",
         "fact": "鼓面绷得紧，敲下去空气跟着一起颤动就会发出清脆鼓声。"
       }
     }
@@ -7222,11 +7222,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "四叶彩风车朝风跑一跑，呼啦啦转成一朵彩色的花！",
-        "sentence_en": "This is pinwheel."
+        "sentence_en": "Spin fast, bright pinwheel!"
       },
       "L3": {
         "sentence_zh": "四叶彩风车朝风跑一跑，呼啦啦转成一朵彩色的花！",
-        "sentence_en": "Look at the pinwheel.",
+        "sentence_en": "Blow softly to watch it spin!",
         "fact": "风吹到斜斜的小风叶上推着它转，跑得越快风车转得越欢！"
       }
     }
@@ -7254,11 +7254,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "提着塑料小沙滩桶去海边或沙池，挖沙堆出一座高城堡！",
-        "sentence_en": "This is bucket."
+        "sentence_en": "Scoop sand in the bucket!"
       },
       "L3": {
         "sentence_zh": "提着塑料小沙滩桶去海边或沙池，挖沙堆出一座高城堡！",
-        "sentence_en": "Look at the bucket.",
+        "sentence_en": "Build a sandcastle at the beach.",
         "fact": "把湿湿软软的沙子压满小桶再倒扣过来，轻轻拔起就是小堡垒。"
       }
     }
@@ -7286,11 +7286,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "彩色小木头积木火车用小磁铁一节连一节，拉长长开过地板！",
-        "sentence_en": "This is toy train."
+        "sentence_en": "Choo choo! Toy train!"
       },
       "L3": {
         "sentence_zh": "彩色小木头积木火车用小磁铁一节连一节，拉长长开过地板！",
-        "sentence_en": "Look at the toy train.",
+        "sentence_en": "Push wooden cars along the track.",
         "fact": "有些木头小火车靠两头小小的吸铁石相吸，方向反了还会互相推开！"
       }
     }
@@ -7318,11 +7318,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "溜溜球绕着细绳一甩到底，手腕轻轻一提又嗖地卷回手里！",
-        "sentence_en": "This is yo-yo."
+        "sentence_en": "Up and down, yo-yo!"
       },
       "L3": {
         "sentence_zh": "溜溜球绕着细绳一甩到底，手腕轻轻一提又嗖地卷回手里！",
-        "sentence_en": "Look at the yo-yo.",
+        "sentence_en": "Flick the string and watch it climb.",
         "fact": "溜溜球往下滚时越转越快，靠着旋转劲儿又能顺着线爬回来。"
       }
     }
@@ -7350,11 +7350,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "亮晶晶两只小眼睛像葡萄，帮我们看见五颜六色大世界。",
-        "sentence_en": "This is eye."
+        "sentence_en": "Blink, blink, bright eyes!"
       },
       "L3": {
         "sentence_zh": "亮晶晶两只小眼睛像葡萄，帮我们看见五颜六色大世界。",
-        "sentence_en": "Look at the eye.",
+        "sentence_en": "Our eyes see colors everywhere.",
         "fact": "眼皮轻轻一眨一眨，能涂抹泪水让眼球一直湿润不干涩。"
       }
     }
@@ -7382,11 +7382,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小鼻子稳稳立在脸中间，吸进新鲜空气闻出花香和饭香。",
-        "sentence_en": "This is nose."
+        "sentence_en": "Sniff, sniff, little nose!"
       },
       "L3": {
         "sentence_zh": "小鼻子稳稳立在脸中间，吸进新鲜空气闻出花香和饭香。",
-        "sentence_en": "Look at the nose.",
+        "sentence_en": "Smell yummy flowers with your nose.",
         "fact": "鼻子里有细细鼻毛和粘液，就像小口罩先拦住空气里的灰尘。"
       }
     }
@@ -7414,11 +7414,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小嘴巴又能吃香甜美食，又能笑哈哈唱起好听的歌！",
-        "sentence_en": "This is mouth."
+        "sentence_en": "Smile big with your mouth!"
       },
       "L3": {
         "sentence_zh": "小嘴巴又能吃香甜美食，又能笑哈哈唱起好听的歌！",
-        "sentence_en": "Look at the mouth.",
+        "sentence_en": "Our mouths sing, talk, and eat.",
         "fact": "嘴唇和舌头合作发出各种声音，每天喝温水保持嘴唇润润的。"
       }
     }
@@ -7446,11 +7446,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "脸两边弯弯的小耳朵，帮我们听见妈妈的声音和小鸟唱歌。",
-        "sentence_en": "This is ear."
+        "sentence_en": "Listen close, little ears!"
       },
       "L3": {
         "sentence_zh": "脸两边弯弯的小耳朵，帮我们听见妈妈的声音和小鸟唱歌。",
-        "sentence_en": "Look at the ear.",
+        "sentence_en": "Our ears hear birds and music.",
         "fact": "耳朵最怕又尖又响的大噪音，也不能拿小棉签或小豆子往里塞！"
       }
     }
@@ -7478,11 +7478,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一双灵活小手有五根手指头，能抓握玩具、画画和穿衣服。",
-        "sentence_en": "This is hand."
+        "sentence_en": "Wave your happy hands!"
       },
       "L3": {
         "sentence_zh": "一双灵活小手有五根手指头，能抓握玩具、画画和穿衣服。",
-        "sentence_en": "Look at the hand.",
+        "sentence_en": "Clap both hands! One, two, three!",
         "fact": "手指甲下面最容易藏看不见的小灰尘，饭前便后要用肥皂搓泡泡！"
       }
     }
@@ -7510,11 +7510,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "两只小脚丫稳稳踩在地上，支撑着小身体跑呀跳呀去探险。",
-        "sentence_en": "This is foot."
+        "sentence_en": "Stomp your little feet!"
       },
       "L3": {
         "sentence_zh": "两只小脚丫稳稳踩在地上，支撑着小身体跑呀跳呀去探险。",
-        "sentence_en": "Look at the foot.",
+        "sentence_en": "Feet help us run and jump high.",
         "fact": "脚底弯弯的足弓像小弹簧，帮我们在跑步跳跃时缓冲力道。"
       }
     }
@@ -7542,11 +7542,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "黑亮亮的头发像小帽子护着小脑袋，夏天挡晒冬天保暖。",
-        "sentence_en": "This is hair."
+        "sentence_en": "Soft and shiny hair!"
       },
       "L3": {
         "sentence_zh": "黑亮亮的头发像小帽子护着小脑袋，夏天挡晒冬天保暖。",
-        "sentence_en": "Look at the hair.",
+        "sentence_en": "Brush your hair neat every morning.",
         "fact": "头发一根根从头皮里慢慢长出来，洗完澡记得吹干再进被窝。"
       }
     }
@@ -7574,11 +7574,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一排小白牙齿整整齐齐，帮我们咬碎苹果和青菜好消化。",
-        "sentence_en": "This is tooth."
+        "sentence_en": "Shiny white teeth!"
       },
       "L3": {
         "sentence_zh": "一排小白牙齿整整齐齐，帮我们咬碎苹果和青菜好消化。",
-        "sentence_en": "Look at the tooth.",
+        "sentence_en": "Brush morning and night for healthy teeth.",
         "fact": "宝宝二十颗小乳牙特别娇嫩，最怕糖果残渣留在牙缝里变蛀牙！"
       }
     }
@@ -7606,11 +7606,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "粉嫩嫩小舌头住在嘴巴里，不仅尝酸甜苦辣，还帮我们说话。",
-        "sentence_en": "This is tongue."
+        "sentence_en": "Stick out your tongue!"
       },
       "L3": {
         "sentence_zh": "粉嫩嫩小舌头住在嘴巴里，不仅尝酸甜苦辣，还帮我们说话。",
-        "sentence_en": "Look at the tongue.",
+        "sentence_en": "Our tongues taste sweet and sour.",
         "fact": "舌头上密密麻麻的小乳头就像味蕾侦探，尝一口就知道酸还是甜！"
       }
     }
@@ -7638,11 +7638,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "红扑扑软绵绵的小脸蛋，开心笑起来还会鼓起两个小苹果。",
-        "sentence_en": "This is cheek."
+        "sentence_en": "Soft rosy cheeks!"
       },
       "L3": {
         "sentence_zh": "红扑扑软绵绵的小脸蛋，开心笑起来还会鼓起两个小苹果。",
-        "sentence_en": "Look at the cheek.",
+        "sentence_en": "Give Mommy a kiss on the cheek.",
         "fact": "冬天冷风吹时涂点宝宝润肤霜，小脸蛋就不容易干燥红红啦。"
       }
     }
@@ -7670,11 +7670,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得开心。",
-        "sentence_en": "This is happy."
+        "sentence_en": "Yay! I feel happy!"
       },
       "L3": {
         "sentence_zh": "我现在觉得开心。",
-        "sentence_en": "Look at the happy.",
+        "sentence_en": "Big smiles show we feel happy.",
         "fact": "认识开心的感觉，勇敢大声地说出来！"
       }
     }
@@ -7702,11 +7702,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得难过。",
-        "sentence_en": "This is sad."
+        "sentence_en": "Aww, I feel sad."
       },
       "L3": {
         "sentence_zh": "我现在觉得难过。",
-        "sentence_en": "Look at the sad.",
+        "sentence_en": "A warm hug helps when sad.",
         "fact": "认识难过的感觉，勇敢大声地说出来！"
       }
     }
@@ -7734,11 +7734,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得生气。",
-        "sentence_en": "This is angry."
+        "sentence_en": "Take a deep breath!"
       },
       "L3": {
         "sentence_zh": "我现在觉得生气。",
-        "sentence_en": "Look at the angry.",
+        "sentence_en": "Count to three when feeling angry.",
         "fact": "认识生气的感觉，勇敢大声地说出来！"
       }
     }
@@ -7766,11 +7766,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得害怕。",
-        "sentence_en": "This is scared."
+        "sentence_en": "Hold my hand tight!"
       },
       "L3": {
         "sentence_zh": "我现在觉得害怕。",
-        "sentence_en": "Look at the scared.",
+        "sentence_en": "It is okay to feel scared.",
         "fact": "认识害怕的感觉，勇敢大声地说出来！"
       }
     }
@@ -7798,11 +7798,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得害羞。",
-        "sentence_en": "This is shy."
+        "sentence_en": "Peeking out, feeling shy!"
       },
       "L3": {
         "sentence_zh": "我现在觉得害羞。",
-        "sentence_en": "Look at the shy.",
+        "sentence_en": "Say a gentle hello when ready.",
         "fact": "认识害羞的感觉，勇敢大声地说出来！"
       }
     }
@@ -7830,11 +7830,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得惊讶。",
-        "sentence_en": "This is surprised."
+        "sentence_en": "Wow! What a surprise!"
       },
       "L3": {
         "sentence_zh": "我现在觉得惊讶。",
-        "sentence_en": "Look at the surprised.",
+        "sentence_en": "Big wide eyes say surprised!",
         "fact": "认识惊讶的感觉，勇敢大声地说出来！"
       }
     }
@@ -7862,11 +7862,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得困了。",
-        "sentence_en": "This is sleepy."
+        "sentence_en": "Yawn! Feeling sleepy now."
       },
       "L3": {
         "sentence_zh": "我现在觉得困了。",
-        "sentence_en": "Look at the sleepy.",
+        "sentence_en": "Time to rest and dream sweetly.",
         "fact": "认识困了的感觉，勇敢大声地说出来！"
       }
     }
@@ -7894,11 +7894,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得谢谢。",
-        "sentence_en": "This is thank you."
+        "sentence_en": "Thank you very much!"
       },
       "L3": {
         "sentence_zh": "我现在觉得谢谢。",
-        "sentence_en": "Look at the thank you.",
+        "sentence_en": "Kind kids say thank you!",
         "fact": "认识谢谢的感觉，勇敢大声地说出来！"
       }
     }
@@ -7926,11 +7926,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得对不起。",
-        "sentence_en": "This is sorry."
+        "sentence_en": "Oops, I am sorry!"
       },
       "L3": {
         "sentence_zh": "我现在觉得对不起。",
-        "sentence_en": "Look at the sorry.",
+        "sentence_en": "Saying sorry helps friends smile again.",
         "fact": "认识对不起的感觉，勇敢大声地说出来！"
       }
     }
@@ -7958,11 +7958,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "我现在觉得不碰插座。",
-        "sentence_en": "This is no socket."
+        "sentence_en": "Stop! Don't touch sockets!"
       },
       "L3": {
         "sentence_zh": "我现在觉得不碰插座。",
-        "sentence_en": "Look at the no socket.",
+        "sentence_en": "Electricity is dangerous, stay away!",
         "fact": "认识不碰插座的感觉，勇敢大声地说出来！"
       }
     }
@@ -7991,11 +7991,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "金灿灿的太阳早上从东边升起，把大地照得暖洋洋。",
-        "sentence_en": "This is sun."
+        "sentence_en": "Bright warm sunny sun!"
       },
       "L3": {
         "sentence_zh": "金灿灿的太阳早上从东边升起，把大地照得暖洋洋。",
-        "sentence_en": "Look at the sun.",
+        "sentence_en": "The sun wakes us up each day.",
         "fact": "太阳照着地球给我们光和温暖，植物有了阳光才能长高开花。"
       }
     }
@@ -8024,11 +8024,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "弯弯银月亮挂在黑夜空，有时像小船，到了十五圆得像玉盘。",
-        "sentence_en": "This is moon."
+        "sentence_en": "Sleepy glowing moon!"
       },
       "L3": {
         "sentence_zh": "弯弯银月亮挂在黑夜空，有时像小船，到了十五圆得像玉盘。",
-        "sentence_en": "Look at the moon.",
+        "sentence_en": "The moon shines bright at night.",
         "fact": "月亮自己其实不发光，它是像大镜子一样反射太阳照过去的光！"
       }
     }
@@ -8057,11 +8057,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "满天小星星在夜晚一眨一眨，像撒在黑丝绒上的碎钻石。",
-        "sentence_en": "This is star."
+        "sentence_en": "Twinkle, twinkle, little star!"
       },
       "L3": {
         "sentence_zh": "满天小星星在夜晚一眨一眨，像撒在黑丝绒上的碎钻石。",
-        "sentence_en": "Look at the star.",
+        "sentence_en": "Count bright stars in the sky.",
         "fact": "夜空中那些闪烁的恒星，其实就像太阳一样是很远很远的发光大火球！"
       }
     }
@@ -8090,11 +8090,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软绵绵的白云朵飘在天上，一会变小羊，一会变大棉花糖！",
-        "sentence_en": "This is cloud."
+        "sentence_en": "Fluffy drifting clouds!"
       },
       "L3": {
         "sentence_zh": "软绵绵的白云朵飘在天上，一会变小羊，一会变大棉花糖！",
-        "sentence_en": "Look at the cloud.",
+        "sentence_en": "Clouds float softly in the sky.",
         "fact": "地上的水晒热变成水蒸气升上高空，遇冷聚成小小水滴浮着就是云。"
       }
     }
@@ -8123,11 +8123,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "滴答滴答小雨点落下来，青蛙呱呱乐开花，小草也喝饱水。",
-        "sentence_en": "This is rain."
+        "sentence_en": "Pitter-patter goes the rain!"
       },
       "L3": {
         "sentence_zh": "滴答滴答小雨点落下来，青蛙呱呱乐开花，小草也喝饱水。",
-        "sentence_en": "Look at the rain.",
+        "sentence_en": "Rain helps green plants grow tall.",
         "fact": "大雨点帮空气洗了个澡，雨后的树叶和天空都变得格外亮！"
       }
     }
@@ -8156,11 +8156,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "六角形小白雪花轻飘飘落下，给麦苗和大地盖上厚棉被。",
-        "sentence_en": "This is snow."
+        "sentence_en": "Soft cold white snow!"
       },
       "L3": {
         "sentence_zh": "六角形小白雪花轻飘飘落下，给麦苗和大地盖上厚棉被。",
-        "sentence_en": "Look at the snow.",
+        "sentence_en": "Catch snowflakes on your mittens!",
         "fact": "高空温度降到零度以下时，云里的小水汽冻成晶莹小冰晶就是雪花。"
       }
     }
@@ -8189,11 +8189,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "太阳公公和雨婆婆一起出现时，天空常架起红橙黄绿蓝靛紫彩虹桥！",
-        "sentence_en": "This is rainbow."
+        "sentence_en": "Colorful sky rainbow!"
       },
       "L3": {
         "sentence_zh": "太阳公公和雨婆婆一起出现时，天空常架起红橙黄绿蓝靛紫彩虹桥！",
-        "sentence_en": "Look at the rainbow.",
+        "sentence_en": "Rainbows shine after warm rain.",
         "fact": "阳光穿过空中残留的小雨滴，被折射散开成七彩漂亮光谱。"
       }
     }
@@ -8222,11 +8222,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "看不见的风婆婆呼呼吹过，树枝摇摇晃晃，风筝飞得高高。",
-        "sentence_en": "This is wind."
+        "sentence_en": "Whoosh blows the wind!"
       },
       "L3": {
         "sentence_zh": "看不见的风婆婆呼呼吹过，树枝摇摇晃晃，风筝飞得高高。",
-        "sentence_en": "Look at the wind.",
+        "sentence_en": "Wind makes tree leaves dance!",
         "fact": "空气有的地方热有的地方冷，流动起来就变成了风。"
       }
     }
@@ -8255,11 +8255,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "乌云碰撞时先闪出一道明亮闪电，接着轰隆响起雷声！",
-        "sentence_en": "This is lightning."
+        "sentence_en": "Flash! Bright lightning!"
       },
       "L3": {
         "sentence_zh": "乌云碰撞时先闪出一道明亮闪电，接着轰隆响起雷声！",
-        "sentence_en": "Look at the lightning.",
+        "sentence_en": "Stay cozy inside during big storms.",
         "fact": "其实光跑得比声音快好多倍，所以总是先看到亮闪闪再听见打雷。"
       }
     }
@@ -8288,11 +8288,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一望无际的蔚蓝大海哗啦啦拍着浪花，海风吹来咸咸的。",
-        "sentence_en": "This is sea."
+        "sentence_en": "Splash! Wide blue sea!"
       },
       "L3": {
         "sentence_zh": "一望无际的蔚蓝大海哗啦啦拍着浪花，海风吹来咸咸的。",
-        "sentence_en": "Look at the sea.",
+        "sentence_en": "Waves roll gently onto the shore.",
         "fact": "大海特别宽广深厚，里面住着鲸鱼、海豚、彩色小鱼和珊瑚。"
       }
     }
@@ -8321,11 +8321,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "高高的大山一层叠一层耸向云里，满山长满绿绿的树林。",
-        "sentence_en": "This is mountain."
+        "sentence_en": "Tall green mountain!"
       },
       "L3": {
         "sentence_zh": "高高的大山一层叠一层耸向云里，满山长满绿绿的树林。",
-        "sentence_en": "Look at the mountain.",
+        "sentence_en": "Clouds kiss the mountain tops.",
         "fact": "大山里空气特别清新，爬山能锻炼强壮小腿还能发现野花和小松鼠。"
       }
     }
@@ -8354,11 +8354,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆圆硬硬的小石头静静躺在溪水边或山坡上，有的带好看花纹。",
-        "sentence_en": "This is stone."
+        "sentence_en": "Smooth heavy stone!"
       },
       "L3": {
         "sentence_zh": "圆圆硬硬的小石头静静躺在溪水边或山坡上，有的带好看花纹。",
-        "sentence_en": "Look at the stone.",
+        "sentence_en": "Skip flat stones across a pond.",
         "fact": "圆滚滚的鹅卵石是被河水冲刷滚动了好几百年才打磨圆的。"
       }
     }
@@ -8387,11 +8387,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "金黄松软的海边大沙滩，赤脚踩上去软软痒痒真舒服！",
-        "sentence_en": "This is beach."
+        "sentence_en": "Warm sandy beach!"
       },
       "L3": {
         "sentence_zh": "金黄松软的海边大沙滩，赤脚踩上去软软痒痒真舒服！",
-        "sentence_en": "Look at the beach.",
+        "sentence_en": "Dig in sand near ocean waves.",
         "fact": "沙滩上的细沙是大石头经过海浪千万次拍打磨损变碎形成的。"
       }
     }
@@ -8420,11 +8420,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "跳动的红色火苗暖暖亮亮的，妈妈用燃气灶的火苗把饭菜煮熟。",
-        "sentence_en": "This is fire."
+        "sentence_en": "Hot glowing fire!"
       },
       "L3": {
         "sentence_zh": "跳动的红色火苗暖暖亮亮的，妈妈用燃气灶的火苗把饭菜煮熟。",
-        "sentence_en": "Look at the fire.",
+        "sentence_en": "Never touch fire, stay far back.",
         "fact": "火能带来温暖也能用来做美食，可是它很烫，碰到东西会着火！"
       }
     }
@@ -8452,11 +8452,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "圆圆的小帽子戴在头上，夏天挡大太阳，冬天挡住冷风吹！",
-        "sentence_en": "This is hat."
+        "sentence_en": "Pop on your hat!"
       },
       "L3": {
         "sentence_zh": "圆圆的小帽子戴在头上，夏天挡大太阳，冬天挡住冷风吹！",
-        "sentence_en": "Look at the hat.",
+        "sentence_en": "Hats shade faces from hot sun.",
         "fact": "出门玩戴好带防风绳的遮阳帽，小脑袋才不容易晒晕或吹着凉。"
       }
     }
@@ -8484,11 +8484,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一双软底小鞋子护住小脚丫，哒哒跑步爬山不怕扎到石子！",
-        "sentence_en": "This is shoes."
+        "sentence_en": "Put on your shoes!"
       },
       "L3": {
         "sentence_zh": "一双软底小鞋子护住小脚丫，哒哒跑步爬山不怕扎到石子！",
-        "sentence_en": "Look at the shoes.",
+        "sentence_en": "Left and right, ready to walk!",
         "fact": "穿鞋记得分清左右脚：把两只鞋贴紧，鞋尖对准“亲亲”就对啦！"
       }
     }
@@ -8516,11 +8516,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软绵绵的小袜子包住十根小脚趾，既吸汗又护着脚踝暖暖的。",
-        "sentence_en": "This is socks."
+        "sentence_en": "Cozy soft socks!"
       },
       "L3": {
         "sentence_zh": "软绵绵的小袜子包住十根小脚趾，既吸汗又护着脚踝暖暖的。",
-        "sentence_en": "Look at the socks.",
+        "sentence_en": "Socks keep little toes nice and warm.",
         "fact": "穿袜子先卷起袜筒套进脚尖，再往后拉过脚后跟顺顺贴好。"
       }
     }
@@ -8548,11 +8548,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "厚实暖和的小外套套在外面，拉上拉链立刻把风挡在门外！",
-        "sentence_en": "This is coat."
+        "sentence_en": "Zip up your coat!"
       },
       "L3": {
         "sentence_zh": "厚实暖和的小外套套在外面，拉上拉链立刻把风挡在门外！",
-        "sentence_en": "Look at the coat.",
+        "sentence_en": "Wear a warm coat when chilly.",
         "fact": "早晚凉、中午玩出汗时随时增减外套，不容易着凉感冒。"
       }
     }
@@ -8580,11 +8580,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "漂亮的小裙子裙摆一转像开花，轻快透气最适合暖暖天穿。",
-        "sentence_en": "This is dress."
+        "sentence_en": "Twirl in a pretty dress!"
       },
       "L3": {
         "sentence_zh": "漂亮的小裙子裙摆一转像开花，轻快透气最适合暖暖天穿。",
-        "sentence_en": "Look at the dress.",
+        "sentence_en": "Spin around and watch it flare!",
         "fact": "穿裙子跑跳时注意别被长裙角绊到，去滑梯玩时配条小打底裤更自在！"
       }
     }
@@ -8612,11 +8612,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长长的裤腿护住两条小腿和膝盖，摔个跟头也能少擦破皮！",
-        "sentence_en": "This is pants."
+        "sentence_en": "Pull on your pants!"
       },
       "L3": {
         "sentence_zh": "长长的裤腿护住两条小腿和膝盖，摔个跟头也能少擦破皮！",
-        "sentence_en": "Look at the pants.",
+        "sentence_en": "Two legs go right inside pants.",
         "fact": "选松紧腰舒服的长裤，小朋友跑跳蹲起不会勒着小肚子。"
       }
     }
@@ -8644,11 +8644,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "软绒绒的围巾绕在脖子上，像一条温暖小蛇紧紧锁住热量。",
-        "sentence_en": "This is scarf."
+        "sentence_en": "Wrap up in a scarf!"
       },
       "L3": {
         "sentence_zh": "软绒绒的围巾绕在脖子上，像一条温暖小蛇紧紧锁住热量。",
-        "sentence_en": "Look at the scarf.",
+        "sentence_en": "Scarves keep necks cozy in winter.",
         "fact": "风大天气围上小围巾护住后颈，寒风就钻不进衣领啦。"
       }
     }
@@ -8676,11 +8676,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "毛绒小手套护住十根小手指，冬天抓雪球玩都不冻手！",
-        "sentence_en": "This is gloves."
+        "sentence_en": "Warm fuzzy gloves!"
       },
       "L3": {
         "sentence_zh": "毛绒小手套护住十根小手指，冬天抓雪球玩都不冻手！",
-        "sentence_en": "Look at the gloves.",
+        "sentence_en": "Gloves keep fingers toasty in snow.",
         "fact": "有的手套是五指分开好抓东西，有的像小包囊只有大拇指单住一间。"
       }
     }
@@ -8708,11 +8708,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小巧双肩小书包背在背后，装着小水壶、手绢和最爱的绘本。",
-        "sentence_en": "This is backpack."
+        "sentence_en": "Pack your little backpack!"
       },
       "L3": {
         "sentence_zh": "小巧双肩小书包背在背后，装着小水壶、手绢和最爱的绘本。",
-        "sentence_en": "Look at the backpack.",
+        "sentence_en": "Carry snacks and books to school.",
         "fact": "书包两条宽肩带背好能把重量分摊在两边肩膀上，护着脊柱挺直。"
       }
     }
@@ -8740,11 +8740,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "鼻梁上的小眼镜能帮视力模糊的人把远处字和树看清楚。",
-        "sentence_en": "This is glasses."
+        "sentence_en": "Clear helpful glasses!"
       },
       "L3": {
         "sentence_zh": "鼻梁上的小眼镜能帮视力模糊的人把远处字和树看清楚。",
-        "sentence_en": "Look at the glasses.",
+        "sentence_en": "Glasses help eyes see sharply.",
         "fact": "眼镜片娇贵，平时摘下眼镜必须镜片朝上或放进硬盒子里保存。"
       }
     }
@@ -8772,11 +8772,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "透气的棉质短袖 T 恤吸汗软和，夏天跑出一身汗穿着也自在。",
-        "sentence_en": "This is t-shirt."
+        "sentence_en": "A comfy cotton T-shirt!"
       },
       "L3": {
         "sentence_zh": "透气的棉质短袖 T 恤吸汗软和，夏天跑出一身汗穿着也自在。",
-        "sentence_en": "Look at the t-shirt.",
+        "sentence_en": "Cool T-shirts are great for summer.",
         "fact": "领口印着图案的那面朝前穿，小小商标藏在衣领后面不会弄错！"
       }
     }
@@ -8804,11 +8804,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "毛线织就的暖毛衣一圈圈小孔藏着暖空气，穿在中间层最保暖！",
-        "sentence_en": "This is sweater."
+        "sentence_en": "A cozy knitted sweater!"
       },
       "L3": {
         "sentence_zh": "毛线织就的暖毛衣一圈圈小孔藏着暖空气，穿在中间层最保暖！",
-        "sentence_en": "Look at the sweater.",
+        "sentence_en": "Soft sweaters hug us on cool days.",
         "fact": "羊毛或棉线织出的纹理柔软有弹性，摸起来暖暖蓬蓬的。"
       }
     }
@@ -8836,11 +8836,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "柔软宽松的小睡衣只在卧室陪着做香甜美梦，不穿过街外出。",
-        "sentence_en": "This is pajamas."
+        "sentence_en": "Snug bedtime pajamas!"
       },
       "L3": {
         "sentence_zh": "柔软宽松的小睡衣只在卧室陪着做香甜美梦，不穿过街外出。",
-        "sentence_en": "Look at the pajamas.",
+        "sentence_en": "Put on pajamas before sweet dreams.",
         "fact": "睡衣领口柔和没有硬拉链扣子，翻来覆去睡觉怎么压着都不硌人。"
       }
     }
@@ -8868,11 +8868,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "不透水的彩雨衣套在衣服外面，雨水滴上去立刻顺着滑落下来！",
-        "sentence_en": "This is raincoat."
+        "sentence_en": "Bright yellow raincoat!"
       },
       "L3": {
         "sentence_zh": "不透水的彩雨衣套在衣服外面，雨水滴上去立刻顺着滑落下来！",
-        "sentence_en": "Look at the raincoat.",
+        "sentence_en": "Raincoats keep clothes nice and dry.",
         "fact": "下雨天小风大时穿连帽雨衣比打伞更挡风遮雨，双手还空着牵妈妈。"
       }
     }
@@ -8900,11 +8900,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "防水橡胶小雨鞋把小脚和袜子全护住，踩进浅水坑也不渗水！",
-        "sentence_en": "This is rain boots."
+        "sentence_en": "Splash in rain boots!"
       },
       "L3": {
         "sentence_zh": "防水橡胶小雨鞋把小脚和袜子全护住，踩进浅水坑也不渗水！",
-        "sentence_en": "Look at the rain boots.",
+        "sentence_en": "Jump in puddles with rubber boots!",
         "fact": "雨天路滑，选底部纹路深的小雨靴防滑不容易摔跤。"
       }
     }
@@ -8932,11 +8932,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "开口透风的小凉鞋夏天穿最凉快，脚汗马上风干不捂脚。",
-        "sentence_en": "This is sandals."
+        "sentence_en": "Cool summer sandals!"
       },
       "L3": {
         "sentence_zh": "开口透风的小凉鞋夏天穿最凉快，脚汗马上风干不捂脚。",
-        "sentence_en": "Look at the sandals.",
+        "sentence_en": "Sandals let little toes breathe.",
         "fact": "给 3–5 岁宝宝挑前面包住脚趾头的小凉鞋，踢到小台阶也不怕疼！"
       }
     }
@@ -8964,11 +8964,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "轻便抓地的运动鞋陪我们奔跑跳跃，鞋底弹弹的保护小脚掌！",
-        "sentence_en": "This is sneakers."
+        "sentence_en": "Fast sporty sneakers!"
       },
       "L3": {
         "sentence_zh": "轻便抓地的运动鞋陪我们奔跑跳跃，鞋底弹弹的保护小脚掌！",
-        "sentence_en": "Look at the sneakers.",
+        "sentence_en": "Run and jump in comfy sneakers!",
         "fact": "去公园、游乐场跑跳一定要换上合脚轻巧的运动鞋才安全。"
       }
     }
@@ -8996,11 +8996,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小口罩盖住鼻子和嘴巴，在人多的医院或大风扬沙天当健康小盾牌！",
-        "sentence_en": "This is face mask."
+        "sentence_en": "A clean soft mask!"
       },
       "L3": {
         "sentence_zh": "小口罩盖住鼻子和嘴巴，在人多的医院或大风扬沙天当健康小盾牌！",
-        "sentence_en": "Look at the face mask.",
+        "sentence_en": "Masks cover nose and mouth snugly.",
         "fact": "戴口罩要先捏紧鼻梁软条贴合脸颊，再把下巴包稳才算戴标准。"
       }
     }
@@ -9028,11 +9028,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "小小圆纽扣穿过布上的小洞洞，把两边衣服紧紧牵在一起！",
-        "sentence_en": "This is button."
+        "sentence_en": "Snap the little button!"
       },
       "L3": {
         "sentence_zh": "小小圆纽扣穿过布上的小洞洞，把两边衣服紧紧牵在一起！",
-        "sentence_en": "Look at the button.",
+        "sentence_en": "Push buttons gently through the hole.",
         "fact": "扣纽扣特别锻炼小手指灵活度，从最下面第一颗慢慢往上对准！"
       }
     }
@@ -9060,11 +9060,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "长拉链上下一拉，两排小牙齿“刷”地一声全咬合在一起！",
-        "sentence_en": "This is zipper."
+        "sentence_en": "Zip, zip, goes the zipper!"
       },
       "L3": {
         "sentence_zh": "长拉链上下一拉，两排小牙齿“刷”地一声全咬合在一起！",
-        "sentence_en": "Look at the zipper.",
+        "sentence_en": "Pull the zipper up and down.",
         "fact": "拉拉链时注意让拉头把两片布拉平，千万别把下巴皮肤或里衬夹进去！"
       }
     }
@@ -9092,11 +9092,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是医生。",
-        "sentence_en": "This is doctor."
+        "sentence_en": "Kind helping doctor!"
       },
       "L3": {
         "sentence_zh": "这是医生。",
-        "sentence_en": "Look at the doctor.",
+        "sentence_en": "Doctors check hearts with stethoscopes.",
         "fact": "医生每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9124,11 +9124,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是老师。",
-        "sentence_en": "This is teacher."
+        "sentence_en": "Warm smiling teacher!"
       },
       "L3": {
         "sentence_zh": "这是老师。",
-        "sentence_en": "Look at the teacher.",
+        "sentence_en": "Teachers read stories and play games.",
         "fact": "老师每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9156,11 +9156,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是警察。",
-        "sentence_en": "This is police officer."
+        "sentence_en": "Brave police officer!"
       },
       "L3": {
         "sentence_zh": "这是警察。",
-        "sentence_en": "Look at the police officer.",
+        "sentence_en": "Police officers help keep everyone safe.",
         "fact": "警察每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9188,11 +9188,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是消防员。",
-        "sentence_en": "This is firefighter."
+        "sentence_en": "Strong brave firefighter!"
       },
       "L3": {
         "sentence_zh": "这是消防员。",
-        "sentence_en": "Look at the firefighter.",
+        "sentence_en": "Firefighters rescue pets and stop fires.",
         "fact": "消防员每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9220,11 +9220,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是厨师。",
-        "sentence_en": "This is chef."
+        "sentence_en": "Busy happy chef!"
       },
       "L3": {
         "sentence_zh": "这是厨师。",
-        "sentence_en": "Look at the chef.",
+        "sentence_en": "Chefs cook yummy food in big hats.",
         "fact": "厨师每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9252,11 +9252,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是农民。",
-        "sentence_en": "This is farmer."
+        "sentence_en": "Hardworking kind farmer!"
       },
       "L3": {
         "sentence_zh": "这是农民。",
-        "sentence_en": "Look at the farmer.",
+        "sentence_en": "Farmers grow veggies and juicy fruit.",
         "fact": "农民每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9284,11 +9284,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是宇航员。",
-        "sentence_en": "This is astronaut."
+        "sentence_en": "Floating space astronaut!"
       },
       "L3": {
         "sentence_zh": "这是宇航员。",
-        "sentence_en": "Look at the astronaut.",
+        "sentence_en": "Astronauts travel far in rockets.",
         "fact": "宇航员每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9316,11 +9316,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是司机。",
-        "sentence_en": "This is driver."
+        "sentence_en": "Careful bus driver!"
       },
       "L3": {
         "sentence_zh": "这是司机。",
-        "sentence_en": "Look at the driver.",
+        "sentence_en": "Drivers keep eyes on the road.",
         "fact": "司机每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9348,11 +9348,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是画家。",
-        "sentence_en": "This is painter."
+        "sentence_en": "Creative little painter!"
       },
       "L3": {
         "sentence_zh": "这是画家。",
-        "sentence_en": "Look at the painter.",
+        "sentence_en": "Painters mix colors on bright palettes.",
         "fact": "画家每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9380,11 +9380,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是音乐家。",
-        "sentence_en": "This is musician."
+        "sentence_en": "Happy music musician!"
       },
       "L3": {
         "sentence_zh": "这是音乐家。",
-        "sentence_en": "Look at the musician.",
+        "sentence_en": "Musicians play pretty songs for us.",
         "fact": "音乐家每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9412,11 +9412,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是快递员。",
-        "sentence_en": "This is courier."
+        "sentence_en": "Zoom! Friendly courier!"
       },
       "L3": {
         "sentence_zh": "这是快递员。",
-        "sentence_en": "Look at the courier.",
+        "sentence_en": "Couriers bring packages right to doors.",
         "fact": "快递员每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9444,11 +9444,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是理发师。",
-        "sentence_en": "This is barber."
+        "sentence_en": "Snip snip! Nice barber!"
       },
       "L3": {
         "sentence_zh": "这是理发师。",
-        "sentence_en": "Look at the barber.",
+        "sentence_en": "Barbers trim hair neat and tidy.",
         "fact": "理发师每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9476,11 +9476,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是牙医。",
-        "sentence_en": "This is dentist."
+        "sentence_en": "Gentle tooth dentist!"
       },
       "L3": {
         "sentence_zh": "这是牙医。",
-        "sentence_en": "Look at the dentist.",
+        "sentence_en": "Dentists help keep our teeth shiny.",
         "fact": "牙医每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9508,11 +9508,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是科学家。",
-        "sentence_en": "This is scientist."
+        "sentence_en": "Curious smart scientist!"
       },
       "L3": {
         "sentence_zh": "这是科学家。",
-        "sentence_en": "Look at the scientist.",
+        "sentence_en": "Scientists explore how our world works.",
         "fact": "科学家每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9540,11 +9540,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是飞行员。",
-        "sentence_en": "This is pilot."
+        "sentence_en": "Brave airplane pilot!"
       },
       "L3": {
         "sentence_zh": "这是飞行员。",
-        "sentence_en": "Look at the pilot.",
+        "sentence_en": "Pilots steer planes above the clouds.",
         "fact": "飞行员每天辛勤工作，让我们的生活更方便！"
       }
     }
@@ -9572,11 +9572,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是花。",
-        "sentence_en": "This is flower."
+        "sentence_en": "A pretty blooming flower!"
       },
       "L3": {
         "sentence_zh": "这是花。",
-        "sentence_en": "Look at the flower.",
+        "sentence_en": "Bees love visiting sweet flowers.",
         "fact": "花需要阳光和水才能慢慢长大。"
       }
     }
@@ -9604,11 +9604,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是树。",
-        "sentence_en": "This is tree."
+        "sentence_en": "A tall shady tree!"
       },
       "L3": {
         "sentence_zh": "这是树。",
-        "sentence_en": "Look at the tree.",
+        "sentence_en": "Birds build cozy nests in trees.",
         "fact": "树需要阳光和水才能慢慢长大。"
       }
     }
@@ -9636,11 +9636,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是草。",
-        "sentence_en": "This is grass."
+        "sentence_en": "Soft green grass!"
       },
       "L3": {
         "sentence_zh": "这是草。",
-        "sentence_en": "Look at the grass.",
+        "sentence_en": "Bare feet tickle on fresh grass.",
         "fact": "草需要阳光和水才能慢慢长大。"
       }
     }
@@ -9668,11 +9668,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是叶子。",
-        "sentence_en": "This is leaf."
+        "sentence_en": "A falling autumn leaf!"
       },
       "L3": {
         "sentence_zh": "这是叶子。",
-        "sentence_en": "Look at the leaf.",
+        "sentence_en": "Leaves turn orange and gold in fall.",
         "fact": "叶子需要阳光和水才能慢慢长大。"
       }
     }
@@ -9700,11 +9700,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是种子。",
-        "sentence_en": "This is seed."
+        "sentence_en": "A tiny sleeping seed!"
       },
       "L3": {
         "sentence_zh": "这是种子。",
-        "sentence_en": "Look at the seed.",
+        "sentence_en": "Give a seed water to sprout.",
         "fact": "种子需要阳光和水才能慢慢长大。"
       }
     }
@@ -9732,11 +9732,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是向日葵。",
-        "sentence_en": "This is sunflower."
+        "sentence_en": "Tall bright sunflower!"
       },
       "L3": {
         "sentence_zh": "这是向日葵。",
-        "sentence_en": "Look at the sunflower.",
+        "sentence_en": "Sunflowers turn toward warm sun.",
         "fact": "向日葵需要阳光和水才能慢慢长大。"
       }
     }
@@ -9764,11 +9764,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是玫瑰。",
-        "sentence_en": "This is rose."
+        "sentence_en": "A sweet red rose!"
       },
       "L3": {
         "sentence_zh": "这是玫瑰。",
-        "sentence_en": "Look at the rose.",
+        "sentence_en": "Watch out for tiny prickly thorns.",
         "fact": "玫瑰需要阳光和水才能慢慢长大。"
       }
     }
@@ -9796,11 +9796,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是竹子。",
-        "sentence_en": "This is bamboo."
+        "sentence_en": "Tall green bamboo!"
       },
       "L3": {
         "sentence_zh": "这是竹子。",
-        "sentence_en": "Look at the bamboo.",
+        "sentence_en": "Giant pandas munch crunchy bamboo.",
         "fact": "竹子需要阳光和水才能慢慢长大。"
       }
     }
@@ -9828,11 +9828,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是仙人掌。",
-        "sentence_en": "This is cactus."
+        "sentence_en": "Spiky desert cactus!"
       },
       "L3": {
         "sentence_zh": "这是仙人掌。",
-        "sentence_en": "Look at the cactus.",
+        "sentence_en": "Cacti save water in hot sand.",
         "fact": "仙人掌需要阳光和水才能慢慢长大。"
       }
     }
@@ -9844,7 +9844,7 @@
     "section": "plants",
     "scene": "outdoor",
     "zh": "蘑菇",
-    "en": "mushroom",
+    "en": "wild mushroom",
     "pinyin": "mó gu",
     "emoji": "🍄",
     "palette": "var(--pa-pal-mint)",
@@ -9860,11 +9860,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是蘑菇。",
-        "sentence_en": "This is mushroom."
+        "sentence_en": "A forest wild mushroom!"
       },
       "L3": {
         "sentence_zh": "这是蘑菇。",
-        "sentence_en": "Look at the mushroom.",
+        "sentence_en": "Never eat wild mushrooms you find.",
         "fact": "蘑菇需要阳光和水才能慢慢长大。"
       }
     }
@@ -9892,11 +9892,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是家。",
-        "sentence_en": "This is home."
+        "sentence_en": "Sweet cozy home!"
       },
       "L3": {
         "sentence_zh": "这是家。",
-        "sentence_en": "Look at the home.",
+        "sentence_en": "Home is where our family hugs.",
         "fact": "不同的地方有不同的规则，在家也要讲文明哦。"
       }
     }
@@ -9924,11 +9924,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是学校。",
-        "sentence_en": "This is school."
+        "sentence_en": "Happy learning school!"
       },
       "L3": {
         "sentence_zh": "这是学校。",
-        "sentence_en": "Look at the school.",
+        "sentence_en": "Meet friends and play at school.",
         "fact": "不同的地方有不同的规则，在学校也要讲文明哦。"
       }
     }
@@ -9956,11 +9956,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是医院。",
-        "sentence_en": "This is hospital."
+        "sentence_en": "Helpful quiet hospital!"
       },
       "L3": {
         "sentence_zh": "这是医院。",
-        "sentence_en": "Look at the hospital.",
+        "sentence_en": "Doctors help us feel better there.",
         "fact": "不同的地方有不同的规则，在医院也要讲文明哦。"
       }
     }
@@ -9988,11 +9988,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是公园。",
-        "sentence_en": "This is park."
+        "sentence_en": "Sunny green park!"
       },
       "L3": {
         "sentence_zh": "这是公园。",
-        "sentence_en": "Look at the park.",
+        "sentence_en": "Run and chase butterflies in the park.",
         "fact": "不同的地方有不同的规则，在公园也要讲文明哦。"
       }
     }
@@ -10020,11 +10020,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是超市。",
-        "sentence_en": "This is supermarket."
+        "sentence_en": "Busy big supermarket!"
       },
       "L3": {
         "sentence_zh": "这是超市。",
-        "sentence_en": "Look at the supermarket.",
+        "sentence_en": "Push the cart to buy apples.",
         "fact": "不同的地方有不同的规则，在超市也要讲文明哦。"
       }
     }
@@ -10052,11 +10052,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是动物园。",
-        "sentence_en": "This is zoo."
+        "sentence_en": "Fun animal zoo!"
       },
       "L3": {
         "sentence_zh": "这是动物园。",
-        "sentence_en": "Look at the zoo.",
+        "sentence_en": "Visit lions, pandas, and giraffes!",
         "fact": "不同的地方有不同的规则，在动物园也要讲文明哦。"
       }
     }
@@ -10084,11 +10084,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是图书馆。",
-        "sentence_en": "This is library."
+        "sentence_en": "Quiet cozy library!"
       },
       "L3": {
         "sentence_zh": "这是图书馆。",
-        "sentence_en": "Look at the library.",
+        "sentence_en": "Whisper softly in the book library.",
         "fact": "不同的地方有不同的规则，在图书馆也要讲文明哦。"
       }
     }
@@ -10116,11 +10116,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是游乐场。",
-        "sentence_en": "This is playground."
+        "sentence_en": "Yay! Fun playground!"
       },
       "L3": {
         "sentence_zh": "这是游乐场。",
-        "sentence_en": "Look at the playground.",
+        "sentence_en": "Slide and swing with happy friends.",
         "fact": "不同的地方有不同的规则，在游乐场也要讲文明哦。"
       }
     }
@@ -10148,11 +10148,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是车站。",
-        "sentence_en": "This is station."
+        "sentence_en": "Busy train station!"
       },
       "L3": {
         "sentence_zh": "这是车站。",
-        "sentence_en": "Look at the station.",
+        "sentence_en": "Wait behind the yellow safety line.",
         "fact": "不同的地方有不同的规则，在车站也要讲文明哦。"
       }
     }
@@ -10180,11 +10180,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "这是海边。",
-        "sentence_en": "This is seaside."
+        "sentence_en": "Breezy sunny seaside!"
       },
       "L3": {
         "sentence_zh": "这是海边。",
-        "sentence_en": "Look at the seaside.",
+        "sentence_en": "Listen to waves at the seaside.",
         "fact": "不同的地方有不同的规则，在海边也要讲文明哦。"
       }
     }

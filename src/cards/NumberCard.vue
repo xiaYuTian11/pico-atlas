@@ -10,9 +10,16 @@
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
-import { awardStar, state } from '@/state/store';
+import { awardStar, shouldShowPinyin, state } from '@/state/store';
 import { triggerCelebration } from '@/state/runtime';
-import { audioCountNum, audioCountTotal, audioCountUi } from '@/content/media';
+import {
+  audioCountEn,
+  audioCountNum,
+  audioCountTotal,
+  audioCountTotalEn,
+  audioCountUi,
+  audioEnPraise,
+} from '@/content/media';
 import { alive, newSession, playSfx, speak } from '@/audio/engine';
 import { playEncourageRetry } from '@/audio/praise';
 import CardText from './parts/CardText.vue';
@@ -21,7 +28,14 @@ import HandGuide from '@/ui/HandGuide.vue';
 const props = defineProps<{ card: Card; highlight: string | null }>();
 const emit = defineEmits<{ nextCard: []; completeCard: [cardId: string] }>();
 
-const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const CN = [
+  '零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+  '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+];
+const EN_NUM = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+];
 
 interface ItemTheme {
   emoji: string;
@@ -59,13 +73,26 @@ type CountMode = 'ordered' | 'scatter' | 'give';
 type Phase = 'counting' | 'total' | 'asking' | 'correct';
 
 const band = computed(() => state.ageBand ?? 'L1');
-const count = computed(() => props.card.count ?? 1);
-const showPinyin = computed(() => band.value !== 'L1' && !!props.card.pinyin);
+const count = computed(() => props.card.count ?? 0);
+const isZero = computed(() => count.value === 0);
+const isBundle = computed(() => props.card.numberMode === 'bundle' && count.value > 10);
+const isPair = computed(() => props.card.numberMode === 'pair' && count.value === 2);
+const numLang = ref<'zh' | 'en'>(state.prefs.numberLang ?? 'zh');
+const bundleBase = computed(() => (isBundle.value ? (count.value === 20 ? 20 : 10) : 0));
+const bundleOnes = computed(() => (isBundle.value ? count.value - bundleBase.value : 0));
+const bundleTenTapped = ref<number[]>([]);
+const bundleOnesTapped = ref<number[]>([]);
+const zeroTapped = ref(false);
+const showPinyin = computed(() => shouldShowPinyin(band.value) && !!props.card.pinyin);
 const cells = computed(() => Array.from({ length: 10 }, (_, i) => i));
 
 const mode = ref<CountMode>('ordered');
 const themeOffset = ref(0);
-const currentItem = computed(() => ITEM_THEMES[(count.value - 1 + themeOffset.value) % ITEM_THEMES.length]!);
+const currentItem = computed(() => {
+  const base = count.value > 0 ? count.value - 1 : 0;
+  const idx = (((base + themeOffset.value) % ITEM_THEMES.length) + ITEM_THEMES.length) % ITEM_THEMES.length;
+  return ITEM_THEMES[idx]!;
+});
 
 const counted = ref<number[]>([]);
 const basket = ref<number[]>([]);
@@ -77,6 +104,7 @@ let runId = 0;
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
 let celebrateTimer: ReturnType<typeof setTimeout> | null = null;
 let wrongTimer: ReturnType<typeof setTimeout> | null = null;
+let bundleTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** 按数取物候选总数：比目标多 2~3 个（上限 10） */
 const poolCount = computed(() => Math.min(10, Math.max(count.value + 2, 4)));
@@ -100,7 +128,7 @@ const guideAnchor = computed<{ x: number; y: number }>(() => {
 
 const options = computed(() => {
   const c = count.value;
-  const raw = c <= 1 ? [1, 2, 3] : c >= 10 ? [8, 9, 10] : [c - 1, c, c + 1];
+  const raw = c <= 1 ? [0, 1, 2] : c >= 20 ? [18, 19, 20] : c === 10 ? [8, 9, 10] : [c - 1, c, c + 1];
   const rot = c % 3;
   return [...raw.slice(rot), ...raw.slice(0, rot)];
 });
@@ -108,6 +136,8 @@ const options = computed(() => {
 const realMission = computed(() => {
   const n = count.value;
   const item = currentItem.value.zh;
+  if (n === 0) return '找一找家里哪个空碗或空盒子，里面一个也没有（0 个）';
+  if (isPair.value) return '找一找家里哪两只鞋、袜子或手套是一双（一对）';
   const missions: Record<number, string> = {
     1: `去家里找 1 个真的${item}或杯子指给妈妈看`,
     2: '找一找家里哪两只鞋或袜子是一对（2 只）',
@@ -131,6 +161,10 @@ function clearLocalTimers(): void {
     clearTimeout(wrongTimer);
     wrongTimer = null;
   }
+  if (bundleTimer) {
+    clearTimeout(bundleTimer);
+    bundleTimer = null;
+  }
 }
 
 function armGuideTimer(): void {
@@ -148,10 +182,95 @@ function resetState(): void {
   clearLocalTimers();
   counted.value = [];
   basket.value = [];
+  bundleTenTapped.value = [];
+  bundleOnesTapped.value = [];
+  zeroTapped.value = false;
   phase.value = 'counting';
   giveFeedback.value = '';
   wrongOpt.value = null;
   armGuideTimer();
+}
+
+function toggleNumLang(): void {
+  playSfx('soft');
+  numLang.value = numLang.value === 'zh' ? 'en' : 'zh';
+  // 未揭晓答案前不剧透目标数字，只轻柔切换报数引导
+  if (revealed.value || isZero.value || mode.value === 'give') {
+    void sayCount(count.value);
+  } else if (numLang.value === 'en') {
+    void speakCountEn(audioCountUi('en_count_prompt'), "Let's tap and count together!");
+  } else {
+    void speakCount(audioCountUi('guide_number'), '点一点，数一数，一起数吧。');
+  }
+}
+
+function sayCount(n: number): Promise<boolean> {
+  if (numLang.value === 'en') {
+    return speakCountEn(audioCountEn(n), EN_NUM[n] ?? String(n));
+  }
+  return speakCount(audioCountNum(n), CN[n] ?? String(n));
+}
+
+function speakCountEn(url: string | undefined, text: string): Promise<boolean> {
+  const ticket = newSession();
+  return speak({ url, text, lang: 'en', ticket, rateKey: 'number', timeoutMs: 4200 });
+}
+
+function tapZeroPlate(): void {
+  zeroTapped.value = true;
+  playSfx('pop');
+  void sayCount(0);
+  if (phase.value !== 'correct') {
+    celebrateCorrect();
+  }
+}
+
+function tapBundleTen(boxIdx: number): void {
+  if (phase.value !== 'counting') return;
+  if (!bundleTenTapped.value.includes(boxIdx)) {
+    bundleTenTapped.value = [...bundleTenTapped.value, boxIdx];
+  }
+  playSfx('chime');
+  if (bundleBase.value === 20) {
+    const litCount = bundleTenTapped.value.length;
+    if (litCount >= 2) {
+      const myRun = runId;
+      void sayCount(20).then(() => {
+        if (myRun === runId && phase.value === 'counting') {
+          void finishCounting();
+        }
+      });
+      return;
+    }
+    void sayCount(10);
+    return;
+  }
+  void sayCount(10);
+}
+
+function tapBundleOne(i: number): void {
+  if (phase.value !== 'counting') return;
+  if (bundleTenTapped.value.length === 0) {
+    bundleTenTapped.value = [1];
+  }
+  if (bundleOnesTapped.value.includes(i)) {
+    playSfx('soft');
+    return;
+  }
+  bundleOnesTapped.value = [...bundleOnesTapped.value, i];
+  playSfx('pop');
+  const nth = 10 + bundleOnesTapped.value.length;
+  void sayCount(nth);
+  if (nth === count.value) {
+    const myRun = runId;
+    if (bundleTimer) clearTimeout(bundleTimer);
+    bundleTimer = setTimeout(() => {
+      bundleTimer = null;
+      if (myRun === runId && phase.value === 'counting') {
+        void finishCounting();
+      }
+    }, 360);
+  }
 }
 
 onMounted(armGuideTimer);
@@ -165,6 +284,7 @@ watch(
   () => {
     themeOffset.value = 0;
     mode.value = 'ordered';
+    numLang.value = state.prefs.numberLang ?? 'zh';
     resetState();
   },
 );
@@ -207,7 +327,7 @@ async function tapItem(i: number): Promise<void> {
   counted.value = [...counted.value, i];
   playSfx('pop');
   const nth = counted.value.length;
-  const spoken = speakCount(audioCountNum(nth), CN[nth] ?? String(nth));
+  const spoken = sayCount(nth);
 
   if (nth === count.value) {
     await spoken;
@@ -222,24 +342,48 @@ async function finishCounting(): Promise<void> {
   const ticket = newSession();
   playSfx('chime');
   try {
-    const totalText = `一共有${CN[count.value] ?? count.value}个`;
-    await speak({
-      url: audioCountTotal(count.value),
-      text: totalText,
-      lang: 'zh',
-      ticket,
-      rateKey: 'number',
-      timeoutMs: 6000,
-    });
-    if (myRun !== runId || !alive(ticket)) return;
-    await speak({
-      url: audioCountUi('count_ask'),
-      text: '一共几个呀？',
-      lang: 'zh',
-      ticket,
-      rateKey: 'number',
-      timeoutMs: 6000,
-    });
+    if (numLang.value === 'en') {
+      const enTotal =
+        count.value === 1
+          ? 'There is one!'
+          : `There are ${EN_NUM[count.value] ?? count.value}!`;
+      await speak({
+        url: audioCountTotalEn(count.value),
+        text: enTotal,
+        lang: 'en',
+        ticket,
+        rateKey: 'number',
+        timeoutMs: 6000,
+      });
+      if (myRun !== runId || !alive(ticket)) return;
+      await speak({
+        url: audioCountUi('en_count_ask'),
+        text: 'How many altogether?',
+        lang: 'en',
+        ticket,
+        rateKey: 'number',
+        timeoutMs: 5000,
+      });
+    } else {
+      const totalText = `一共有${CN[count.value] ?? count.value}个`;
+      await speak({
+        url: audioCountTotal(count.value),
+        text: totalText,
+        lang: 'zh',
+        ticket,
+        rateKey: 'number',
+        timeoutMs: 6000,
+      });
+      if (myRun !== runId || !alive(ticket)) return;
+      await speak({
+        url: audioCountUi('count_ask'),
+        text: '一共几个呀？',
+        lang: 'zh',
+        ticket,
+        rateKey: 'number',
+        timeoutMs: 6000,
+      });
+    }
   } finally {
     // 无论语音是否被切歌/外部打断，只要仍在同一轮计数，保证切入 asking 绝不死锁
     if (myRun === runId && phase.value === 'total') {
@@ -272,6 +416,8 @@ function answer(n: number): void {
     wrongOpt.value = null;
     if (myRun !== runId) return;
     counted.value = [];
+    bundleTenTapped.value = [];
+    bundleOnesTapped.value = [];
     phase.value = 'counting';
     void speakCount(audioCountUi('count_retry'), '我们再数一次。');
   }, 420);
@@ -292,7 +438,7 @@ function toggleGiveItem(i: number): void {
   basket.value = [...basket.value, i];
   playSfx('pop');
   const nth = basket.value.length;
-  void speakCount(audioCountNum(nth), CN[nth] ?? String(nth));
+  void sayCount(nth);
 }
 
 function confirmGive(): void {
@@ -323,16 +469,40 @@ function celebrateCorrect(): void {
   phase.value = 'correct';
   const reward = awardStar(1, props.card.id);
   emit('completeCard', props.card.id);
+  const enWord = EN_NUM[count.value] ?? String(count.value);
+  const zhWinText = isZero.value
+    ? '对啦，空空的，是零个！'
+    : isPair.value
+      ? '对啦，左一只右一只，是一双！'
+      : `对啦，一共有 ${count.value} 个！`;
+  const enWinText = isZero.value
+    ? 'Awesome! Empty plate — zero!'
+    : isPair.value
+      ? 'Awesome! Two matching socks make a pair!'
+      : `Awesome! ${enWord}!`;
   triggerCelebration({
     kind: reward.newSticker ? 'sticker' : 'star',
-    text: `对啦，一共有 ${count.value} 个！`,
-    emoji: currentItem.value.emoji,
+    text: numLang.value === 'en' ? enWinText : zhWinText,
+    emoji: isZero.value ? '🍽️' : isPair.value ? '🧦' : currentItem.value.emoji,
     starsAdded: reward.starsAdded,
     sticker: reward.newSticker,
   });
   playSfx('chime');
   if (celebrateTimer) clearTimeout(celebrateTimer);
   celebrateTimer = setTimeout(() => playSfx('sparkle'), 180);
+  if (numLang.value === 'en') {
+    const idx = (count.value % 4) + 1;
+    void speakCountEn(audioEnPraise(idx), `Great job! ${enWinText}`);
+    return;
+  }
+  if (isZero.value) {
+    void speakCount(audioCountTotal(0) ?? audioCountUi('count_yes'), `一个也没有，是零个！${realMission.value}`);
+    return;
+  }
+  if (isPair.value) {
+    void speakCount(audioCountUi('count_yes'), `对啦，左一只右一只，是一双！${realMission.value}`);
+    return;
+  }
   void speakCount(
     audioCountUi(`count_real_${count.value}`) ?? audioCountUi('count_yes'),
     `对啦，一共有${CN[count.value] ?? count.value}个！${realMission.value}`,
@@ -343,9 +513,9 @@ function celebrateCorrect(): void {
 <template>
   <div class="pa-number" @pointerdown.capture="showGuide = false">
     <div class="pa-number__visual">
-      <!-- 顶部：模式切换 + 换物品 -->
+      <!-- 顶部：模式切换 + 语言 + 换物品 -->
       <div class="pa-number__bar">
-        <div class="pa-number__tabs" role="tablist">
+        <div v-if="!isZero && !isBundle && !isPair" class="pa-number__tabs" role="tablist">
           <button
             type="button"
             class="pa-number__tab"
@@ -371,36 +541,105 @@ function celebrateCorrect(): void {
             按数拿
           </button>
         </div>
+        <div v-else class="pa-number__badge">
+          {{ isZero ? '空空盘 · 0' : isPair ? '对称配对 · 一双' : '十格成捆 · 10+N' }}
+        </div>
 
-        <button
-          type="button"
-          class="pa-number__swap"
-          aria-label="换一种东西数一数"
-          @click.stop="swapTheme"
-        >
-          {{ currentItem.emoji }} 换物品
-        </button>
+        <div class="pa-number__right-tools">
+          <button type="button" class="pa-number__swap" aria-label="切换中文或英文报数" @click.stop="toggleNumLang">
+            {{ numLang === 'zh' ? '中' : 'EN' }}
+          </button>
+          <button
+            v-if="!isZero && !isPair"
+            type="button"
+            class="pa-number__swap"
+            aria-label="换一种东西数一数"
+            @click.stop="swapTheme"
+          >
+            {{ currentItem.emoji }} 换
+          </button>
+        </div>
       </div>
 
       <!-- 答案遮掩头 -->
       <div class="pa-number__head">
-        <span class="pa-number__digit" :class="{ 'is-zoom': revealed, 'is-hidden': !revealed && mode !== 'give' }">
-          {{ headerDigit }}
+        <span class="pa-number__digit" :class="{ 'is-zoom': revealed || isZero, 'is-hidden': !revealed && mode !== 'give' && !isZero }">
+          {{ isZero ? '0' : headerDigit }}
         </span>
         <span class="pa-number__zh">
           {{
-            revealed
-              ? `${card.zh}个${currentItem.zh}`
-              : mode === 'give'
-                ? `帮小熊拿 ${count} 个${currentItem.zh}`
-                : `有几个${currentItem.zh}？`
+            isZero
+              ? '盘子空空的，一个也没有'
+              : revealed
+                ? isPair
+                  ? '一双袜子'
+                  : `${card.zh}个${currentItem.zh}`
+                : isPair
+                  ? '点一点两只小袜子配成一双'
+                  : isBundle
+                    ? `先点礼盒 10，再数散着的`
+                    : mode === 'give'
+                      ? `帮小熊拿 ${count} 个${currentItem.zh}`
+                      : `有几个${currentItem.zh}？`
           }}
         </span>
-        <span v-if="revealed && showPinyin" class="pa-number__py">{{ card.pinyin }}</span>
+        <span v-if="(revealed || isZero) && showPinyin" class="pa-number__py">{{ card.pinyin }}</span>
+      </div>
+
+      <!-- 特殊视图 0：空空果盘 -->
+      <button v-if="isZero" type="button" class="pa-number__zero-plate" :class="{ 'is-tap': zeroTapped }" @click.stop="tapZeroPlate">
+        <span class="pa-number__zero-icon">🍽️</span>
+        <span class="pa-number__zero-tip">点一点空盘子：0（zero）</span>
+      </button>
+
+      <!-- 特殊视图 pair：一双/一对 -->
+      <div v-else-if="isPair" class="pa-number__pair">
+        <button
+          v-for="i in [0, 1]"
+          :key="i"
+          type="button"
+          class="pa-number__pair-item"
+          :class="{ 'is-counted': counted.includes(i) }"
+          @click.stop="tapItem(i)"
+        >
+          <span>🧦</span>
+          <small>{{ i === 0 ? '左' : '右' }}</small>
+          <span v-if="counted.includes(i)" class="pa-number__ord">{{ counted.indexOf(i) + 1 }}</span>
+        </button>
+      </div>
+
+      <!-- 特殊视图 bundle：11–20 十格成捆（个位/十位直觉） -->
+      <div v-else-if="isBundle" class="pa-number__bundle">
+        <div class="pa-number__bundle-boxes">
+          <button
+            v-for="b in (count === 20 ? 2 : 1)"
+            :key="b"
+            type="button"
+            class="pa-number__gift-box"
+            :class="{ 'is-lit': bundleTenTapped.includes(b) }"
+            @click.stop="tapBundleTen(b)"
+          >
+            <span class="pa-number__gift-emoji">🎁</span>
+            <span class="pa-number__gift-lbl">{{ count === 20 ? `第 ${b} 盒 = 10` : '1 盒 = 10' }}</span>
+          </button>
+        </div>
+        <div v-if="bundleOnes > 0" class="pa-number__bundle-ones">
+          <button
+            v-for="i in bundleOnes"
+            :key="i - 1"
+            type="button"
+            class="pa-number__bundle-one"
+            :class="{ 'is-counted': bundleOnesTapped.includes(i - 1) }"
+            @click.stop="tapBundleOne(i - 1)"
+          >
+            <span>{{ currentItem.emoji }}</span>
+            <span v-if="bundleOnesTapped.includes(i - 1)" class="pa-number__ord">{{ 10 + bundleOnesTapped.indexOf(i - 1) + 1 }}</span>
+          </button>
+        </div>
       </div>
 
       <!-- 模式 1：有序十格阵 -->
-      <div v-if="mode === 'ordered'" class="pa-number__frame" :class="{ 'is-done': phase !== 'counting' }">
+      <div v-else-if="mode === 'ordered'" class="pa-number__frame" :class="{ 'is-done': phase !== 'counting' }">
         <button
           v-for="i in cells"
           :key="i"
@@ -592,6 +831,154 @@ function celebrateCorrect(): void {
   padding: 3px;
   border-radius: var(--pa-r-pill);
   box-shadow: var(--pa-shadow-sm);
+}
+
+.pa-number__right-tools {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pa-number__badge {
+  padding: 5px 12px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-pal-cream);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pa-accent);
+}
+
+.pa-number__zero-plate {
+  width: min(78vw, 270px);
+  min-height: min(50vw, 196px);
+  padding: 18px 20px;
+  border-radius: 50%;
+  background: var(--pa-paper);
+  border: 4px dashed var(--pa-line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: inset 0 4px 16px rgba(120, 100, 80, 0.1);
+}
+
+.pa-number__zero-icon {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.pa-number__zero-tip {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+  text-align: center;
+}
+
+.pa-number__pair {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pa-number__pair-item {
+  position: relative;
+  width: 112px;
+  height: 124px;
+  border-radius: var(--pa-r-xl);
+  background: var(--pa-paper);
+  border: 3px solid var(--pa-line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  box-shadow: var(--pa-shadow-sm);
+}
+
+.pa-number__pair-item small {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+
+.pa-number__pair-item.is-counted {
+  border-color: var(--pa-accent);
+  background: var(--pa-pal-warm);
+}
+
+.pa-number__bundle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 390px;
+}
+
+.pa-number__bundle-boxes {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.pa-number__gift-box {
+  min-width: 120px;
+  min-height: 92px;
+  padding: 10px 18px;
+  border-radius: var(--pa-r-xl);
+  background: var(--pa-pal-cream);
+  border: 3px solid var(--pa-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: var(--pa-shadow-sm);
+}
+
+.pa-number__gift-box.is-lit {
+  background: #ffe8c2;
+  transform: scale(1.04);
+}
+
+.pa-number__gift-emoji {
+  font-size: 40px;
+}
+
+.pa-number__gift-lbl {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--pa-accent);
+}
+
+.pa-number__bundle-ones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--pa-r-lg);
+  background: var(--pa-paper);
+}
+
+.pa-number__bundle-one {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--pa-r-md);
+  background: var(--pa-bg);
+  border: 2px solid var(--pa-line-strong);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pa-number__bundle-one.is-counted {
+  border-color: var(--pa-accent);
+  background: var(--pa-pal-warm);
 }
 
 .pa-number__tab {
@@ -1037,13 +1424,33 @@ function celebrateCorrect(): void {
   }
   .pa-number__frame,
   .pa-number__scatter-wrap,
-  .pa-number__give {
+  .pa-number__give,
+  .pa-number__zero-plate,
+  .pa-number__pair,
+  .pa-number__bundle {
     grid-column: 1;
     grid-row: 2;
     width: 100%;
-    max-width: 240px;
-    gap: 4px;
+    max-width: 300px;
+    gap: 6px;
     padding: 6px;
+  }
+  .pa-number__gift-box {
+    min-width: 96px;
+    min-height: 62px;
+    padding: 6px 12px;
+  }
+  .pa-number__gift-emoji {
+    font-size: 28px;
+  }
+  .pa-number__bundle-ones {
+    padding: 6px;
+    gap: 6px;
+  }
+  .pa-number__bundle-one {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
   }
   .pa-number__head {
     grid-column: 2;

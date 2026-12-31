@@ -579,11 +579,11 @@
       "L1": {},
       "L2": {
         "sentence_zh": "一个红苹果",
-        "sentence_en": "There are one apples."
+        "sentence_en": "There is one apple!"
       },
       "L3": {
         "sentence_zh": "一个红苹果",
-        "sentence_en": "There are one apples.",
+        "sentence_en": "One little apple all by itself.",
         "fact": "1 就是 1 个，数一数就知道啦。"
       }
     }
@@ -607,12 +607,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "二个红苹果",
-        "sentence_en": "There are two apples."
+        "sentence_zh": "两根黄香蕉",
+        "sentence_en": "Two yellow bananas!"
       },
       "L3": {
-        "sentence_zh": "二个红苹果",
-        "sentence_en": "There are two apples.",
+        "sentence_zh": "两根黄香蕉",
+        "sentence_en": "Count one, two! A happy pair.",
         "fact": "2 就是 2 个，数一数就知道啦。"
       }
     }
@@ -636,12 +636,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "三个红苹果",
-        "sentence_en": "There are three apples."
+        "sentence_zh": "三只小鸭子",
+        "sentence_en": "Three little ducks!"
       },
       "L3": {
-        "sentence_zh": "三个红苹果",
-        "sentence_en": "There are three apples.",
+        "sentence_zh": "三只小鸭子",
+        "sentence_en": "Quack, quack, quack! Three ducks swim.",
         "fact": "3 就是 3 个，数一数就知道啦。"
       }
     }
@@ -674,12 +674,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "圆圆的，没有角"
+        "sentence_zh": "圆圆的，没有角",
+        "sentence_en": "Round like a bouncy ball!"
       },
       "L3": {
         "sentence_zh": "圆形没有角，转一圈还是圆的。",
-        "fact": "车轮做成圆形，才能滚得又快又稳。"
-      }
+        "fact": "车轮做成圆形，才能滚得又快又稳。",
+        "sentence_en": "A circle has no pointy corners."
+      },
+      "L1": {}
     }
   },
   {
@@ -710,12 +713,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "四条边一样长"
+        "sentence_zh": "四条边一样长",
+        "sentence_en": "Four equal straight sides!"
       },
       "L3": {
         "sentence_zh": "正方形四条边一样长，四个角一样大。",
-        "fact": "魔方的每一面都是正方形。"
-      }
+        "fact": "魔方的每一面都是正方形。",
+        "sentence_en": "A square looks like a window."
+      },
+      "L1": {}
     }
   },
   {
@@ -746,12 +752,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "三条边，三个角"
+        "sentence_zh": "三条边，三个角",
+        "sentence_en": "Three sides, three corners!"
       },
       "L3": {
         "sentence_zh": "三角形有三条边、三个角。",
-        "fact": "三角形最结实，很多桥和塔都用三角形。"
-      }
+        "fact": "三角形最结实，很多桥和塔都用三角形。",
+        "sentence_en": "A triangle looks like a roof."
+      },
+      "L1": {}
     }
   },
   {
@@ -782,12 +791,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "红红的消防车"
+        "sentence_zh": "红红的消防车",
+        "sentence_en": "Red like a sweet apple!"
       },
       "L3": {
         "sentence_zh": "红色亮亮的，很暖。",
-        "fact": "消防车涂红色，是为了让人远远就能看见。"
-      }
+        "fact": "消防车涂红色，是为了让人远远就能看见。",
+        "sentence_en": "Strawberries and fire trucks are red."
+      },
+      "L1": {}
     }
   },
   {
@@ -818,12 +830,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "黄黄的香蕉"
+        "sentence_zh": "黄黄的香蕉",
+        "sentence_en": "Yellow like the sunny sun!"
       },
       "L3": {
         "sentence_zh": "黄色亮亮的，像太阳。",
-        "fact": "向日葵的花瓣是黄色的。"
-      }
+        "fact": "向日葵的花瓣是黄色的。",
+        "sentence_en": "Bananas and rubber ducks are yellow."
+      },
+      "L1": {}
     }
   },
   {
@@ -854,12 +869,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "蓝蓝的大海"
+        "sentence_zh": "蓝蓝的大海",
+        "sentence_en": "Blue like the wide sky!"
       },
       "L3": {
         "sentence_zh": "蓝色凉凉的，像大海。",
-        "fact": "天空和大海看起来是蓝色的。"
-      }
+        "fact": "天空和大海看起来是蓝色的。",
+        "sentence_en": "Ocean waves look bright and blue."
+      },
+      "L1": {}
     }
   },
   {
@@ -888,12 +906,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "大象大，蚂蚁小"
+        "sentence_zh": "大象大，蚂蚁小",
+        "sentence_en": "Big elephant, small ant!"
       },
       "L3": {
         "sentence_zh": "大象很大，蚂蚁很小。",
-        "fact": "大象是陆地上最大的动物。"
-      }
+        "fact": "大象是陆地上最大的动物。",
+        "sentence_en": "One is huge, one is tiny."
+      },
+      "L1": {}
     }
   },
   {
@@ -922,12 +943,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "长颈鹿脖子长"
+        "sentence_zh": "长颈鹿脖子长",
+        "sentence_en": "Long train, short pencil!"
       },
       "L3": {
         "sentence_zh": "长颈鹿脖子长长的，小兔子脖子短短的。",
-        "fact": "长颈鹿的脖子虽然长，但骨头和我们的数量一样多。"
-      }
+        "fact": "长颈鹿的脖子虽然长，但骨头和我们的数量一样多。",
+        "sentence_en": "Compare their lengths side by side."
+      },
+      "L1": {}
     }
   },
   {
@@ -956,12 +980,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "云在天上，根在地下"
+        "sentence_zh": "云在天上，根在地下",
+        "sentence_en": "Birds go up, rain goes down!"
       },
       "L3": {
         "sentence_zh": "云在天上飘，树根在地下长。",
-        "fact": "小鸟在天上飞，蚯蚓在地里钻。"
-      }
+        "fact": "小鸟在天上飞，蚯蚓在地里钻。",
+        "sentence_en": "Reach up high, touch down low!"
+      },
+      "L1": {}
     }
   },
   {
@@ -1823,12 +1850,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "四个红苹果",
-        "sentence_en": "There are four apples."
+        "sentence_zh": "四朵小花花",
+        "sentence_en": "Four pretty flowers!"
       },
       "L3": {
-        "sentence_zh": "四个红苹果",
-        "sentence_en": "There are four apples.",
+        "sentence_zh": "四朵小花花",
+        "sentence_en": "Four bright flowers bloom in spring.",
         "fact": "4 就是 4 个，数一数就知道啦。"
       }
     }
@@ -1852,12 +1879,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "五个红苹果",
-        "sentence_en": "There are five apples."
+        "sentence_zh": "五颗小草莓",
+        "sentence_en": "Five sweet strawberries!"
       },
       "L3": {
-        "sentence_zh": "五个红苹果",
-        "sentence_en": "There are five apples.",
+        "sentence_zh": "五颗小草莓",
+        "sentence_en": "High five! Count on one hand.",
         "fact": "5 比 4 多一个，比 6 少一个。"
       }
     }
@@ -1881,12 +1908,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "六个红苹果",
-        "sentence_en": "There are six apples."
+        "sentence_zh": "六颗小星星",
+        "sentence_en": "Six shiny stars!"
       },
       "L3": {
-        "sentence_zh": "六个红苹果",
-        "sentence_en": "There are six apples.",
+        "sentence_zh": "六颗小星星",
+        "sentence_en": "Twinkle, twinkle! Six bright stars.",
         "fact": "6 比 5 多一个，比 7 少一个。"
       }
     }
@@ -1910,12 +1937,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "七个红苹果",
-        "sentence_en": "There are seven apples."
+        "sentence_zh": "七道彩虹色",
+        "sentence_en": "Seven rainbow colors!"
       },
       "L3": {
-        "sentence_zh": "七个红苹果",
-        "sentence_en": "There are seven apples.",
+        "sentence_zh": "七道彩虹色",
+        "sentence_en": "A rainbow shines with seven colors.",
         "fact": "7 比 6 多一个，比 8 少一个。"
       }
     }
@@ -1939,12 +1966,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "八个红苹果",
-        "sentence_en": "There are eight apples."
+        "sentence_zh": "八条游小鱼",
+        "sentence_en": "Eight swimming fish!"
       },
       "L3": {
-        "sentence_zh": "八个红苹果",
-        "sentence_en": "There are eight apples.",
+        "sentence_zh": "八条游小鱼",
+        "sentence_en": "Eight tiny fish splash in water.",
         "fact": "8 比 7 多一个，比 9 少一个。"
       }
     }
@@ -1968,12 +1995,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "九个红苹果",
-        "sentence_en": "There are nine apples."
+        "sentence_zh": "九个彩色球",
+        "sentence_en": "Nine bouncy balls!"
       },
       "L3": {
-        "sentence_zh": "九个红苹果",
-        "sentence_en": "There are nine apples.",
+        "sentence_zh": "九个彩色球",
+        "sentence_en": "Nine fun balls bounce up high.",
         "fact": "9 比 8 多一个，比 10 少一个。"
       }
     }
@@ -1997,12 +2024,12 @@
     "levels": {
       "L1": {},
       "L2": {
-        "sentence_zh": "十个红苹果",
-        "sentence_en": "There are ten apples."
+        "sentence_zh": "十个小手指",
+        "sentence_en": "Ten wiggling fingers!"
       },
       "L3": {
-        "sentence_zh": "十个红苹果",
-        "sentence_en": "There are ten apples.",
+        "sentence_zh": "十个小手指",
+        "sentence_en": "Both hands make ten fingers!",
         "fact": "10 比 9 多一个，比 11 少一个。"
       }
     }
@@ -2892,13 +2919,16 @@
     "pinyin": "lǜ sè",
     "levels": {
       "L2": {
-        "sentence_zh": "绿绿的大树"
+        "sentence_zh": "绿绿的大树",
+        "sentence_en": "Green like soft grass!"
       },
       "L3": {
         "sentence_zh": "绿色像草地和大树。",
         "fact": "树叶是绿色的，能帮大树吃饱阳光。",
-        "prompt": "外面有什么东西是绿色的？"
-      }
+        "prompt": "外面有什么东西是绿色的？",
+        "sentence_en": "Frogs and leaves are bright green."
+      },
+      "L1": {}
     }
   },
   {
@@ -2929,13 +2959,16 @@
     "pinyin": "chéng sè",
     "levels": {
       "L2": {
-        "sentence_zh": "橙橙的橘子"
+        "sentence_zh": "橙橙的橘子",
+        "sentence_en": "Orange like a juicy carrot!"
       },
       "L3": {
         "sentence_zh": "橙色像橘子和太阳。",
         "fact": "很多水果熟了会变成橙色。",
-        "prompt": "宝宝吃过橙色的水果吗？"
-      }
+        "prompt": "宝宝吃过橙色的水果吗？",
+        "sentence_en": "Pumpkins and oranges glow orange."
+      },
+      "L1": {}
     }
   },
   {
@@ -2966,13 +2999,16 @@
     "pinyin": "zǐ sè",
     "levels": {
       "L2": {
-        "sentence_zh": "紫紫的葡萄"
+        "sentence_zh": "紫紫的葡萄",
+        "sentence_en": "Purple like sweet grapes!"
       },
       "L3": {
         "sentence_zh": "紫色像葡萄和茄子。",
         "fact": "紫色在彩虹的最后一个颜色。",
-        "prompt": "还见过紫色的什么？"
-      }
+        "prompt": "还见过紫色的什么？",
+        "sentence_en": "Eggplants wear shiny purple skin."
+      },
+      "L1": {}
     }
   },
   {
@@ -3003,13 +3039,16 @@
     "pinyin": "fěn sè",
     "levels": {
       "L2": {
-        "sentence_zh": "粉粉的桃花"
+        "sentence_zh": "粉粉的桃花",
+        "sentence_en": "Pink like a cute pig!"
       },
       "L3": {
         "sentence_zh": "粉色像桃花一样温柔。",
         "fact": "粉色是红色加了白色变出来的。",
-        "prompt": "宝宝喜欢粉色吗？"
-      }
+        "prompt": "宝宝喜欢粉色吗？",
+        "sentence_en": "Flamingos and peaches look soft pink."
+      },
+      "L1": {}
     }
   },
   {
@@ -3040,13 +3079,16 @@
     ],
     "levels": {
       "L2": {
-        "sentence_zh": "长长方方的门"
+        "sentence_zh": "长长方方的门",
+        "sentence_en": "Two long sides, two short!"
       },
       "L3": {
         "sentence_zh": "长方形长长的，像门和书。",
         "fact": "长方形有四条边，对面的边一样长。",
-        "prompt": "家里哪些东西是长方形？"
-      }
+        "prompt": "家里哪些东西是长方形？",
+        "sentence_en": "Doors and books are rectangles."
+      },
+      "L1": {}
     }
   },
   {
@@ -3077,13 +3119,16 @@
     ],
     "levels": {
       "L2": {
-        "sentence_zh": "椭圆的鸡蛋"
+        "sentence_zh": "椭圆的鸡蛋",
+        "sentence_en": "Shaped like a smooth egg!"
       },
       "L3": {
         "sentence_zh": "椭圆形像鸡蛋一样圆圆的。",
         "fact": "椭圆是拉长了的圆。",
-        "prompt": "还有什么东西是椭圆形？"
-      }
+        "prompt": "还有什么东西是椭圆形？",
+        "sentence_en": "An oval is a stretched circle."
+      },
+      "L1": {}
     }
   },
   {
@@ -3114,13 +3159,16 @@
     ],
     "levels": {
       "L2": {
-        "sentence_zh": "菱形的风筝"
+        "sentence_zh": "菱形的风筝",
+        "sentence_en": "Sparkling like a flying kite!"
       },
       "L3": {
         "sentence_zh": "菱形像飞起来的风筝。",
         "fact": "菱形四条边一样长，尖尖的。",
-        "prompt": "风筝是什么形状？"
-      }
+        "prompt": "风筝是什么形状？",
+        "sentence_en": "Kites often have a diamond shape."
+      },
+      "L1": {}
     }
   },
   {
@@ -3151,13 +3199,16 @@
     ],
     "levels": {
       "L2": {
-        "sentence_zh": "梯形的水桶"
+        "sentence_zh": "梯形的水桶",
+        "sentence_en": "Narrow top and wide bottom!"
       },
       "L3": {
         "sentence_zh": "梯形上面小，下面大。",
         "fact": "水桶像梯形，所以能装很多水。",
-        "prompt": "家里有梯形的东西吗？"
-      }
+        "prompt": "家里有梯形的东西吗？",
+        "sentence_en": "A flowerpot looks like a trapezoid."
+      },
+      "L1": {}
     }
   },
   {
@@ -3188,13 +3239,16 @@
     ],
     "levels": {
       "L2": {
-        "sentence_zh": "五边形的小房子"
+        "sentence_zh": "五边形的小房子",
+        "sentence_en": "Five sides, five cute corners!"
       },
       "L3": {
         "sentence_zh": "五边形有五条边。",
         "fact": "足球上有好多五边形拼在一起。",
-        "prompt": "数一数小房子有几条边？"
-      }
+        "prompt": "数一数小房子有几条边？",
+        "sentence_en": "Draw a tiny house: a pentagon!"
+      },
+      "L1": {}
     }
   },
   {
@@ -3223,12 +3277,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "汤圆热，冰棍冷"
+        "sentence_zh": "汤圆热，冰棍冷",
+        "sentence_en": "Hot sun, cold ice cream!"
       },
       "L3": {
         "sentence_zh": "热的东西要吹一吹，冷的东西冰冰的。",
-        "fact": "热的东西会烫嘴，要等一等再吃。"
-      }
+        "fact": "热的东西会烫嘴，要等一等再吃。",
+        "sentence_en": "Blow on hot soup before sipping."
+      },
+      "L1": {}
     }
   },
   {
@@ -3257,12 +3314,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "兔子快，乌龟慢"
+        "sentence_zh": "兔子快，乌龟慢",
+        "sentence_en": "Fast bunny, slow turtle!"
       },
       "L3": {
         "sentence_zh": "兔子跑得快，乌龟爬得慢。",
-        "fact": "乌龟背着壳，所以走得慢。"
-      }
+        "fact": "乌龟背着壳，所以走得慢。",
+        "sentence_en": "Zoom fast, then tiptoe slow!"
+      },
+      "L1": {}
     }
   },
   {
@@ -3291,12 +3351,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "开心地笑，难过地哭"
+        "sentence_zh": "开心地笑，难过地哭",
+        "sentence_en": "Happy smile, sad frown!"
       },
       "L3": {
         "sentence_zh": "开心的时候笑一笑，难过的时候抱一抱。",
-        "fact": "难过的时候可以告诉妈妈。"
-      }
+        "fact": "难过的时候可以告诉妈妈。",
+        "sentence_en": "A gentle hug helps sad friends."
+      },
+      "L1": {}
     }
   },
   {
@@ -3325,12 +3388,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "白天亮，黑夜黑"
+        "sentence_zh": "白天亮，黑夜黑",
+        "sentence_en": "Bright day, sleepy night!"
       },
       "L3": {
         "sentence_zh": "白天有太阳，黑夜有月亮和星星。",
-        "fact": "晚上睡一觉，天就亮啦。"
-      }
+        "fact": "晚上睡一觉，天就亮啦。",
+        "sentence_en": "We play by day, sleep at night."
+      },
+      "L1": {}
     }
   },
   {
@@ -3359,12 +3425,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "开门，关门"
+        "sentence_zh": "开门，关门",
+        "sentence_en": "Open wide, close tight!"
       },
       "L3": {
         "sentence_zh": "门开了，门关了。",
-        "fact": "出门要随手关门，家里才安全。"
-      }
+        "fact": "出门要随手关门，家里才安全。",
+        "sentence_en": "Open the box, then close it tight."
+      },
+      "L1": {}
     }
   },
   {
@@ -3393,12 +3462,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "糖多，糖少"
+        "sentence_zh": "糖多，糖少",
+        "sentence_en": "Many stars, just a few!"
       },
       "L3": {
         "sentence_zh": "这堆糖多，那堆糖少。",
-        "fact": "数一数就知道哪个多。"
-      }
+        "fact": "数一数就知道哪个多。",
+        "sentence_en": "Can you count which has more?"
+      },
+      "L1": {}
     }
   },
   {
@@ -7057,12 +7129,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "黑黑的小黑猫"
+        "sentence_zh": "黑黑的小黑猫",
+        "sentence_en": "Black like a starry night!"
       },
       "L3": {
         "sentence_zh": "黑黑的小黑猫",
-        "fact": "夜晚的时候，天空就是黑黑的。"
-      }
+        "fact": "夜晚的时候，天空就是黑黑的。",
+        "sentence_en": "Pandas have cute black ears."
+      },
+      "L1": {}
     }
   },
   {
@@ -7093,12 +7168,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "白白的云朵"
+        "sentence_zh": "白白的云朵",
+        "sentence_en": "White like fluffy clouds!"
       },
       "L3": {
         "sentence_zh": "白白的云朵",
-        "fact": "太阳光其实包含了七种颜色，合起来看起来就是白的。"
-      }
+        "fact": "太阳光其实包含了七种颜色，合起来看起来就是白的。",
+        "sentence_en": "Fresh milk and snow are white."
+      },
+      "L1": {}
     }
   },
   {
@@ -7129,12 +7207,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "棕色的小熊"
+        "sentence_zh": "棕色的小熊",
+        "sentence_en": "Brown like a teddy bear!"
       },
       "L3": {
         "sentence_zh": "棕色的小熊",
-        "fact": "大树的树干和泥土常常是棕色的。"
-      }
+        "fact": "大树的树干和泥土常常是棕色的。",
+        "sentence_en": "Tree trunks and chocolate are brown."
+      },
+      "L1": {}
     }
   },
   {
@@ -7165,12 +7246,15 @@
     },
     "levels": {
       "L2": {
-        "sentence_zh": "灰色的胖大象"
+        "sentence_zh": "灰色的胖大象",
+        "sentence_en": "Gray like a big elephant!"
       },
       "L3": {
         "sentence_zh": "灰色的胖大象",
-        "fact": "黑色和白色混合，能调出不同深浅的灰色。"
-      }
+        "fact": "黑色和白色混合，能调出不同深浅的灰色。",
+        "sentence_en": "Rain clouds turn soft gray."
+      },
+      "L1": {}
     }
   },
   {
@@ -8325,6 +8409,4074 @@
         "sound": "chime"
       },
       "requiredPasses": 4
+    }
+  },
+  {
+    "id": "fam-mommy",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "妈妈",
+    "en": "mommy",
+    "pinyin": "mā ma",
+    "emoji": "👩",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "妈妈每天照顾我们、陪伴我们长大。",
+      "prompt": "去抱一抱妈妈，对她说一句 I love you 吧。"
+    },
+    "art": {
+      "subject": "cute mommy, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "妈妈给我温暖的抱抱。",
+        "sentence_en": "I love my mommy!"
+      },
+      "L3": {
+        "sentence_zh": "妈妈给我温暖的抱抱。",
+        "sentence_en": "Mommy gives warm cozy hugs.",
+        "fact": "妈妈是最熟悉我们的家人之一。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-daddy",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "爸爸",
+    "en": "daddy",
+    "pinyin": "bà ba",
+    "emoji": "👨",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "爸爸总是保护我们、陪我们探索世界。",
+      "prompt": "和爸爸击个掌，喊一声 Daddy!"
+    },
+    "art": {
+      "subject": "cute daddy, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "爸爸陪我一起玩游戏。",
+        "sentence_en": "Daddy is strong and kind!"
+      },
+      "L3": {
+        "sentence_zh": "爸爸陪我一起玩游戏。",
+        "sentence_en": "Let's play a fun game with Daddy.",
+        "fact": "爸爸也会一起讲故事和做游戏。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-baby",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "小宝宝",
+    "en": "baby",
+    "pinyin": "xiǎo bǎo bao",
+    "emoji": "👶",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "每一个人都是从婴儿慢慢长大的。",
+      "prompt": "问问宝宝：小时候你最喜欢什么玩具呀？"
+    },
+    "art": {
+      "subject": "cute baby, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "小宝宝笑得真甜。",
+        "sentence_en": "Peek-a-boo, sweet baby!"
+      },
+      "L3": {
+        "sentence_zh": "小宝宝笑得真甜。",
+        "sentence_en": "Babies love gentle songs and cuddles.",
+        "fact": "小宝宝每天都在慢慢长大。"
+      }
+    },
+    "scene": "bedroom"
+  },
+  {
+    "id": "fam-grandpa",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "爷爷",
+    "en": "grandpa",
+    "pinyin": "yé ye",
+    "emoji": "👴",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "爷爷头发慢慢变白，眼睛里满是笑意。",
+      "prompt": "给爷爷捶捶背，说一句 Hello, Grandpa!"
+    },
+    "art": {
+      "subject": "cute grandpa, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "爷爷给我讲好玩的故事。",
+        "sentence_en": "Hello, smiling Grandpa!"
+      },
+      "L3": {
+        "sentence_zh": "爷爷给我讲好玩的故事。",
+        "sentence_en": "Grandpa tells wonderful old stories.",
+        "fact": "爷爷是爸爸的爸爸，经验很丰富。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-grandma",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "奶奶",
+    "en": "grandma",
+    "pinyin": "nǎi nai",
+    "emoji": "👵",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "奶奶的笑声特别温柔，会包饺子做点心。",
+      "prompt": "说说你最喜欢奶奶做的哪道好吃的？"
+    },
+    "art": {
+      "subject": "cute grandma, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "奶奶做的饭菜真香。",
+        "sentence_en": "I love Grandma's warm hugs!"
+      },
+      "L3": {
+        "sentence_zh": "奶奶做的饭菜真香。",
+        "sentence_en": "Grandma cooks yummy cozy meals.",
+        "fact": "奶奶是爸爸的妈妈，很疼爱小朋友。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-brother",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "哥哥/弟弟",
+    "en": "brother",
+    "pinyin": "gē ge",
+    "emoji": "👦",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "有兄弟一起玩，连下雨天也很热闹。",
+      "prompt": "一起拍拍手，学说 brother 吧。"
+    },
+    "art": {
+      "subject": "cute brother, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "我和兄弟一起搭积木。",
+        "sentence_en": "Play together, brother!"
+      },
+      "L3": {
+        "sentence_zh": "我和兄弟一起搭积木。",
+        "sentence_en": "Brothers share toys and have fun.",
+        "fact": "男孩子兄弟在英语里都叫 brother。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-sister",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "姐姐/妹妹",
+    "en": "sister",
+    "pinyin": "jiě jie",
+    "emoji": "👧",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "姐妹之间可以互相帮忙、分享小发卡。",
+      "prompt": "学一学大声说 sister!"
+    },
+    "art": {
+      "subject": "cute sister, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "我和姐妹一起唱歌跳舞。",
+        "sentence_en": "Dance with me, sister!"
+      },
+      "L3": {
+        "sentence_zh": "我和姐妹一起唱歌跳舞。",
+        "sentence_en": "Sisters laugh and read books together.",
+        "fact": "女孩子姐妹在英语里都叫 sister。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-family",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "一家人",
+    "en": "family",
+    "pinyin": "yì jiā rén",
+    "emoji": "👨‍👩‍👧",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一家人一起吃饭、散步、看绘本最开心。",
+      "prompt": "数一数我们家里一共有几个人呀？"
+    },
+    "art": {
+      "subject": "cute family, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "一家人在一起最幸福。",
+        "sentence_en": "I love my happy family!"
+      },
+      "L3": {
+        "sentence_zh": "一家人在一起最幸福。",
+        "sentence_en": "My family cares for each other.",
+        "fact": "每个家庭的人数不一样，但都充满爱。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "fam-friend",
+    "lane": "look",
+    "type": "object",
+    "section": "family",
+    "zh": "好朋友",
+    "en": "friend",
+    "pinyin": "hǎo péng you",
+    "emoji": "🧑‍🤝‍🧑",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "见到好朋友挥挥手、笑一笑。",
+      "prompt": "说出一个你最喜欢的好朋友名字吧！"
+    },
+    "art": {
+      "subject": "cute friend, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "好朋友手拉手一起玩。",
+        "sentence_en": "You are my good friend!"
+      },
+      "L3": {
+        "sentence_zh": "好朋友手拉手一起玩。",
+        "sentence_en": "Friends share, smile, and play together.",
+        "fact": "学会分享和说谢谢，能交到更多好朋友。"
+      }
+    },
+    "scene": "outdoor"
+  },
+  {
+    "id": "act-run",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "跑",
+    "en": "run",
+    "pinyin": "pǎo",
+    "emoji": "🏃",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "跑步时双臂摆动，眼睛要看前方哦。",
+      "prompt": "原地快快小碎步跑 5 秒吧！"
+    },
+    "art": {
+      "subject": "cute run, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "迈开小脚快快跑。",
+        "sentence_en": "Run, run, run fast!"
+      },
+      "L3": {
+        "sentence_zh": "迈开小脚快快跑。",
+        "sentence_en": "Let's run like a happy puppy.",
+        "fact": "跑步可以让小腿变得更有力量。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-jump",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "跳",
+    "en": "jump",
+    "pinyin": "tiào",
+    "emoji": "🦘",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "小袋鼠和小青蛙都是跳高高手。",
+      "prompt": "喊一声 Jump! 轻轻原地跳三下！"
+    },
+    "art": {
+      "subject": "cute jump, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "学小青蛙往上跳。",
+        "sentence_en": "Jump up high!"
+      },
+      "L3": {
+        "sentence_zh": "学小青蛙往上跳。",
+        "sentence_en": "Can you jump like a frog?",
+        "fact": "双脚一起起跳落地要轻轻弯曲膝盖。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-clap",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "拍手",
+    "en": "clap",
+    "pinyin": "pāi shǒu",
+    "emoji": "👏",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "听着儿歌拍手，节拍越来越稳啦。",
+      "prompt": "跟着念 Clap, clap, clap! 拍三下！"
+    },
+    "art": {
+      "subject": "cute clap, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "开心的时候拍拍手。",
+        "sentence_en": "Clap, clap, clap your hands!"
+      },
+      "L3": {
+        "sentence_zh": "开心的时候拍拍手。",
+        "sentence_en": "Let's clap along to the song.",
+        "fact": "拍手能锻炼双手配合和节奏感。"
+      }
+    },
+    "actionKind": "clap"
+  },
+  {
+    "id": "act-wave",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "挥手",
+    "en": "wave",
+    "pinyin": "huī shǒu",
+    "emoji": "👋",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "见面挥手打招呼，分开挥手说再见。",
+      "prompt": "对着屏幕用力挥挥手吧！"
+    },
+    "art": {
+      "subject": "cute wave, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "见到朋友挥挥手。",
+        "sentence_en": "Wave hello to friends!"
+      },
+      "L3": {
+        "sentence_zh": "见到朋友挥挥手。",
+        "sentence_en": "Wave your hand and say bye-bye.",
+        "fact": "挥手是全世界都懂的友好动作。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-dance",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "跳舞",
+    "en": "dance",
+    "pinyin": "tiào wǔ",
+    "emoji": "💃",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "听到喜欢的歌就跟着扭一扭腰吧。",
+      "prompt": "放一首儿歌，和爸爸妈妈一起 Dance!"
+    },
+    "art": {
+      "subject": "cute dance, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "跟着音乐摇摆跳舞。",
+        "sentence_en": "Dance to the happy music!"
+      },
+      "L3": {
+        "sentence_zh": "跟着音乐摇摆跳舞。",
+        "sentence_en": "Spin and wiggle when you dance!",
+        "fact": "跳舞能帮助宝宝放松和表达快乐。"
+      }
+    },
+    "actionKind": "spin"
+  },
+  {
+    "id": "act-sleep",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "睡觉",
+    "en": "sleep",
+    "pinyin": "shuì jiào",
+    "emoji": "😴",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "晚上关灯拉窗帘，安安静静入睡。",
+      "prompt": "假装打个小哈欠，闭眼假睡三秒吧。"
+    },
+    "art": {
+      "subject": "cute sleep, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "闭上眼睛呼呼睡。",
+        "sentence_en": "Shh, time to sleep!"
+      },
+      "L3": {
+        "sentence_zh": "闭上眼睛呼呼睡。",
+        "sentence_en": "Good sleep helps little bodies grow.",
+        "fact": "睡觉时身体会悄悄长高长壮。"
+      }
+    },
+    "actionKind": "sleep"
+  },
+  {
+    "id": "act-eat",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "吃",
+    "en": "eat",
+    "pinyin": "chī",
+    "emoji": "🍽️",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "蔬菜水果都要吃，才能变成小超人。",
+      "prompt": "假装拿着小勺子香香吃一口吧！"
+    },
+    "art": {
+      "subject": "cute eat, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "张大嘴巴香香吃。",
+        "sentence_en": "Yum! Eat your yummy food."
+      },
+      "L3": {
+        "sentence_zh": "张大嘴巴香香吃。",
+        "sentence_en": "Chew slowly when you eat meals.",
+        "fact": "细嚼慢咽对小肚子更友好。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-drink",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "喝",
+    "en": "drink",
+    "pinyin": "hē",
+    "emoji": "🥤",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "玩出汗后记得及时喝几口温水。",
+      "prompt": "端起小杯子做个喝水动作吧。"
+    },
+    "art": {
+      "subject": "cute drink, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "口渴的时候喝温水。",
+        "sentence_en": "Take a sip and drink!"
+      },
+      "L3": {
+        "sentence_zh": "口渴的时候喝温水。",
+        "sentence_en": "Drink water every day to stay well.",
+        "fact": "多喝白开水比喝甜饮料更健康。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-wash",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "洗",
+    "en": "wash",
+    "pinyin": "xǐ",
+    "emoji": "🫧",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "搓手心、搓手背、搓指缝，冲洗干净。",
+      "prompt": "学小猫洗脸和搓泡泡手吧！"
+    },
+    "art": {
+      "subject": "cute wash, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "搓出泡泡把脸洗。",
+        "sentence_en": "Wash, wash, wash your hands!"
+      },
+      "L3": {
+        "sentence_zh": "搓出泡泡把脸洗。",
+        "sentence_en": "Bubbles wash away tiny dirty germs.",
+        "fact": "饭前便后要用肥皂认真搓手手。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-hug",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "抱抱",
+    "en": "hug",
+    "pinyin": "bào bao",
+    "emoji": "🤗",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "难过或开心时都可以张开双臂抱抱。",
+      "prompt": "抱一抱身边的大人或小熊娃娃吧。"
+    },
+    "art": {
+      "subject": "cute hug, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "给家人一个大抱抱。",
+        "sentence_en": "Give a big warm hug!"
+      },
+      "L3": {
+        "sentence_zh": "给家人一个大抱抱。",
+        "sentence_en": "A gentle hug feels cozy inside.",
+        "fact": "拥抱能让心情马上变暖暖的。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-smile",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "笑",
+    "en": "smile",
+    "pinyin": "xiào",
+    "emoji": "😄",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "照照镜子，看看自己笑起来有多甜。",
+      "prompt": "对着镜子做个大大的 Smile!"
+    },
+    "art": {
+      "subject": "cute smile, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "嘴角翘起笑眯眯。",
+        "sentence_en": "Show me a big smile!"
+      },
+      "L3": {
+        "sentence_zh": "嘴角翘起笑眯眯。",
+        "sentence_en": "Your smile brightens the whole room.",
+        "fact": "微笑是最漂亮的表情。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-fly",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "飞",
+    "en": "fly",
+    "pinyin": "fēi",
+    "emoji": "🕊️",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "我们还可以坐飞机飞过白白的云朵。",
+      "prompt": "张开双手学小鸟绕圈飞一飞吧！"
+    },
+    "art": {
+      "subject": "cute fly, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "张开翅膀高高飞。",
+        "sentence_en": "Spread wings and fly high!"
+      },
+      "L3": {
+        "sentence_zh": "张开翅膀高高飞。",
+        "sentence_en": "Birds and airplanes fly in the sky.",
+        "fact": "小鸟扇动翅膀就能飞上大树和天空。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-walk",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "走",
+    "en": "walk",
+    "pinyin": "zǒu",
+    "emoji": "🚶",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "抬头挺胸迈小步，节奏稳稳哒。",
+      "prompt": "学小企鹅一步一步慢慢走！"
+    },
+    "art": {
+      "subject": "cute walk, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "挺直腰背稳稳走。",
+        "sentence_en": "Walk, walk, step by step!"
+      },
+      "L3": {
+        "sentence_zh": "挺直腰背稳稳走。",
+        "sentence_en": "Walk nicely inside the house.",
+        "fact": "室内慢慢走，安全不容易摔倒。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-hop",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "单脚跳/蹦",
+    "en": "hop",
+    "pinyin": "bèng",
+    "emoji": "🐰",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "小兔子蹦蹦跳，耳朵一甩一甩真可爱。",
+      "prompt": "学小兔子原地蹦三下吧！"
+    },
+    "art": {
+      "subject": "cute hop, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "学小兔子一蹦一蹦。",
+        "sentence_en": "Hop, hop, little bunny!"
+      },
+      "L3": {
+        "sentence_zh": "学小兔子一蹦一蹦。",
+        "sentence_en": "Can you hop on one foot?",
+        "fact": "单脚跳能很好地锻炼身体平衡感。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-climb",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "爬",
+    "en": "climb",
+    "pinyin": "pá",
+    "emoji": "🧗",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "在公园爬架上玩一定要抓紧扶手哦。",
+      "prompt": "做个小猴子慢慢往上爬的动作！"
+    },
+    "art": {
+      "subject": "cute climb, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "手脚并用往上爬。",
+        "sentence_en": "Climb up slowly, hold tight!"
+      },
+      "L3": {
+        "sentence_zh": "手脚并用往上爬。",
+        "sentence_en": "Look where your feet step when climbing.",
+        "fact": "爬行和攀爬能锻炼手脚和核心力量。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-sit",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "坐",
+    "en": "sit",
+    "pinyin": "zuò",
+    "emoji": "🪑",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "背靠椅子，两只小脚放平在地上。",
+      "prompt": "马上坐端正，喊一声 Sit down!"
+    },
+    "art": {
+      "subject": "cute sit, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "端端正正坐下来。",
+        "sentence_en": "Sit down nicely, please!"
+      },
+      "L3": {
+        "sentence_zh": "端端正正坐下来。",
+        "sentence_en": "Sit criss-cross for story time.",
+        "fact": "看书和吃饭时坐端正更舒服健康。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-stand",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "站",
+    "en": "stand",
+    "pinyin": "zhàn",
+    "emoji": "🧍",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "说 Stand up 的时候马上站起来试试。",
+      "prompt": "我们来玩听口令 Sit / Stand 游戏！"
+    },
+    "art": {
+      "subject": "cute stand, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "挺起胸膛站起来。",
+        "sentence_en": "Stand up tall like a tree!"
+      },
+      "L3": {
+        "sentence_zh": "挺起胸膛站起来。",
+        "sentence_en": "Stand ready when the game starts.",
+        "fact": "站姿挺拔像一棵笔直的小树苗。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-wake-up",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "起床",
+    "en": "wake up",
+    "pinyin": "qǐ chuáng",
+    "emoji": "⏰",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "太阳公公照进来，伸大懒腰说早安。",
+      "prompt": "张开双臂大大伸个懒腰吧！"
+    },
+    "art": {
+      "subject": "cute wake up, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "伸个懒腰起床啦。",
+        "sentence_en": "Wake up, sleepyhead!"
+      },
+      "L3": {
+        "sentence_zh": "伸个懒腰起床啦。",
+        "sentence_en": "Stretch arms wide to greet morning.",
+        "fact": "早睡早起身体好，精神一整天。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-kick",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "踢",
+    "en": "kick",
+    "pinyin": "tī",
+    "emoji": "⚽",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "踢球要在空旷的草地或公园里哦。",
+      "prompt": "假装抬脚轻轻踢一下空气足球！"
+    },
+    "art": {
+      "subject": "cute kick, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "轻轻把球踢出去。",
+        "sentence_en": "Kick the round ball far!"
+      },
+      "L3": {
+        "sentence_zh": "轻轻把球踢出去。",
+        "sentence_en": "Look at the ball before you kick.",
+        "fact": "踢球能锻炼腿部力量和眼脚配合。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-throw",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "扔/投",
+    "en": "throw",
+    "pinyin": "rēng",
+    "emoji": "🥎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "把球抛向大人时动作要轻柔。",
+      "prompt": "做个轻轻投球的动作吧！"
+    },
+    "art": {
+      "subject": "cute throw, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "轻轻把球抛过去。",
+        "sentence_en": "Throw the soft ball gently!"
+      },
+      "L3": {
+        "sentence_zh": "轻轻把球抛过去。",
+        "sentence_en": "Toss toys into the tidy bin.",
+        "fact": "抛接软球是很好玩的亲子合作游戏。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-catch",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "接",
+    "en": "catch",
+    "pinyin": "jiē",
+    "emoji": "🤲",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "双手捧成小碗状更容易接住球哦。",
+      "prompt": "双手打开做个接球准备！"
+    },
+    "art": {
+      "subject": "cute catch, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "张开双手接住球。",
+        "sentence_en": "Eyes up! Catch the ball!"
+      },
+      "L3": {
+        "sentence_zh": "张开双手接住球。",
+        "sentence_en": "Hold both hands ready to catch.",
+        "fact": "接球需要盯着球看，练专注力超棒。"
+      }
+    },
+    "actionKind": "clap"
+  },
+  {
+    "id": "act-push",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "推",
+    "en": "push",
+    "pinyin": "tuī",
+    "emoji": "🫸",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "在超市可以帮爸爸妈妈推小推车。",
+      "prompt": "双手向前做推一推的动作！"
+    },
+    "art": {
+      "subject": "cute push, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "用力把门轻轻推开。",
+        "sentence_en": "Push, push, push the cart!"
+      },
+      "L3": {
+        "sentence_zh": "用力把门轻轻推开。",
+        "sentence_en": "Push toy cars across the floor.",
+        "fact": "推力和拉力是一对有趣的物理小帮手。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-pull",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "拉",
+    "en": "pull",
+    "pinyin": "lā",
+    "emoji": "🫷",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "拔萝卜童谣里大家就在一起拉呀拉。",
+      "prompt": "双手握拳往身边做拉一拉的动作！"
+    },
+    "art": {
+      "subject": "cute pull, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "拉住绳子往回拉。",
+        "sentence_en": "Pull, pull, pull the wagon!"
+      },
+      "L3": {
+        "sentence_zh": "拉住绳子往回拉。",
+        "sentence_en": "Tug gently on the zipper pull.",
+        "fact": "拉拉链、拉窗帘都要用到拉的力气。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-read",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "读/看书",
+    "en": "read",
+    "pinyin": "dú",
+    "emoji": "📖",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "看书时记得离远一点、光线亮亮的。",
+      "prompt": "做出轻轻翻书页的动作吧。"
+    },
+    "art": {
+      "subject": "cute read, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "捧着绘本安静读。",
+        "sentence_en": "Let's read a fun book!"
+      },
+      "L3": {
+        "sentence_zh": "捧着绘本安静读。",
+        "sentence_en": "Turn each page gently with fingers.",
+        "fact": "每天一起读 10 分钟绘本最幸福啦。"
+      }
+    },
+    "actionKind": "bounce"
+  },
+  {
+    "id": "act-draw",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "画",
+    "en": "draw",
+    "pinyin": "huà",
+    "emoji": "🖍️",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "可以在「画一画」模块里尽情创作！",
+      "prompt": "用手指在空中画一个大太阳吧！"
+    },
+    "art": {
+      "subject": "cute draw, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "拿小蜡笔来画画。",
+        "sentence_en": "Draw a bright big sun!"
+      },
+      "L3": {
+        "sentence_zh": "拿小蜡笔来画画。",
+        "sentence_en": "Drawing helps tell stories with pictures.",
+        "fact": "从涂鸦圆圈和线条开始就是小小画家。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-sing",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "唱",
+    "en": "sing",
+    "pinyin": "chàng",
+    "emoji": "🎤",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "不管唱得好不好听，开心最重要。",
+      "prompt": "一起唱一句 Twinkle twinkle little star!"
+    },
+    "art": {
+      "subject": "cute sing, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "张开小嘴唱首歌。",
+        "sentence_en": "Sing a happy little song!"
+      },
+      "L3": {
+        "sentence_zh": "张开小嘴唱首歌。",
+        "sentence_en": "Singing helps us remember new words.",
+        "fact": "用英文儿歌记单词又快又开心。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "act-laugh",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "大笑",
+    "en": "laugh",
+    "pinyin": "dà xiào",
+    "emoji": "😂",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "讲个好玩的小动作就能逗得宝宝咯咯笑。",
+      "prompt": "学小老虎哈哈哈大笑两声吧！"
+    },
+    "art": {
+      "subject": "cute laugh, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "哈哈大笑真开心。",
+        "sentence_en": "Ha ha! Laugh out loud!"
+      },
+      "L3": {
+        "sentence_zh": "哈哈大笑真开心。",
+        "sentence_en": "Laughter makes everyone feel so good.",
+        "fact": "哈哈大笑能让好心情传染给全家。"
+      }
+    },
+    "actionKind": "jump"
+  },
+  {
+    "id": "act-swim",
+    "lane": "look",
+    "type": "object",
+    "section": "actions",
+    "zh": "游泳",
+    "en": "swim",
+    "pinyin": "yóu yǒng",
+    "emoji": "🏊",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "游泳像小鱼和青蛙一样在水里滑行。",
+      "prompt": "伸开双臂学小青蛙划水吧！"
+    },
+    "art": {
+      "subject": "cute swim, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "学小鱼儿划水游。",
+        "sentence_en": "Swim, swim, splash the water!"
+      },
+      "L3": {
+        "sentence_zh": "学小鱼儿划水游。",
+        "sentence_en": "Kick your feet to swim ahead.",
+        "fact": "小朋友下水玩必须有大人时刻陪着。"
+      }
+    },
+    "actionKind": "wave"
+  },
+  {
+    "id": "phr-hello",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "你好",
+    "en": "hello",
+    "pinyin": "nǐ hǎo",
+    "emoji": "🙋",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "不管是早晨还是下午都可以说 hello。",
+      "prompt": "挥挥手大声喊一声 Hello!"
+    },
+    "art": {
+      "subject": "cute hello, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "见到人笑眯眯说你好。",
+        "sentence_en": "Hello! Nice to see you!"
+      },
+      "L3": {
+        "sentence_zh": "见到人笑眯眯说你好。",
+        "sentence_en": "Say hello with a cheerful wave.",
+        "fact": "hello 是英语里最常用的打招呼词。"
+      }
+    }
+  },
+  {
+    "id": "phr-bye-bye",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "再见",
+    "en": "bye-bye",
+    "pinyin": "zài jiàn",
+    "emoji": "👋",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "告别时有礼貌，下次见面更开心。",
+      "prompt": "挥挥手说一句 Bye-bye!"
+    },
+    "art": {
+      "subject": "cute bye-bye, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "分别时挥手说再见。",
+        "sentence_en": "Bye-bye! See you soon!"
+      },
+      "L3": {
+        "sentence_zh": "分别时挥手说再见。",
+        "sentence_en": "Wave goodbye when leaving the park.",
+        "fact": "再见也可以说 goodbye 或 see you。"
+      }
+    }
+  },
+  {
+    "id": "phr-good-morning",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "早上好",
+    "en": "good morning",
+    "pinyin": "zǎo shang hǎo",
+    "emoji": "🌅",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "太阳公公出来的时候就用这句。",
+      "prompt": "起床后对爸爸妈妈说 Good morning!"
+    },
+    "art": {
+      "subject": "cute good morning, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "早晨起来说早上好。",
+        "sentence_en": "Good morning, sunny day!"
+      },
+      "L3": {
+        "sentence_zh": "早晨起来说早上好。",
+        "sentence_en": "Say good morning after waking up.",
+        "fact": "每天早起的第一句礼貌问候。"
+      }
+    }
+  },
+  {
+    "id": "phr-good-night",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "晚安",
+    "en": "good night",
+    "pinyin": "wǎn ān",
+    "emoji": "🌙",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "也可以对小熊和绘本说一句晚安。",
+      "prompt": "轻轻挥手说一句 Good night!"
+    },
+    "art": {
+      "subject": "cute good night, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "睡前抱抱说晚安。",
+        "sentence_en": "Good night, sweet dreams!"
+      },
+      "L3": {
+        "sentence_zh": "睡前抱抱说晚安。",
+        "sentence_en": "Turn off lights and say good night.",
+        "fact": "说完晚安就能安心进入甜甜的梦乡。"
+      }
+    }
+  },
+  {
+    "id": "phr-see-you",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "待会见",
+    "en": "see you",
+    "pinyin": "dài huì jiàn",
+    "emoji": "👀",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "去幼儿园和爸爸妈妈分别时可以这样说。",
+      "prompt": "笑着对大家说 See you!"
+    },
+    "art": {
+      "subject": "cute see you, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "去上学挥手说明天见。",
+        "sentence_en": "See you later, friend!"
+      },
+      "L3": {
+        "sentence_zh": "去上学挥手说明天见。",
+        "sentence_en": "Friends say see you after play.",
+        "fact": "比 bye-bye 更带期待，说明很快又见面。"
+      }
+    }
+  },
+  {
+    "id": "phr-please",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "请",
+    "en": "please",
+    "pinyin": "qǐng",
+    "emoji": "🙏",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "不管向谁借东西或要水喝都可以加上它。",
+      "prompt": "伸出小手试着说 Water, please!"
+    },
+    "art": {
+      "subject": "cute please, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "想要帮忙时说声请。",
+        "sentence_en": "Apple, please! Magic word."
+      },
+      "L3": {
+        "sentence_zh": "想要帮忙时说声请。",
+        "sentence_en": "Saying please makes requests super kind.",
+        "fact": "please 是英语里的魔法礼貌词。"
+      }
+    }
+  },
+  {
+    "id": "phr-youre-welcome",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "不客气",
+    "en": "you're welcome",
+    "pinyin": "bú kè qi",
+    "emoji": "😊",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一问一答最有礼貌啦。",
+      "prompt": "大人说 Thank you，宝宝来答 You're welcome!"
+    },
+    "art": {
+      "subject": "cute you're welcome, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "别人说谢谢我答不客气。",
+        "sentence_en": "You're welcome, my friend!"
+      },
+      "L3": {
+        "sentence_zh": "别人说谢谢我答不客气。",
+        "sentence_en": "Answer thank you with a smile.",
+        "fact": "别人感谢我们时可以温柔回这句。"
+      }
+    }
+  },
+  {
+    "id": "phr-excuse-me",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "借过/打扰一下",
+    "en": "excuse me",
+    "pinyin": "jiè guò",
+    "emoji": "🫶",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "小小年纪就懂尊重别人超棒！",
+      "prompt": "假装从沙发前经过，说一声 Excuse me!"
+    },
+    "art": {
+      "subject": "cute excuse me, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "想从旁边过去说借过。",
+        "sentence_en": "Excuse me, coming through!"
+      },
+      "L3": {
+        "sentence_zh": "想从旁边过去说借过。",
+        "sentence_en": "Say excuse me when needing space.",
+        "fact": "需要从别人面前经过或打喷嚏后都可以说。"
+      }
+    }
+  },
+  {
+    "id": "phr-share",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "分享",
+    "en": "share",
+    "pinyin": "fēn xiǎng",
+    "emoji": "🤲",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "分享不是全给别人，而是一起轮流玩。",
+      "prompt": "把手里的小玩具递一下说 Share!"
+    },
+    "art": {
+      "subject": "cute share, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "好玩的玩具一起分享。",
+        "sentence_en": "Let's share our toys!"
+      },
+      "L3": {
+        "sentence_zh": "好玩的玩具一起分享。",
+        "sentence_en": "Sharing makes games twice as fun.",
+        "fact": "和小朋友分享一块积木或小饼干很快乐。"
+      }
+    }
+  },
+  {
+    "id": "phr-my-turn",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "轮到我啦",
+    "en": "my turn",
+    "pinyin": "lún dào wǒ la",
+    "emoji": "☝️",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "说完 my turn 下一轮也可以说 your turn。",
+      "prompt": "排队时轻轻举手说 My turn!"
+    },
+    "art": {
+      "subject": "cute my turn, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "排好队等轮到我啦。",
+        "sentence_en": "Wait nicely—now my turn!"
+      },
+      "L3": {
+        "sentence_zh": "排好队等轮到我啦。",
+        "sentence_en": "Take turns sliding at the playground.",
+        "fact": "小朋友一起玩轮流等待很重要。"
+      }
+    }
+  },
+  {
+    "id": "phr-more-please",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "再来一点",
+    "en": "more please",
+    "pinyin": "zài lái yì diǎn",
+    "emoji": "➕",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "听完故事还想听一遍也可以说 More please!",
+      "prompt": "想要再听一遍时大声说 More please!"
+    },
+    "art": {
+      "subject": "cute more please, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "还想再吃再玩就说它。",
+        "sentence_en": "More, please! So yummy."
+      },
+      "L3": {
+        "sentence_zh": "还想再吃再玩就说它。",
+        "sentence_en": "Ask for more fruit with kind words.",
+        "fact": "超实用幼儿开口短语，代替哭闹表达需求。"
+      }
+    }
+  },
+  {
+    "id": "phr-all-done",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "好啦/完毕",
+    "en": "all done",
+    "pinyin": "hǎo la",
+    "emoji": "✅",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "说完 all done 就可以把餐具或玩具归位啦。",
+      "prompt": "张开小手晃一晃说 All done!"
+    },
+    "art": {
+      "subject": "cute all done, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "吃完饭收好说好啦。",
+        "sentence_en": "All done! Great job eating."
+      },
+      "L3": {
+        "sentence_zh": "吃完饭收好说好啦。",
+        "sentence_en": "Hands up! All done playing now.",
+        "fact": "宝宝吃饱饭、玩好玩具时表达结束超好用。"
+      }
+    }
+  },
+  {
+    "id": "phr-help-me",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "帮帮我",
+    "en": "help me",
+    "pinyin": "bāng bāng wǒ",
+    "emoji": "🆘",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "试过一次做不到就开口喊 help me。",
+      "prompt": "拧瓶盖打不开时可以礼貌说 Help me, please!"
+    },
+    "art": {
+      "subject": "cute help me, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "打不开盖子就说帮帮我。",
+        "sentence_en": "Help me, Mommy, please!"
+      },
+      "L3": {
+        "sentence_zh": "打不开盖子就说帮帮我。",
+        "sentence_en": "It's brave to ask for help.",
+        "fact": "遇到困难不会做没关系，勇敢求助很聪明。"
+      }
+    }
+  },
+  {
+    "id": "phr-water-please",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "我想喝水",
+    "en": "water please",
+    "pinyin": "wǒ xiǎng hē shuǐ",
+    "emoji": "💧",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "喝完水别忘了再说一句 Thank you!",
+      "prompt": "现在渴不渴？试着说 Water, please!"
+    },
+    "art": {
+      "subject": "cute water please, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "口渴了开口说要喝水。",
+        "sentence_en": "Water, please! I'm thirsty."
+      },
+      "L3": {
+        "sentence_zh": "口渴了开口说要喝水。",
+        "sentence_en": "Ask politely when you need a drink.",
+        "fact": "日常最刚需的需求表达之一。"
+      }
+    }
+  },
+  {
+    "id": "phr-potty",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "上厕所",
+    "en": "potty",
+    "pinyin": "shàng cè suǒ",
+    "emoji": "🚽",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "去完厕所记得冲水再洗洗小手。",
+      "prompt": "教宝宝着急时直接大声喊 Potty!"
+    },
+    "art": {
+      "subject": "cute potty, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "想尿尿早点说上厕所。",
+        "sentence_en": "Potty time! Let's go."
+      },
+      "L3": {
+        "sentence_zh": "想尿尿早点说上厕所。",
+        "sentence_en": "Tell grown-ups early before potty time.",
+        "fact": "会提前表达上厕所是独立自理的大进步。"
+      }
+    }
+  },
+  {
+    "id": "phr-i-love-you",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "我爱你",
+    "en": "i love you",
+    "pinyin": "wǒ ài nǐ",
+    "emoji": "❤️",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "睡前或早晨都可以悄悄贴在耳朵边说。",
+      "prompt": "比个小爱心大声说 I love you!"
+    },
+    "art": {
+      "subject": "cute i love you, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "给爸爸妈妈说我爱你。",
+        "sentence_en": "I love you so much!"
+      },
+      "L3": {
+        "sentence_zh": "给爸爸妈妈说我爱你。",
+        "sentence_en": "Warm words make hearts feel sunny.",
+        "fact": "天天表达爱意的孩子内心更温暖自信。"
+      }
+    }
+  },
+  {
+    "id": "phr-lets-play",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "一起玩吧",
+    "en": "let's play",
+    "pinyin": "yì qǐ wán ba",
+    "emoji": "🎈",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "拉起小伙伴或家人的手出发吧！",
+      "prompt": "挥挥小手招呼大家 Let's play!"
+    },
+    "art": {
+      "subject": "cute let's play, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "找朋友一起快乐玩吧。",
+        "sentence_en": "Let's play blocks together!"
+      },
+      "L3": {
+        "sentence_zh": "找朋友一起快乐玩吧。",
+        "sentence_en": "Invite a friend with happy smiles.",
+        "fact": "在公园想加入小朋友游戏时超级好用。"
+      }
+    }
+  },
+  {
+    "id": "phr-lets-go",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "出发啦",
+    "en": "let's go",
+    "pinyin": "chū fā la",
+    "emoji": "🚀",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "喊完这句小朋友拖延都会少一点哦。",
+      "prompt": "一起大喊 Ready? Let's go!"
+    },
+    "art": {
+      "subject": "cute let's go, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "背上小书包出发啦。",
+        "sentence_en": "Ready? Let's go outside!"
+      },
+      "L3": {
+        "sentence_zh": "背上小书包出发啦。",
+        "sentence_en": "Put on shoes and call let's go.",
+        "fact": "出门散步、上幼儿园前喊一声仪式感拉满。"
+      }
+    }
+  },
+  {
+    "id": "phr-stop",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "停下",
+    "en": "stop",
+    "pinyin": "tíng xià",
+    "emoji": "🛑",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "听到 stop 就马上站住不动！",
+      "prompt": "我们来玩 Stop and Go 冻住游戏吧！"
+    },
+    "art": {
+      "subject": "cute stop, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "看见红灯快快停下。",
+        "sentence_en": "Stop! Look both ways."
+      },
+      "L3": {
+        "sentence_zh": "看见红灯快快停下。",
+        "sentence_en": "Freeze like a statue on stop!",
+        "fact": "过马路或玩一二三木头人时最关键的安全词。"
+      }
+    }
+  },
+  {
+    "id": "phr-wait",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "等一下",
+    "en": "wait",
+    "pinyin": "děng yí xià",
+    "emoji": "⏳",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "等红灯、等妈妈穿鞋都要用 wait。",
+      "prompt": "学小乌龟安静数一二三 Wait!"
+    },
+    "art": {
+      "subject": "cute wait, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "排好队耐心等一下。",
+        "sentence_en": "Wait a second, please!"
+      },
+      "L3": {
+        "sentence_zh": "排好队耐心等一下。",
+        "sentence_en": "Good things come while we wait.",
+        "fact": "学会等待几秒钟能慢慢练出好脾气。"
+      }
+    }
+  },
+  {
+    "id": "phr-be-careful",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "小心一点",
+    "en": "be careful",
+    "pinyin": "xiǎo xīn yì diǎn",
+    "emoji": "⚠️",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "温柔提醒比大声吓唬更有安全感。",
+      "prompt": "下台阶时轻轻提醒自己 Be careful!"
+    },
+    "art": {
+      "subject": "cute be careful, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "端水走楼梯小心一点。",
+        "sentence_en": "Be careful on the stairs!"
+      },
+      "L3": {
+        "sentence_zh": "端水走楼梯小心一点。",
+        "sentence_en": "Watch your step when walking fast.",
+        "fact": "提醒自己注意脚下、远离烫的东西。"
+      }
+    }
+  },
+  {
+    "id": "phr-yummy",
+    "lane": "look",
+    "type": "object",
+    "section": "phrases",
+    "zh": "真好吃",
+    "en": "yummy",
+    "pinyin": "zhēn hǎo chī",
+    "emoji": "😋",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "摸着小肚子转圈圈喊 Yummy 超可爱。",
+      "prompt": "说说今天吃到的什么最 Yummy?"
+    },
+    "art": {
+      "subject": "cute yummy, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "吃到水果摸肚子真好吃。",
+        "sentence_en": "Mmm, this tastes yummy!"
+      },
+      "L3": {
+        "sentence_zh": "吃到水果摸肚子真好吃。",
+        "sentence_en": "Rub your tummy and say yummy.",
+        "fact": "吃到喜欢的饭菜水果时最有感染力的词。"
+      }
+    }
+  },
+  {
+    "id": "sea-spring",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "春天",
+    "en": "spring",
+    "pinyin": "chūn tiān",
+    "emoji": "🌸",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一年有春夏秋冬四个季节，春天排第一。",
+      "prompt": "找找窗外有没有开出春天的小花？"
+    },
+    "art": {
+      "subject": "cute spring, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "春天花开小草发芽。",
+        "sentence_en": "Warm spring brings pretty flowers!"
+      },
+      "L3": {
+        "sentence_zh": "春天花开小草发芽。",
+        "sentence_en": "Butterflies wake up in sunny spring.",
+        "fact": "春天天气暖暖的，树叶冒出嫩嫩的新芽。"
+      }
+    }
+  },
+  {
+    "id": "sea-summer",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "夏天",
+    "en": "summer",
+    "pinyin": "xià tiān",
+    "emoji": "🍉",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "出门要戴遮阳帽、涂防晒和多喝水。",
+      "prompt": "说说夏天你最喜欢做什么？"
+    },
+    "art": {
+      "subject": "cute summer, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "夏天吃冰西瓜真凉快。",
+        "sentence_en": "Sunny summer is hot and bright!"
+      },
+      "L3": {
+        "sentence_zh": "夏天吃冰西瓜真凉快。",
+        "sentence_en": "Swim and eat watermelon in summer.",
+        "fact": "夏天太阳公公很早就起床，白天最长。"
+      }
+    }
+  },
+  {
+    "id": "sea-autumn",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "秋天",
+    "en": "autumn",
+    "pinyin": "qiū tiān",
+    "emoji": "🍂",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "天气慢慢变凉，记得加一件小外套。",
+      "prompt": "捡一片漂亮落叶当小书签吧！"
+    },
+    "art": {
+      "subject": "cute autumn, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "秋天树叶变黄落下来。",
+        "sentence_en": "Golden leaves fall in autumn!"
+      },
+      "L3": {
+        "sentence_zh": "秋天树叶变黄落下来。",
+        "sentence_en": "Crisp air and sweet apples arrive.",
+        "fact": "秋天又叫 fall，果园里的苹果橘子都熟了。"
+      }
+    }
+  },
+  {
+    "id": "sea-winter",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "冬天",
+    "en": "winter",
+    "pinyin": "dōng tiān",
+    "emoji": "☃️",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "出门要戴上帽子手套暖暖的。",
+      "prompt": "冬天你想不想堆一个大雪人呀？"
+    },
+    "art": {
+      "subject": "cute winter, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "冬天穿棉衣堆雪人。",
+        "sentence_en": "Chilly winter brings white snow!"
+      },
+      "L3": {
+        "sentence_zh": "冬天穿棉衣堆雪人。",
+        "sentence_en": "Wear cozy mittens and warm scarves.",
+        "fact": "冬天白天短晚上长，好多小动物会冬眠。"
+      }
+    }
+  },
+  {
+    "id": "time-morning",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "早晨",
+    "en": "morning",
+    "pinyin": "zǎo chén",
+    "emoji": "🌄",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "公鸡打鸣、小鸟唱歌叫大家起床。",
+      "prompt": "早晨你起床先做什么呀？"
+    },
+    "art": {
+      "subject": "cute morning, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "早晨起床太阳升起来。",
+        "sentence_en": "Bright morning starts our day!"
+      },
+      "L3": {
+        "sentence_zh": "早晨起床太阳升起来。",
+        "sentence_en": "Brush teeth and eat breakfast in morning.",
+        "fact": "早晨是我们开始新一天的好时光。"
+      }
+    }
+  },
+  {
+    "id": "time-afternoon",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "下午",
+    "en": "afternoon",
+    "pinyin": "xià wǔ",
+    "emoji": "☀️",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "下午常常适合读绘本、出门散步。",
+      "prompt": "说说下午最想玩什么玩具？"
+    },
+    "art": {
+      "subject": "cute afternoon, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "下午在公园晒暖阳。",
+        "sentence_en": "Play gently in the afternoon!"
+      },
+      "L3": {
+        "sentence_zh": "下午在公园晒暖阳。",
+        "sentence_en": "Snack time comes after a nap.",
+        "fact": "吃完午饭睡完午觉就是快乐的下午。"
+      }
+    }
+  },
+  {
+    "id": "time-evening",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "傍晚",
+    "en": "evening",
+    "pinyin": "bàng wǎn",
+    "emoji": "🌆",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "傍晚要回家吃晚饭、洗香香澡。",
+      "prompt": "看看夕阳像不像一颗大橘子？"
+    },
+    "art": {
+      "subject": "cute evening, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "傍晚夕阳红彤彤。",
+        "sentence_en": "Orange skies glow each evening!"
+      },
+      "L3": {
+        "sentence_zh": "傍晚夕阳红彤彤。",
+        "sentence_en": "Families come home to eat dinner.",
+        "fact": "太阳公公慢慢落山，天空染上橘红色。"
+      }
+    }
+  },
+  {
+    "id": "time-night",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "夜晚",
+    "en": "night",
+    "pinyin": "yè wǎn",
+    "emoji": "🌃",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "猫头鹰和萤火虫会在夜晚醒来。",
+      "prompt": "数一数夜晚窗外有几颗星星？"
+    },
+    "art": {
+      "subject": "cute night, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "夜晚月亮星星闪闪亮。",
+        "sentence_en": "Stars twinkle softly at night!"
+      },
+      "L3": {
+        "sentence_zh": "夜晚月亮星星闪闪亮。",
+        "sentence_en": "Time to cuddle up and rest.",
+        "fact": "太阳落下去、月亮升起来就是夜晚。"
+      }
+    }
+  },
+  {
+    "id": "time-today",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "今天",
+    "en": "today",
+    "pinyin": "jīn tiān",
+    "emoji": "📅",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "昨天过去了，今天就在我们眼前。",
+      "prompt": "今天开心吗？说一句 Happy today!"
+    },
+    "art": {
+      "subject": "cute today, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "今天就是现在这一天。",
+        "sentence_en": "Today is a brand new day!"
+      },
+      "L3": {
+        "sentence_zh": "今天就是现在这一天。",
+        "sentence_en": "We can learn something fun today.",
+        "fact": "今天是我们正在度过的这一天。"
+      }
+    }
+  },
+  {
+    "id": "time-tomorrow",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "明天",
+    "en": "tomorrow",
+    "pinyin": "míng tiān",
+    "emoji": "🔜",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "明天可以把没玩够的游戏接着玩。",
+      "prompt": "猜猜明天天气会是晴天还是雨天？"
+    },
+    "art": {
+      "subject": "cute tomorrow, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "睡一觉醒来就是明天。",
+        "sentence_en": "See what fun tomorrow brings!"
+      },
+      "L3": {
+        "sentence_zh": "睡一觉醒来就是明天。",
+        "sentence_en": "Tomorrow comes after one good sleep.",
+        "fact": "晚上睡一觉醒来太阳再升起就是明天。"
+      }
+    }
+  },
+  {
+    "id": "day-monday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期一",
+    "en": "monday",
+    "pinyin": "xīng qī yī",
+    "emoji": "1️⃣",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "唱一遍星期歌就很快记住啦。",
+      "prompt": "跟着念 Monday!"
+    },
+    "art": {
+      "subject": "cute monday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期一是新一周开始。",
+        "sentence_en": "Hello Monday, new week starts!"
+      },
+      "L3": {
+        "sentence_zh": "星期一是新一周开始。",
+        "sentence_en": "Pack your backpack for happy Monday.",
+        "fact": "一周有七天，星期一是第一天上班上学日。"
+      }
+    }
+  },
+  {
+    "id": "day-tuesday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期二",
+    "en": "tuesday",
+    "pinyin": "xīng qī èr",
+    "emoji": "2️⃣",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "可以给每天画一个小贴纸记录心情。",
+      "prompt": "拍两下手念 Tuesday!"
+    },
+    "art": {
+      "subject": "cute tuesday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期二开开心心玩。",
+        "sentence_en": "Terrific Tuesday is here!"
+      },
+      "L3": {
+        "sentence_zh": "星期二开开心心玩。",
+        "sentence_en": "Tuesday comes right after Monday.",
+        "fact": "一周的第二天叫星期二。"
+      }
+    }
+  },
+  {
+    "id": "day-wednesday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期三",
+    "en": "wednesday",
+    "pinyin": "xīng qī sān",
+    "emoji": "3️⃣",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "读英语时中间的 d 不发音哦。",
+      "prompt": "轻轻拍三下手念 Wednesday!"
+    },
+    "art": {
+      "subject": "cute wednesday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期三已经过一半。",
+        "sentence_en": "Wonderful Wednesday, halfway there!"
+      },
+      "L3": {
+        "sentence_zh": "星期三已经过一半。",
+        "sentence_en": "Wednesday sits right in the middle.",
+        "fact": "星期三刚好在一周五天上学日的正中间。"
+      }
+    }
+  },
+  {
+    "id": "day-thursday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期四",
+    "en": "thursday",
+    "pinyin": "xīng qī sì",
+    "emoji": "4️⃣",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "再过一天就是星期五！",
+      "prompt": "数四个手指头念 Thursday!"
+    },
+    "art": {
+      "subject": "cute thursday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期四继续认真探索。",
+        "sentence_en": "Thoughtful Thursday is bright!"
+      },
+      "L3": {
+        "sentence_zh": "星期四继续认真探索。",
+        "sentence_en": "Thursday comes right before Friday.",
+        "fact": "一周的第四天，离周末越来越近啦。"
+      }
+    }
+  },
+  {
+    "id": "day-friday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期五",
+    "en": "friday",
+    "pinyin": "xīng qī wǔ",
+    "emoji": "5️⃣",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "很多小朋友最期待星期五下午。",
+      "prompt": "欢呼一下喊 Happy Friday!"
+    },
+    "art": {
+      "subject": "cute friday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期五迎接快乐周末。",
+        "sentence_en": "Yay! Happy Friday is here!"
+      },
+      "L3": {
+        "sentence_zh": "星期五迎接快乐周末。",
+        "sentence_en": "Weekend fun starts after Friday.",
+        "fact": "上完星期五就可以放假两天陪家人啦。"
+      }
+    }
+  },
+  {
+    "id": "day-saturday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期六",
+    "en": "saturday",
+    "pinyin": "xīng qī liù",
+    "emoji": "🎉",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "最适合去动物园、公园或图书馆。",
+      "prompt": "星期六你最想去哪里玩呀？"
+    },
+    "art": {
+      "subject": "cute saturday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期六一家人去公园。",
+        "sentence_en": "Sunny Saturday is for play!"
+      },
+      "L3": {
+        "sentence_zh": "星期六一家人去公园。",
+        "sentence_en": "No school—enjoy Saturday adventures!",
+        "fact": "星期六是周末的第一天，可以放松游玩。"
+      }
+    }
+  },
+  {
+    "id": "day-sunday",
+    "lane": "look",
+    "type": "object",
+    "section": "seasons",
+    "zh": "星期日",
+    "en": "sunday",
+    "pinyin": "xīng qī rì",
+    "emoji": "🌞",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "晚上早点睡，迎接新的星期一。",
+      "prompt": "对着太阳笑一笑说 Happy Sunday!"
+    },
+    "art": {
+      "subject": "cute sunday, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "星期日晒太阳歇歇脚。",
+        "sentence_en": "Sweet Sunday feels calm and cozy!"
+      },
+      "L3": {
+        "sentence_zh": "星期日晒太阳歇歇脚。",
+        "sentence_en": "Read stories together on Sunday.",
+        "fact": "星期日是休息日，英文里有 sun 太阳哦。"
+      }
+    }
+  },
+  {
+    "id": "piano",
+    "lane": "look",
+    "type": "object",
+    "section": "toys",
+    "zh": "钢琴",
+    "en": "piano",
+    "pinyin": "gāng qín",
+    "emoji": "🎹",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "轻按琴键声音轻轻的，重按响响的。",
+      "prompt": "手指在桌子上假装弹一首小星星吧！"
+    },
+    "art": {
+      "subject": "cute piano, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "黑白琴键叮咚响。",
+        "sentence_en": "Plink plonk! Play the piano."
+      },
+      "L3": {
+        "sentence_zh": "黑白琴键叮咚响。",
+        "sentence_en": "Press white and black keys gently.",
+        "fact": "钢琴被称为乐器之王，能弹出高音低音。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "guitar",
+    "lane": "look",
+    "type": "object",
+    "section": "toys",
+    "zh": "吉他",
+    "en": "guitar",
+    "pinyin": "jí tā",
+    "emoji": "🎸",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "很多快乐的英文儿歌都用吉他伴奏。",
+      "prompt": "抱着空气小吉他轻轻拨一拨！"
+    },
+    "art": {
+      "subject": "cute guitar, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "轻轻拨弦真好听。",
+        "sentence_en": "Strum, strum the sunny guitar!"
+      },
+      "L3": {
+        "sentence_zh": "轻轻拨弦真好听。",
+        "sentence_en": "Guitars have six singing strings.",
+        "fact": "吉他靠手指拨动琴弦发出清脆声音。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "violin",
+    "lane": "look",
+    "type": "object",
+    "section": "toys",
+    "zh": "小提琴",
+    "en": "violin",
+    "pinyin": "xiǎo tí qín",
+    "emoji": "🎻",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "演奏时把小提琴轻轻夹在下巴和肩膀上。",
+      "prompt": "学拉小提琴左右手配合一下吧！"
+    },
+    "art": {
+      "subject": "cute violin, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "拉起琴弓像小鸟唱歌。",
+        "sentence_en": "Sweet songs from the violin!"
+      },
+      "L3": {
+        "sentence_zh": "拉起琴弓像小鸟唱歌。",
+        "sentence_en": "Bows glide gently across strings.",
+        "fact": "小提琴是 V 开头的乐器，声音温柔悠扬。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "bell",
+    "lane": "look",
+    "type": "object",
+    "section": "toys",
+    "zh": "小铃铛",
+    "en": "bell",
+    "pinyin": "xiǎo líng dang",
+    "emoji": "🔔",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "圣诞歌里也有叮叮当当的小铃铛。",
+      "prompt": "晃晃小手唱叮铃铃、jingle bell!"
+    },
+    "art": {
+      "subject": "cute bell, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "叮铃铃摇响小铃铛。",
+        "sentence_en": "Jingle jingle goes the bell!"
+      },
+      "L3": {
+        "sentence_zh": "叮铃铃摇响小铃铛。",
+        "sentence_en": "Shake the shiny bell softly.",
+        "fact": "小铃铛声音清脆，可以打节拍。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "xylophone",
+    "lane": "look",
+    "type": "object",
+    "section": "toys",
+    "zh": "木琴",
+    "en": "xylophone",
+    "pinyin": "mù qín",
+    "emoji": "🎶",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "彩虹琴片从长到短排列，音调由低到高。",
+      "prompt": "学着用小木槌叮叮咚咚敲一敲！"
+    },
+    "art": {
+      "subject": "cute xylophone, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "彩色琴片敲出彩虹音。",
+        "sentence_en": "Tap the colorful xylophone!"
+      },
+      "L3": {
+        "sentence_zh": "彩色琴片敲出彩虹音。",
+        "sentence_en": "Short bars play high squeaky notes.",
+        "fact": "木琴是少见的 X 开头儿童英文词哦。"
+      }
+    },
+    "scene": "living"
+  },
+  {
+    "id": "slide",
+    "lane": "look",
+    "type": "object",
+    "section": "places",
+    "zh": "滑梯",
+    "en": "slide",
+    "pinyin": "huá tī",
+    "emoji": "🛝",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一定脚朝下坐着滑，等前面小朋友走开。",
+      "prompt": "双臂张开喊一句 Whee!"
+    },
+    "art": {
+      "subject": "cute slide, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "咻的一下从滑梯溜下。",
+        "sentence_en": "Whee! Zoom down the slide!"
+      },
+      "L3": {
+        "sentence_zh": "咻的一下从滑梯溜下。",
+        "sentence_en": "Wait at the top and slide feet first.",
+        "fact": "滑梯是游乐场最受欢迎的设施之一。"
+      }
+    }
+  },
+  {
+    "id": "swing",
+    "lane": "look",
+    "type": "object",
+    "section": "places",
+    "zh": "秋千",
+    "en": "swing",
+    "pinyin": "qiū qiān",
+    "emoji": "🪢",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "玩完记得礼貌让给排在后面的小朋友。",
+      "prompt": "坐稳抓紧摇一摇学荡秋千！"
+    },
+    "art": {
+      "subject": "cute swing, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "荡呀荡高高飞起来。",
+        "sentence_en": "Swing up high, then down low!"
+      },
+      "L3": {
+        "sentence_zh": "荡呀荡高高飞起来。",
+        "sentence_en": "Hold both chains tightly while swinging.",
+        "fact": "秋千越荡越高就像在飞一样。"
+      }
+    }
+  },
+  {
+    "id": "seesaw",
+    "lane": "look",
+    "type": "object",
+    "section": "places",
+    "zh": "跷跷板",
+    "en": "seesaw",
+    "pinyin": "qiāo qiāo bǎn",
+    "emoji": "⚖️",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "重的一边会落下，轻的一边会翘起。",
+      "prompt": "和爸爸妈妈面对面摇一摇演跷跷板！"
+    },
+    "art": {
+      "subject": "cute seesaw, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "你上我下真有趣。",
+        "sentence_en": "Up and down on the seesaw!"
+      },
+      "L3": {
+        "sentence_zh": "你上我下真有趣。",
+        "sentence_en": "Balance together with a friend.",
+        "fact": "跷跷板需要两个人配合才能一上一下。"
+      }
+    }
+  },
+  {
+    "id": "sandbox",
+    "lane": "look",
+    "type": "object",
+    "section": "places",
+    "zh": "沙坑",
+    "en": "sandbox",
+    "pinyin": "shā kēng",
+    "emoji": "🏖️",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "玩完沙子不要揉眼睛，记得先洗手。",
+      "prompt": "你最想在沙坑里堆什么形状？"
+    },
+    "art": {
+      "subject": "cute sandbox, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "在沙坑里堆小城堡。",
+        "sentence_en": "Dig and scoop in the sandbox!"
+      },
+      "L3": {
+        "sentence_zh": "在沙坑里堆小城堡。",
+        "sentence_en": "Build tall castles with a bucket.",
+        "fact": "玩沙子能锻炼小手触觉和创造力。"
+      }
+    }
+  },
+  {
+    "id": "spider",
+    "lane": "look",
+    "type": "object",
+    "section": "animals",
+    "zh": "蜘蛛",
+    "en": "spider",
+    "pinyin": "zhī zhū",
+    "emoji": "🕷️",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "它们会织出像蕾丝一样漂亮的网。",
+      "prompt": "伸手指做一只慢慢往上爬的小蜘蛛吧！"
+    },
+    "art": {
+      "subject": "cute spider, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "小蜘蛛会织大大的网。",
+        "sentence_en": "Tiny spider spins a web!"
+      },
+      "L3": {
+        "sentence_zh": "小蜘蛛会织大大的网。",
+        "sentence_en": "Spiders have eight wiggly little legs.",
+        "fact": "蜘蛛有 8 条腿，不是 6 条腿的昆虫哦。"
+      }
+    },
+    "scene": "outdoor"
+  },
+  {
+    "id": "caterpillar",
+    "lane": "look",
+    "type": "object",
+    "section": "animals",
+    "zh": "毛毛虫",
+    "en": "caterpillar",
+    "pinyin": "máo mao chóng",
+    "emoji": "🐛",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "自然界里最神奇的变身魔法之一。",
+      "prompt": "学毛毛虫一拱一拱往前爬吧！"
+    },
+    "art": {
+      "subject": "cute caterpillar, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "毛毛虫啃叶子长大。",
+        "sentence_en": "Munch, munch, hungry caterpillar!"
+      },
+      "L3": {
+        "sentence_zh": "毛毛虫啃叶子长大。",
+        "sentence_en": "Caterpillars turn into pretty butterflies.",
+        "fact": "毛毛虫吃得胖胖的会结茧变成蝴蝶。"
+      }
+    },
+    "scene": "outdoor"
+  },
+  {
+    "id": "shark",
+    "lane": "look",
+    "type": "object",
+    "section": "animals",
+    "zh": "鲨鱼",
+    "en": "shark",
+    "pinyin": "shā yú",
+    "emoji": "🦈",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "鲨鱼歌 Baby Shark 是很多宝宝最爱的英文歌。",
+      "prompt": "唱一句 Baby shark doo doo doo!"
+    },
+    "art": {
+      "subject": "cute shark, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "大鲨鱼在深海里游。",
+        "sentence_en": "Swim fast, big blue shark!"
+      },
+      "L3": {
+        "sentence_zh": "大鲨鱼在深海里游。",
+        "sentence_en": "Sharks live deep in the ocean.",
+        "fact": "鲨鱼游得飞快，背上有个三角形的鳍。"
+      }
+    }
+  },
+  {
+    "id": "seal",
+    "lane": "look",
+    "type": "object",
+    "section": "animals",
+    "zh": "海豹",
+    "en": "seal",
+    "pinyin": "hǎi bào",
+    "emoji": "🦭",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "厚厚的脂肪帮它们在冰水里保暖。",
+      "prompt": "学可爱的小海豹拍拍肚皮鼓掌！"
+    },
+    "art": {
+      "subject": "cute seal, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "圆滚滚海豹爱拍手。",
+        "sentence_en": "Clap, clap! Playful spotted seal!"
+      },
+      "L3": {
+        "sentence_zh": "圆滚滚海豹爱拍手。",
+        "sentence_en": "Seals love swimming and balancing balls.",
+        "fact": "海豹圆嘟嘟像水里的小海狗，会顶球。"
+      }
+    }
+  },
+  {
+    "id": "parrot",
+    "lane": "look",
+    "type": "object",
+    "section": "animals",
+    "zh": "鹦鹉",
+    "en": "parrot",
+    "pinyin": "yīng wǔ",
+    "emoji": "🦜",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "它们弯弯的嘴巴很适合嗑坚果。",
+      "prompt": "对着鹦鹉大声说一句 Hello!"
+    },
+    "art": {
+      "subject": "cute parrot, plain warm background, children's picture book style, no text"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "五颜六色鹦鹉学说话。",
+        "sentence_en": "Squawk! Hello, colorful parrot!"
+      },
+      "L3": {
+        "sentence_zh": "五颜六色鹦鹉学说话。",
+        "sentence_en": "Parrots can mimic funny sounds.",
+        "fact": "鹦鹉羽毛五彩斑斓，会模仿人说你好。"
+      }
+    }
+  },
+  {
+    "id": "alpha-a",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "A",
+    "phonics": "/æ/",
+    "phonicsText": "ah, ah, apple",
+    "refCardId": "apple",
+    "zh": "A · 苹果",
+    "en": "apple",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "eat",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /æ/ 和代表词 apple，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：ah, ah, apple！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "A 的好朋友是苹果",
+        "sentence_en": "A says ah, apple!"
+      },
+      "L3": {
+        "sentence_zh": "A 的好朋友是苹果",
+        "sentence_en": "A says ah, apple!",
+        "fact": "找找家里还有没有 apple？"
+      }
+    }
+  },
+  {
+    "id": "alpha-b",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "B",
+    "phonics": "/b/",
+    "phonicsText": "buh, buh, bear",
+    "refCardId": "bear",
+    "zh": "B · 小熊",
+    "en": "bear",
+    "emoji": "🐻",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /b/ 和代表词 bear，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：buh, buh, bear！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "B 的好朋友是小熊",
+        "sentence_en": "B says buh, bear!"
+      },
+      "L3": {
+        "sentence_zh": "B 的好朋友是小熊",
+        "sentence_en": "B says buh, bear!",
+        "fact": "找找家里还有没有 bear？"
+      }
+    }
+  },
+  {
+    "id": "alpha-c",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "C",
+    "phonics": "/k/",
+    "phonicsText": "kuh, kuh, cat",
+    "refCardId": "cat",
+    "zh": "C · 小猫",
+    "en": "cat",
+    "emoji": "🐱",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "meow",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /k/ 和代表词 cat，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：kuh, kuh, cat！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "C 的好朋友是小猫",
+        "sentence_en": "C says kuh, cat!"
+      },
+      "L3": {
+        "sentence_zh": "C 的好朋友是小猫",
+        "sentence_en": "C says kuh, cat!",
+        "fact": "找找家里还有没有 cat？"
+      }
+    }
+  },
+  {
+    "id": "alpha-d",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "D",
+    "phonics": "/d/",
+    "phonicsText": "duh, duh, dog",
+    "refCardId": "dog",
+    "zh": "D · 小狗",
+    "en": "dog",
+    "emoji": "🐶",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "bark",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /d/ 和代表词 dog，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：duh, duh, dog！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "D 的好朋友是小狗",
+        "sentence_en": "D says duh, dog!"
+      },
+      "L3": {
+        "sentence_zh": "D 的好朋友是小狗",
+        "sentence_en": "D says duh, dog!",
+        "fact": "找找家里还有没有 dog？"
+      }
+    }
+  },
+  {
+    "id": "alpha-e",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "E",
+    "phonics": "/ɛ/",
+    "phonicsText": "eh, eh, elephant",
+    "refCardId": "elephant",
+    "zh": "E · 大象",
+    "en": "elephant",
+    "emoji": "🐘",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "elephant",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /ɛ/ 和代表词 elephant，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：eh, eh, elephant！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "E 的好朋友是大象",
+        "sentence_en": "E says eh, elephant!"
+      },
+      "L3": {
+        "sentence_zh": "E 的好朋友是大象",
+        "sentence_en": "E says eh, elephant!",
+        "fact": "找找家里还有没有 elephant？"
+      }
+    }
+  },
+  {
+    "id": "alpha-f",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "F",
+    "phonics": "/f/",
+    "phonicsText": "fuh, fuh, fish",
+    "refCardId": "fish",
+    "zh": "F · 小鱼",
+    "en": "fish",
+    "emoji": "🐟",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "water",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /f/ 和代表词 fish，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：fuh, fuh, fish！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "F 的好朋友是小鱼",
+        "sentence_en": "F says fuh, fish!"
+      },
+      "L3": {
+        "sentence_zh": "F 的好朋友是小鱼",
+        "sentence_en": "F says fuh, fish!",
+        "fact": "找找家里还有没有 fish？"
+      }
+    }
+  },
+  {
+    "id": "alpha-g",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "G",
+    "phonics": "/g/",
+    "phonicsText": "guh, guh, grapes",
+    "refCardId": "grapes",
+    "zh": "G · 葡萄",
+    "en": "grapes",
+    "emoji": "🍇",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /g/（硬音 g）和代表词 grapes，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：guh, guh, grapes！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "G 的好朋友是葡萄",
+        "sentence_en": "G says guh, grapes!"
+      },
+      "L3": {
+        "sentence_zh": "G 的好朋友是葡萄",
+        "sentence_en": "G says guh, grapes!",
+        "fact": "找找家里还有没有 grapes？"
+      }
+    }
+  },
+  {
+    "id": "alpha-h",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "H",
+    "phonics": "/h/",
+    "phonicsText": "huh, huh, hat",
+    "refCardId": "hat",
+    "zh": "H · 帽子",
+    "en": "hat",
+    "emoji": "🧢",
+    "palette": "var(--pa-pal-lilac)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /h/ 和代表词 hat，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：huh, huh, hat！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "H 的好朋友是帽子",
+        "sentence_en": "H says huh, hat!"
+      },
+      "L3": {
+        "sentence_zh": "H 的好朋友是帽子",
+        "sentence_en": "H says huh, hat!",
+        "fact": "找找家里还有没有 hat？"
+      }
+    }
+  },
+  {
+    "id": "alpha-i",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "I",
+    "phonics": "/aɪ/",
+    "phonicsText": "eye, eye, ice cream",
+    "refCardId": "ice-cream",
+    "zh": "I · 冰淇淋",
+    "en": "ice cream",
+    "emoji": "🍦",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "ice cream 里的 I 读常见长音 /aɪ/，先听声音再跟读代表词，避免和汉语拼音混淆。",
+      "prompt": "带宝宝一起读：eye, eye, ice cream！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "I 的好朋友是冰淇淋",
+        "sentence_en": "I says eye, ice cream!"
+      },
+      "L3": {
+        "sentence_zh": "I 的好朋友是冰淇淋",
+        "sentence_en": "I says eye, ice cream!",
+        "fact": "找找家里还有没有 ice cream？"
+      }
+    }
+  },
+  {
+    "id": "alpha-j",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "J",
+    "phonics": "/dʒ/",
+    "phonicsText": "juh, juh, juice",
+    "refCardId": "juice",
+    "zh": "J · 果汁",
+    "en": "juice",
+    "emoji": "🧃",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /dʒ/ 和代表词 juice，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：juh, juh, juice！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "J 的好朋友是果汁",
+        "sentence_en": "J says juh, juice!"
+      },
+      "L3": {
+        "sentence_zh": "J 的好朋友是果汁",
+        "sentence_en": "J says juh, juice!",
+        "fact": "找找家里还有没有 juice？"
+      }
+    }
+  },
+  {
+    "id": "alpha-k",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "K",
+    "phonics": "/k/",
+    "phonicsText": "kuh, kuh, kite",
+    "refCardId": "kite",
+    "zh": "K · 风筝",
+    "en": "kite",
+    "emoji": "🪁",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /k/ 和代表词 kite，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：kuh, kuh, kite！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "K 的好朋友是风筝",
+        "sentence_en": "K says kuh, kite!"
+      },
+      "L3": {
+        "sentence_zh": "K 的好朋友是风筝",
+        "sentence_en": "K says kuh, kite!",
+        "fact": "找找家里还有没有 kite？"
+      }
+    }
+  },
+  {
+    "id": "alpha-l",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "L",
+    "phonics": "/l/",
+    "phonicsText": "luh, luh, lion",
+    "refCardId": "lion",
+    "zh": "L · 狮子",
+    "en": "lion",
+    "emoji": "🦁",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "lion",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /l/ 和代表词 lion，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：luh, luh, lion！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "L 的好朋友是狮子",
+        "sentence_en": "L says luh, lion!"
+      },
+      "L3": {
+        "sentence_zh": "L 的好朋友是狮子",
+        "sentence_en": "L says luh, lion!",
+        "fact": "找找家里还有没有 lion？"
+      }
+    }
+  },
+  {
+    "id": "alpha-m",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "M",
+    "phonics": "/m/",
+    "phonicsText": "muh, muh, moon",
+    "refCardId": "moon",
+    "zh": "M · 月亮",
+    "en": "moon",
+    "emoji": "🌙",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /m/ 和代表词 moon，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：muh, muh, moon！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "M 的好朋友是月亮",
+        "sentence_en": "M says muh, moon!"
+      },
+      "L3": {
+        "sentence_zh": "M 的好朋友是月亮",
+        "sentence_en": "M says muh, moon!",
+        "fact": "找找家里还有没有 moon？"
+      }
+    }
+  },
+  {
+    "id": "alpha-n",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "N",
+    "phonics": "/n/",
+    "phonicsText": "nuh, nuh, nose",
+    "refCardId": "nose",
+    "zh": "N · 鼻子",
+    "en": "nose",
+    "emoji": "👃",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /n/ 和代表词 nose，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：nuh, nuh, nose！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "N 的好朋友是鼻子",
+        "sentence_en": "N says nuh, nose!"
+      },
+      "L3": {
+        "sentence_zh": "N 的好朋友是鼻子",
+        "sentence_en": "N says nuh, nose!",
+        "fact": "找找家里还有没有 nose？"
+      }
+    }
+  },
+  {
+    "id": "alpha-o",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "O",
+    "phonics": "/ɒ/",
+    "phonicsText": "aw, aw, octopus",
+    "refCardId": "octopus",
+    "zh": "O · 章鱼",
+    "en": "octopus",
+    "emoji": "🐙",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听短元音 /ɒ/ 和代表词 octopus，避免和汉语拼音字母 o 混淆。",
+      "prompt": "带宝宝一起读：aw, aw, octopus！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "O 的好朋友是章鱼",
+        "sentence_en": "O says aw, octopus!"
+      },
+      "L3": {
+        "sentence_zh": "O 的好朋友是章鱼",
+        "sentence_en": "O says aw, octopus!",
+        "fact": "章鱼有八条腕足，数一数 octopus 的八条腿！"
+      }
+    }
+  },
+  {
+    "id": "alpha-p",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "P",
+    "phonics": "/p/",
+    "phonicsText": "puh, puh, panda",
+    "refCardId": "panda",
+    "zh": "P · 熊猫",
+    "en": "panda",
+    "emoji": "🐼",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /p/ 和代表词 panda，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：puh, puh, panda！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "P 的好朋友是熊猫",
+        "sentence_en": "P says puh, panda!"
+      },
+      "L3": {
+        "sentence_zh": "P 的好朋友是熊猫",
+        "sentence_en": "P says puh, panda!",
+        "fact": "找找家里还有没有 panda？"
+      }
+    }
+  },
+  {
+    "id": "alpha-q",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "Q",
+    "phonics": "/kw/",
+    "phonicsText": "kwuh, kwuh, quilt",
+    "refCardId": "quilt",
+    "zh": "Q · 被子",
+    "en": "quilt",
+    "emoji": "🛌",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /kw/ 和代表词 quilt，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：kwuh, kwuh, quilt！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "Q 的好朋友是被子",
+        "sentence_en": "Q says kwuh, quilt!"
+      },
+      "L3": {
+        "sentence_zh": "Q 的好朋友是被子",
+        "sentence_en": "Q says kwuh, quilt!",
+        "fact": "找找家里还有没有 quilt？"
+      }
+    }
+  },
+  {
+    "id": "alpha-r",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "R",
+    "phonics": "/r/",
+    "phonicsText": "ruh, ruh, rabbit",
+    "refCardId": "rabbit",
+    "zh": "R · 兔子",
+    "en": "rabbit",
+    "emoji": "🐰",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /r/ 和代表词 rabbit，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：ruh, ruh, rabbit！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "R 的好朋友是兔子",
+        "sentence_en": "R says ruh, rabbit!"
+      },
+      "L3": {
+        "sentence_zh": "R 的好朋友是兔子",
+        "sentence_en": "R says ruh, rabbit!",
+        "fact": "找找家里还有没有 rabbit？"
+      }
+    }
+  },
+  {
+    "id": "alpha-s",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "S",
+    "phonics": "/s/",
+    "phonicsText": "sss, sss, sun",
+    "refCardId": "sun",
+    "zh": "S · 太阳",
+    "en": "sun",
+    "emoji": "☀️",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /s/ 和代表词 sun，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：sss, sss, sun！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "S 的好朋友是太阳",
+        "sentence_en": "S says sss, sun!"
+      },
+      "L3": {
+        "sentence_zh": "S 的好朋友是太阳",
+        "sentence_en": "S says sss, sun!",
+        "fact": "找找家里还有没有 sun？"
+      }
+    }
+  },
+  {
+    "id": "alpha-t",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "T",
+    "phonics": "/t/",
+    "phonicsText": "tuh, tuh, tiger",
+    "refCardId": "tiger",
+    "zh": "T · 老虎",
+    "en": "tiger",
+    "emoji": "🐯",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "lion",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /t/ 和代表词 tiger，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：tuh, tuh, tiger！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "T 的好朋友是老虎",
+        "sentence_en": "T says tuh, tiger!"
+      },
+      "L3": {
+        "sentence_zh": "T 的好朋友是老虎",
+        "sentence_en": "T says tuh, tiger!",
+        "fact": "找找家里还有没有 tiger？"
+      }
+    }
+  },
+  {
+    "id": "alpha-u",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "U",
+    "phonics": "/ʌ/",
+    "phonicsText": "uh, uh, umbrella",
+    "refCardId": "umbrella",
+    "zh": "U · 雨伞",
+    "en": "umbrella",
+    "emoji": "☂️",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /ʌ/ 和代表词 umbrella，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：uh, uh, umbrella！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "U 的好朋友是雨伞",
+        "sentence_en": "U says uh, umbrella!"
+      },
+      "L3": {
+        "sentence_zh": "U 的好朋友是雨伞",
+        "sentence_en": "U says uh, umbrella!",
+        "fact": "找找家里还有没有 umbrella？"
+      }
+    }
+  },
+  {
+    "id": "alpha-v",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "V",
+    "phonics": "/v/",
+    "phonicsText": "vvv, vvv, violin",
+    "refCardId": "violin",
+    "zh": "V · 小提琴",
+    "en": "violin",
+    "emoji": "🎻",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /v/ 和代表词 violin，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：vvv, vvv, violin！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "V 的好朋友是小提琴",
+        "sentence_en": "V says vvv, violin!"
+      },
+      "L3": {
+        "sentence_zh": "V 的好朋友是小提琴",
+        "sentence_en": "V says vvv, violin!",
+        "fact": "找找家里还有没有 violin？"
+      }
+    }
+  },
+  {
+    "id": "alpha-w",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "W",
+    "phonics": "/w/",
+    "phonicsText": "wuh, wuh, watermelon",
+    "refCardId": "watermelon",
+    "zh": "W · 西瓜",
+    "en": "watermelon",
+    "emoji": "🍉",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "eat",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /w/ 和代表词 watermelon，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：wuh, wuh, watermelon！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "W 的好朋友是西瓜",
+        "sentence_en": "W says wuh, watermelon!"
+      },
+      "L3": {
+        "sentence_zh": "W 的好朋友是西瓜",
+        "sentence_en": "W says wuh, watermelon!",
+        "fact": "找找家里还有没有 watermelon？"
+      }
+    }
+  },
+  {
+    "id": "alpha-x",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "X",
+    "phonics": "/z/ · 词尾 /ks/",
+    "phonicsText": "X is for xylophone",
+    "refCardId": "xylophone",
+    "zh": "X · 木琴",
+    "en": "xylophone",
+    "emoji": "🎶",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "xylophone 开头的 X 读 /z/；在 box、fox 等词尾时 X 常读 /ks/。",
+      "prompt": "带宝宝听一听：X is for xylophone！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "X 的好朋友是木琴",
+        "sentence_en": "X is for xylophone!"
+      },
+      "L3": {
+        "sentence_zh": "X 的好朋友是木琴",
+        "sentence_en": "X is for xylophone!",
+        "fact": "找找家里还有没有 xylophone？"
+      }
+    }
+  },
+  {
+    "id": "alpha-y",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "Y",
+    "phonics": "/j/",
+    "phonicsText": "yuh, yuh, yo-yo",
+    "refCardId": "yo-yo",
+    "zh": "Y · 溜溜球",
+    "en": "yo-yo",
+    "emoji": "🪀",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /j/ 和代表词 yo-yo，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：yuh, yuh, yo-yo！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "Y 的好朋友是溜溜球",
+        "sentence_en": "Y says yuh, yo-yo!"
+      },
+      "L3": {
+        "sentence_zh": "Y 的好朋友是溜溜球",
+        "sentence_en": "Y says yuh, yo-yo!",
+        "fact": "找找家里还有没有 yo-yo？"
+      }
+    }
+  },
+  {
+    "id": "alpha-z",
+    "lane": "play",
+    "type": "alphabet",
+    "section": "alphabet",
+    "letter": "Z",
+    "phonics": "/z/",
+    "phonicsText": "zzz, zzz, zebra",
+    "refCardId": "zebra",
+    "zh": "Z · 斑马",
+    "en": "zebra",
+    "emoji": "🦓",
+    "palette": "var(--pa-pal-sand)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "先听自然拼读音 /z/ 和代表词 zebra，避免和汉语拼音字母名混淆。",
+      "prompt": "带宝宝一起读：zzz, zzz, zebra！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "Z 的好朋友是斑马",
+        "sentence_en": "Z says zzz, zebra!"
+      },
+      "L3": {
+        "sentence_zh": "Z 的好朋友是斑马",
+        "sentence_en": "Z says zzz, zebra!",
+        "fact": "找找家里还有没有 zebra？"
+      }
+    }
+  },
+  {
+    "id": "count-0",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "零",
+    "en": "zero",
+    "pinyin": "líng",
+    "emoji": "🍽️",
+    "palette": "var(--pa-pal-stone)",
+    "sound": "pop",
+    "count": 0,
+    "numberMode": "single",
+    "parentGuide": {
+      "explain": "0 表示「一个也没有」，就像空空的果盘。",
+      "prompt": "把盘子里的苹果全吃光，还剩几个呀？"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "盘子空空的，一个也没有，这就是 0。",
+        "sentence_en": "Empty plate! That means zero."
+      },
+      "L3": {
+        "sentence_zh": "盘子空空的，一个也没有，这就是 0。",
+        "sentence_en": "Nothing left means zero!",
+        "fact": "0 不仅表示没有，还帮我们占住个位写 10 和 20！"
+      }
+    }
+  },
+  {
+    "id": "count-pair",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "一双 / 一对",
+    "en": "a pair",
+    "pinyin": "yì shuāng",
+    "emoji": "🧦",
+    "palette": "var(--pa-pal-rose)",
+    "sound": "pop",
+    "count": 2,
+    "numberMode": "pair",
+    "parentGuide": {
+      "explain": "左右两个刚好配成一套，就叫一双或一对。",
+      "prompt": "找找家里还有哪些东西是一双一双的？（鞋、袜子、手套、筷子）"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "左一只右一只，合起来是一双！",
+        "sentence_en": "Two matching socks make a pair!"
+      },
+      "L3": {
+        "sentence_zh": "左一只右一只，合起来是一双！",
+        "sentence_en": "Shoes, mittens, and chopsticks come in pairs.",
+        "fact": "我们有两只眼睛、两只耳朵和两只手，都是一对一对的。"
+      }
+    }
+  },
+  {
+    "id": "count-11",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十一",
+    "en": "eleven",
+    "pinyin": "shí yī",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "count": 11,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "11 可以看成 10 颗装满一盒 + 散着 1 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 11！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 1 个就是 11。",
+        "sentence_en": "Ten and one make eleven!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 1 个就是 11。",
+        "sentence_en": "One box of ten and one more is eleven.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-12",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十二",
+    "en": "twelve",
+    "pinyin": "shí èr",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "count": 12,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "12 可以看成 10 颗装满一盒 + 散着 2 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 12！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 2 个就是 12。",
+        "sentence_en": "Ten and two make twelve!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 2 个就是 12。",
+        "sentence_en": "One box of ten and two more is twelve.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-13",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十三",
+    "en": "thirteen",
+    "pinyin": "shí sān",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "count": 13,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "13 可以看成 10 颗装满一盒 + 散着 3 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 13！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 3 个就是 13。",
+        "sentence_en": "Ten and three make thirteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 3 个就是 13。",
+        "sentence_en": "One box of ten and three more is thirteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-14",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十四",
+    "en": "fourteen",
+    "pinyin": "shí sì",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "count": 14,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "14 可以看成 10 颗装满一盒 + 散着 4 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 14！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 4 个就是 14。",
+        "sentence_en": "Ten and four make fourteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 4 个就是 14。",
+        "sentence_en": "One box of ten and four more is fourteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-15",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十五",
+    "en": "fifteen",
+    "pinyin": "shí wǔ",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "count": 15,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "15 可以看成 10 颗装满一盒 + 散着 5 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 15！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 5 个就是 15。",
+        "sentence_en": "Ten and five make fifteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 5 个就是 15。",
+        "sentence_en": "One box of ten and five more is fifteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-16",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十六",
+    "en": "sixteen",
+    "pinyin": "shí liù",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "count": 16,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "16 可以看成 10 颗装满一盒 + 散着 6 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 16！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 6 个就是 16。",
+        "sentence_en": "Ten and six make sixteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 6 个就是 16。",
+        "sentence_en": "One box of ten and six more is sixteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-17",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十七",
+    "en": "seventeen",
+    "pinyin": "shí qī",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "count": 17,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "17 可以看成 10 颗装满一盒 + 散着 7 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 17！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 7 个就是 17。",
+        "sentence_en": "Ten and seven make seventeen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 7 个就是 17。",
+        "sentence_en": "One box of ten and seven more is seventeen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-18",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十八",
+    "en": "eighteen",
+    "pinyin": "shí bā",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "count": 18,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "18 可以看成 10 颗装满一盒 + 散着 8 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 18！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 8 个就是 18。",
+        "sentence_en": "Ten and eight make eighteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 8 个就是 18。",
+        "sentence_en": "One box of ten and eight more is eighteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-19",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "十九",
+    "en": "nineteen",
+    "pinyin": "shí jiǔ",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "count": 19,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "19 可以看成 10 颗装满一盒 + 散着 9 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 19！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "10 个装一盒，再多 9 个就是 19。",
+        "sentence_en": "Ten and nine make nineteen!"
+      },
+      "L3": {
+        "sentence_zh": "10 个装一盒，再多 9 个就是 19。",
+        "sentence_en": "One box of ten and nine more is nineteen.",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "count-20",
+    "lane": "play",
+    "type": "number",
+    "section": "numbers",
+    "zh": "二十",
+    "en": "twenty",
+    "pinyin": "èr shí",
+    "emoji": "🍎",
+    "palette": "var(--pa-pal-cream)",
+    "sound": "pop",
+    "count": 20,
+    "numberMode": "bundle",
+    "parentGuide": {
+      "explain": "20 可以看成 10 颗装满一盒 + 散着 10 颗（20 是 2 整盒），这是以后理解十位/个位的种子。",
+      "prompt": "先点一下礼盒里的 10，再接着往后数到 20！"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {
+        "sentence_zh": "2 个整盒 10 颗，合起来就是 20！",
+        "sentence_en": "Two full tens make twenty!"
+      },
+      "L3": {
+        "sentence_zh": "2 个整盒 10 颗，合起来就是 20！",
+        "sentence_en": "Two boxes of ten make twenty together!",
+        "fact": "先凑满 10 个再往后数，比从 1 数快好多！"
+      }
+    }
+  },
+  {
+    "id": "math-combine-5",
+    "lane": "play",
+    "type": "math_combine",
+    "section": "numbers",
+    "gestureLock": true,
+    "zh": "分合小厨房 · 5 以内",
+    "en": "Add to 5",
+    "pinyin": "fēn hé xiǎo chú fáng",
+    "emoji": "🐻",
+    "palette": "var(--pa-pal-warm)",
+    "sound": "pop",
+    "mathMax": 5,
+    "parentGuide": {
+      "explain": "不用背加法表！看盘子里原来有几个，小熊再放几个，边点边数合起来一共几个。",
+      "prompt": "鼓励宝宝伸出小手一边比划一边数。"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {},
+      "L3": {}
+    }
+  },
+  {
+    "id": "math-combine-10",
+    "lane": "play",
+    "type": "math_combine",
+    "section": "numbers",
+    "gestureLock": true,
+    "zh": "凑十小厨房 · 10 以内",
+    "en": "Make 10",
+    "pinyin": "còu shí xiǎo chú fáng",
+    "emoji": "🧺",
+    "palette": "var(--pa-pal-mint)",
+    "sound": "pop",
+    "mathMax": 10,
+    "parentGuide": {
+      "explain": "十格阵帮宝宝一眼看出「还差几个就满 10」，比死记 99 加法表有用得多。",
+      "prompt": "问问宝宝：这一盒已经放了几个，还要再放几个就装满 10 个啦？"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {},
+      "L3": {}
+    }
+  },
+  {
+    "id": "hundred-board-100",
+    "lane": "play",
+    "type": "hundred_board",
+    "section": "numbers",
+    "gestureLock": true,
+    "zh": "百数板 · 个十百",
+    "en": "Hundred Board",
+    "pinyin": "bǎi shù bǎn",
+    "emoji": "💯",
+    "palette": "var(--pa-pal-sky)",
+    "sound": "pop",
+    "parentGuide": {
+      "explain": "一张卡玩转 1–100 点读、跳整十数、凑十打包（10 颗=1 礼盒=十，10 礼盒=1 大箱=百）与找数字捉迷藏。止步于百，不提前灌输千和万。",
+      "prompt": "点开「凑十打包」，让宝宝亲手把 10 颗果子装成一个礼盒感受「十」。"
+    },
+    "levels": {
+      "L1": {},
+      "L2": {},
+      "L3": {}
     }
   }
 ]

@@ -10,6 +10,9 @@ export const L1_CORE_LOOK_SECTIONS = new Set<string>([
   'vehicle',
   'daily',
   'body',
+  'family',
+  'actions',
+  'phrases',
   'toys',
   'clothing',
   'nature',
@@ -21,6 +24,7 @@ export const L2_CORE_LOOK_SECTIONS = new Set<string>([
   'kitchen',
   'furniture',
   'bath',
+  'seasons',
   'emotion',
   'plants',
   'places',
@@ -60,12 +64,86 @@ export function isSectionCoreForAge(sectionId: string, lane: Lane, band: AgeBand
   return true;
 }
 
-export function isCardSuitableForAge(card: Card, band: AgeBand): boolean {
+export interface AgeFilterOpts {
+  showHundredBoardForL2?: boolean;
+}
+
+const WEEKDAY_IDS = new Set([
+  'day-monday',
+  'day-tuesday',
+  'day-wednesday',
+  'day-thursday',
+  'day-friday',
+  'day-saturday',
+  'day-sunday',
+]);
+
+const L1_ACTION_IDS = new Set([
+  'act-run',
+  'act-jump',
+  'act-clap',
+  'act-wave',
+  'act-dance',
+  'act-sleep',
+  'act-eat',
+  'act-drink',
+  'act-wash',
+  'act-hug',
+  'act-smile',
+  'act-fly',
+]);
+
+const L1_PHRASE_IDS = new Set([
+  'phr-hello',
+  'phr-bye-bye',
+  'phr-good-morning',
+  'phr-good-night',
+  'phr-please',
+  'phr-share',
+  'phr-more-please',
+  'phr-all-done',
+  'phr-help-me',
+  'phr-i-love-you',
+  'phr-lets-play',
+  'phr-stop',
+  'phr-yummy',
+]);
+
+export function isCardSuitableForAge(card: Card, band: AgeBand, opts: AgeFilterOpts = {}): boolean {
   if (band === 'L3') return true;
 
   if (card.type === 'number') {
-    const n = card.count ?? 1;
-    return band === 'L1' ? n <= 5 : n <= 8;
+    const n = card.count ?? 0;
+    if (band === 'L1') {
+      return n >= 1 && n <= 5 && card.numberMode !== 'pair';
+    }
+    return n >= 0 && n <= 10;
+  }
+
+  if (card.type === 'alphabet') {
+    // 3–4 岁优先纯语音浸泡，避免字母名干扰汉语拼音/口语节奏；L2 起开放 ABC 乐园
+    return band !== 'L1';
+  }
+
+  if (card.type === 'math_combine') {
+    if (band === 'L1') return false;
+    return (card.mathMax ?? 5) <= 5;
+  }
+
+  if (card.type === 'hundred_board') {
+    return band === 'L2' && !!opts.showHundredBoardForL2;
+  }
+
+  if (card.section === 'seasons' && WEEKDAY_IDS.has(card.id)) {
+    return false;
+  }
+
+  if (card.section === 'actions' && band === 'L1') {
+    return L1_ACTION_IDS.has(card.id);
+  }
+
+  if (card.section === 'phrases' && band === 'L1') {
+    return L1_PHRASE_IDS.has(card.id);
   }
 
   if (card.type === 'shape' && card.shape) {
@@ -86,9 +164,14 @@ export function isCardSuitableForAge(card: Card, band: AgeBand): boolean {
   return true;
 }
 
-export function filterCardsByAge(cards: Card[], band: AgeBand, strict: boolean): Card[] {
+export function filterCardsByAge(
+  cards: Card[],
+  band: AgeBand,
+  strict: boolean,
+  opts: AgeFilterOpts = {},
+): Card[] {
   if (!strict || band === 'L3') return cards;
-  const filtered = cards.filter((c) => isCardSuitableForAge(c, band));
+  const filtered = cards.filter((c) => isCardSuitableForAge(c, band, opts));
   return filtered.length > 0 ? filtered : cards;
 }
 
@@ -97,11 +180,15 @@ export function sectionsForAge(
   band: AgeBand,
   strict: boolean,
   includeAllLook = false,
+  opts: AgeFilterOpts = {},
 ): Array<SectionDef & { count: number; isCore: boolean }> {
   const list = sectionsOfLane(lane)
     .map((s) => {
       const rawCards = cardsOfSection(s.id);
-      const count = filterCardsByAge(rawCards, band, strict).length;
+      if (strict && band === 'L1' && s.id === 'alphabet') {
+        return { ...s, count: 0, isCore: false };
+      }
+      const count = filterCardsByAge(rawCards, band, strict, opts).length;
       return {
         ...s,
         count,
@@ -130,8 +217,13 @@ export function ageBandLabel(band: AgeBand): string {
   return '5–6 岁全库';
 }
 
-export function sectionDisplayCount(sectionId: string, band: AgeBand, strict: boolean): number {
+export function sectionDisplayCount(
+  sectionId: string,
+  band: AgeBand,
+  strict: boolean,
+  opts: AgeFilterOpts = {},
+): number {
   const sec = getSection(sectionId);
   if (!sec) return 0;
-  return filterCardsByAge(cardsOfSection(sectionId), band, strict).length;
+  return filterCardsByAge(cardsOfSection(sectionId), band, strict, opts).length;
 }

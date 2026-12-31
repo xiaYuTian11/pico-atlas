@@ -20,6 +20,9 @@ export const CardSchema = z
       'poem',
       'story',
       'number',
+      'alphabet',
+      'hundred_board',
+      'math_combine',
       'shape',
       'color',
       'opposite',
@@ -52,7 +55,20 @@ export const CardSchema = z
     lines: z.array(z.string().min(1)).optional(),
     pinyinLines: z.array(z.string()).optional(),
 
-    count: z.number().int().positive().optional(),
+    count: z.number().int().min(0).optional(),
+    numberMode: z.enum(['single', 'pair', 'bundle']).optional(),
+    letter: z
+      .string()
+      .regex(/^[A-Z]$/, 'letter 必须是单个大写英文字母 A-Z')
+      .optional(),
+    phonics: z.string().optional(),
+    phonicsText: z.string().optional(),
+    refCardId: z
+      .string()
+      .regex(/^[a-z0-9-]+$/, 'refCardId 只能是小写字母/数字/短横线')
+      .optional(),
+    actionKind: z.enum(['jump', 'spin', 'wave', 'clap', 'bounce', 'sleep']).optional(),
+    mathMax: z.union([z.literal(5), z.literal(10)]).optional(),
     shape: z
       .enum(['round', 'square', 'triangle', 'rectangle', 'trapezoid', 'diamond', 'pentagon', 'oval'])
       .optional(),
@@ -142,18 +158,38 @@ export const CardSchema = z
     if (c.type === 'color' && !c.colorHex) {
       ctx.addIssue({ code: 'custom', message: '颜色卡必须有 colorHex', path: ['colorHex'] });
     }
-    if (c.type === 'number' && !c.count) {
-      ctx.addIssue({ code: 'custom', message: '数数卡必须有 count', path: ['count'] });
+    if (c.type === 'number' && typeof c.count !== 'number') {
+      ctx.addIssue({ code: 'custom', message: '数数卡必须有 count（支持 0）', path: ['count'] });
+    }
+    if (c.type === 'alphabet' && (!c.letter || !c.refCardId)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: '字母卡必须有 letter 和 refCardId',
+        path: ['letter'],
+      });
+    }
+    if (c.type === 'math_combine' && !c.mathMax) {
+      ctx.addIssue({
+        code: 'custom',
+        message: '分合小厨房卡必须有 mathMax (5 或 10)',
+        path: ['mathMax'],
+      });
     }
     if (c.type === 'opposite' && (!c.pairA || !c.pairB)) {
       ctx.addIssue({ code: 'custom', message: '对比卡必须有 pairA + pairB', path: ['pairA'] });
     }
 
-    // 4. 手势锁：画板与轨迹必须锁
-    if ((c.type === 'drawing' || c.type === 'tracing') && c.gestureLock !== true) {
+    // 4. 手势锁：画板、轨迹、百数板、分合拖拽必须锁
+    if (
+      (c.type === 'drawing' ||
+        c.type === 'tracing' ||
+        c.type === 'hundred_board' ||
+        c.type === 'math_combine') &&
+      c.gestureLock !== true
+    ) {
       ctx.addIssue({
         code: 'custom',
-        message: 'drawing / tracing 卡必须显式 gestureLock: true',
+        message: 'drawing / tracing / hundred_board / math_combine 卡必须显式 gestureLock: true',
         path: ['gestureLock'],
       });
     }

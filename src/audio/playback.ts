@@ -1,5 +1,6 @@
 import type { Card, QuizSoundPayload } from '@/content/types';
 import {
+  audioAlphabetPhonics,
   audioEn,
   audioPoemFull,
   audioPoemLine,
@@ -32,6 +33,8 @@ export function rateKeyOf(card: Card): RateKey {
     case 'story':
       return 'story';
     case 'number':
+    case 'hundred_board':
+    case 'math_combine':
     case 'quiz_shadow':
     case 'quiz_sound':
     case 'quiz_sort':
@@ -118,6 +121,11 @@ export async function readCard(card: Card, ticket: number, hooks: ReadHooks): Pr
       return readStory(card, ticket, hooks);
     case 'number':
       return readNumberPrompt(card, ticket, hooks);
+    case 'alphabet':
+      return readAlphabet(card, ticket, hooks);
+    case 'hundred_board':
+    case 'math_combine':
+      return readQuizPrompt(card, ticket, hooks);
     case 'quiz_sound': {
       const ok = await readQuizPrompt(card, ticket, hooks);
       if (!ok || !alive(ticket)) return false;
@@ -167,6 +175,11 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
     hooks.onHighlight('en');
     await speak({ url: audioEn(card.id), text: card.en, lang: 'en', ticket, rateKey });
     if (!alive(ticket)) return false;
+    if (band === 'L1' && state.prefs.englishBoost) {
+      if (!(await sleep(420, ticket))) return false;
+      await speak({ url: audioEn(card.id), text: card.en, lang: 'en', ticket, rateKey });
+      if (!alive(ticket)) return false;
+    }
     hooks.onHighlight(null);
     if (!(await maybeFollowPause(ticket))) return false;
   }
@@ -193,11 +206,37 @@ async function readObject(card: Card, ticket: number, hooks: ReadHooks): Promise
   return true;
 }
 
+/* ---------------- ABC 字母卡：优先自然拼读音 ---------------- */
+
+async function readAlphabet(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
+  const letter = (card.letter ?? 'A').toUpperCase();
+  hooks.onHighlight('en');
+  const ok = await speak({
+    url: audioAlphabetPhonics(letter),
+    text: card.phonicsText ?? `${letter}, ${card.en ?? ''}`,
+    lang: 'en',
+    ticket,
+    rateKey: 'object',
+    timeoutMs: 5200,
+  });
+  hooks.onHighlight(null);
+  return ok;
+}
+
 /* ---------------- 数数卡：进卡不剧透答案，只给温柔点数引导 ---------------- */
 
 async function readNumberPrompt(card: Card, ticket: number, hooks: ReadHooks): Promise<boolean> {
   void card;
   hooks.onHighlight(null);
+  if (state.prefs.numberLang === 'en') {
+    return speak({
+      url: audioCountUi('en_count_prompt'),
+      text: "Let's tap and count together!",
+      lang: 'en',
+      ticket,
+      rateKey: 'number',
+    });
+  }
   return speak({
     url: audioGuide('number') ?? audioCountUi('count_ask'),
     text: '点一点，数一数，一起数吧。',
@@ -401,15 +440,28 @@ export async function readPart(card: Card, part: HighlightTarget, poemLineIndex?
   switch (part) {
     case 'zh': {
       playSfx(card.sound ?? 'pop');
+      if (card.type === 'alphabet') {
+        const letter = (card.letter ?? 'A').toUpperCase();
+        return speak({
+          url: audioAlphabetPhonics(letter),
+          text: card.phonicsText ?? `${letter}, ${card.en ?? ''}`,
+          lang: 'en',
+          ticket: t,
+          rateKey,
+        });
+      }
       return speak({ url: audioZh(card.id), text: card.zh, lang: 'zh', ticket: t, rateKey });
     }
-    case 'en':
-      return speak({ url: audioEn(card.id), text: card.en ?? '', lang: 'en', ticket: t, rateKey });
+    case 'en': {
+      const enId = card.refCardId ?? card.id;
+      return speak({ url: audioEn(enId) ?? audioEn(card.id), text: card.en ?? '', lang: 'en', ticket: t, rateKey });
+    }
     case 'sentenceZh': {
       const band = state.ageBand ?? 'L1';
       const lv = levelOf(card, band);
+      const sentBand = card.type === 'alphabet' && band === 'L3' ? 'L2' : band;
       return speak({
-        url: audioSentZh(card.id, band),
+        url: audioSentZh(card.id, sentBand) ?? audioSentZh(card.id, band),
         text: lv.sentence_zh ?? '',
         lang: 'zh',
         ticket: t,
@@ -419,9 +471,18 @@ export async function readPart(card: Card, part: HighlightTarget, poemLineIndex?
     case 'sentenceEn': {
       const band = state.ageBand ?? 'L1';
       const lv = levelOf(card, band);
+      const effectiveBand =
+        lv.sentence_en
+          ? card.type === 'alphabet' && band === 'L3'
+            ? 'L2'
+            : band
+          : band === 'L1' && state.prefs.englishBoost
+            ? 'L2'
+            : band;
+      const effText = lv.sentence_en ?? (effectiveBand === 'L2' ? levelOf(card, 'L2').sentence_en : undefined);
       return speak({
-        url: audioSentEn(card.id, band),
-        text: lv.sentence_en ?? '',
+        url: audioSentEn(card.id, effectiveBand) ?? audioSentEn(card.id, band),
+        text: effText ?? '',
         lang: 'en',
         ticket: t,
         rateKey,

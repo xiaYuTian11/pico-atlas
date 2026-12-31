@@ -55,7 +55,16 @@ import {
   TIMING,
   type HighlightTarget,
 } from '@/audio/playback';
-import { audioGuide, audioPoemFull, audioStory, audioZh, audioEn } from '@/content/media';
+import {
+  audioAlphabet,
+  audioAlphabetPhonics,
+  audioEn,
+  audioGuide,
+  audioPoemFull,
+  audioSentEn,
+  audioStory,
+  audioZh,
+} from '@/content/media';
 import { getSection, storyGroup } from '@/content';
 import BottomBar from '@/ui/BottomBar.vue';
 import PaIcon from '@/ui/PaIcon.vue';
@@ -128,6 +137,8 @@ function preloadAdjacent(idx: number): void {
       urls.push(audioPoemFull(c.id), audioZh(c.id));
     } else if (c.type === 'story') {
       urls.push(audioStory(c.id, band));
+    } else if (c.type === 'alphabet' && c.letter) {
+      urls.push(audioAlphabetPhonics(c.letter), audioAlphabet(c.letter), audioEn(c.refCardId ?? c.id));
     } else {
       urls.push(audioZh(c.id), audioEn(c.id));
     }
@@ -143,9 +154,15 @@ let suppressTimer: ReturnType<typeof setTimeout> | null = null;
 let manualSeq = 0;
 let autoSeq = 0;
 let stageAlive = true;
+let objLastCardId = '';
+let objLastTapAt = 0;
+let objTapCount = 0;
 
 const INTERACTIVE_TYPES = new Set([
   'number',
+  'alphabet',
+  'hundred_board',
+  'math_combine',
   'quiz_shadow',
   'quiz_sound',
   'quiz_sort',
@@ -326,7 +343,10 @@ function scheduleAutoRead(delayMs: number = TIMING.flipSettleMs): void {
       if (!stageAlive || !alive(ticket)) return;
       clearHighlight();
       endReading();
-      if (ok) handlePassiveReadFinish(c, true);
+      if (ok) {
+        if (c.type === 'alphabet') markDailyDone(c.id);
+        else handlePassiveReadFinish(c, true);
+      }
     })();
   }, delayMs);
 }
@@ -474,6 +494,9 @@ function goTo(next: number, opts: GoOpts = {}): void {
     clearHighlight();
   }
   index.value = next;
+  objLastCardId = '';
+  objLastTapAt = 0;
+  objTapCount = 0;
   const c = props.cards[next];
   if (c) {
     markSeen(progressLane, c.id);
@@ -551,6 +574,8 @@ function onCardTap(e: MouseEvent): void {
       endReading();
       if (ok && (part === 'zh' || part === 'storyText')) {
         handlePassiveReadFinish(c, part === 'storyText');
+      } else if (ok && c.type === 'alphabet' && (part === 'en' || part === 'sentenceEn' || part === 'sentenceZh')) {
+        markDailyDone(c.id);
       }
     });
     pulse(target);
@@ -576,11 +601,42 @@ function onCardTap(e: MouseEvent): void {
         if (ok) handlePassiveReadFinish(c, true);
       });
     } else if (c.type === 'object') {
+      const tapNow = Date.now();
+      const isSecondTap = objLastCardId === c.id && tapNow - objLastTapAt < 5500 && objTapCount % 2 === 1;
+      objLastCardId = c.id;
+      objLastTapAt = tapNow;
+      objTapCount = isSecondTap ? objTapCount + 1 : 1;
+
       const delay = sfx !== 'pop' ? 420 : 80;
       const t = newSession();
       beginReading('manual');
       void (async () => {
         if (!(await sleep(delay, t))) return;
+        if (isSecondTap && c.en) {
+          // 二击彩蛋：切英文单词 + 自然短句（与 ObjectCard 气泡联动）
+          playSfx('sparkle');
+          highlight.value = 'en';
+          const enOk = await speak({ url: audioEn(c.id), text: c.en, lang: 'en', ticket: t, rateKey: rateKeyOf(c) });
+          if (seq !== manualSeq || !alive(t)) return;
+          const targetBand = state.ageBand === 'L3' && c.levels?.L3?.sentence_en ? 'L3' : 'L2';
+          const sentEn = c.levels?.[targetBand]?.sentence_en ?? c.levels?.L2?.sentence_en;
+          if (enOk && sentEn) {
+            if (!(await sleep(320, t))) return;
+            highlight.value = 'sentenceEn';
+            await speak({
+              url: audioSentEn(c.id, targetBand),
+              text: sentEn,
+              lang: 'en',
+              ticket: t,
+              rateKey: rateKeyOf(c),
+            });
+          }
+          if (seq !== manualSeq || !alive(t)) return;
+          clearHighlight();
+          endReading();
+          handlePassiveReadFinish(c, false);
+          return;
+        }
         highlight.value = 'zh';
         const ok = await speak({ url: audioZh(c.id), text: c.zh, lang: 'zh', ticket: t, rateKey: rateKeyOf(c) });
         if (seq !== manualSeq || !alive(t)) return;

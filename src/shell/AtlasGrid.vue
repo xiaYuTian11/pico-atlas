@@ -29,7 +29,9 @@ const viewMode = computed<'section' | 'scene'>(() =>
 const activeSceneId = ref<string>(state.nav.activeScene || HOME_SCENES[0].id);
 
 const sections = computed(() =>
-  sectionsForAge(props.lane, band.value, strictAge.value, showAllLookSections.value),
+  sectionsForAge(props.lane, band.value, strictAge.value, showAllLookSections.value, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  }),
 );
 const hiddenLookCount = computed(() =>
   isLook.value && !showAllLookSections.value ? hiddenLookSectionsCount(band.value, strictAge.value) : 0,
@@ -55,7 +57,9 @@ const cards = computed<Card[]>(() => {
     return cardsOfScene(activeSceneId.value);
   }
   const rawList = cardsOfSection(activeSectionId.value);
-  const list = filterCardsByAge(rawList, band.value, strictAge.value);
+  const list = filterCardsByAge(rawList, band.value, strictAge.value, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  });
   if (activeSectionId.value === 'stories') {
     const seenStory = new Set<string>();
     return list.filter((c) => {
@@ -68,11 +72,40 @@ const cards = computed<Card[]>(() => {
   return list;
 });
 
+const challengeableCount = computed(
+  () =>
+    cards.value.filter(
+      (c) => c.type !== 'hundred_board' && c.type !== 'math_combine' && c.type !== 'drawing',
+    ).length,
+);
+
 const canChallengeSection = computed(
   () =>
-    cards.value.length >= 2 &&
-    (props.lane === 'look' || activeSectionId.value === 'shapes' || activeSectionId.value === 'colors'),
+    challengeableCount.value >= 2 &&
+    (props.lane === 'look' ||
+      activeSectionId.value === 'shapes' ||
+      activeSectionId.value === 'colors' ||
+      activeSectionId.value === 'alphabet' ||
+      activeSectionId.value === 'numbers'),
 );
+
+const LOOK_THEMES: Array<{ id: string; zh: string; icon: string }> = [
+  { id: 'animals', zh: '动物', icon: '🐱' },
+  { id: 'vehicle', zh: '车车', icon: '🚗' },
+  { id: 'actions', zh: '动起来', icon: '🏃' },
+  { id: 'phrases', zh: '开口说', icon: '💬' },
+  { id: 'family', zh: '一家人', icon: '👨‍👩‍👧' },
+];
+
+function jumpTheme(sectionId: string): void {
+  if (viewMode.value !== 'section') {
+    state.nav.gridViewMode = 'section';
+  }
+  if (!sections.value.some((s) => s.id === sectionId)) {
+    showAllLookSections.value = true;
+  }
+  pickSection(sectionId);
+}
 
 const masteredInView = computed(() => cards.value.filter((c) => isMastered(c.id)).length);
 
@@ -91,7 +124,9 @@ function clampPage(raw: number, total: number, size: number): number {
 
 function listForKey(key: string): Card[] {
   if (key.startsWith('scene:')) return cardsOfScene(key.slice(6));
-  const rawList = filterCardsByAge(cardsOfSection(key), band.value, strictAge.value);
+  const rawList = filterCardsByAge(cardsOfSection(key), band.value, strictAge.value, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  });
   return key === 'stories'
     ? rawList.filter((c, i, arr) => !c.storyId || arr.findIndex((x) => x.storyId === c.storyId) === i)
     : rawList;
@@ -348,6 +383,21 @@ function sectionIcon(id: string, fallback: string): string | undefined {
       </template>
     </div>
 
+    <!-- 认东西高兴趣主题快选条 -->
+    <div v-if="isLook && viewMode === 'section'" class="pa-grid__themes">
+      <button
+        v-for="th in LOOK_THEMES"
+        :key="th.id"
+        type="button"
+        class="pa-grid__theme"
+        :class="{ 'is-active': activeSectionId === th.id }"
+        @click="jumpTheme(th.id)"
+      >
+        <span>{{ th.icon }}</span>
+        <span>{{ th.zh }}</span>
+      </button>
+    </div>
+
     <!-- 卡片网格 -->
     <div class="pa-grid__cells" :style="{ '--cols': perPage === 9 ? 3 : 2 }">
       <button
@@ -363,13 +413,14 @@ function sectionIcon(id: string, fallback: string): string | undefined {
       >
         <span class="pa-grid__cell-visual">
           <span v-if="c.type === 'number'" class="pa-grid__cell-num">{{ c.count }}</span>
+          <span v-else-if="c.type === 'alphabet'" class="pa-grid__cell-num">{{ c.letter }}</span>
           <img
             v-else-if="cellShadowUrl(c)"
             :src="cellShadowUrl(c)"
             :alt="cellTitle(c, idx)"
             class="pa-grid__cell-shadow"
           />
-          <CardImage v-else :card-id="c.id" :emoji="c.emoji" :alt="c.zh" size="small" />
+          <CardImage v-else :card-id="c.refCardId ?? c.id" :emoji="c.emoji" :alt="c.zh" size="small" />
         </span>
         <span class="pa-grid__cell-zh">{{ cellTitle(c, idx) }}</span>
         <span v-if="cellSub(c)" class="pa-grid__cell-en">{{ cellSub(c) }}</span>
@@ -418,7 +469,7 @@ function sectionIcon(id: string, fallback: string): string | undefined {
       :open="challengeOpen"
       :pool="cards"
       :title="`🎯 ${viewMode === 'scene' ? activeScene.zh : activeSection?.zh ?? ''}小测验`"
-      :question-count="Math.min(4, cards.length)"
+      :question-count="Math.min(4, challengeableCount)"
       @close="challengeOpen = false"
     />
   </div>
@@ -427,6 +478,40 @@ function sectionIcon(id: string, fallback: string): string | undefined {
 <style scoped>
 .pa-grid {
   padding: 8px 0 12px;
+}
+
+.pa-grid__themes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 var(--pa-gutter) 6px;
+  flex: 0 0 auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.pa-grid__themes::-webkit-scrollbar {
+  display: none;
+}
+
+.pa-grid__theme {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-paper);
+  border: 1.5px solid var(--pa-line-strong);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+
+.pa-grid__theme.is-active {
+  background: var(--pa-accent);
+  border-color: var(--pa-accent);
+  color: #fff;
 }
 
 /* ---------- 顶栏 ---------- */

@@ -19,6 +19,9 @@ import {
   removeFromGallery,
   type RateKey,
   type EyeCareMode,
+  type PinyinDisplayMode,
+  type QuizLangMode,
+  type NumberLangMode,
 } from '@/state/store';
 import { playSfx, speak, newSession } from '@/audio/engine';
 import { audioCountTotal, audioPoemLine, audioStory, audioZh, cardImage } from '@/content/media';
@@ -198,6 +201,48 @@ function toggleAgeFilter(): void {
 
 function toggleAutoChallenge(): void {
   state.prefs.autoChallenge = !state.prefs.autoChallenge;
+  playSfx('soft');
+}
+
+const PINYIN_OPTIONS: Array<{ id: PinyinDisplayMode; zh: string }> = [
+  { id: 'auto', zh: '跟随年龄' },
+  { id: 'always', zh: '始终显示' },
+  { id: 'off', zh: '隐藏' },
+];
+
+const QUIZ_LANG_OPTIONS: Array<{ id: QuizLangMode; zh: string }> = [
+  { id: 'zh', zh: '中文' },
+  { id: 'en', zh: 'EN 英文' },
+  { id: 'mix', zh: '中英混合' },
+];
+
+const NUMBER_LANG_OPTIONS: Array<{ id: NumberLangMode; zh: string }> = [
+  { id: 'zh', zh: '中文' },
+  { id: 'en', zh: 'EN 英文' },
+];
+
+function setPinyinDisplay(mode: PinyinDisplayMode): void {
+  state.prefs.pinyinDisplay = mode;
+  playSfx('soft');
+}
+
+function setQuizLang(mode: QuizLangMode): void {
+  state.prefs.quizLang = mode;
+  playSfx('soft');
+}
+
+function setNumberLang(mode: NumberLangMode): void {
+  state.prefs.numberLang = mode;
+  playSfx('soft');
+}
+
+function toggleEnglishBoost(): void {
+  state.prefs.englishBoost = !state.prefs.englishBoost;
+  playSfx('soft');
+}
+
+function toggleHundredForL2(): void {
+  state.prefs.showHundredBoardForL2 = !state.prefs.showHundredBoardForL2;
   playSfx('soft');
 }
 
@@ -429,6 +474,90 @@ function deletePainting(id: string): void {
             </button>
             <button type="button" class="pa-settings__subbtn" @click="onResetGuides">
               {{ guideResetTip ? '已重置，下次进卡会重新播引导语 ✓' : '重新开启各模块首次语音引导' }}
+            </button>
+          </section>
+
+          <section class="pa-settings__group">
+            <div class="pa-settings__label">
+              英语 · 拼音 · 数感拓展
+              <span class="pa-settings__hint">（默认贴合 3–5 岁节奏）</span>
+            </div>
+
+            <div class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">
+                拼音注音
+                <span class="pa-settings__hint">跟随年龄 = 3–4 岁隐藏，4–6 岁伴读（不做拼读课）</span>
+              </div>
+              <div class="pa-settings__limits">
+                <button
+                  v-for="p in PINYIN_OPTIONS"
+                  :key="p.id"
+                  type="button"
+                  class="pa-settings__limit"
+                  :class="{ 'is-active': (state.prefs.pinyinDisplay ?? 'auto') === p.id }"
+                  @click="setPinyinDisplay(p.id)"
+                >
+                  {{ p.zh }}
+                </button>
+              </div>
+            </div>
+
+            <div class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">
+                趣味小考语言
+                <span class="pa-settings__hint">弹窗顶部也可一键切换</span>
+              </div>
+              <div class="pa-settings__limits">
+                <button
+                  v-for="q in QUIZ_LANG_OPTIONS"
+                  :key="q.id"
+                  type="button"
+                  class="pa-settings__limit"
+                  :class="{ 'is-active': (state.prefs.quizLang ?? 'zh') === q.id }"
+                  @click="setQuizLang(q.id)"
+                >
+                  {{ q.zh }}
+                </button>
+              </div>
+            </div>
+
+            <div class="pa-settings__rate-row">
+              <div class="pa-settings__rate-name">
+                数数默认报数
+                <span class="pa-settings__hint">数数卡内也可随时切换</span>
+              </div>
+              <div class="pa-settings__limits">
+                <button
+                  v-for="n in NUMBER_LANG_OPTIONS"
+                  :key="n.id"
+                  type="button"
+                  class="pa-settings__limit"
+                  :class="{ 'is-active': (state.prefs.numberLang ?? 'zh') === n.id }"
+                  @click="setNumberLang(n.id)"
+                >
+                  {{ n.zh }}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.englishBoost }"
+              @click="toggleEnglishBoost"
+            >
+              <span class="pa-settings__switch-dot" />
+              英文强化浸泡（3–4 岁识物多读一遍英文词并开放短句点听）
+            </button>
+
+            <button
+              type="button"
+              class="pa-settings__switch"
+              :class="{ 'is-on': state.prefs.showHundredBoardForL2 }"
+              @click="toggleHundredForL2"
+            >
+              <span class="pa-settings__switch-dot" />
+              为 4–5 岁提前开放「百数板 1–100 与凑十打包」
             </button>
           </section>
 

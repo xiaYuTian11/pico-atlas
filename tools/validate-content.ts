@@ -92,6 +92,37 @@ for (const [sid, pages] of stories) {
   }
 }
 
+// ---------- 3b. 英文质量防回流检查 ----------
+const BAD_EN_TEMPLATE_RE = /^(This is [a-z-]+(\s+[a-z-]+){0,2}\.|Look at the [a-z-]+(\s+[a-z-]+){0,2}\.)$/i;
+const seenEnByType = new Map<string, string>();
+for (const c of cards) {
+  const id = String(c.id);
+  const type = String(c.type);
+  const en = typeof c.en === 'string' ? c.en.trim().toLowerCase() : '';
+  if (type === 'object' && en) {
+    const key = `${type}::${en}`;
+    const prev = seenEnByType.get(key);
+    if (prev) {
+      warnings.push(`[en 重复] ${id} 与 ${prev} 的英文均为 "${en}"`);
+    } else {
+      seenEnByType.set(key, id);
+    }
+  }
+  const levels = c.levels as Record<string, { sentence_en?: string }> | undefined;
+  for (const band of ['L1', 'L2', 'L3'] as const) {
+    const sent = levels?.[band]?.sentence_en?.trim();
+    if (sent && BAD_EN_TEMPLATE_RE.test(sent)) {
+      errors.push(`[card ${id}] levels.${band}.sentence_en 仍是机械模板句: "${sent}"`);
+    }
+  }
+  if (type === 'alphabet') {
+    const refId = String(c.refCardId ?? '');
+    if (!refId || !cardIds.has(refId)) {
+      errors.push(`[card ${id}] alphabet 引用的 refCardId "${refId}" 不存在`);
+    }
+  }
+}
+
 // ---------- 4. 媒体缺失报告 ----------
 interface Missing {
   id: string;
@@ -126,7 +157,16 @@ for (const c of cards) {
   }
 
   // 语音：按 cards.json 的读法分别校验
-  const QUIZ_TYPES = ['quiz_shadow', 'quiz_sound', 'quiz_sort', 'tracing', 'part_to_whole', 'cause_habit'];
+  const QUIZ_TYPES = [
+    'quiz_shadow',
+    'quiz_sound',
+    'quiz_sort',
+    'tracing',
+    'part_to_whole',
+    'cause_habit',
+    'hundred_board',
+    'math_combine',
+  ];
   if (type === 'poem') {
     checkAudio(id, `audio/poem/${id}`, '古诗整首', true);
     for (let i = 1; i <= 4; i++) checkAudio(id, `audio/poem/${id}_${i}`, `古诗第${i}句`, false);
@@ -134,6 +174,10 @@ for (const c of cards) {
     for (const band of ['L1', 'L2', 'L3']) {
       checkAudio(id, `audio/story/${id}_${band}`, `故事正文 ${band}`, true);
     }
+  } else if (type === 'alphabet') {
+    const letter = String(c.letter ?? '').toLowerCase();
+    checkAudio(id, `audio/alphabet/${letter}`, `字母名 ${c.letter}`, true);
+    checkAudio(id, `audio/alphabet/${letter}_phonics`, `自然拼读 ${c.letter}`, true);
   } else if (QUIZ_TYPES.includes(type)) {
     checkAudio(id, `audio/quiz/${id}`, '题面朗读', true);
   } else {
@@ -154,6 +198,51 @@ for (const c of cards) {
 
   // 影子卡要剪影图（ShadowQuiz 唯一渲染的图，必需）
   if (type === 'quiz_shadow') checkImage(id, `images/${id}_shadow`, '剪影图', true);
+}
+
+// ---------- 4b. 专项离线音频完整性 & 0 字节损坏音频拦截 ----------
+const MIN_AUDIO_BYTES = 500;
+function scanAudioIntegrity(dir: string): void {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanAudioIntegrity(full);
+      continue;
+    }
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!AUDIO_EXT.includes(ext)) continue;
+    const size = fs.statSync(full).size;
+    if (size < MIN_AUDIO_BYTES) {
+      const rel = path.relative(MEDIA_ROOT, full).replace(/\\/g, '/');
+      errors.push(`[audio 损坏] ${rel} 仅 ${size} 字节（可能为空/截断）`);
+    }
+  }
+}
+scanAudioIntegrity(path.join(MEDIA_ROOT, 'audio'));
+
+const REQUIRED_EXTRA_AUDIO = [
+  ...Array.from({ length: 21 }, (_, n) => `audio/count/zh_${n}`),
+  ...Array.from({ length: 21 }, (_, n) => `audio/count/en_${n}`),
+  ...Array.from({ length: 21 }, (_, n) => `audio/count/total_${n}`),
+  ...Array.from({ length: 21 }, (_, n) => `audio/count/total_en_${n}`),
+  ...Array.from({ length: 80 }, (_, i) => `audio/hundred/zh_${i + 21}`),
+  ...Array.from({ length: 80 }, (_, i) => `audio/hundred/en_${i + 21}`),
+  'audio/ui/quiz_find_en_prefix',
+  'audio/ui/en_find_num_prefix',
+  'audio/ui/en_count_prompt',
+  'audio/ui/en_count_ask',
+  'audio/ui/en_praise_1',
+  'audio/ui/en_praise_2',
+  'audio/ui/en_praise_3',
+  'audio/ui/en_praise_4',
+  'audio/ui/en_encourage_1',
+  'audio/ui/en_encourage_2',
+];
+for (const base of REQUIRED_EXTRA_AUDIO) {
+  if (!existsWithExt(base, AUDIO_EXT)) {
+    missingAudio.push({ id: base, need: `专项离线音频 → ${base}.mp3` });
+  }
 }
 
 // 分区图标图（可选，缺了用 emoji）

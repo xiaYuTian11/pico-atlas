@@ -465,14 +465,19 @@ interface UniversalCard {
 
 ```
 assets/audio/
-  ├── zh/                 # 中文单词发音 (XiaoxiaoNeural, rate: -24%, pitch: +5Hz)
-  ├── en/                 # 英文单词发音 (AnaNeural, rate: -20%)
-  ├── zh_sent/            # 中文短句发音 (XiaoxiaoNeural, rate: -22%)
-  ├── en_sent/            # 英文短句发音 (AnaNeural, rate: -20%)
-  ├── poem/               # 古诗整首与逐句音频 (yonge_full.mp3, yonge_1.mp3)
-  ├── story/              # 故事单页音频 (rabbit_1.mp3)
-  └── sfx/                # 真实拟声与益智音效 (meow.mp3, bark.mp3, pop.mp3, chime.mp3)
+  ├── zh/                 # 中文单词发音 (XiaoxiaoNeural)
+  ├── en/                 # 英文单词发音 (en-US-JennyNeural, rate: -10%)
+  ├── sent/zh/            # 中文短句发音 (XiaoxiaoNeural, 按年龄档 _L2/_L3)
+  ├── sent/en/            # 英文短句发音 (en-US-JennyNeural, rate: -8%)
+  ├── alphabet/           # ABC 字母名与自然拼读音 (a.mp3, a_phonics.mp3)
+  ├── count/              # 数数 0–20 中英报数与总数确认
+  ├── hundred/            # 百数板 21–100 中英文发音
+  ├── poem/               # 古诗整首与逐句音频 (yonge.mp3, yonge_1.mp3)
+  ├── story/              # 故事单页音频 (rabbit_1_L1.mp3)
+  └── ui/                 # 交互提示、夸奖与双语小考引导
 ```
+
+> 注：实际运行音色以 `tools/gen_audio.py` 的 `VOICE` 表为准（当前英文统一为 `en-US-JennyNeural`，保证音色连贯）。新增卡片类型：`alphabet`（ABC 乐园，复用 `refCardId` 主图）、`math_combine`（5/10 以内分合小厨房，需 `gestureLock: true`）、`hundred_board`（1–100 点读百数板与个/十/百凑十打包，需 `gestureLock: true`）。
 
 ---
 

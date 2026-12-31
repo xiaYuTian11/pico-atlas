@@ -7,7 +7,7 @@ import { App as CapApp } from '@capacitor/app';
 import type { AgeBand, Card, Lane } from '@/content/types';
 import { cardsOfSection, cardsOfScene, getCard, storyGroup } from '@/content';
 import { filterCardsByAge, sectionsForAge } from '@/content/difficulty';
-import { dailyQuestCards, ensureTodayQuest } from '@/content/daily';
+import { dailyQuestCards, englishTreasureCards, ensureTodayQuest } from '@/content/daily';
 import {
   initState,
   state,
@@ -72,10 +72,18 @@ const sleepOpen = ref(false);
 const eyeRestOpen = ref(false);
 const stickerOpen = ref(false);
 const recentQuizOpen = ref(false);
+const enTreasureOpen = ref(false);
+const enTreasurePool = ref<Card[]>([]);
 const postureVisible = ref(false);
 let postureTimer: ReturnType<typeof setTimeout> | null = null;
 
 const recentCards = computed(() => state.recent.map((id) => getCard(id)).filter((c): c is Card => !!c));
+
+function openEnTreasure(): void {
+  enTreasurePool.value = englishTreasureCards(4);
+  if (enTreasurePool.value.length === 0) return;
+  enTreasureOpen.value = true;
+}
 
 function showPostureHint(): void {
   if (!state.prefs.postureReminder) return;
@@ -103,8 +111,12 @@ function openLane(lane: Lane): void {
   gridLane.value = lane;
   const band = state.ageBand ?? 'L1';
   const strict = state.prefs.ageFilterStrict ?? true;
-  const secs = sectionsForAge(lane, band, strict, true);
-  const coreSecs = sectionsForAge(lane, band, strict, false);
+  const secs = sectionsForAge(lane, band, strict, true, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  });
+  const coreSecs = sectionsForAge(lane, band, strict, false, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  });
   const saved = getSavedSection(lane);
   const cleanSec = saved && saved.startsWith('scene:') ? coreSecs[0]?.id : saved;
   const resolved = secs.find((s) => s.id === cleanSec)?.id ?? coreSecs[0]?.id ?? secs[0]?.id;
@@ -121,7 +133,9 @@ function openCard(sectionId: string, cardId: string): void {
   const rawSectionCards = sectionId.startsWith('scene:')
     ? cardsOfScene(sectionId.slice(6))
     : cardsOfSection(sectionId);
-  const filteredSectionCards = filterCardsByAge(rawSectionCards, band, strict);
+  const filteredSectionCards = filterCardsByAge(rawSectionCards, band, strict, {
+    showHundredBoardForL2: state.prefs.showHundredBoardForL2,
+  });
   const sectionCards = filteredSectionCards.some((c) => c.id === cardId) ? filteredSectionCards : rawSectionCards;
 
   if (target?.type === 'story' && target.storyId) {
@@ -475,6 +489,7 @@ onUnmounted(() => {
         @open-listen="openListen"
         @open-continue="openContinue"
         @open-adventure="openAdventure"
+        @open-en-treasure="openEnTreasure"
         @open-stickers="stickerOpen = true"
         @open-card="openDailyCard"
         @open-gate="openGate"
@@ -515,6 +530,14 @@ onUnmounted(() => {
         title="🎯 最近看过 · 复习小闯关"
         :question-count="Math.min(4, recentCards.length)"
         @close="recentQuizOpen = false"
+      />
+      <QuickChallengeModal
+        :open="enTreasureOpen"
+        :pool="enTreasurePool"
+        title="🌍 英文听音寻宝"
+        :question-count="Math.min(4, enTreasurePool.length)"
+        initial-lang="en"
+        @close="enTreasureOpen = false"
       />
       <ParentGate :open="gateOpen" @unlock="onGateUnlock" @close="gateOpen = false" />
       <ParentSettings

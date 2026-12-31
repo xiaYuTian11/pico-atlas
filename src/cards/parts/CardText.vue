@@ -11,7 +11,7 @@
  */
 import { computed } from 'vue';
 import type { Card } from '@/content/types';
-import { state } from '@/state/store';
+import { shouldShowPinyin, state } from '@/state/store';
 
 const props = defineProps<{
   card: Card;
@@ -22,7 +22,11 @@ const props = defineProps<{
 
 const band = computed(() => state.ageBand ?? 'L1');
 const lv = computed(() => props.card.levels?.[band.value] ?? {});
-const showPinyin = computed(() => !props.hideZh && band.value !== 'L1' && !!props.card.pinyin);
+const boostSentEn = computed(() =>
+  band.value === 'L1' && state.prefs.englishBoost ? props.card.levels?.L2?.sentence_en : undefined,
+);
+const displaySentEn = computed(() => lv.value.sentence_en || boostSentEn.value);
+const showPinyin = computed(() => !props.hideZh && shouldShowPinyin(band.value) && !!props.card.pinyin);
 const showFact = computed(() => band.value === 'L3' && !!lv.value.fact);
 
 function hl(part: string): string {
@@ -67,13 +71,13 @@ function hl(part: string): string {
     </button>
 
     <button
-      v-if="lv.sentence_en"
+      v-if="displaySentEn"
       type="button"
       class="pa-text__sent pa-text__sent--en"
       :class="hl('sentenceEn')"
       data-part="sentenceEn"
     >
-      {{ lv.sentence_en }}
+      {{ displaySentEn }}
     </button>
 
     <div v-if="showFact" class="pa-text__fact">{{ lv.fact }}</div>

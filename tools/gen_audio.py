@@ -75,13 +75,66 @@ MODE_LINES = {
 }
 
 # 数数卡的「基数确认」环节：数完必须说总数，否则孩子只记住“念数歌”。
-CN_NUM = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十"}
+CN_NUM = {
+    0: "零", 1: "一", 2: "二", 3: "三", 4: "四", 5: "五",
+    6: "六", 7: "七", 8: "八", 9: "九", 10: "十",
+    11: "十一", 12: "十二", 13: "十三", 14: "十四", 15: "十五",
+    16: "十六", 17: "十七", 18: "十八", 19: "十九", 20: "二十",
+}
+
+EN_NUM_0_20 = {
+    0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+    6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+    11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen",
+    16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty",
+}
+
+EN_TENS = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty", 6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"}
+
+
+def zh_num_text(n: int) -> str:
+    if n in CN_NUM:
+        return CN_NUM[n]
+    if n == 100:
+        return "一百"
+    t, o = divmod(n, 10)
+    return f"{CN_NUM[t]}十{CN_NUM[o] if o else ''}"
+
+
+def en_num_text(n: int) -> str:
+    if n in EN_NUM_0_20:
+        return EN_NUM_0_20[n]
+    if n == 100:
+        return "one hundred"
+    t, o = divmod(n, 10)
+    return f"{EN_TENS[t]} {EN_NUM_0_20[o]}" if o else EN_TENS[t]
+
 
 COUNT_TOTAL_LINES = {
+    0: "一个也没有，是零个",
     # 汉语习惯：1 用“一个”、2 用“两个”，其余用数字
     1: "一共有一个",
     2: "一共有两个",
     **{n: f"一共有{zh}个" for n, zh in CN_NUM.items() if n >= 3},
+}
+
+COUNT_TOTAL_EN_LINES = {
+    0: "Zero! None left.",
+    1: "There is one!",
+    **{n: f"There are {en_num_text(n)}!" for n in range(2, 21)},
+}
+
+EN_UI_LINES = {
+    "quiz_find_en_prefix": "Find the",
+    "en_find_num_prefix": "Find",
+    "en_count_prompt": "Let's tap and count together!",
+    "en_count_ask": "How many altogether?",
+    "en_praise_1": "Great job!",
+    "en_praise_2": "Awesome!",
+    "en_praise_3": "You did it!",
+    "en_praise_4": "Yay! So smart!",
+    "en_encourage_1": "Oops, try again!",
+    "en_encourage_2": "Almost! Look closely and try again.",
 }
 
 # 数数交互与护眼提示语
@@ -174,7 +227,34 @@ def jobs_for(card: dict) -> list[tuple[Path, str, str]]:
                 out.append((OUT / "story" / f"{cid}_{band}.mp3", text, "zh_story"))
         return out
 
-    if ctype in {"quiz_shadow", "quiz_sound", "quiz_sort", "tracing", "part_to_whole", "cause_habit"}:
+    if ctype == "alphabet":
+        letter = str(card.get("letter") or "").lower()
+        if letter:
+            out.append((OUT / "alphabet" / f"{letter}.mp3", card["letter"], "en_word"))
+            phonics_text = card.get("phonicsText") or f"{card['letter']}, {card.get('en', '')}"
+            out.append((OUT / "alphabet" / f"{letter}_phonics.mp3", phonics_text, "en_sent"))
+        for band in ("L2",):
+            lv = levels.get(band) or {}
+            if lv.get("sentence_zh"):
+                out.append(
+                    (OUT / "sent" / "zh" / f"{cid}_{band}.mp3", lv["sentence_zh"], "zh_sent")
+                )
+            if lv.get("sentence_en"):
+                out.append(
+                    (OUT / "sent" / "en" / f"{cid}_{band}.mp3", lv["sentence_en"], "en_sent")
+                )
+        return out
+
+    if ctype in {
+        "quiz_shadow",
+        "quiz_sound",
+        "quiz_sort",
+        "tracing",
+        "part_to_whole",
+        "cause_habit",
+        "hundred_board",
+        "math_combine",
+    }:
         out.append((OUT / "quiz" / f"{cid}.mp3", tts.get("zh") or card.get("zh", ""), "zh_quiz"))
         return out
 
@@ -200,13 +280,41 @@ async def synth(text: str, voice_key: str, dst: Path) -> None:
 
     voice, rate, pitch = VOICE[voice_key]
     dst.parent.mkdir(parents=True, exist_ok=True)
-    # 单句古诗若末尾原本是逗号，不再强塞句号，否则每句句尾都降调收尾
-    if voice_key == "zh_poem" and text.endswith(("，", ",", "、")):
+    # 单句古诗若末尾原本是逗号，或中文单词本身不带标点，不再强塞句号（防止 edge-tts XiaoxiaoNeural 拒绝返回音频）
+    if voice_key == "zh_word":
+        speak_text = text.rstrip("。")
+    elif voice_key == "zh_poem" and text.endswith(("，", ",", "、")):
         speak_text = text
     else:
         speak_text = text if text.endswith(("。", "！", "？", ".", "!", "?")) else text + "。"
-    comm = edge_tts.Communicate(speak_text, voice, rate=rate, pitch=pitch)
-    await comm.save(str(dst))
+
+    # 原子落盘：先写临时文件并校验体积 >= 800 字节，杜绝 0 字节损坏 mp3 污染产物目录
+    tmp = dst.with_suffix(dst.suffix + ".tmp")
+    candidates = [speak_text]
+    if voice_key == "zh_word" and not speak_text.endswith("。"):
+        candidates.append(speak_text + "。")
+
+    last_err: Exception | None = None
+    for cand in candidates:
+        try:
+            if tmp.exists():
+                tmp.unlink()
+            comm = edge_tts.Communicate(cand, voice, rate=rate, pitch=pitch)
+            await asyncio.wait_for(comm.save(str(tmp)), timeout=25)
+            if tmp.exists() and tmp.stat().st_size >= 800:
+                tmp.replace(dst)
+                return
+            size = tmp.stat().st_size if tmp.exists() else 0
+            last_err = RuntimeError(f"audio too small ({size}B) for {cand!r}")
+        except Exception as exc:
+            last_err = exc
+        finally:
+            if tmp.exists():
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+    raise last_err or RuntimeError(f"failed to synth {dst.name}")
 
 
 def _norm_chars(s: str) -> str:
@@ -353,18 +461,18 @@ async def run(jobs: list[tuple[Path, str, str]], force: bool, jobs_parallel: int
     async def one(p: Path, t: str, v: str) -> None:
         nonlocal done
         async with sem:
-            try:
-                await synth(t, v, p)
-                done += 1
-                if done % 10 == 0 or done == len(todo):
-                    print(f"  {done}/{len(todo)}", flush=True)
-            except Exception as exc:  # 网络抖动重试一次
+            last_exc: Exception | None = None
+            for attempt in range(3):
                 try:
-                    await asyncio.sleep(1.5)
                     await synth(t, v, p)
                     done += 1
-                except Exception:
-                    failed.append(f"{p.name}: {exc}")
+                    if done % 10 == 0 or done == len(todo):
+                        print(f"  {done}/{len(todo)}", flush=True)
+                    return
+                except Exception as exc:  # 网络抖动/限流退避重试
+                    last_exc = exc
+                    await asyncio.sleep(1.2 * (attempt + 1))
+            failed.append(f"{p.name}: {last_exc}")
 
     await asyncio.gather(*(one(p, t, v) for p, t, v in todo))
     if failed:
@@ -378,7 +486,9 @@ def main() -> int:
     ap.add_argument("--types", default="")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--ui", action="store_true", help="只生成模式切换与数数提示人声")
-    ap.add_argument("--count", action="store_true", help="只生成数数卡的总数确认语音")
+    ap.add_argument("--count", action="store_true", help="只生成数数卡的总数确认与 0–20 中英报数语音")
+    ap.add_argument("--hundred", action="store_true", help="生成百数板 21–100 中英文语音（160 条）")
+    ap.add_argument("--alphabet", action="store_true", help="生成 ABC 26 字母名与自然拼读语音")
     ap.add_argument("--guide", action="store_true", help="只生成四类内容的进卡引导语")
     ap.add_argument("--poem-sync", action="store_true", help="生成古诗/童谣整首连贯音频与时间戳")
     ap.add_argument("--jobs", type=int, default=6)
@@ -399,9 +509,24 @@ def main() -> int:
             jobs.append((OUT / "section" / f"{key}.mp3", line, "zh_sent"))
         for key, line in COUNT_UI_LINES.items():
             jobs.append((OUT / "ui" / f"{key}.mp3", line, "zh_sent"))
+        for key, line in EN_UI_LINES.items():
+            jobs.append((OUT / "ui" / f"{key}.mp3", line, "en_sent"))
     elif args.count:
         for n, line in COUNT_TOTAL_LINES.items():
             jobs.append((OUT / "count" / f"total_{n}.mp3", line, "zh_sent"))
+        for n, line in COUNT_TOTAL_EN_LINES.items():
+            jobs.append((OUT / "count" / f"total_en_{n}.mp3", line, "en_sent"))
+        for n in range(0, 21):
+            jobs.append((OUT / "count" / f"zh_{n}.mp3", zh_num_text(n), "zh_word"))
+            jobs.append((OUT / "count" / f"en_{n}.mp3", en_num_text(n), "en_word"))
+    elif args.hundred:
+        for n in range(21, 101):
+            jobs.append((OUT / "hundred" / f"zh_{n}.mp3", zh_num_text(n), "zh_word"))
+            jobs.append((OUT / "hundred" / f"en_{n}.mp3", en_num_text(n), "en_word"))
+    elif args.alphabet:
+        for card in load_cards():
+            if card.get("type") == "alphabet":
+                jobs.extend(jobs_for(card))
     elif args.guide:
         for key, line in GUIDE_LINES.items():
             jobs.append((OUT / "ui" / f"guide_{key}.mp3", line, "zh_sent"))

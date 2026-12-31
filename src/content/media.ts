@@ -139,19 +139,65 @@ export function audioMode(mode: 'flip' | 'loop' | 'tap' | 'mute'): string | unde
   return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/ui/mode_${mode}.${ext}`));
 }
 
-/** 数数：报第 n 个（“一”“二”…），复用数数卡的中文主词音频 */
+/** 数数：报第 n 个（"零""一""二"…"二十"），复用数数卡或 count 目录音频 */
 export function audioCountNum(n: number): string | undefined {
   return pickAudio(
     ['mp3', 'm4a'].flatMap((ext) => [
       `media/audio/zh/count-${n}.${ext}`,
+      `media/audio/count/zh_${n}.${ext}`,
       `media/audio/count/num_${n}.${ext}`,
     ]),
   );
 }
 
-/** 数数：数完说总数（“一共有五个”） */
+/** 数数：英文报数（0..20） */
+export function audioCountEn(n: number): string | undefined {
+  return pickAudio(
+    ['mp3', 'm4a'].flatMap((ext) => [
+      `media/audio/en/count-${n}.${ext}`,
+      `media/audio/count/en_${n}.${ext}`,
+    ]),
+  );
+}
+
+/** 百数板 1–100 中英文音频（0–20 优先复用数数目录） */
+export function audioHundred(lang: 'zh' | 'en', n: number): string | undefined {
+  if (n >= 0 && n <= 20) {
+    return lang === 'en' ? audioCountEn(n) : audioCountNum(n);
+  }
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/hundred/${lang}_${n}.${ext}`));
+}
+
+/** ABC 字母名音频（A–Z） */
+export function audioAlphabet(letter: string): string | undefined {
+  const k = letter.toLowerCase();
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/alphabet/${k}.${ext}`));
+}
+
+/** ABC 自然拼读音音频（"/æ/ apple"） */
+export function audioAlphabetPhonics(letter: string): string | undefined {
+  const k = letter.toLowerCase();
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/alphabet/${k}_phonics.${ext}`));
+}
+
+/** 英文正向夸奖随机池（1..4） */
+export function audioEnPraise(index: number): string | undefined {
+  return audioUi(`en_praise_${index}`);
+}
+
+/** 英文温和鼓励再试（1..2） */
+export function audioEnEncourage(index: number): string | undefined {
+  return audioUi(`en_encourage_${index}`);
+}
+
+/** 数数：数完说总数（"一共有五个"） */
 export function audioCountTotal(n: number): string | undefined {
   return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/count/total_${n}.${ext}`));
+}
+
+/** 数数：英文总数（"There are five!"） */
+export function audioCountTotalEn(n: number): string | undefined {
+  return pickAudio(['mp3', 'm4a'].map((ext) => `media/audio/count/total_en_${n}.${ext}`));
 }
 
 /** 数数交互的提示语（提问 / 重数 / 答对 / Give-N / 现实迁移） */

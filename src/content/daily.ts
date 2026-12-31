@@ -38,7 +38,8 @@ function shuffleStable<T>(arr: T[], seed: number): T[] {
 export function dailyPicks(lane: Lane, n = 3): Card[] {
   const band: AgeBand = state.ageBand ?? 'L1';
   const strict = state.prefs.ageFilterStrict ?? true;
-  const raw = filterCardsByAge(cardsOfLane(lane), band, strict);
+  const ageOpts = { showHundredBoardForL2: state.prefs.showHundredBoardForL2 };
+  const raw = filterCardsByAge(cardsOfLane(lane), band, strict, ageOpts);
   const all =
     lane === 'read'
       ? raw.filter((c, i, arr) => c.type !== 'story' || arr.findIndex((x) => x.storyId === c.storyId) === i)
@@ -81,7 +82,8 @@ function buildTodayQuestCards(preferFresh: boolean): Card[] {
     return shuffleStable(pool, seed + salt)[0];
   };
 
-  const lookPoolRaw = cardsOfLane('look');
+  const ageOpts = { showHundredBoardForL2: state.prefs.showHundredBoardForL2 };
+  const lookPoolRaw = filterCardsByAge(cardsOfLane('look'), band, strict, ageOpts);
   const lookPool =
     strict && band !== 'L3'
       ? lookPoolRaw.filter((c) => isSectionCoreForAge(c.section, 'look', band))
@@ -92,13 +94,14 @@ function buildTodayQuestCards(preferFresh: boolean): Card[] {
     [...cardsOfSection('poems'), ...cardsOfSection('rhymes')],
     band,
     strict,
+    ageOpts,
   );
   const poemCard = pickOne(poemPool, 202);
 
   const storyCovers = cardsOfSection('stories').filter((c) => c.page === 1);
   const storyCard = pickOne(storyCovers, 303);
 
-  const playPool = filterCardsByAge(cardsOfLane('play'), band, strict);
+  const playPool = filterCardsByAge(cardsOfLane('play'), band, strict, ageOpts);
   const playCard = pickOne(playPool, 404);
 
   return [lookCard, poemCard, storyCard, playCard].filter((c): c is Card => !!c);
@@ -151,3 +154,15 @@ export const DAILY_LANES: Array<{ id: Lane; zh: string }> = [
   { id: 'read', zh: '读一读' },
   { id: 'play', zh: '玩一玩' },
 ];
+
+/** 每日 4 关完成后的非强制英语听音寻宝池（优先选动作/短语/家庭/动物/水果） */
+export function englishTreasureCards(n = 4): Card[] {
+  const band: AgeBand = state.ageBand ?? 'L1';
+  const strict = state.prefs.ageFilterStrict ?? true;
+  const favSections = ['actions', 'phrases', 'family', 'animals', 'fruits', 'toys'];
+  const pool = favSections
+    .flatMap((sec) => filterCardsByAge(cardsOfSection(sec), band, strict))
+    .filter((c) => !!c.en && c.type === 'object');
+  const source = pool.length >= n ? pool : cardsOfLane('look').filter((c) => !!c.en);
+  return shuffleStable(source, daySeed() + 551).slice(0, n);
+}

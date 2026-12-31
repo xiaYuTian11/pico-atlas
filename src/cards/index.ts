@@ -5,6 +5,9 @@ import ObjectCard from './ObjectCard.vue';
 import PoemCard from './PoemCard.vue';
 import StoryCard from './StoryCard.vue';
 import NumberCard from './NumberCard.vue';
+import AlphabetCard from './AlphabetCard.vue';
+import HundredBoardCard from './HundredBoardCard.vue';
+import MathCombineCard from './MathCombineCard.vue';
 import ShapeCard from './ShapeCard.vue';
 import ColorCard from './ColorCard.vue';
 import OppositeCard from './OppositeCard.vue';
@@ -30,6 +33,9 @@ export const CARD_RENDERERS: Record<CardType, Component> = {
   poem: PoemCard,
   story: StoryCard,
   number: NumberCard,
+  alphabet: AlphabetCard,
+  hundred_board: HundredBoardCard,
+  math_combine: MathCombineCard,
   shape: ShapeCard,
   color: ColorCard,
   opposite: OppositeCard,
@@ -48,4 +54,6 @@ export const GESTURE_LOCKED_TYPES: ReadonlySet<CardType> = new Set<CardType>([
   'tracing',
   'cause_habit',
   'quiz_sort',
+  'hundred_board',
+  'math_combine',
 ]);

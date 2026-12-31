@@ -66,6 +66,12 @@ export type EyeCareMode = 'off' | 'warm' | 'night';
 
 export type PoemReadMode = 'full' | 'follow' | 'explain';
 
+export type PinyinDisplayMode = 'auto' | 'always' | 'off';
+
+export type QuizLangMode = 'zh' | 'en' | 'mix';
+
+export type NumberLangMode = 'zh' | 'en';
+
 export interface GalleryItem {
   id: string;
   cardId: string;
@@ -194,6 +200,16 @@ export interface AppState {
     ageFilterStrict: boolean;
     /** 识物连续浏览时自动穿插趣味小考 */
     autoChallenge: boolean;
+    /** 拼音显示策略：auto=L1隐藏/L2+显示，always=始终显示，off=隐藏 */
+    pinyinDisplay: PinyinDisplayMode;
+    /** 趣味小考默认语言：zh=中文，en=英文，mix=中英混合 */
+    quizLang: QuizLangMode;
+    /** 数数报数默认语言 */
+    numberLang: NumberLangMode;
+    /** 英文强化浸泡（L1 自动多读一遍英文词，允许点听短句） */
+    englishBoost: boolean;
+    /** 是否为 4–5 岁（L2）提前开放百数板 */
+    showHundredBoardForL2: boolean;
   };
   session: {
     /** 本次已用秒数 */
@@ -269,6 +285,11 @@ function defaultState(): AppState {
       showHandGuide: true,
       ageFilterStrict: true,
       autoChallenge: true,
+      pinyinDisplay: 'auto',
+      quizLang: 'zh',
+      numberLang: 'zh',
+      englishBoost: false,
+      showHundredBoardForL2: false,
     },
     session: { currentSessionSeconds: 0, sinceRestSeconds: 0, warnedLimitSoon: false, isSleeping: false },
     stats: { totalSeconds: 0, listenSeconds: 0, lastOpenAt: null, lastActiveAt: null },
@@ -702,6 +723,14 @@ export function resetSession(): void {
   state.session.sinceRestSeconds = 0;
   state.session.warnedLimitSoon = false;
   state.session.isSleeping = false;
+}
+
+/** 统一判断当前年龄档是否展示拼音（CardText / NumberCard / PoemCard 共用） */
+export function shouldShowPinyin(band: AgeBand): boolean {
+  const mode = state.prefs.pinyinDisplay ?? 'auto';
+  if (mode === 'always') return true;
+  if (mode === 'off') return false;
+  return band !== 'L1';
 }
 
 /** 计算当前生效的护眼滤镜（结合夜间时段自动增强） */

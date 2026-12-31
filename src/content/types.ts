@@ -15,6 +15,9 @@ export type CardType =
   | 'story'
   // 玩一玩 · 通识
   | 'number'
+  | 'alphabet'
+  | 'hundred_board'
+  | 'math_combine'
   | 'shape'
   | 'color'
   | 'opposite'
@@ -180,6 +183,22 @@ export interface Card {
 
   /** 数数卡 */
   count?: number;
+  /** 数数展示模式：single=单数/0，pair=成双，bundle=10格成捆(11–20) */
+  numberMode?: 'single' | 'pair' | 'bundle';
+  /** ABC 字母卡 */
+  letter?: string;
+  /** 自然拼读音标展示 */
+  phonics?: string;
+  /** 自然拼读朗读文本（给 TTS 用） */
+  phonicsText?: string;
+  /** 复用的参考卡片 id（ABC 复用已有识物插图与词音） */
+  refCardId?: string;
+  /** 动作卡微动效提示 */
+  actionKind?: 'jump' | 'spin' | 'wave' | 'clap' | 'bounce' | 'sleep';
+  /** 分合小厨房上限（5 或 10） */
+  mathMax?: 5 | 10;
+  /** TTS 覆盖文本 */
+  tts?: { zh?: string; en?: string; sentZh?: string; sentEn?: string };
   /** 图形卡 */
   shape?: 'round' | 'square' | 'triangle' | 'rectangle' | 'trapezoid' | 'diamond' | 'pentagon' | 'oval';
   /** 颜色卡 */

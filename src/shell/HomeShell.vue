@@ -25,6 +25,7 @@ const emit = defineEmits<{
   openListen: [];
   openContinue: [];
   openAdventure: [];
+  openEnTreasure: [];
   openStickers: [];
   openCard: [sectionId: string, cardId: string];
   openGate: [];
@@ -80,6 +81,11 @@ function goContinue(): void {
 function goAdventure(): void {
   playSfx('pop');
   emit('openAdventure');
+}
+
+function goEnTreasure(): void {
+  playSfx('chime');
+  emit('openEnTreasure');
 }
 
 function goStickers(): void {
@@ -158,15 +164,20 @@ function laneImage(lane: string): string | undefined {
             :class="{ 'is-done': questDoneIds.has(c.id) }"
             @click="goQuestCard(c)"
           >
-            <img v-if="cardImage(c.id)" :src="cardImage(c.id)" :alt="c.zh" />
+            <img v-if="cardImage(c.refCardId ?? c.id)" :src="cardImage(c.refCardId ?? c.id)" :alt="c.zh" />
             <span v-else class="pa-home__quest-emoji">{{ c.emoji }}</span>
             <span class="pa-home__quest-zh">{{ c.type === 'story' ? c.title : c.zh }}</span>
             <span v-if="questDoneIds.has(c.id)" class="pa-home__quest-check" aria-hidden="true">★</span>
           </button>
         </div>
 
-        <div v-if="questCompletedCount >= questCards.length" class="pa-home__quest-done">
-          🎉 今天 4 关全部完成！去家里找找它们吧 🌟
+        <div v-if="questCompletedCount >= questCards.length" class="pa-home__quest-done-wrap">
+          <div class="pa-home__quest-done">
+            🎉 今天 4 关全部完成！去家里找找它们吧 🌟
+          </div>
+          <button type="button" class="pa-home__quest-en" @click="goEnTreasure">
+            <span>🌍 加玩 1 轮英文听音寻宝</span>
+          </button>
         </div>
         <button v-else type="button" class="pa-home__quest-go" @click="goAdventure">
           <span>🚀 出发玩今日 4 关</span>
@@ -477,6 +488,11 @@ function laneImage(lane: string): string | undefined {
   border-radius: var(--pa-r-pill);
 }
 
+.pa-home__quest-done-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 .pa-home__quest-done {
   font-size: 14px;
   font-weight: 900;
@@ -485,6 +501,18 @@ function laneImage(lane: string): string | undefined {
   padding: 8px 10px;
   border-radius: var(--pa-r-md);
   text-align: center;
+}
+.pa-home__quest-en {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--pa-shadow-sm);
 }
 
 .pa-home__continue {

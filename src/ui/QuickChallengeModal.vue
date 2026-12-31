@@ -11,9 +11,17 @@
 import { computed, onUnmounted, ref, watch } from 'vue';
 import type { Card } from '@/content/types';
 import { allCards } from '@/content';
-import { awardStar, state } from '@/state/store';
+import { awardStar, state, type QuizLangMode } from '@/state/store';
 import { triggerCelebration } from '@/state/runtime';
-import { audioUi, audioZh, cardImage } from '@/content/media';
+import {
+  audioAlphabet,
+  audioEn,
+  audioEnEncourage,
+  audioEnPraise,
+  audioUi,
+  audioZh,
+  cardImage,
+} from '@/content/media';
 import { alive, newSession, speak, stopAll } from '@/audio/engine';
 import { playEncourageRetry, playPraise } from '@/audio/praise';
 import { shuffleArray } from '@/cards/quiz/quizUtils';
@@ -26,11 +34,13 @@ const props = withDefaults(
     title?: string;
     questionCount?: number;
     allowSkip?: boolean;
+    initialLang?: QuizLangMode;
   }>(),
   {
     title: '🎯 考考你：听音找一找',
     questionCount: 3,
     allowSkip: true,
+    initialLang: undefined,
   },
 );
 
@@ -39,8 +49,12 @@ const emit = defineEmits<{ close: []; finished: [correctCount: number] }>();
 interface QuizRound {
   target: Card;
   options: Card[];
+  lang: 'zh' | 'en';
 }
 
+let mixTurnSeq = 0;
+
+const activeLang = ref<QuizLangMode>(props.initialLang ?? state.prefs.quizLang ?? 'zh');
 const rounds = ref<QuizRound[]>([]);
 const roundIndex = ref(0);
 const answered = ref(false);
@@ -67,7 +81,13 @@ function clearTimers(): void {
 }
 
 function buildRounds(): void {
-  const valid = props.pool.filter((c) => !!c.zh);
+  const valid = props.pool.filter(
+    (c) =>
+      !!c.zh &&
+      c.type !== 'hundred_board' &&
+      c.type !== 'math_combine' &&
+      c.type !== 'drawing',
+  );
   if (valid.length === 0) {
     rounds.value = [];
     return;
@@ -80,24 +100,82 @@ function buildRounds(): void {
   const count = Math.min(props.questionCount, unique.length);
   const targets = shuffleArray(unique).slice(0, count);
 
-  const fallbackPool = allCards.filter((c) => c.lane === targets[0]!.lane && c.type === targets[0]!.type);
+  const fallbackPool = allCards.filter(
+    (c) => c.lane === targets[0]!.lane && c.type === targets[0]!.type,
+  );
+  const normEn = (c: Card): string => (c.en ?? '').trim().toLowerCase();
 
-  rounds.value = targets.map((target) => {
-    const sameTypePool = unique.filter((c) => c.id !== target.id && c.zh !== target.zh);
-    const extraPool = fallbackPool.filter((c) => c.id !== target.id && c.zh !== target.zh && !sameTypePool.some((p) => p.id === c.id));
+  rounds.value = targets.map((target, idx) => {
+    const tEn = normEn(target);
+    const notSame = (c: Card): boolean =>
+      c.id !== target.id &&
+      c.zh !== target.zh &&
+      (!tEn || normEn(c) !== tEn) &&
+      !(c.type === 'number' && target.type === 'number' && c.count === target.count && c.numberMode !== 'pair' && target.numberMode !== 'pair');
+    const sameTypePool = unique.filter(notSame);
+    const extraPool = fallbackPool.filter(
+      (c) => notSame(c) && !sameTypePool.some((p) => p.id === c.id),
+    );
     const distractorCandidates = [...shuffleArray(sameTypePool), ...shuffleArray(extraPool)];
     const distractors = distractorCandidates.slice(0, Math.max(1, optionLimit.value - 1));
+    const canEn = !!(target.en || target.letter);
+    const roundLang: 'zh' | 'en' =
+      target.type === 'alphabet'
+        ? 'en'
+        : activeLang.value === 'en' && canEn
+          ? 'en'
+          : activeLang.value === 'mix' && canEn && (count === 1 ? mixTurnSeq++ % 2 === 1 : idx % 2 === 1)
+            ? 'en'
+            : 'zh';
     return {
       target,
       options: shuffleArray([target, ...distractors]),
+      lang: roundLang,
     };
   });
+}
+
+function targetAudioUrl(c: Card, lang: 'zh' | 'en'): string | undefined {
+  if (lang === 'en') {
+    if (c.type === 'alphabet' && c.letter) return audioAlphabet(c.letter);
+    return audioEn(c.refCardId ?? c.id) ?? audioEn(c.id);
+  }
+  return audioZh(c.refCardId ?? c.id) ?? audioZh(c.id);
+}
+
+function optImage(opt: Card): string | undefined {
+  return cardImage(opt.refCardId ?? opt.id);
 }
 
 async function speakPrompt(): Promise<void> {
   const q = currentRound.value;
   if (!q) return;
   const t = newSession();
+  if (q.lang === 'en') {
+    const prefix = audioUi('quiz_find_en_prefix');
+    const enLabel = q.target.type === 'alphabet' ? q.target.letter ?? q.target.en ?? '' : q.target.en ?? '';
+    if (prefix) {
+      const ok = await speak({
+        url: prefix,
+        text: 'Find the',
+        lang: 'en',
+        ticket: t,
+        rateKey: 'object',
+        timeoutMs: 3200,
+      });
+      if (!ok || !alive(t)) return;
+    }
+    await speak({
+      url: targetAudioUrl(q.target, 'en'),
+      text: prefix ? enLabel : `Find the ${enLabel}!`,
+      lang: 'en',
+      ticket: t,
+      rateKey: 'object',
+      timeoutMs: 4200,
+    });
+    return;
+  }
+
   const prefix = audioUi('quiz_find_prefix');
   if (prefix) {
     const ok = await speak({
@@ -111,13 +189,19 @@ async function speakPrompt(): Promise<void> {
     if (!ok || !alive(t)) return;
   }
   await speak({
-    url: audioZh(q.target.id),
+    url: targetAudioUrl(q.target, 'zh'),
     text: prefix ? q.target.zh : `找一找，哪一个是${q.target.zh}`,
     lang: 'zh',
     ticket: t,
     rateKey: 'object',
     timeoutMs: 4500,
   });
+}
+
+function switchLang(mode: QuizLangMode): void {
+  if (activeLang.value === mode) return;
+  activeLang.value = mode;
+  startChallenge();
 }
 
 function startChallenge(): void {
@@ -137,6 +221,7 @@ watch(
   () => props.open,
   (isOpen) => {
     if (isOpen) {
+      activeLang.value = props.initialLang ?? state.prefs.quizLang ?? 'zh';
       startChallenge();
     } else {
       clearTimers();
@@ -158,21 +243,52 @@ function pickOption(opt: Card): void {
     wrongId.value = opt.id;
     if (wrongTimer) clearTimeout(wrongTimer);
     wrongTimer = setTimeout(() => (wrongId.value = null), 360);
-    void playEncourageRetry(`这个是${opt.zh}，我们要找的是${q.target.zh}哦`);
+    if (q.lang === 'en') {
+      const idx = (Math.floor(Math.random() * 2) % 2) + 1;
+      const t = newSession();
+      const targetLabel = q.target.type === 'alphabet' ? q.target.letter ?? q.target.en ?? q.target.zh : q.target.en ?? q.target.zh;
+      void speak({
+        url: audioEnEncourage(idx),
+        text: `Oops, try again! Find ${targetLabel}`,
+        lang: 'en',
+        ticket: t,
+        rateKey: 'object',
+      });
+    } else {
+      void playEncourageRetry(`这个是${opt.zh}，我们要找的是${q.target.zh}哦`);
+    }
     return;
   }
 
   answered.value = true;
   correctCount.value++;
   const reward = awardStar(1, q.target.id);
+  const rightWord =
+    q.lang === 'en'
+      ? q.target.type === 'alphabet'
+        ? q.target.letter ?? q.target.en ?? q.target.zh
+        : q.target.en ?? q.target.zh
+      : q.target.zh;
   triggerCelebration({
     kind: reward.newSticker ? 'sticker' : 'star',
-    text: `对啦，就是${q.target.zh}！`,
+    text: q.lang === 'en' ? `Awesome! ${rightWord}!` : `对啦，就是${q.target.zh}！`,
     emoji: q.target.emoji,
     starsAdded: reward.starsAdded,
     sticker: reward.newSticker,
   });
-  void playPraise({ text: `对啦，这就是${q.target.zh}！` });
+  if (q.lang === 'en') {
+    const idx = (Math.floor(Math.random() * 4) % 4) + 1;
+    const t = newSession();
+    void speak({
+      url: audioEnPraise(idx),
+      text: `Great job! That is ${rightWord}!`,
+      lang: 'en',
+      ticket: t,
+      rateKey: 'object',
+    });
+  } else {
+    void playPraise({ text: `对啦，这就是${q.target.zh}！` });
+  }
 
   if (advanceTimer) clearTimeout(advanceTimer);
   advanceTimer = setTimeout(() => {
@@ -207,11 +323,45 @@ function closeModal(): void {
       </header>
 
       <template v-if="!doneAll && currentRound">
-        <div class="pa-qc__progress">第 {{ roundIndex + 1 }} / {{ rounds.length }} 题</div>
+        <div class="pa-qc__subbar">
+          <div class="pa-qc__progress">第 {{ roundIndex + 1 }} / {{ rounds.length }} 题</div>
+          <div v-if="currentRound.target.type !== 'alphabet'" class="pa-qc__langs" role="group" aria-label="切换题目语言">
+            <button
+              type="button"
+              class="pa-qc__lang"
+              :class="{ 'is-active': activeLang === 'zh' }"
+              @click="switchLang('zh')"
+            >
+              中
+            </button>
+            <button
+              type="button"
+              class="pa-qc__lang"
+              :class="{ 'is-active': activeLang === 'en' }"
+              @click="switchLang('en')"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              class="pa-qc__lang"
+              :class="{ 'is-active': activeLang === 'mix' }"
+              @click="switchLang('mix')"
+            >
+              混
+            </button>
+          </div>
+          <span v-else class="pa-qc__lang is-active">EN</span>
+        </div>
 
         <button type="button" class="pa-qc__ask" @click="speakPrompt">
           <span class="pa-qc__ask-icon">🔊</span>
-          <span>找一找：<b>{{ currentRound.target.zh }}</b></span>
+          <span v-if="currentRound.lang === 'en'">
+            Find: <b>{{ currentRound.target.type === 'alphabet' ? currentRound.target.letter : currentRound.target.en }}</b>
+          </span>
+          <span v-else>
+            找一找：<b>{{ currentRound.target.zh }}</b>
+          </span>
         </button>
 
         <div class="pa-qc__opts" :style="{ '--cols': currentRound.options.length }">
@@ -238,11 +388,26 @@ function closeModal(): void {
               <polygon v-else-if="opt.shape === 'pentagon'" points="50,12 86,38 72,84 28,84 14,38" fill="#4FA88B" />
               <ellipse v-else cx="50" cy="50" rx="42" ry="28" fill="#E87D7A" />
             </svg>
-            <img v-else-if="cardImage(opt.id)" :src="cardImage(opt.id)" :alt="opt.zh" class="pa-qc__img" />
+            <span v-else-if="opt.type === 'number' && opt.numberMode === 'pair'" class="pa-qc__pair-glyph">
+              <span>🧦🧦</span>
+              <small>一双</small>
+            </span>
+            <span v-else-if="opt.type === 'number'" class="pa-qc__digit">{{ opt.count }}</span>
+            <span v-else-if="opt.type === 'alphabet'" class="pa-qc__digit">{{ opt.letter }}</span>
+            <img v-else-if="optImage(opt)" :src="optImage(opt)" :alt="opt.zh" class="pa-qc__img" />
             <span v-else class="pa-qc__emoji">{{ opt.emoji || '🖼️' }}</span>
 
             <span v-if="answered && opt.id === currentRound.target.id" class="pa-qc__opt-label">
-              {{ opt.zh }} ✓
+              {{
+                opt.type === 'alphabet'
+                  ? currentRound.lang === 'en'
+                    ? `${opt.letter} (${opt.en})`
+                    : `${opt.letter} · ${opt.zh}`
+                  : currentRound.lang === 'en'
+                    ? opt.en || opt.zh
+                    : opt.zh
+              }}
+              ✓
             </span>
           </button>
         </div>
@@ -309,6 +474,62 @@ function closeModal(): void {
   height: 44px;
   padding: 10px;
   color: var(--pa-ink-muted);
+}
+
+.pa-qc__subbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pa-qc__langs {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pa-qc__lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--pa-r-pill);
+  background: var(--pa-paper);
+  border: 2px solid var(--pa-line-strong);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pa-ink-muted);
+}
+
+.pa-qc__lang.is-active {
+  background: var(--pa-blue);
+  border-color: var(--pa-blue);
+  color: #fff;
+}
+
+.pa-qc__digit {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--pa-accent);
+  line-height: 1;
+}
+
+.pa-qc__pair-glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.pa-qc__pair-glyph small {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--pa-accent);
 }
 
 .pa-qc__progress {
